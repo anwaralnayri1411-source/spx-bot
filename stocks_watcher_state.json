@@ -481,7 +481,8 @@
    "dis stock hits one year high as disney shares rise",
    "4 258 the walt disney company dis shares sold by new york state common retirement fund",
    "387 614 the walt disney company dis shares bought by regal partners ltd",
-   "2 dates for disney investors to circle in december"
+   "2 dates for disney investors to circle in december",
+   "walt disney stock is dis outperforming the communication services sector"
   ],
   "NFLX:PUT": [
    "djt stock plummets to new lows trump appeal fades as 2026 midterms draw closer",
@@ -1007,19 +1008,6 @@
    "intel intc securities class action hagens berman alerts investors to suit after 139b crash"
   ],
   "CVX:CALL": [
-   "oil s well that ends well energy stocks ride the crude rally xle nysearca",
-   "futures slip as big tech falters oil extends relentless advance",
-   "oil prices rise as inventory draws and middle east tensions support crude",
-   "brent crude jumped 4 to 113 trump is throwing 150 million at refiners",
-   "oil india strikes natural gas in shallow offshore basin",
-   "trump to use the defense production act to boost u s gas and diesel production could it help",
-   "wall street mostly loses ground under pressure from rising oil prices",
-   "oil stocks are looking stretched to traders as earnings loom",
-   "u s stocks are mixed as investors ponder ai spending higher oil prices dji",
-   "white house report card rallies grievances and rising oil prices",
-   "stocks undercut by oil prices and continued ai anxiety",
-   "aramco s plan to supersize hormuz bypass pipeline could take years and do little for oil prices",
-   "airline stocks tumble as oil prices climb",
    "gold set for steep weekly loss as rising oil prices bolster fed rate hike bets",
    "saudi arabia wants to send 10 million barrels of oil a day around hormuz a former treasury official says it may barely m",
    "global oil price hits 117 a barrel highest since april",
@@ -1406,7 +1394,20 @@
    "dangote refinery ipo raises 2 billion amid strong interest",
    "oil edges up as opec punts on key decisions capping a bruising month",
    "gas prices continue to drop in rhode island",
-   "oil s 100 war premium is fading what are investors doing with uso and xle"
+   "oil s 100 war premium is fading what are investors doing with uso and xle",
+   "coca cola chevron and caterpillar keep raising dividends through different economic cycles",
+   "oil prices rose but november still looked like a loss",
+   "supply risks lift crude oil prices",
+   "japan expects little change in middle east crude share for 2027",
+   "are michigan gas prices finally hitting the bottom",
+   "oil stocks under pressure as crude prices fall 20 in november cvx oxy shel",
+   "riverside county gas prices continue dropping",
+   "gas prices hit lowest levels since march in northern new york",
+   "gas prices fall to lowest level since march",
+   "chevron cvx stock trades at a discount as its 123 run continues",
+   "brent crude oil price jumps after attack on iran s south pars field",
+   "michigan gas prices drop 24 cents in a week ahead of thanksgiving and analyst expects more declines",
+   "fuel price are below 3 at some michigan gas stations experts credited several reasons for the rapid decline see link bel"
   ],
   "TSLA:CALL": [
    "tesla stock consolidates after potential tesla spacex merger exploration increases uncertainty",
@@ -2834,7 +2835,12 @@
    "apple s 32 rally crushes the magnificent seven as services and iphone share hit records",
    "openai files countersuit against apple over all",
    "apple unveils all new red collection to mark 20 years of partnership against aids",
-   "apple officially launches all new red collection"
+   "apple officially launches all new red collection",
+   "notable open interest changes for november 30th",
+   "openai lawsuit coincides as apple stock price faces short term support pressure",
+   "apple partners with array of news agencies to provide content for siri ai",
+   "apple iphone duo lead time increases jpmorgan finds aapl nasdaq",
+   "apple shares aapl slip after signing associated press and cnn alongside bbc for siri ai news deals"
   ],
   "BA:PUT": [
    "boeing nyse ba sets new 52 week low on disappointing earnings",
@@ -3252,7 +3258,8 @@
    "ford eyes venezuela import rebound rules out plant restart bloomberg",
    "i really like the ford f 150 lobo just not for the price",
    "ford eyes 600b space market with satellite startup bet picks up minority stake in revolution space",
-   "worst ceos of 2026 rivian s rj scaringe"
+   "worst ceos of 2026 rivian s rj scaringe",
+   "automakers shift focus from evs to hybrid vehicles wsj says"
   ],
   "XOM:PUT": [
    "us gas prices fall for six weeks but thanksgiving fuel costs may hit record despite recent decline hindustan times",
@@ -4882,7 +4889,8 @@
    "intel intc stock recovers 25 as coreweave earnings boost chip stocks",
    "intel stocks climb 5 23 as softbank reveals 7 4 billion raised against intel shares",
    "intel stock nasdaq intc jumps 8 on robotics plans",
-   "this ai stock has a different path to doubling than nvidia"
+   "this ai stock has a different path to doubling than nvidia",
+   "intc shareholder notice intel corporation investors with substantial losses have opportunity to lead the intel class act"
   ],
   "RIVN:PUT": [
    "ubs thinks rivian stock can hit 17 is it a buy",
@@ -5017,7 +5025,8 @@
    "down-0.15",
    "news:apple gains smartphone share as memory crunch squeezes budget android phones",
    "news:apple takes bigger bite of us smartphone market apple nasdaq aapl",
-   "down-0.3"
+   "down-0.3",
+   "news:apple iphone duo lead time increases jpmorgan finds aapl nasdaq"
   ],
   "DIS:CALL:2026-12-18:129": [
    "down-0.15",
@@ -5045,7 +5054,10 @@
    "news:argentina greenlights 50 billion lng megaproject with eni and adnoc",
    "news:oil prices rise amid escalating middle east conflict",
    "news:oil set for first monthly decline since june on rising supply",
-   "news:chevron cvx enters guinea bissau offshore exploration"
+   "news:chevron cvx enters guinea bissau offshore exploration",
+   "news:supply risks lift crude oil prices",
+   "down-0.3",
+   "news:brent crude oil price jumps after attack on iran s south pars field"
   ],
   "INTC:CALL:2026-12-18:60": [
    "sharp@2026-11-30T11:34-05:00"
@@ -5056,15 +5068,6 @@
  },
  "stock_level": {},
  "seen_macro": [
-  "oil market predictions of surplus amidst ongoing volatility",
-  "eight eu countries join forces to defend carbon market against calls for delay",
-  "futures rally after wall street s nightmare week",
-  "3 top energy stocks riding the integrated oil gas rally",
-  "nasdaq futures rise over 900 points 5 things to know before wall street opens",
-  "giant hoax trump links his 3 predictions to midterm results as oil prices tumble hindustan times",
-  "ackman urges fed to raise inflation target to 3 percent",
-  "gold prices face another major test as fed rate hike fears trigger a 2022 style selloff",
-  "oil futures crude retreats as ample supply offsets mideast tensions",
   "s p global flash pmis test wall street s monday rebound as hot u s growth fuels fed rate hike bets",
   "india us ties at a crossroads mukesh aghi on trump s tariffs trade strategic autonomy news18",
   "bitcoin btc price rebounds from 2 year low as wall street futures recover crypto markets today",
@@ -5655,7 +5658,16 @@
   "us readies tariffs over manufacturing capacity production concerns",
   "gold above 3 600 hatfield warns hawkish fed is a policy error news and statistics",
   "stock market today dow s p 500 and nasdaq in focus at the opening bell",
-  "usd inr forecast death cross could push rupee higher as rbi prepares rate hike"
+  "usd inr forecast death cross could push rupee higher as rbi prepares rate hike",
+  "nasdaq futures jump 300 points 5 things to know before wall street opens",
+  "mortgage rates forecast for 2026 experts predict whether interest rates will drop",
+  "nike downgraded affirm upgraded wall street s top analyst calls",
+  "outlook on gold for 1h 2027 will the shine return",
+  "canada s economy shows resilience grows 2 2 in 3rd quarter",
+  "gold on verge of third consecutive monthly decline as markets await us jobs data",
+  "fed seen raising rates further as strategist urges caution on inflation target",
+  "dogecoin hits four year low near 0 05",
+  "the trump administration s new tariffs"
  ],
  "sharp": {
   "WMT:CALL:2026-12-11:128": 129.96,
