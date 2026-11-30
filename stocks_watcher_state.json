@@ -242,7 +242,8 @@
    "why is walmart stock falling on monday",
    "walmart nears its best quarter ever with strong holiday sales and 23 e commerce growth in q3 2026",
    "amazon is in talks to let meta s ai shop its site and walmart already said yes what it means for both stocks",
-   "walmart stock looks like a good choice for some investors amid multiple strong positive catalysts"
+   "walmart stock looks like a good choice for some investors amid multiple strong positive catalysts",
+   "is the real bubble in walmart and costco they trade at more than 3x alphabet s multiple"
   ],
   "UBER:PUT": [
    "why is hertz htz stock soaring today",
@@ -1015,16 +1016,6 @@
    "intel intc securities class action hagens berman alerts investors to suit after 139b crash"
   ],
   "CVX:CALL": [
-   "oil prices at near three week high as us iran peace hopes fade",
-   "cbot soybeans rise on export sales oil prices",
-   "nasdaq index sp500 dow jones forecasts nasdaq attempts to rebound despite rising oil prices",
-   "gas under trump 2 0 is now more expensive than it was under biden",
-   "aaa nat gas prices fall 6 cents as crude oil nears 100",
-   "oil prices could rise to 150 a barrel if war on iran resumes",
-   "virginia gas prices cheapest and most expensive places to fill up oct 26 2026",
-   "1 unpopular stock that deserves a second chance and 2 we question",
-   "oil plunges more than 6 from near wartime highs as diplomacy over iran seemingly gathers pace",
-   "in his own words trump on gas prices and energy costs since launching the war with iran",
    "oil prices fall as us iran peace talks ease tensions but saudi attacks keep global supply risks high hindustan times",
    "asia pays top dollar for canadian oil amid slump in us prices",
    "u s army says it has helped 1 5 billion barrels of oil out of hormuz",
@@ -1414,7 +1405,17 @@
    "fuel prices plunge bringing relief to drivers and central banks",
    "global air travel demand has plummeted for three straight months amid fuel price shock and middle east turmoil",
    "gas prices drop to nearly 3 50 per gallon four states under 3 aaa",
-   "how baghdad just killed kurdistan s oil dream and why trump allowed it"
+   "how baghdad just killed kurdistan s oil dream and why trump allowed it",
+   "uk national grid plans 15 7 billion investment in power distribution",
+   "nordic american tankers just raised its dividend 23 the stock yields over 17",
+   "recovery in middle east energy exports knocks crude oil prices lower",
+   "china s push for central asian connectivity gains speed",
+   "northern oil gas nog gains from rising oil prices and stronger well activity",
+   "gas prices continue slow decline in western pennsylvania",
+   "here s why lancaster county gas prices are falling so fast",
+   "warmer us weather forecasts push nat gas prices lower",
+   "oil price forecast for december 2026 can brent stay above 90",
+   "daily oil price november 30 2026"
   ],
   "TSLA:CALL": [
    "tesla stock consolidates after potential tesla spacex merger exploration increases uncertainty",
@@ -2850,7 +2851,8 @@
    "apple shares aapl slip after signing associated press and cnn alongside bbc for siri ai news deals",
    "silver rate prediction in india for 2026 2027 and next 5 years xag inr",
    "microsoft has grown its dividend over 650 since 2009 these 3 tech stocks keep paying more",
-   "aapl vs googl"
+   "aapl vs googl",
+   "ryan detrick picks favorite magnificent seven stock for 2027 apple nasdaq aapl alphabet nasdaq goog"
   ],
   "BA:PUT": [
    "boeing nyse ba sets new 52 week low on disappointing earnings",
@@ -3273,7 +3275,9 @@
    "what does ford motor f recall of 223 472 f 150 trucks mean",
    "tesla inc stock tsla moved up by 3 26 on nov 30 what signal does it send",
    "charged analysts warm to tesla as spacex merger talks heat up",
-   "s p 500 most active stocks nov 30 2026"
+   "s p 500 most active stocks nov 30 2026",
+   "fathom is in its bug squishing phase ford stock nyse f slips",
+   "dividend stocks to research november 30th"
   ],
   "XOM:PUT": [
    "us gas prices fall for six weeks but thanksgiving fuel costs may hit record despite recent decline hindustan times",
@@ -5016,7 +5020,8 @@
    "last chance the best apple cyber monday deals are back in stock",
    "arete downgrades at t and verizon on spacex wireless threat",
    "telecom stocks to research november 30th",
-   "asts stock gains 15 4 in a week can the rebound hold from here"
+   "asts stock gains 15 4 in a week can the rebound hold from here",
+   "at t inc t interactive stock chart yahoo finance"
   ]
  },
  "fired": {
@@ -5093,7 +5098,8 @@
    "news:iran war dominates oil market as rbc says opec decisions take a back seat",
    "news:unbelievable us gas prices drop to 3 56 after midterms with timing more than a coincidence secure your savings",
    "news:fuel prices plunge bringing relief to drivers and central banks",
-   "news:global air travel demand has plummeted for three straight months amid fuel price shock and middle east turmoil"
+   "news:global air travel demand has plummeted for three straight months amid fuel price shock and middle east turmoil",
+   "news:recovery in middle east energy exports knocks crude oil prices lower"
   ],
   "INTC:CALL:2026-12-18:60": [
    "sharp@2026-11-30T11:34-05:00",
@@ -5103,21 +5109,14 @@
    "sharp@2026-11-30T11:34-05:00"
   ],
   "INTC:CALL:2026-12-18:62": [
-   "sharp@2026-11-30T13:14-05:00"
+   "sharp@2026-11-30T13:14-05:00",
+   "stock1"
   ]
  },
- "stock_level": {},
+ "stock_level": {
+  "INTC:CALL:2026-12-18:62": 1
+ },
  "seen_macro": [
-  "relief from oil price rollback to take time",
-  "stock market today s p 500 nasdaq jump 5 as nvidia leads ai rally make",
-  "wall street opens sharply higher after the s p 500 s seven day slide",
-  "stock market today s p 500 jumps 3 9 and nasdaq 5 8 at the open as vix drops",
-  "wall street surges toward m a record as megadeals defy selloff",
-  "serious u s treasury secretary warning to the fed puts bitcoin and crypto on the brink of a surprise price shock",
-  "ai bubble burst could put fed rate cuts on the table",
-  "stocks soar as nvidia reinstates huang reviving ai trade",
-  "brent crude oil price tumbles about 5 5 as technical breakdowns reinforce bearish sentiment",
-  "chip stocks lead wall street s monday rebound as buyers return",
   "fed rate hike odds jump as nvidia central bank of ai saves the day",
   "is the ai rally safe with jensen huang back at nvidia here s what wall street thinks",
   "the fed isn t cutting these 2 t bill etfs pay 3 7 with almost zero rate risk",
@@ -5707,7 +5706,17 @@
   "law firm that beat trump s liberation day tariffs weighs suit against new proposed duties",
   "liberty justice center weighs lawsuit over trump tariff plans",
   "trump administration issues new warning to us companies about risks in china",
-  "us warns on rising china risks as new rules target supply chains"
+  "us warns on rising china risks as new rules target supply chains",
+  "sk hynix jumped 11 in seoul roughly one fifth of this south korea etf is riding on the stock",
+  "gold price gives up gains ahead of us jobs report",
+  "fed rate hike expected december 9 as inflation stays high",
+  "wall street week ahead sliding stock market confronts jobs data rate view as next tests",
+  "wall street is bouncing back from its worst november since 2008 but ai bubble and fed fears aren t going anywhere",
+  "bond buyers are pulling the 10 year treasury yield lower even as the fed gets ready to hike",
+  "bond traders are betting on more fed rate hikes beyond december",
+  "us issues advisory saying china is riskier for business",
+  "how trump s latest tariffs could impact the rubber industry",
+  "global fx market summary rate hikes geopolitics tighter credit tech sets risk 30 november 2026"
  ],
  "sharp": {
   "WMT:CALL:2026-12-11:128": 129.96,
