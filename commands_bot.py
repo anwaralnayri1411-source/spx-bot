@@ -29,13 +29,19 @@ CHAT_ID = ob.CHAT_ID
 ALIASES = {"update": "company", "تحديث": "company", "شركة": "company", "company": "company",
            "status": "status", "حالة": "status", "positions": "status", "عقود": "status",
            "لوحة": "board", "board": "board", "تقرير": "report", "report": "report",
-           "spx": "spx", "سعر": "price", "price": "price", "help": "help", "مساعدة": "help", "start": "help", "مساعده": "help"}
+           "spx": "spx", "سعر": "price", "price": "price", "help": "help", "مساعدة": "help", "start": "help", "مساعده": "help",
+           "card": "card", "بطاقة": "card", "قراءة": "card",
+           "spxboard": "spxboard", "سبكس": "spxboard", "لوحة_سبكس": "spxboard",
+           "stocksboard": "stocksboard", "شركات": "stocksboard", "لوحة_الشركات": "stocksboard",
+           "commands": "commands", "الأوامر": "commands", "الاوامر": "commands"}
 
 
 LOOP_S = 14 * 60       # مدة التشغيل الواحد في وضع --loop (المؤقت كل 15 دقيقة)
 POLL_S = 25            # انتظار تيليجرام الطويل: يرجع فور وصول رسالة
 MENU = [("status", "العقود المفتوحة"), ("board", "لوحة العقود بصورة"), ("report", "تقرير SPX اليومي"),
-        ("spx", "حالة SPX وآخر إشارة"), ("update", "تحليل شركة: /update NVDA"), ("help", "قائمة الأوامر")]
+        ("card", "بطاقة قراءة السوق الآن"), ("spxboard", "عقود SPX المفتوحة"), ("stocksboard", "عقود الشركات المفتوحة"),
+        ("spx", "حالة SPX وآخر إشارة"), ("update", "تحليل شركة: /update NVDA"), ("commands", "شرح كل الأوامر"),
+        ("help", "قائمة الأوامر")]
 KEYBOARD = json.dumps({"keyboard": [["حالة", "لوحة", "تقرير"], ["spx", "مساعدة"]],
                        "resize_keyboard": True, "is_persistent": True}, ensure_ascii=False)
 TICKER = re.compile(r"^\$?[A-Za-z]{1,5}$")
@@ -123,6 +129,10 @@ def help_text():
             "🔘 تحت كل توصية شركات زرّان: <b>👀 مراقبة</b> أو <b>🛒 اشتريت</b>.\n"
             "💬 أو اكتب سؤالك بكلامك، مثل: <i>ابحث لي عن توصية في SPX</i> أو <i>ليش دخلت INTC؟</i> (المساعد يقرأ ويشرح فقط).\n"
             "⚡ اختصارات: الأزرار تحت خانة الكتابة، وقائمة زر «/»، واكتب رمز السهم وحده (مثل <code>NVDA</code>) لتحليله.\n"
+            "🆕 <code>/بطاقة</code> بطاقة قراءة السوق الآن بصورة\n"
+            "🆕 <code>/سبكس</code> عقود SPX وSPY المفتوحة (نص)\n"
+            "🆕 <code>/شركات</code> عقود الشركات المفتوحة بصورة\n"
+            "🆕 <code>/الأوامر</code> شرح كل الأوامر\n"
             "⏱️ أرد خلال ثوانٍ في أي وقت.\n"
             "📉 البيانات مجانية ومتأخرة نحو 15 دقيقة.")
 
@@ -318,9 +328,46 @@ def price_text(text, n):
             f"{f' × {qty}' if qty else ''}{more}. سيُحسب ربحك على هذا السعر في «عقودي المشتراة».")
 
 
+def spx_board_text(n):
+    """لوحة عقود SPX وSPY المفتوحة (نص): من spx_positions.json، وآخر قراءة مسجّلة لكل عقد."""
+    P = ob.load_positions()
+    rows = [p for p in P.get("positions", []) if p.get("exp", "") >= n.date().isoformat()]
+    op = [p for p in rows if p.get("status", "open") == "open"]
+    if not op:
+        return "لا توجد عقود SPX/SPY مفتوحة الآن."
+    L = [f"📋 <b>عقود SPX وSPY المفتوحة</b> ({len(op)})"]
+    for p in op:
+        side = "CALL" if p.get("side") == "CALL" else "PUT"
+        L.append(f"• {ob.esc(p.get('sym', 'SPX'))} {side} {float(p.get('strike', 0)):,.1f} · ينتهي {ob.esc(p.get('exp', ''))}\n"
+                 f"  دخول {float(p.get('entry', 0)):.2f}$ · أعلى ربح مسجّل {float(p.get('peak', 0)):+.2f}$ · الوقف −40%")
+    L.append("<i>الأسعار الحالية في بطاقة «/بطاقة» وفي رسائل المتابعة.</i>")
+    return "\n".join(L)
+
+
+def card_cmd():
+    """بطاقة قراءة السوق الآن (نفس market_read). تُحسب حياً على الخادم؛ تعيد صورة أو رسالة خطأ."""
+    try:
+        import market_read
+        import market_read_card
+        d = market_read.gather()
+        png = market_read_card.card_png(d)
+    except Exception as e:
+        print("تعذر إنشاء بطاقة القراءة:", e)
+        return f"تعذر إنشاء بطاقة القراءة الآن: {ob.esc(e)}"
+    return ("photo", png, "🧭 <b>قراءة السوق · SPX</b> #قراءة\n🧪 قراءة وليست توصية دخول.")
+
+
 def handle(cmd, arg, n):
     if cmd == "help":
         return help_text()
+    if cmd == "commands":
+        return help_text()
+    if cmd == "card":
+        return card_cmd()
+    if cmd == "spxboard":
+        return spx_board_text(n)
+    if cmd == "stocksboard":
+        return handle("board", arg, n)
     if cmd == "status":
         return status_text(n)
     if cmd == "spx":
