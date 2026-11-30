@@ -136,18 +136,19 @@ def _ctx(st5=None, h1="up", m5=None, orng=None):
 
 def test_strat_variants_fixed_and_outside_evolution():
     sv = ml.strat_variants(D)
-    names = ["s0", "s1", "s2", "s3", "s0b", "s0f", "s0v"]
+    names = ["s0", "s1", "s2", "s3", "s0b", "s0f", "s0v", "s0c"]
     assert [v["vid"] for v in sv] == names and all(v["pinned"] for v in sv)
     assert sv[0]["params"] == ml.V9 and all(v["params"] == dict(ml.V9, exit="struct") for v in sv[1:4])
     assert sv[4]["params"] == dict(ml.V9, ladder=5, cap=6) and sv[4]["level"] == 0       # v7g7 مجمّدة
     assert sv[5]["params"] == dict(ml.V9, flip=True) and sv[5]["level"] == 0             # H-FLIP
     assert sv[6]["params"] == dict(ml.V9, vwap=True, fastrev=True) and sv[6]["level"] == 0   # H-FASTREV
+    assert sv[7]["params"] == dict(ml.V9, chop=True) and sv[7]["level"] == 0             # H-CHOP
     st = {"gen": 1, "variants": ml.initial_variants(D), "strat": sv}
     for v in st["variants"]:
         v["closed"] = [{"tdate": D, "usd": -500.0}] * 3
     ml.evolve(st, D, random.Random(1))
     assert [v["vid"] for v in st["strat"]] == names   # التطور لا يمس النسخ الثابتة
-    assert len(ml.all_variants(st)) == 19
+    assert len(ml.all_variants(st)) == 20
     old = {"strat": [dict(v, closed=[{"tdate": D, "usd": 1.0}]) for v in sv[:4]]}
     ml.ensure_strat(old, D)
     assert [v["vid"] for v in old["strat"]] == names and old["strat"][0]["closed"]
@@ -294,3 +295,22 @@ def test_fastrev_vwap_total_and_block():
     assert not ml.fastrev_block(v, det, "CALL")                                       # لا CALL مفتوح
     assert not ml.fastrev_block(dict(v, params=ml.V9), det, "PUT")                    # s0 لا تتأثر
     assert not ml.fastrev_block(dict(v, open=[]), det, "PUT")                         # أول دخول لا يُحجب
+
+
+def test_chop_filter_reasons():
+    from datetime import datetime, timedelta
+    t0 = datetime(2026, 11, 30, 10, 5, tzinfo=ml.NY)
+    trend = {"M15": -1, "M30": -1, "adx": 22.0}
+    st = {}
+    for k, (tot, a) in enumerate([(-5, 22.0)] * 31):                 # 31 دقيقة اتجاه هابط ثابت
+        h = ml.chop_update(st, t0 - timedelta(minutes=30 - k), tot, a)
+    assert ml.chop_reason(h, trend, t0) is None
+    assert ml.chop_reason(h, dict(trend, M15=0, M30=0), t0) == "M15 وM30 مسطحان"
+    assert ml.chop_reason(h, dict(trend, adx=18.5), t0).startswith("ADX ينزل")   # 22 قبل 30د ← 18.5
+    st = {}
+    seq = [5, 6, 1, -4, -7, 0, 4, 5]                                  # قوي موجب ← سالب ← موجب = انقلابان
+    for k, tot in enumerate(seq):
+        h = ml.chop_update(st, t0 - timedelta(minutes=len(seq) - k), tot, 22.0)
+    assert ml.chop_reason(h, trend, t0) == "الأصوات انقلبت 2 مرات في 30د"
+    st = {"chop_hist": [["2026-11-27T10:00:00-05:00", 5, 30.0]]}      # أمس لا يُحسب
+    assert len(ml.chop_update(st, t0, -5, 22.0)) == 1
