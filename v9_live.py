@@ -108,6 +108,14 @@ def mkey(v, e):
     return f"{v['root']}|{key(e)}"
 
 
+MUTED = {"NDXP"}   # 30/11/2026 بقرار المستخدم: مرآة NDXP خسرت −19,590$ في 3 أيام؛ تبقى ظلاً في المختبر بلا رسائل
+
+
+def sent_mirrors(mirrors):
+    """المرايا التي تُرسل للتليجرام (المكتومة تبقى في المختبر فقط)."""
+    return [m for m in mirrors if m.get("root") not in MUTED]
+
+
 def step_mirrors(st, mirrors, day, send):
     """دخول SPY/NDXP وخروجهما رداً على بطاقة SPX الأم (فقط إن أُرسلت الأم)."""
     out = 0
@@ -199,7 +207,7 @@ def main(argv):
         send = lambda t, r: ob.send_telegram(t, reply_to=r)  # noqa: E731
     st = load()
     after = now.weekday() < 5 and now.time() >= SUMMARY_AT and any(e["tdate"] == day for e in v["closed"])
-    step(st, v, day, send, after, lab.get("mirror", []))
+    step(st, v, day, send, after, sent_mirrors(lab.get("mirror", [])))
     save(st)
 
 

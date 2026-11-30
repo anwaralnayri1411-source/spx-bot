@@ -74,6 +74,11 @@ def test_mirrors_reply_to_spx_card_and_summary():
     assert "لوحة SPY" in sent[5][0] and "701" in sent[5][0] and "+50$" in sent[5][0] and "✅ هدف" in sent[5][0]
 
 
+def test_ndxp_mirror_muted():
+    ms = [{"root": "SPY", "open": [], "closed": []}, {"root": "NDXP", "open": [], "closed": []}]
+    assert [m["root"] for m in vl.sent_mirrors(ms)] == ["SPY"]
+
+
 def test_no_trades_single_message():
     st = {"sent": {}, "closed": [], "skipped": [], "summary_day": "", "init": True}
     s = []
