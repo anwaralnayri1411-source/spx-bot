@@ -2192,3 +2192,4 @@ id,time,project,tag,sym,root,side,strike,exp,entry,spot,edge,strength
 20261130T1157|stocks|open_same_dir|DIS|CALL|129|2026-12-18,2026-11-30T11:57-05:00,stocks,open_same_dir,DIS,DIS,CALL,129.0,2026-12-18,1.88,127.53,4.0,6.5
 20261130T1412|stocks|chase_em|GOOGL|CALL|305|2026-12-09,2026-11-30T14:12-05:00,stocks,chase_em,GOOGL,GOOGL,CALL,305.0,2026-12-09,3.03,293.1,5.5,7.3
 20261130T1412|stocks|open_same_dir|DIS|CALL|129|2026-12-18,2026-11-30T14:12-05:00,stocks,open_same_dir,DIS,DIS,CALL,129.0,2026-12-18,2.09,128.03,4.0,6.7
+20261130T1427|stocks|open_same_dir|DIS|CALL|129|2026-12-18,2026-11-30T14:27-05:00,stocks,open_same_dir,DIS,DIS,CALL,129.0,2026-12-18,2.05,128.11,4.0,6.7
