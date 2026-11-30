@@ -484,7 +484,8 @@
    "4 258 the walt disney company dis shares sold by new york state common retirement fund",
    "387 614 the walt disney company dis shares bought by regal partners ltd",
    "2 dates for disney investors to circle in december",
-   "walt disney stock is dis outperforming the communication services sector"
+   "walt disney stock is dis outperforming the communication services sector",
+   "vsnt vs dis which stock is the better value option"
   ],
   "NFLX:PUT": [
    "djt stock plummets to new lows trump appeal fades as 2026 midterms draw closer",
@@ -1010,8 +1011,6 @@
    "intel intc securities class action hagens berman alerts investors to suit after 139b crash"
   ],
   "CVX:CALL": [
-   "european stocks close lower in friday trading amid rising oil prices extraordinary collapse in uk consumer confidence",
-   "stocks mixed day after ai related selloff oil prices rise again",
    "energy markets adapt to the iran forever conflict as region avoids mutually assured destruction",
    "trump uses defense act as fuel prices surge",
    "us equity indexes mixed amid surging crude oil prices moderate buying in technology",
@@ -1409,7 +1408,9 @@
    "aaa travelers see pump prices drop",
    "nc gas prices have been falling for weeks that will end as fuel tax returns",
    "nebraska gas prices drop more than 15 cents in a week",
-   "record domestic oil gas production drops gas prices in r i mass"
+   "record domestic oil gas production drops gas prices in r i mass",
+   "niger strips china s cnpc of undeveloped oil fields",
+   "major opec members fail to agree on 2027 production targets amid the iran war oil prices are edging up"
   ],
   "TSLA:CALL": [
    "tesla stock consolidates after potential tesla spacex merger exploration increases uncertainty",
@@ -5066,14 +5067,16 @@
    "news:supply risks lift crude oil prices",
    "down-0.3",
    "news:brent crude oil price jumps after attack on iran s south pars field",
-   "news:chevron starts drilling offshore namibia adding to spike in activity bloomberg cvx nyse"
+   "news:chevron starts drilling offshore namibia adding to spike in activity bloomberg cvx nyse",
+   "news:major opec members fail to agree on 2027 production targets amid the iran war oil prices are edging up"
   ],
   "INTC:CALL:2026-12-18:60": [
    "sharp@2026-11-30T11:34-05:00"
   ],
   "INTC:CALL:2026-12-18:61": [
    "sharp@2026-11-30T11:34-05:00"
-  ]
+  ],
+  "INTC:CALL:2026-12-18:62": []
  },
  "stock_level": {},
  "seen_macro": [
