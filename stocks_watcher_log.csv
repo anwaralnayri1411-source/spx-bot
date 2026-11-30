@@ -6626,3 +6626,4 @@ time,pos_id,ticker,side,event,detail,entry,val,pnl,spot,need,tdays,advice,reason
 2026-11-30T15:26-05:00,AAPL:CALL:2026-12-11:365,AAPL,CALL,macro_quiet,against/weak/medium: Bond traders are betting on more Fed rate hikes beyond December - MarketWatch,3.4,2.24,-0.3412,356.02,0.0348,10,فكّر بالخروج,العقد خسر 34% (الوقف عند −40%)
 2026-11-30T15:26-05:00,INTC:CALL:2026-12-18:60,INTC,CALL,macro_quiet,against/weak/medium: Bond traders are betting on more Fed rate hikes beyond December - MarketWatch,3.6,3.47,-0.0361,58.925,0.0793,15,أبقِ,خبر ضد العقد لكن تأثيره محدود، راقب
 2026-11-30T15:30-05:00,INTC:CALL:2026-12-18:62,INTC,CALL,stock,-1.03% منذ الدخول,3.02,2.67,-0.1159,58.73,0.1071,15,أبقِ,لا جديد يغيّر فكرة الصفقة
+2026-11-30T15:59-05:00,AAPL:CALL:2026-12-11:365,AAPL,CALL,sharp,-0.84% في 15د,3.4,,,353.34,0.0426,10,فكّر بالخروج,السهم يتحرك ضدك

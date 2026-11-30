@@ -3277,7 +3277,18 @@
    "charged analysts warm to tesla as spacex merger talks heat up",
    "s p 500 most active stocks nov 30 2026",
    "fathom is in its bug squishing phase ford stock nyse f slips",
-   "dividend stocks to research november 30th"
+   "dividend stocks to research november 30th",
+   "capital markets board approves vestel s application for new eurobonds",
+   "smartiks yazilim as board approves committee appointments",
+   "board duties assigned following general assembly election",
+   "garanti bank reports share buyback transactions",
+   "united states brent oil fund reports strong october financial results",
+   "united states gasoline fund reports october account statement",
+   "united states 12 month oil fund reports october account results",
+   "united states oil fund reports october net asset growth",
+   "exicure completes 1 1 million private placement to restore compliance",
+   "embraer reports shareholder feedback on incentive plan",
+   "firstcape and harbour disclose reduced kmd holdings"
   ],
   "XOM:PUT": [
    "us gas prices fall for six weeks but thanksgiving fuel costs may hit record despite recent decline hindustan times",
@@ -5057,7 +5068,8 @@
    "news:apple gains smartphone share as memory crunch squeezes budget android phones",
    "news:apple takes bigger bite of us smartphone market apple nasdaq aapl",
    "down-0.3",
-   "news:apple iphone duo lead time increases jpmorgan finds aapl nasdaq"
+   "news:apple iphone duo lead time increases jpmorgan finds aapl nasdaq",
+   "sharp@2026-11-30T15:59-05:00"
   ],
   "DIS:CALL:2026-12-18:129": [
    "down-0.15",
@@ -5117,7 +5129,6 @@
   "INTC:CALL:2026-12-18:62": 1
  },
  "seen_macro": [
-  "fed rate hike odds jump as nvidia central bank of ai saves the day",
   "is the ai rally safe with jensen huang back at nvidia here s what wall street thinks",
   "the fed isn t cutting these 2 t bill etfs pay 3 7 with almost zero rate risk",
   "trump says administration gave nvidia board assurance on national security before jensen huang s return",
@@ -5716,13 +5727,15 @@
   "bond traders are betting on more fed rate hikes beyond december",
   "us issues advisory saying china is riskier for business",
   "how trump s latest tariffs could impact the rubber industry",
-  "global fx market summary rate hikes geopolitics tighter credit tech sets risk 30 november 2026"
+  "global fx market summary rate hikes geopolitics tighter credit tech sets risk 30 november 2026",
+  "federal reserve outlook maintains pressure on gold as dollar strengthens"
  ],
  "sharp": {
   "WMT:CALL:2026-12-11:128": 129.96,
   "T:CALL:2026-12-11:20.5": 22.83,
   "INTC:CALL:2026-12-18:60": 58.595,
   "INTC:CALL:2026-12-18:61": 58.595,
-  "INTC:CALL:2026-12-18:62": 59.08
+  "INTC:CALL:2026-12-18:62": 59.08,
+  "AAPL:CALL:2026-12-11:365": 353.34
  }
 }
