@@ -14,8 +14,8 @@
    "strength": "7.2",
    "occ": "DIS261204C00127000",
    "peak_pnl": 0.452,
-   "close_pnl": 0.306,
-   "quotes": 114,
+   "close_pnl": 0.379,
+   "quotes": 115,
    "out": "",
    "out_time": "",
    "out_pnl": ""
@@ -54,8 +54,8 @@
    "strength": "8.1",
    "occ": "DIS261218C00129000",
    "peak_pnl": 0.0,
-   "close_pnl": -0.156,
-   "quotes": 77,
+   "close_pnl": -0.065,
+   "quotes": 78,
    "out": "",
    "out_time": "",
    "out_pnl": ""
@@ -74,8 +74,8 @@
    "strength": "6.0",
    "occ": "SPY261201C00733000",
    "peak_pnl": 0.129,
-   "close_pnl": -0.137,
-   "quotes": 43,
+   "close_pnl": -0.044,
+   "quotes": 44,
    "out": "",
    "out_time": "",
    "out_pnl": ""
@@ -114,8 +114,8 @@
    "strength": "6.2",
    "occ": "SPY261201C00733000",
    "peak_pnl": 0.248,
-   "close_pnl": -0.046,
-   "quotes": 27,
+   "close_pnl": 0.057,
+   "quotes": 28,
    "out": "",
    "out_time": "",
    "out_pnl": ""
@@ -134,8 +134,8 @@
    "strength": "6.5",
    "occ": "DIS261218C00129000",
    "peak_pnl": 0.011,
-   "close_pnl": -0.106,
-   "quotes": 18,
+   "close_pnl": -0.011,
+   "quotes": 19,
    "out": "",
    "out_time": "",
    "out_pnl": ""
@@ -154,8 +154,8 @@
    "strength": "5.6",
    "occ": "SPY261201C00734000",
    "peak_pnl": 0.324,
-   "close_pnl": 0.007,
-   "quotes": 10,
+   "close_pnl": 0.109,
+   "quotes": 11,
    "out": "",
    "out_time": "",
    "out_pnl": ""
@@ -3076,7 +3076,8 @@
   "20261130T1305|spx|v9_mode|SPY|CALL|735|2026-12-01",
   "20261130T1310|spx|v9_mode|SPY|CALL|735|2026-12-01",
   "20261130T1315|spx|v9_mode|SPY|CALL|735|2026-12-01",
-  "20261130T1330|spx|v9_mode|SPY|CALL|735|2026-12-01"
+  "20261130T1330|spx|v9_mode|SPY|CALL|735|2026-12-01",
+  "20261130T1340|spx|v9_mode|SPY|CALL|734|2026-12-01"
  ],
  "last": {
   "spx|CALL|SPY": "2026-11-30T12:45-05:00",
