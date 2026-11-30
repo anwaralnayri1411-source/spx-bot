@@ -240,7 +240,8 @@
    "walmart moves toward its best quarter ever",
    "walmart wmt held up in 2022 can its low price strategy deliver again in 2027",
    "why is walmart stock falling on monday",
-   "walmart nears its best quarter ever with strong holiday sales and 23 e commerce growth in q3 2026"
+   "walmart nears its best quarter ever with strong holiday sales and 23 e commerce growth in q3 2026",
+   "amazon is in talks to let meta s ai shop its site and walmart already said yes what it means for both stocks"
   ],
   "UBER:PUT": [
    "why is hertz htz stock soaring today",
@@ -1013,19 +1014,6 @@
    "intel intc securities class action hagens berman alerts investors to suit after 139b crash"
   ],
   "CVX:CALL": [
-   "u s rig count holds steady as oil prices surge",
-   "6 million barrels in two minutes draws cftc scrutiny",
-   "oil uscrude price forecast for today tomorrow next week and next 30 days",
-   "consumers across party lines are fed up with high gas prices",
-   "dow falls more than 500 points as oil climbs on iran fears",
-   "oil price nears yearly high is a stock and crypto crash coming",
-   "chevron nyse cvx stock sees heavy call option buying",
-   "watch stocks continue to sell off as rising oil prices keep lid on treasuries",
-   "ca gas prices drop as diesel hits new high upward swings possible experts say",
-   "trump accuses iran of making up attacks and mines to raise oil prices",
-   "can presidents affect gas prices",
-   "equities mostly lower intraday as oil prices soar",
-   "update us equity indexes mixed as technology attempts recovery amid surging crude oil",
    "oil prices climb as saudi attacks heighten supply concerns",
    "update equities mostly lower intraday as oil prices soar",
    "oil markets are on edge ahead of the weekend as midterm elections near and fresh u s strikes on iran are predicted",
@@ -1412,7 +1400,20 @@
    "oil prices rise but face first monthly loss since june",
    "u s gas prices fall another 13 2 cents",
    "maine gas prices fall below 3 75 per gallon aaa says",
-   "oil rebounds as recovering middle east exports weigh on monthly prices"
+   "oil rebounds as recovering middle east exports weigh on monthly prices",
+   "gas prices are tumbling in il and could fall even more",
+   "opec divisions expose uncertainty over future oil supply",
+   "oil prices rise but remain set for first monthly loss since june",
+   "comment iraq s opec spat points to a weaker cartel and lower more volatile oil prices capital economics",
+   "iran war dominates oil market as rbc says opec decisions take a back seat",
+   "natural gas wti oil brent oil forecasts oil moves lower as opec maintains production quotas",
+   "the new papua lng agreement png gambles on a high oil price part 1",
+   "the new papua lng agreement png gambles on a high oil price part 2",
+   "gas prices fall across u s as 2 99 becomes most common price",
+   "irish inflation remains high at 4 despite drop in global oil prices",
+   "austria trims fuel price relief as oil costs ease",
+   "gas prices are tumbling in mi and could fall even more",
+   "gas prices drop to 3 00 per gallon in denver aaa"
   ],
   "TSLA:CALL": [
    "tesla stock consolidates after potential tesla spacex merger exploration increases uncertainty",
@@ -3268,7 +3269,8 @@
    "worst ceos of 2026 rivian s rj scaringe",
    "automakers shift focus from evs to hybrid vehicles wsj says",
    "what does ford motor f recall of 223 472 f 150 trucks mean",
-   "tesla inc stock tsla moved up by 3 26 on nov 30 what signal does it send"
+   "tesla inc stock tsla moved up by 3 26 on nov 30 what signal does it send",
+   "charged analysts warm to tesla as spacex merger talks heat up"
   ],
   "XOM:PUT": [
    "us gas prices fall for six weeks but thanksgiving fuel costs may hit record despite recent decline hindustan times",
@@ -5079,7 +5081,9 @@
    "news:major opec members fail to agree on 2027 production targets amid the iran war oil prices are edging up",
    "news:canadian dollar under pressure as oil heads for its first monthly decline since june",
    "news:oil hurtles toward 18 monthly loss as increased hormuz transits trump iran s ground troops deployment",
-   "news:oil rebounds as recovering middle east exports weigh on monthly prices"
+   "news:oil rebounds as recovering middle east exports weigh on monthly prices",
+   "news:comment iraq s opec spat points to a weaker cartel and lower more volatile oil prices capital economics",
+   "news:iran war dominates oil market as rbc says opec decisions take a back seat"
   ],
   "INTC:CALL:2026-12-18:60": [
    "sharp@2026-11-30T11:34-05:00"
@@ -5093,14 +5097,6 @@
  },
  "stock_level": {},
  "seen_macro": [
-  "gold and silver prices rebound after biggest weekly fall in 8 months is this the best time to buy",
-  "dollar holds firm against pound as us business surveys keep fed on course",
-  "compare today s mortgage interest rates",
-  "wall street rebounds sharply as nvidia shares surge 30 following huang s reinstatement",
-  "china s boeing opportunity could expand by 250 jets as trump signals fresh aircraft demand",
-  "oil falls on increased middle east flows libyan pipeline restart",
-  "stocks soar as huang s nvidia return fuels ai bets markets wrap",
-  "why is nvidia stock soaring 10 after its brutal wall street collapse",
   "stock market today dow s p 500 futures surge after tech rout as oil slides",
   "tesla s autonomy ambitions just got a wall street vote of confidence",
   "why are dow futures up today stocks bounce after last week s correction",
@@ -5692,7 +5688,15 @@
   "asx set for flat start ai stocks boost wall street",
   "asx set to edge up ai stocks boost wall street",
   "anthropic rallies 12 alphabet jumps 6 as ai rebound rolls on stock market today",
-  "us trade gap hits highest since march 2025 despite trump tariffs"
+  "us trade gap hits highest since march 2025 despite trump tariffs",
+  "stock market today 4 critical updates at 1 30 pm et",
+  "ivpa global roundtable focuses on edible oil supply and price risks",
+  "tariffs take a back seat to grocery bills and health care in voters post midterm priorities",
+  "nasdaq and nyse arca are set to launch 23 hour stock trading on dec 6",
+  "dollar yen struggles near 160 as fed rate hike bets and intervention jitters pull in opposite directions",
+  "iran war dominates oil market as rbc says opec decisions take a back seat",
+  "gold holds below 3 700 as december fed hike odds reach 95",
+  "energy minister tells washington audience it s time to put down our differences"
  ],
  "sharp": {
   "WMT:CALL:2026-12-11:128": 129.96,
