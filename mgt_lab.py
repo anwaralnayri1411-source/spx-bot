@@ -208,15 +208,15 @@ def left_text(v, day):
 # ====================== استراتيجية «استمرار الترند بعد التصحيح» (H-TRENDPB) ======================
 # نسخ ثابتة لا تدخل التطور: كل نسخة تضيف شيئاً واحداً على سابقتها (التسجيل في CLAUDE.md 13/11/2026).
 V9 = {"score": 4, "adx": 15, "price": 5.0, "stop": 0.6, "exit": "tp100", "ladder": 10, "cap": 12, "sess": "rth", "trig": "any"}
-STRAT = [("s0", 0), ("s1", 1), ("s2", 2), ("s3", 3), ("s0b", 0), ("s0f", 0), ("s0v", 0), ("s0c", 0)]   # المستوى: 1 خروج الهيكل، 2 فلتر اليوم، 3 دخول الهيكل
+STRAT = [("s0", 0), ("s1", 1), ("s2", 2), ("s3", 3), ("s0b", 0), ("s0f", 0), ("s0v", 0), ("s0q", 0)]   # المستوى: 1 خروج الهيكل، 2 فلتر اليوم، 3 دخول الهيكل
 STRAT_NAMES = {"s0": "v9 مجمّدة", "s1": "+ خروج يتبع الهيكل", "s2": "+ فلتر نوع اليوم", "s3": "+ دخول الهيكل (MSS ثم FVG)",
                "s0b": "v7g7 مجمّدة (سلّم 5ن×6)", "s0f": "v9 + الانقلاب (إغلاق ثم عكس)",
-               "s0v": "v9 + VWAP مُصلَح + الارتداد السريع", "s0c": "v9 + فلتر التذبذب"}
+               "s0v": "v9 + VWAP مُصلَح + الارتداد السريع", "s0q": "v9 على فريمي الدقيقة و5د"}
 STRAT_PARAMS = {"s0b": {"ladder": 5, "cap": 6},                    # s0b (24/11/2026): v7g7 بالقيد الشرعي، CLAUDE.md
                 "s0f": {"flip": True},                             # s0f (25/11/2026): H-FLIP، CLAUDE.md
                 "s0v": {"vwap": True, "fastrev": True},            # s0v (30/11/2026): H-FASTREV، CLAUDE.md
-                "s0c": {"chop": True}}                             # s0c (1/12/2026): H-CHOP، CLAUDE.md
-CHOP_WIN, CHOP_STRONG, CHOP_FLIPS, CHOP_ADX_DROP = 30, 3, 2, 3.0
+                "s0q": {"fast": True, "score": 3}}                 # s0q (1/12/2026): H-FASTTF، CLAUDE.md
+RETIRED = {"s0c"}   # H-CHOP أُلغي قبل أن يتداول (1/12/2026)
 S_FIRST, S_LAST, S_FORCE = ms.dtime(10, 0), ms.dtime(14, 30), ms.dtime(15, 45)
 S3_CAP, SMC_N = 3, 3
 
@@ -228,8 +228,10 @@ def strat_variants(day):
 
 def ensure_strat(st, day):
     """يضيف النسخ الثابتة الجديدة إلى حالة قديمة دون لمس الموجودة."""
+    st["strat"] = [v for v in st["strat"] if v["vid"] not in RETIRED or v["closed"] or v["open"]]
     have = {v["vid"] for v in st["strat"]}
     st["strat"] += [v for v in strat_variants(day) if v["vid"] not in have]
+    st.pop("chop_hist", None)
 
 
 # ====================== مرآة s0 على SPY وNDXP (H-V9LIVE، CLAUDE.md 24/11/2026) ======================
@@ -458,29 +460,15 @@ def vwap_total(total, det, S, so, vw_spy):
     return total - det.get("session", 0) + _sgn(_sgn(S - so) + _sgn(S - vw))
 
 
-def chop_update(st, now, total, adx_v):
-    """H-CHOP: يحفظ قراءة المحرك الآن (الوقت، المجموع، ADX) ويُبقي آخر 40 دقيقة من اليوم نفسه."""
-    h = [r for r in st.get("chop_hist", []) if r[0][:10] == now.date().isoformat()
-         and datetime.fromisoformat(r[0]) >= now - timedelta(minutes=CHOP_WIN + 10)]
-    h.append([now.isoformat(timespec="seconds"), int(total), round(float(adx_v), 2) if adx_v == adx_v else None])
-    st["chop_hist"] = h
-    return h
+def fast_total(det):
+    """H-FASTTF: مجموع الأصوات بلا الفريمات البطيئة: M1 + M5 + الجلسة + ضغط الحجم + التدفق (من 5)."""
+    return sum(int(det.get(k) or 0) for k in ("M1", "M5", "session", "pressure", "flow"))
 
 
-def chop_reason(hist, det, now):
-    """H-CHOP: سبب منع الدخول (نص) إن كان اليوم متذبذباً الآن، وإلا None."""
-    if det.get("M15") == 0 and det.get("M30") == 0:
-        return "M15 وM30 مسطحان"
-    w = [r for r in hist if datetime.fromisoformat(r[0]) >= now - timedelta(minutes=CHOP_WIN)]
-    signs = [1 if r[1] > 0 else -1 for r in w if abs(r[1]) >= CHOP_STRONG]
-    flips = sum(a != b for a, b in zip(signs, signs[1:]))
-    if flips >= CHOP_FLIPS:
-        return f"الأصوات انقلبت {flips} مرات في 30د"
-    old = [r for r in hist if r[2] is not None and datetime.fromisoformat(r[0]) <= now - timedelta(minutes=CHOP_WIN)]
-    a = det.get("adx")
-    if old and a == a and a is not None and old[-1][2] - a >= CHOP_ADX_DROP:
-        return f"ADX ينزل {old[-1][2]:.0f}←{a:.0f}"
-    return None
+def fast_agree(det, side):
+    """H-FASTTF: فريما الدقيقة و5د كلاهما في جهة الدخول."""
+    d = 1 if side == "CALL" else -1
+    return det.get("M1") == d and det.get("M5") == d
 
 
 def fastrev_block(v, det, side):
@@ -784,19 +772,17 @@ def main(argv):
             print("هيكل:", e)
             sctx = None
         vw_spy = spy_vwap(now) if any(v["params"].get("vwap") for v in st.get("strat", [])) else None
-        chop = chop_reason(chop_update(st, now, total, det["adx"]), det, now)
         for v in st.get("strat", []):
             if sctx is None and v["level"] >= 2:
                 continue
-            if v["params"].get("chop") and chop:
-                if v.get("chop_last") != chop:
-                    print("تذبذب", v["vid"], chop)
-                    v["chop_last"] = chop
-                continue
             tv = vwap_total(total, det, S, eng.get("so"), vw_spy) if v["params"].get("vwap") else total
+            if v["params"].get("fast"):
+                tv = fast_total(det)
             flip_close(v, tv, det["adx"], new_bar, qs, now)
             for sd in ("CALL", "PUT"):
                 if fastrev_block(v, det, sd):
+                    continue
+                if v["params"].get("fast") and not fast_agree(det, sd):
                     continue
                 ok, trig, su = strat_wants(v, sctx, now, sd, tv, det["adx"], S, tdate, new_bar)
                 if not ok:

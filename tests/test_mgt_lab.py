@@ -136,13 +136,13 @@ def _ctx(st5=None, h1="up", m5=None, orng=None):
 
 def test_strat_variants_fixed_and_outside_evolution():
     sv = ml.strat_variants(D)
-    names = ["s0", "s1", "s2", "s3", "s0b", "s0f", "s0v", "s0c"]
+    names = ["s0", "s1", "s2", "s3", "s0b", "s0f", "s0v", "s0q"]
     assert [v["vid"] for v in sv] == names and all(v["pinned"] for v in sv)
     assert sv[0]["params"] == ml.V9 and all(v["params"] == dict(ml.V9, exit="struct") for v in sv[1:4])
     assert sv[4]["params"] == dict(ml.V9, ladder=5, cap=6) and sv[4]["level"] == 0       # v7g7 مجمّدة
     assert sv[5]["params"] == dict(ml.V9, flip=True) and sv[5]["level"] == 0             # H-FLIP
     assert sv[6]["params"] == dict(ml.V9, vwap=True, fastrev=True) and sv[6]["level"] == 0   # H-FASTREV
-    assert sv[7]["params"] == dict(ml.V9, chop=True) and sv[7]["level"] == 0             # H-CHOP
+    assert sv[7]["params"] == dict(ml.V9, fast=True, score=3) and sv[7]["level"] == 0   # H-FASTTF
     st = {"gen": 1, "variants": ml.initial_variants(D), "strat": sv}
     for v in st["variants"]:
         v["closed"] = [{"tdate": D, "usd": -500.0}] * 3
@@ -297,20 +297,14 @@ def test_fastrev_vwap_total_and_block():
     assert not ml.fastrev_block(dict(v, open=[]), det, "PUT")                         # أول دخول لا يُحجب
 
 
-def test_chop_filter_reasons():
-    from datetime import datetime, timedelta
-    t0 = datetime(2026, 11, 30, 10, 5, tzinfo=ml.NY)
-    trend = {"M15": -1, "M30": -1, "adx": 22.0}
-    st = {}
-    for k, (tot, a) in enumerate([(-5, 22.0)] * 31):                 # 31 دقيقة اتجاه هابط ثابت
-        h = ml.chop_update(st, t0 - timedelta(minutes=30 - k), tot, a)
-    assert ml.chop_reason(h, trend, t0) is None
-    assert ml.chop_reason(h, dict(trend, M15=0, M30=0), t0) == "M15 وM30 مسطحان"
-    assert ml.chop_reason(h, dict(trend, adx=18.5), t0).startswith("ADX ينزل")   # 22 قبل 30د ← 18.5
-    st = {}
-    seq = [5, 6, 1, -4, -7, 0, 4, 5]                                  # قوي موجب ← سالب ← موجب = انقلابان
-    for k, tot in enumerate(seq):
-        h = ml.chop_update(st, t0 - timedelta(minutes=len(seq) - k), tot, 22.0)
-    assert ml.chop_reason(h, trend, t0) == "الأصوات انقلبت 2 مرات في 30د"
-    st = {"chop_hist": [["2026-11-27T10:00:00-05:00", 5, 30.0]]}      # أمس لا يُحسب
-    assert len(ml.chop_update(st, t0, -5, 22.0)) == 1
+def test_fast_frames_total_agree_and_retired():
+    det = {"M1": 1, "M5": 1, "M15": -1, "M30": -1, "session": 1, "pressure": 0, "flow": 0}
+    assert ml.fast_total(det) == 3                                    # البطيئان لا يدخلان
+    assert ml.fast_agree(det, "CALL") and not ml.fast_agree(det, "PUT")
+    assert not ml.fast_agree(dict(det, M5=0), "CALL")
+    v = [x for x in ml.strat_variants(D) if x["vid"] == "s0q"][0]
+    assert ml.side_for(v["params"], ml.fast_total(det), 20.0) == "CALL"   # 3 من 5 تكفي
+    assert ml.side_for(v["params"], ml.fast_total(det), 12.0) is None     # ADX كما في v9
+    st = {"strat": [{"vid": "s0c", "open": [], "closed": []}, {"vid": "s0", "open": [], "closed": []}], "chop_hist": []}
+    ml.ensure_strat(st, D)
+    assert "s0c" not in [x["vid"] for x in st["strat"]] and "s0q" in [x["vid"] for x in st["strat"]] and "chop_hist" not in st
