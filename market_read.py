@@ -146,6 +146,27 @@ def build_read(S, dir_, plan, frames, rsi_v, adx_v, gex, has_orb):
     return {"now": now, "next": nxt, "dest": dest, "invalid": inv, "confirm": " ".join(conf)}
 
 
+def direction_verdict(frames, rsi_v, adx_v, pc):
+    """حكم «انتظار/CALL/PUT» بالتصويت كما في بطاقة MGT (تقدير لا توصية):
+    كل فريم ±1 (M5/M15/M30/H1)، ورسم RSI (>55 صعود، <45 هبوط)، وتدفق الحجم (كول/بوت > 1.2 صعود، < 0.8 هبوط).
+    المجموع ≥ 3 CALL، ≤ −3 PUT، وإلا انتظار. ADX < 15 يعني لا اتجاه فيبقى انتظار."""
+    votes = [v for v in (frames or {}).values()]
+    if rsi_v is not None:
+        votes.append(1 if rsi_v > 55 else (-1 if rsi_v < 45 else 0))
+    if pc is not None:
+        votes.append(1 if pc > 1.2 else (-1 if pc < 0.8 else 0))
+    total = sum(votes)
+    if adx_v is not None and adx_v < 15:
+        return {"dir": "flat", "score": total, "n": len(votes), "why": "ADX أقل من 15: لا اتجاه واضح"}
+    if total >= 3:
+        d = "up"
+    elif total <= -3:
+        d = "down"
+    else:
+        d = "flat"
+    return {"dir": d, "score": total, "n": len(votes), "why": f"المجموع {total:+d} من {len(votes)} عوامل"}
+
+
 # ====================== التجميع ======================
 def gather():
     from datetime import date
@@ -244,6 +265,7 @@ def gather():
             "spot": S, "age": c.get("age"), "exp": a["exp"], "dir": dir_, "bull": a["bull"], "bear": a["bear"],
             "res": plan["res"][0], "sup": plan["sup"][0], "rsi": rsi_v, "adx": adx_v, "frames": frames,
             "ladder": rows, "read": build_read(S, dir_, plan, frames, rsi_v, adx_v, m.get("gex"), plan["has_orb"]),
+            "verdict": direction_verdict(frames, rsi_v, adx_v, c.get("pc")),
             "range": rng, "refs": refs, "contracts": contracts, "pc": c.get("pc")}
 
 
@@ -274,7 +296,8 @@ def demo():
             "range": (7633.8, 7735.4), "refs": [("انقلاب الجاما", 7776.7), ("نقطة الألم", 7700), ("جدار الكول", 7735),
                                                  ("جدار البوت", 7656), ("نقطة التحكم", 7700), ("أعلى القيمة", 7780),
                                                  ("أدنى القيمة", 7660), ("VWAP", 7718.9)],
-            "contracts": "لا عقود مؤهلة الآن: لا اتجاه واضح (صعود 1.0 مقابل هبوط 4.5).", "pc": 0.84}
+            "contracts": "لا عقود مؤهلة الآن: لا اتجاه واضح (صعود 1.0 مقابل هبوط 4.5).", "pc": 0.84,
+            "verdict": direction_verdict(frames, 42.1, 17.7, 0.84)}
 
 
 # ====================== الإرسال ======================

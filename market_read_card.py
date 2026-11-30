@@ -60,6 +60,10 @@ def strip(d):
     cells2 = [f'<div class="ce"><b style="color:{momc}">{mom}</b><i>الزخم</i></div>',
               f'<div class="ce"><b>{ltr(f"RSI {n(r, 0)} · ADX {n(a, 0)}")}</b><i>{"اتجاه قوي" if a and a >= 25 else "اتجاه ضعيف"}</i></div>',
               f'<div class="ce"><b style="color:{pcc}">{pct}</b><i>حجم الكول/البوت {ltr(n(pc))}</i></div>']
+    vd = d.get("verdict")
+    if vd:
+        vw, vc = {"up": ("CALL", GRN), "down": ("PUT", RED), "flat": ("انتظار", GOLD)}[vd["dir"]]
+        cells2.append(f'<div class="ce"><b style="color:{vc}">{vw}</b><i>حكم التصويت {ltr(f"{vd['score']:+d}")} · {esc(vd["why"])}</i></div>')
     return f'<div class="strip"><div class="grp">{"".join(cells)}</div><div class="grp">{"".join(cells2)}</div></div>'
 
 
