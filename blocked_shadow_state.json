@@ -14,8 +14,8 @@
    "strength": "7.2",
    "occ": "DIS261204C00127000",
    "peak_pnl": 0.427,
-   "close_pnl": 0.065,
-   "quotes": 81,
+   "close_pnl": 0.073,
+   "quotes": 82,
    "out": "",
    "out_time": "",
    "out_pnl": ""
@@ -55,7 +55,7 @@
    "occ": "CVX261218C00220000",
    "peak_pnl": 0.0,
    "close_pnl": -0.355,
-   "quotes": 46,
+   "quotes": 47,
    "out": "",
    "out_time": "",
    "out_pnl": ""
@@ -74,8 +74,8 @@
    "strength": "6.0",
    "occ": "PLTR261211C00185000",
    "peak_pnl": 0.192,
-   "close_pnl": -0.165,
-   "quotes": 66,
+   "close_pnl": -0.212,
+   "quotes": 67,
    "out": "",
    "out_time": "",
    "out_pnl": ""
@@ -95,7 +95,7 @@
    "occ": "DIS261218C00129000",
    "peak_pnl": 0.0,
    "close_pnl": -0.261,
-   "quotes": 44,
+   "quotes": 45,
    "out": "",
    "out_time": "",
    "out_pnl": ""
@@ -114,8 +114,8 @@
    "strength": "6.0",
    "occ": "SPY261201C00733000",
    "peak_pnl": 0.0,
-   "close_pnl": -0.24,
-   "quotes": 10,
+   "close_pnl": -0.235,
+   "quotes": 11,
    "out": "",
    "out_time": "",
    "out_pnl": ""
