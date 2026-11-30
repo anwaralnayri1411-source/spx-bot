@@ -208,11 +208,13 @@ def left_text(v, day):
 # ====================== استراتيجية «استمرار الترند بعد التصحيح» (H-TRENDPB) ======================
 # نسخ ثابتة لا تدخل التطور: كل نسخة تضيف شيئاً واحداً على سابقتها (التسجيل في CLAUDE.md 13/11/2026).
 V9 = {"score": 4, "adx": 15, "price": 5.0, "stop": 0.6, "exit": "tp100", "ladder": 10, "cap": 12, "sess": "rth", "trig": "any"}
-STRAT = [("s0", 0), ("s1", 1), ("s2", 2), ("s3", 3), ("s0b", 0), ("s0f", 0)]   # المستوى: 1 خروج الهيكل، 2 فلتر اليوم، 3 دخول الهيكل
+STRAT = [("s0", 0), ("s1", 1), ("s2", 2), ("s3", 3), ("s0b", 0), ("s0f", 0), ("s0v", 0)]   # المستوى: 1 خروج الهيكل، 2 فلتر اليوم، 3 دخول الهيكل
 STRAT_NAMES = {"s0": "v9 مجمّدة", "s1": "+ خروج يتبع الهيكل", "s2": "+ فلتر نوع اليوم", "s3": "+ دخول الهيكل (MSS ثم FVG)",
-               "s0b": "v7g7 مجمّدة (سلّم 5ن×6)", "s0f": "v9 + الانقلاب (إغلاق ثم عكس)"}
+               "s0b": "v7g7 مجمّدة (سلّم 5ن×6)", "s0f": "v9 + الانقلاب (إغلاق ثم عكس)",
+               "s0v": "v9 + VWAP مُصلَح + الارتداد السريع"}
 STRAT_PARAMS = {"s0b": {"ladder": 5, "cap": 6},                    # s0b (24/11/2026): v7g7 بالقيد الشرعي، CLAUDE.md
-                "s0f": {"flip": True}}                             # s0f (25/11/2026): H-FLIP، CLAUDE.md
+                "s0f": {"flip": True},                             # s0f (25/11/2026): H-FLIP، CLAUDE.md
+                "s0v": {"vwap": True, "fastrev": True}}            # s0v (30/11/2026): H-FASTREV، CLAUDE.md
 S_FIRST, S_LAST, S_FORCE = ms.dtime(10, 0), ms.dtime(14, 30), ms.dtime(15, 45)
 S3_CAP, SMC_N = 3, 3
 
@@ -424,6 +426,44 @@ def flip_close(v, total, adx_v, new_bar, qs, now):
     return n
 
 
+def _sgn(x):
+    return (x > 0) - (x < 0)
+
+
+def spy_vwap(now):
+    """H-FASTREV: VWAP جلسة SPY من شموع دقيقة Alpaca IEX: (vwap، آخر إغلاق) أو None إن تعذّر."""
+    try:
+        import urllib.parse
+        from zoneinfo import ZoneInfo
+        import live_quotes as lq
+        start = datetime.combine(now.date(), ms.RTH_START, NY).astimezone(ZoneInfo("UTC")).isoformat().replace("+00:00", "Z")
+        q = urllib.parse.urlencode({"timeframe": "1Min", "start": start, "feed": "iex", "limit": 1000, "adjustment": "raw"})
+        rows = lq._get(f"{lq.DATA}/v2/stocks/SPY/bars?{q}").get("bars") or []
+        vol = sum(float(r["v"]) for r in rows)
+        if not rows or vol <= 0:
+            return None
+        return sum(float(r.get("vw") or r["c"]) * float(r["v"]) for r in rows) / vol, float(rows[-1]["c"])
+    except Exception as e:  # noqa: BLE001
+        print("VWAP SPY:", type(e).__name__)
+        return None
+
+
+def vwap_total(total, det, S, so, vw_spy):
+    """مجموع الأصوات بصوت جلسة مُصلَح: الافتتاح + VWAP SPY محوّلاً إلى SPX بنسبة السعرين الآن."""
+    if not vw_spy or not so or not vw_spy[1]:
+        return total
+    vw = vw_spy[0] * S / vw_spy[1]
+    return total - det.get("session", 0) + _sgn(_sgn(S - so) + _sgn(S - vw))
+
+
+def fastrev_block(v, det, side):
+    """H-FASTREV: لا إضافة ولا دخول في جهة مفتوحة إذا كان M1 وM5 كلاهما ضدها."""
+    if not v["params"].get("fastrev"):
+        return False
+    d = 1 if side == "CALL" else -1
+    return any(e["side"] == side for e in v["open"]) and det.get("M1") == -d and det.get("M5") == -d
+
+
 def strat_text(st, day):
     L = ["", "📐 **الاستراتيجية (s0←s3، ثابتة):**"]
     for v in st.get("strat", []):
@@ -600,7 +640,7 @@ def read_engine(now, sess, last_bar):
     lines = ms.mml_lines(S, ms.octave(float(m1["h"].max() - m1["l"].min())))
     hit = {sd: ms.crossed_line(float(done5["c"].iloc[-2]), float(done5["c"].iloc[-1]), lines, sd) if new_bar else None
            for sd in ("CALL", "PUT")}
-    return {"S": S, "total": total, "det": det, "new_bar": new_bar, "bar": bar, "hit": hit, "m1": m1}
+    return {"S": S, "total": total, "det": det, "new_bar": new_bar, "bar": bar, "hit": hit, "m1": m1, "so": so}
 
 
 def main(argv):
@@ -716,12 +756,16 @@ def main(argv):
         except Exception as e:  # noqa: BLE001
             print("هيكل:", e)
             sctx = None
+        vw_spy = spy_vwap(now) if any(v["params"].get("vwap") for v in st.get("strat", [])) else None
         for v in st.get("strat", []):
             if sctx is None and v["level"] >= 2:
                 continue
-            flip_close(v, total, det["adx"], new_bar, qs, now)
+            tv = vwap_total(total, det, S, eng.get("so"), vw_spy) if v["params"].get("vwap") else total
+            flip_close(v, tv, det["adx"], new_bar, qs, now)
             for sd in ("CALL", "PUT"):
-                ok, trig, su = strat_wants(v, sctx, now, sd, total, det["adx"], S, tdate, new_bar)
+                if fastrev_block(v, det, sd):
+                    continue
+                ok, trig, su = strat_wants(v, sctx, now, sd, tv, det["adx"], S, tdate, new_bar)
                 if not ok:
                     continue
                 if chain is None:
@@ -735,7 +779,7 @@ def main(argv):
                     continue
                 v["open"].append({"t": now.isoformat(timespec="minutes"), "sess": sess, "tdate": tdate, "side": sd,
                                   "strike": k["strike"], "symbol": k["symbol"], "entry": k["ask"], "S": round(S, 2),
-                                  "score": total, "adx": round(det["adx"], 1), "trigger": trig, "peak": k["ask"],
+                                  "score": tv, "adx": round(det["adx"], 1), "trigger": trig, "peak": k["ask"],
                                   "delta": k.get("delta"), **({"setup": su["key"], "ce": su["ce"]} if su else {})})
                 print("دخول", v["vid"], sd, k["strike"], k["ask"], trig)
                 if v["vid"] == "s0":

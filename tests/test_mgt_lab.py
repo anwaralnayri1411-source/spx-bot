@@ -136,17 +136,18 @@ def _ctx(st5=None, h1="up", m5=None, orng=None):
 
 def test_strat_variants_fixed_and_outside_evolution():
     sv = ml.strat_variants(D)
-    names = ["s0", "s1", "s2", "s3", "s0b", "s0f"]
+    names = ["s0", "s1", "s2", "s3", "s0b", "s0f", "s0v"]
     assert [v["vid"] for v in sv] == names and all(v["pinned"] for v in sv)
     assert sv[0]["params"] == ml.V9 and all(v["params"] == dict(ml.V9, exit="struct") for v in sv[1:4])
     assert sv[4]["params"] == dict(ml.V9, ladder=5, cap=6) and sv[4]["level"] == 0       # v7g7 مجمّدة
     assert sv[5]["params"] == dict(ml.V9, flip=True) and sv[5]["level"] == 0             # H-FLIP
+    assert sv[6]["params"] == dict(ml.V9, vwap=True, fastrev=True) and sv[6]["level"] == 0   # H-FASTREV
     st = {"gen": 1, "variants": ml.initial_variants(D), "strat": sv}
     for v in st["variants"]:
         v["closed"] = [{"tdate": D, "usd": -500.0}] * 3
     ml.evolve(st, D, random.Random(1))
     assert [v["vid"] for v in st["strat"]] == names   # التطور لا يمس النسخ الثابتة
-    assert len(ml.all_variants(st)) == 18
+    assert len(ml.all_variants(st)) == 19
     old = {"strat": [dict(v, closed=[{"tdate": D, "usd": 1.0}]) for v in sv[:4]]}
     ml.ensure_strat(old, D)
     assert [v["vid"] for v in old["strat"]] == names and old["strat"][0]["closed"]
@@ -279,3 +280,17 @@ def test_open_mirrors_same_side_by_delta():
     assert n == 2 and all(v["open"][0]["symbol"] == "P690" and v["open"][0]["side"] == "PUT" for v in st["mirror"])
     assert ml.open_mirrors({"mirror": ml.mirror_variants(D)}, e0, None, chain_fn=lambda *a: rows, spot_fn=lambda s: None) == 0
     assert "مرآة" in ml.mirror_text(st, D)
+
+
+def test_fastrev_vwap_total_and_block():
+    det = {"session": -1, "M1": 1, "M5": 1}
+    # السعر 7250 تحت الافتتاح 7275، وVWAP SPX = 720×7250/725 = 7200 فالسعر فوقه
+    assert ml.vwap_total(-3, det, 7250.0, 7275.0, (720.0, 725.0)) == -3 - (-1) + 0   # افتتاح −1 وVWAP +1 → الجلسة 0
+    assert ml.vwap_total(-3, det, 7250.0, 7275.0, None) == -3                         # تعذّر الجلب: المجموع الأصلي
+    assert ml.vwap_total(-3, det, 7250.0, 7300.0, (735.0, 725.0)) == -3               # تحت الاثنين: −1 كما هو
+    v = {"params": dict(ml.V9, fastrev=True), "open": [{"side": "PUT"}]}
+    assert ml.fastrev_block(v, det, "PUT")                                            # M1 وM5 صاعدان ضد PUT
+    assert not ml.fastrev_block(v, dict(det, M5=0), "PUT")
+    assert not ml.fastrev_block(v, det, "CALL")                                       # لا CALL مفتوح
+    assert not ml.fastrev_block(dict(v, params=ml.V9), det, "PUT")                    # s0 لا تتأثر
+    assert not ml.fastrev_block(dict(v, open=[]), det, "PUT")                         # أول دخول لا يُحجب
