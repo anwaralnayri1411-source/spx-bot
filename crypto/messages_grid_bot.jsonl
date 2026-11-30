@@ -214,3 +214,4 @@
 {"t": "2026-11-30T01:32:03+00:00", "text": "🕸 شبكة BTC · 🧪 تجريبي\n⚠️ خطأ: OKX /api/v5/trade/order: 50001 Service temporarily unavailable. Please try again later."}
 {"t": "2026-11-30T03:02:03+00:00", "text": "🕸 شبكة BTC · 🧪 تجريبي\n⚠️ خطأ: OKX /api/v5/trade/order: 50001 Service temporarily unavailable. Please try again later."}
 {"t": "2026-11-30T06:07:05+00:00", "text": "🕸 شبكة BTC · 🧪 تجريبي\n⚠️ خطأ: OKX /api/v5/trade/order: 50001 Service temporarily unavailable. Please try again later."}
+{"t": "2026-11-30T10:17:42+00:00", "text": "🕸 شبكة BTC · 🧪 تجريبي\n⚠️ خطأ: HTTPSConnectionPool(host='www.okx.com', port=443): Max retries exceeded with url: /api/v5/public/instruments?instType=SPOT&instId=BTC-USDT (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.okx"}
