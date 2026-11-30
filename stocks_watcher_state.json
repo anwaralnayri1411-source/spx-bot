@@ -239,7 +239,8 @@
    "walmart shares slide as investors weigh valuation after recent beat and raise",
    "walmart moves toward its best quarter ever",
    "walmart wmt held up in 2022 can its low price strategy deliver again in 2027",
-   "why is walmart stock falling on monday"
+   "why is walmart stock falling on monday",
+   "walmart nears its best quarter ever with strong holiday sales and 23 e commerce growth in q3 2026"
   ],
   "UBER:PUT": [
    "why is hertz htz stock soaring today",
@@ -1012,9 +1013,6 @@
    "intel intc securities class action hagens berman alerts investors to suit after 139b crash"
   ],
   "CVX:CALL": [
-   "120 oil is almost here and trump has few good options",
-   "u s dollar rebounds as oil prices gain 3 analysis for eur usd gbp usd usd cad usd jpy",
-   "chevron stock moves higher what s going on",
    "u s rig count holds steady as oil prices surge",
    "6 million barrels in two minutes draws cftc scrutiny",
    "oil uscrude price forecast for today tomorrow next week and next 30 days",
@@ -1411,7 +1409,10 @@
    "chevron t bills out yield this dividend and they don t need 90 oil nyse cvx",
    "toy prices jump 13 as holiday shoppers head to cross off their wish lists",
    "chevron cvx drills namibia well is its 3 4 dividend safe",
-   "oil prices rise but face first monthly loss since june"
+   "oil prices rise but face first monthly loss since june",
+   "u s gas prices fall another 13 2 cents",
+   "maine gas prices fall below 3 75 per gallon aaa says",
+   "oil rebounds as recovering middle east exports weigh on monthly prices"
   ],
   "TSLA:CALL": [
    "tesla stock consolidates after potential tesla spacex merger exploration increases uncertainty",
@@ -2845,7 +2846,8 @@
    "apple partners with array of news agencies to provide content for siri ai",
    "apple iphone duo lead time increases jpmorgan finds aapl nasdaq",
    "apple shares aapl slip after signing associated press and cnn alongside bbc for siri ai news deals",
-   "silver rate prediction in india for 2026 2027 and next 5 years xag inr"
+   "silver rate prediction in india for 2026 2027 and next 5 years xag inr",
+   "microsoft has grown its dividend over 650 since 2009 these 3 tech stocks keep paying more"
   ],
   "BA:PUT": [
    "boeing nyse ba sets new 52 week low on disappointing earnings",
@@ -3265,7 +3267,8 @@
    "ford eyes 600b space market with satellite startup bet picks up minority stake in revolution space",
    "worst ceos of 2026 rivian s rj scaringe",
    "automakers shift focus from evs to hybrid vehicles wsj says",
-   "what does ford motor f recall of 223 472 f 150 trucks mean"
+   "what does ford motor f recall of 223 472 f 150 trucks mean",
+   "tesla inc stock tsla moved up by 3 26 on nov 30 what signal does it send"
   ],
   "XOM:PUT": [
    "us gas prices fall for six weeks but thanksgiving fuel costs may hit record despite recent decline hindustan times",
@@ -4901,7 +4904,8 @@
    "the amdl 2x amd etf has doubled in 2026 could this leveraged amd fund double again in 2027",
    "intel corp stock intc moved up by 3 11 on nov 30 key drivers unveiled",
    "intc climbs as buyers dominate the short term trend",
-   "graniteshares 2x intel etf jumps 26 in a week amid chip sector rebound and intel s strong q3 results"
+   "graniteshares 2x intel etf jumps 26 in a week amid chip sector rebound and intel s strong q3 results",
+   "how risky is intel stock if the market turns"
   ],
   "RIVN:PUT": [
    "ubs thinks rivian stock can hit 17 is it a buy",
@@ -5014,7 +5018,8 @@
    "up0.25",
    "sharp@2026-11-25T09:49-05:00",
    "news:flipkart s longtime ceo is stepping down as walmart delays its ipo",
-   "sharp@2026-11-30T09:46-05:00"
+   "sharp@2026-11-30T09:46-05:00",
+   "news:walmart nears its best quarter ever with strong holiday sales and 23 e commerce growth in q3 2026"
   ],
   "T:CALL:2026-12-11:20.5": [
    "down-0.15",
@@ -5073,7 +5078,8 @@
    "news:chevron starts drilling offshore namibia adding to spike in activity bloomberg cvx nyse",
    "news:major opec members fail to agree on 2027 production targets amid the iran war oil prices are edging up",
    "news:canadian dollar under pressure as oil heads for its first monthly decline since june",
-   "news:oil hurtles toward 18 monthly loss as increased hormuz transits trump iran s ground troops deployment"
+   "news:oil hurtles toward 18 monthly loss as increased hormuz transits trump iran s ground troops deployment",
+   "news:oil rebounds as recovering middle east exports weigh on monthly prices"
   ],
   "INTC:CALL:2026-12-18:60": [
    "sharp@2026-11-30T11:34-05:00"
@@ -5087,12 +5093,6 @@
  },
  "stock_level": {},
  "seen_macro": [
-  "market minute rsm s u s rates outlook for 2027",
-  "how us fed interest rate moves impact sbi pnb and indian psu bank stocks",
-  "gold price today surges over 4 as investors buy the dip ahead of key us inflation data",
-  "nvidia poised for biggest one day gain in history of stock market as jensen huang returns",
-  "fed jedi central banking won t stop inflation ts lombard s dario perkins",
-  "gold rebounds to 3 578 on november 23",
   "gold and silver prices rebound after biggest weekly fall in 8 months is this the best time to buy",
   "dollar holds firm against pound as us business surveys keep fed on course",
   "compare today s mortgage interest rates",
@@ -5686,7 +5686,13 @@
   "new escalation in the trade dispute donald trump is preparing a drastic move against the eu and china",
   "microsoft has grown its dividend over 650 since 2009 these 3 tech stocks keep paying more",
   "what a wobbling stock market means for fed rate hikes",
-  "gold heads for third monthly drop on higher dollar and rate hike bets"
+  "gold heads for third monthly drop on higher dollar and rate hike bets",
+  "u s debt refinancing wall raises stakes for the fed s inflation fight",
+  "stock market today 4 critical updates at 12 30 pm et",
+  "asx set for flat start ai stocks boost wall street",
+  "asx set to edge up ai stocks boost wall street",
+  "anthropic rallies 12 alphabet jumps 6 as ai rebound rolls on stock market today",
+  "us trade gap hits highest since march 2025 despite trump tariffs"
  ],
  "sharp": {
   "WMT:CALL:2026-12-11:128": 129.96,
