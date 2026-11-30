@@ -132,6 +132,29 @@ OnCalendar=Sat *-*-* 12:00:00 UTC
 WantedBy=timers.target
 EOF
 
+# ضغط git في مجلدات المهام كل ليلة 08:30 UTC (03:30 نيويورك)؛ بطلب المستخدم 30/11/2026
+cat > $U/spxbot-gitgc.service <<'EOF'
+[Unit]
+Description=spx-bot nightly git gc of job clones
+
+[Service]
+Type=oneshot
+User=spxbot
+ExecStart=/bin/bash /opt/spxbot/repo/deploy/git_gc.sh
+StandardOutput=append:/var/log/spxbot/git_gc.log
+StandardError=append:/var/log/spxbot/git_gc.log
+EOF
+cat > $U/spxbot-gitgc.timer <<'EOF'
+[Unit]
+Description=spx-bot nightly git gc of job clones
+
+[Timer]
+OnCalendar=*-*-* 08:30:00 UTC
+
+[Install]
+WantedBy=timers.target
+EOF
+
 cat > /etc/logrotate.d/spxbot <<'EOF'
 /var/log/spxbot/*.log {
     weekly
@@ -155,5 +178,6 @@ echo "$SCHEDULE" | while IFS='|' read -r job cal; do
   systemctl enable --now "spxbot-$job.timer" >/dev/null 2>&1
 done
 systemctl enable --now spxbot-pip.timer >/dev/null 2>&1
+systemctl enable --now spxbot-gitgc.timer >/dev/null 2>&1
 echo "mode: $(cat /etc/spxbot/runner.env)"
 systemctl list-timers 'spxbot-*' --no-pager
