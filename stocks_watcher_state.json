@@ -227,7 +227,8 @@
    "if you invested 1000 in walmart stock 5 years ago you would have this much today",
    "beat the market like zacks mckesson accenture walmart in focus",
    "can walmart sustain its 23 us e commerce sales growth in fy28",
-   "walmart announces holiday ham meal basket"
+   "walmart announces holiday ham meal basket",
+   "amazon walmart and costco battle for a record 15b in cyber monday sales"
   ],
   "UBER:PUT": [
    "why is hertz htz stock soaring today",
@@ -1352,7 +1353,39 @@
    "dvn vs oxy which oil stock offers stronger growth prospects now",
    "irish inflation remains at 4 despite fall in global oil prices",
    "iraq s oil export ambitions run into loading capacity constraints",
-   "the big turnaround alberta sees 3 8b surplus due to high oil prices economist estimates"
+   "the big turnaround alberta sees 3 8b surplus due to high oil prices economist estimates",
+   "petrobras stock and oil supply signals that could shift integrated energy shares",
+   "dax oil forecast two trades to watch",
+   "opec members end meeting without disclosing 2027 targets",
+   "dow jones top energy headlines at 4 am et oil prices rise as traders assess opec decision supply outlook",
+   "chevron vs conocophillips which is the better dividend stock as oil prices rise",
+   "maine s heating oil prices have fallen almost 10 over the past month",
+   "current price of oil as of nov 30 2026",
+   "oil prices rise but are on track for november decline",
+   "georgia gas prices fall 15 cents after thanksgiving",
+   "can wti oil find direction near 83 00 despite continued attacks in hormuz",
+   "egypt s gas sector remains attractive despite production drop",
+   "palm oil prices in malaysia decline amid high inventories in india and china",
+   "oil prices see first monthly decline since june",
+   "scotland facing 25m extra costs for every week the war in the middle east continues",
+   "gas prices rise to levels not seen since 2022 comment",
+   "us futures rise as nvidia s jensen huang heads to the hill",
+   "crude oil prices face 20 monthly loss as supply concerns grow",
+   "chevron profit levels are likely peaking despite strong production numbers downgrade",
+   "mideast stocks gulf markets rise as financial stocks and oil prices lift sentiment",
+   "better dividend stock for retirees chevron vs noble",
+   "inflationary pressure fades further in germany",
+   "oil price watch diesel gasoline rollback set on dec 1",
+   "india bonds india bonds snap 4 month losing streak as oil slides",
+   "gas prices continue to fall ranging from 3 03 to 3 14 per gallon in alexandria",
+   "41 cent gas tax suspension to end tuesday",
+   "aaa syracuse gas prices fall 9 cents to 3 91 a gallon",
+   "us stocks rise again to trim their big loss for november",
+   "trump s team urged iraq and venezuela to weigh quitting opec exxon and chevron face really bullish crude volatility",
+   "wti oil struggles for direction near 83 00 despite continued attacks in hormuz",
+   "gulf markets rise as financial stocks and oil prices lift sentiment",
+   "oil prices rebound but remain on track for a monthly decline",
+   "global oil prices expected to post 20 fall in november"
   ],
   "TSLA:CALL": [
    "tesla stock consolidates after potential tesla spacex merger exploration increases uncertainty",
@@ -2774,7 +2807,8 @@
    "apple expands product red portfolio with homepod mini 2 apple watch more aapl nasdaq",
    "is apple stock still a buy after its 32 run",
    "apple collaborates with news publishers to integrate data into siri responses",
-   "memory costs hand apple 57 of u s smartphone shipments that s a problem for qualcomm"
+   "memory costs hand apple 57 of u s smartphone shipments that s a problem for qualcomm",
+   "usa today partners with apple to integrate news into siri ai"
   ],
   "BA:PUT": [
    "boeing nyse ba sets new 52 week low on disappointing earnings",
@@ -3189,7 +3223,8 @@
    "ford motor f is in pentagon talks over military drone components",
    "general motors company gm stock price news quote history",
    "ford ceo hints at new performance vehicles that could surprise buyers",
-   "ford eyes venezuela import rebound rules out plant restart bloomberg"
+   "ford eyes venezuela import rebound rules out plant restart bloomberg",
+   "i really like the ford f 150 lobo just not for the price"
   ],
   "XOM:PUT": [
    "us gas prices fall for six weeks but thanksgiving fuel costs may hit record despite recent decline hindustan times",
@@ -4916,7 +4951,9 @@
    "at t nyse t stock rating cut to sell at arete research",
    "telecom stocks face spacex threat arete sees new entrant taking 8 of us postpaid phone gross adds by 2030",
    "at t downgraded by arete with a new price target",
-   "ast spacemobile just dropped 36 in a month should you buy or sell asts stock after the barclays upgrade and price target"
+   "ast spacemobile just dropped 36 in a month should you buy or sell asts stock after the barclays upgrade and price target",
+   "arete sees 18 downside in at t as spacex comes for its phone customers",
+   "7 big funds bought at t last quarter while 9 sold who s right"
   ]
  },
  "fired": {
@@ -4926,7 +4963,8 @@
    "news:walmart stock wmt climbs as it receives a raft of post q3 broker upgrades",
    "up0.25",
    "sharp@2026-11-25T09:49-05:00",
-   "news:flipkart s longtime ceo is stepping down as walmart delays its ipo"
+   "news:flipkart s longtime ceo is stepping down as walmart delays its ipo",
+   "sharp@2026-11-30T09:46-05:00"
   ],
   "T:CALL:2026-12-11:20.5": [
    "down-0.15",
@@ -4934,7 +4972,8 @@
    "news:arete cuts at t to sell verizon to neutral on spacex threat",
    "news:at t nyse t stock rating cut to sell at arete research",
    "news:telecom stocks face spacex threat arete sees new entrant taking 8 of us postpaid phone gross adds by 2030",
-   "news:at t downgraded by arete with a new price target"
+   "news:at t downgraded by arete with a new price target",
+   "sharp@2026-11-30T09:46-05:00"
   ],
   "F:CALL:2026-12-11:11.5": [
    "down-0.15",
@@ -4945,12 +4984,12 @@
    "news:apple nasdaq aapl faces unprecedented memory cost pressure as gross margin guidance drops to 45 46",
    "down-0.15",
    "news:apple gains smartphone share as memory crunch squeezes budget android phones",
-   "news:apple takes bigger bite of us smartphone market apple nasdaq aapl"
+   "news:apple takes bigger bite of us smartphone market apple nasdaq aapl",
+   "down-0.3"
   ],
   "DIS:CALL:2026-12-18:129": [
    "down-0.15"
   ],
-  "F:CALL:2026-12-18:11.82": [],
   "CVX:CALL:2026-12-18:220": [
    "news:white house pressured iraq venezuela to leave opec in bid to curb world oil prices report",
    "news:middle east tensions drive crude oil prices upward",
@@ -4963,40 +5002,16 @@
    "news:crude prices retreat on possible increase in opec crude output",
    "news:strait of hormuz flashpoint iran claims five tankers hit naval mines in 48 hours as oil prices jump",
    "news:oil pops back above 96 as hormuz risks grow",
-   "news:wti oil is looking for direction around 83 00 despite ongoing attacks in hormuz"
+   "news:wti oil is looking for direction around 83 00 despite ongoing attacks in hormuz",
+   "news:dow jones top energy headlines at 4 am et oil prices rise as traders assess opec decision supply outlook",
+   "news:can wti oil find direction near 83 00 despite continued attacks in hormuz",
+   "news:oil prices see first monthly decline since june",
+   "news:crude oil prices face 20 monthly loss as supply concerns grow",
+   "news:wti oil struggles for direction near 83 00 despite continued attacks in hormuz"
   ]
  },
  "stock_level": {},
  "seen_macro": [
-  "australian dollar technical outlook aud usd 6 plunge tests make or break support at yearly low 11 19 2026",
-  "here s why long term investors shouldn t overlook gold etfs",
-  "j p morgan sees fed rate hikes at next three meetings as inflation persists",
-  "anthropic valued at over 2 trillion in nasdaq debut",
-  "iea warns hormuz crisis could reshape global energy landscape for decades",
-  "anthropic shares explode on wall street debut as ai giant s total valuation rockets past 2trillion",
-  "anthropic hits 2 trillion in nasdaq debut tops spacex s june listing",
-  "wall st wavers ahead of anthropic market debut",
-  "australian dollar technical outlook aud usd 6 plunge tests make or break support at yearly low",
-  "policymakers want rate hike but disagree on pace",
-  "anthropic blows past 2 trillion in nasdaq debut tops spacex s june listing",
-  "the dollar has hit a 19 month high what s going on",
-  "why does the us want high oil prices west asia conflict explained for clat 2027",
-  "canada s anita anand defends china trade push says us also trades with beijing amid trump tensions",
-  "rates jump again as inflation and war worries persist",
-  "s p 500 slides anthropic jumps 27 stock market today alphabet nasdaq googl",
-  "the santa claus rally will santa deliver a christmas present or a lump of coal",
-  "anthropic jumps 27 in record debut s p 500 eyes sixth straight loss stock market today",
-  "bend but not break td report looks at the financial health of canadian households",
-  "a soaring debut for anthropic s stock is not enough to carry wall street and indexes drop",
-  "a strong debut for anthropic s stock is not enough to carry wall street and indexes drop",
-  "australian dollar price forecast technical bounce in the offing",
-  "xi and trump open talks in shenzhen with trump praising their board of trade and xi calling ties stable",
-  "bond etfs haven t been this rewarding in years so why is wall street dumping them",
-  "federal reserve h 15 rates formula guide",
-  "daily summary anthropic steals the show on wall street record ipo but market optimism fades",
-  "what data moves the australian dollar after a weak jobs report",
-  "fed tells regional staff to expect lower pay increases in 2027",
-  "gold hits 14 month low as strong dollar rate bets weigh",
   "canada seeking interim trade arrangement with u s by end of year sources",
   "wall st slides as anthropic s debut fails to revive ai trade optimism",
   "anthropic ipo breaks wall street record with 81 billion offering",
@@ -5567,9 +5582,39 @@
   "gold and silver crash mark thornton says the fed will blink",
   "how oil reacts in a market crash",
   "soundhound ai soun stock looks above fair value despite its 76 slump",
-  "rupee surges 70 paise logs strongest monthly gain in 8 years"
+  "rupee surges 70 paise logs strongest monthly gain in 8 years",
+  "chicago pmi and treasury auctions kick off jobs week on wall street",
+  "behind fed policy divergence sits a resilient u s jobs market",
+  "bond traders look to jobs data for clues on fed s rate hike path",
+  "us jobs data spanish political shifts and rising energy pressures sterling update",
+  "nvidia hearings anthropic ipo bitcoin s record losing streak wall street s rebound faces 3 tests this week",
+  "bill ackman predicts stock market bull run through end of 2026 despite recession warning",
+  "tsx futures climb as metal oil prices gain domestic gdp data eyed",
+  "nasdaq futures jump 1 as ai stocks extend wall street s recovery",
+  "chief economic adviser highlights ongoing inflation risks across food and core sectors",
+  "new 301 tariff will again be in vain",
+  "new tariffs test u s china trade truce",
+  "oil prices face first monthly loss in five months",
+  "the trade war is back and us farmers are paying the price the equation",
+  "timing of trump s tariffs tests fed congress on inflation tolerance",
+  "gold advances as risk appetite recovers ahead of us jobs data",
+  "india s growth outlook holds ground but weather and inflation risks persist in h2 fy27 cea nageswaran",
+  "commentary why trump s trade war may benefit canada in the long run",
+  "dollar holds firm ahead of us jobs data euro weighed by french rating outlook news and statistics",
+  "bitcoin price struggles near usd 60k as spot etf outflows approach usd 6 billion",
+  "has the market selloff gone too far",
+  "why spacex stock falls today as tesla climbs and which wall street prefers amid merger talk",
+  "east of suez dubai ends month sharply lower mogas rebounds",
+  "investments why gold lost nearly 18 of its value in three months",
+  "20 month highs within reach for us dollar index dxy amid ai rebound and fed tightening bets",
+  "news by cnbc tv18 on tradingview 2026 11 30 cnbctv 5df405e91094b 0",
+  "opec producers end meeting without announcing 2027 oil output targets",
+  "record corporate profits a tailwind for markets today a headwind for tomorrow",
+  "gold rebound tests resistance as dollar and treasury yields rise",
+  "us tariffs on half of eu metal exports exceed agreed 15 cap reports"
  ],
  "sharp": {
-  "WMT:CALL:2026-12-11:128": 131.93
+  "WMT:CALL:2026-12-11:128": 129.96,
+  "T:CALL:2026-12-11:20.5": 22.83
  }
 }
