@@ -1014,12 +1014,6 @@
    "intel intc securities class action hagens berman alerts investors to suit after 139b crash"
   ],
   "CVX:CALL": [
-   "oil prices climb as saudi attacks heighten supply concerns",
-   "update equities mostly lower intraday as oil prices soar",
-   "oil markets are on edge ahead of the weekend as midterm elections near and fresh u s strikes on iran are predicted",
-   "oil prices end mixed as traders weigh demand outlook hormuz shipping risks",
-   "chevron nyse cvx stock edges down 0 04 3 11 dividend yield and eps growth",
-   "brent crude tops 116 as traders price escalating middle east conflict",
    "vance blamed biden for gas prices politifact says otherwise",
    "oil prices rise to highest since late april on middle east fears",
    "european stocks post weekly loss as france turmoil oil prices dent earnings optimism by reuters",
@@ -1413,7 +1407,13 @@
    "irish inflation remains high at 4 despite drop in global oil prices",
    "austria trims fuel price relief as oil costs ease",
    "gas prices are tumbling in mi and could fall even more",
-   "gas prices drop to 3 00 per gallon in denver aaa"
+   "gas prices drop to 3 00 per gallon in denver aaa",
+   "unbelievable us gas prices drop to 3 56 after midterms with timing more than a coincidence secure your savings",
+   "cyber monday sees toy prices at record levels biggest hikes in about 50 years",
+   "chevron is keeping its cash and i like it nyse cvx",
+   "iraqi panel targets kurdish government oil firms and barzani s son",
+   "aaa average rhode island gas price decreases 11 cents",
+   "opec defers 2027 output decision amid production capacity disputes"
   ],
   "TSLA:CALL": [
    "tesla stock consolidates after potential tesla spacex merger exploration increases uncertainty",
@@ -2848,7 +2848,8 @@
    "apple iphone duo lead time increases jpmorgan finds aapl nasdaq",
    "apple shares aapl slip after signing associated press and cnn alongside bbc for siri ai news deals",
    "silver rate prediction in india for 2026 2027 and next 5 years xag inr",
-   "microsoft has grown its dividend over 650 since 2009 these 3 tech stocks keep paying more"
+   "microsoft has grown its dividend over 650 since 2009 these 3 tech stocks keep paying more",
+   "aapl vs googl"
   ],
   "BA:PUT": [
    "boeing nyse ba sets new 52 week low on disappointing earnings",
@@ -3270,7 +3271,8 @@
    "automakers shift focus from evs to hybrid vehicles wsj says",
    "what does ford motor f recall of 223 472 f 150 trucks mean",
    "tesla inc stock tsla moved up by 3 26 on nov 30 what signal does it send",
-   "charged analysts warm to tesla as spacex merger talks heat up"
+   "charged analysts warm to tesla as spacex merger talks heat up",
+   "s p 500 most active stocks nov 30 2026"
   ],
   "XOM:PUT": [
    "us gas prices fall for six weeks but thanksgiving fuel costs may hit record despite recent decline hindustan times",
@@ -4907,7 +4909,8 @@
    "intel corp stock intc moved up by 3 11 on nov 30 key drivers unveiled",
    "intc climbs as buyers dominate the short term trend",
    "graniteshares 2x intel etf jumps 26 in a week amid chip sector rebound and intel s strong q3 results",
-   "how risky is intel stock if the market turns"
+   "how risky is intel stock if the market turns",
+   "intel stock nasdaq intc gains with new potential arrangement with sk hynix"
   ],
   "RIVN:PUT": [
    "ubs thinks rivian stock can hit 17 is it a buy",
@@ -5009,7 +5012,9 @@
    "arete sees 18 downside in at t as spacex comes for its phone customers",
    "7 big funds bought at t last quarter while 9 sold who s right",
    "last chance the best apple cyber monday deals are back in stock",
-   "arete downgrades at t and verizon on spacex wireless threat"
+   "arete downgrades at t and verizon on spacex wireless threat",
+   "telecom stocks to research november 30th",
+   "asts stock gains 15 4 in a week can the rebound hold from here"
   ]
  },
  "fired": {
@@ -5083,10 +5088,12 @@
    "news:oil hurtles toward 18 monthly loss as increased hormuz transits trump iran s ground troops deployment",
    "news:oil rebounds as recovering middle east exports weigh on monthly prices",
    "news:comment iraq s opec spat points to a weaker cartel and lower more volatile oil prices capital economics",
-   "news:iran war dominates oil market as rbc says opec decisions take a back seat"
+   "news:iran war dominates oil market as rbc says opec decisions take a back seat",
+   "news:unbelievable us gas prices drop to 3 56 after midterms with timing more than a coincidence secure your savings"
   ],
   "INTC:CALL:2026-12-18:60": [
-   "sharp@2026-11-30T11:34-05:00"
+   "sharp@2026-11-30T11:34-05:00",
+   "news:intel stock nasdaq intc gains with new potential arrangement with sk hynix"
   ],
   "INTC:CALL:2026-12-18:61": [
    "sharp@2026-11-30T11:34-05:00"
@@ -5097,9 +5104,6 @@
  },
  "stock_level": {},
  "seen_macro": [
-  "stock market today dow s p 500 futures surge after tech rout as oil slides",
-  "tesla s autonomy ambitions just got a wall street vote of confidence",
-  "why are dow futures up today stocks bounce after last week s correction",
   "us stock futures rebound on nov 23 after wall street sell off",
   "cpi report shows inflation beat in october how fcpi can help",
   "the fed gets one last big inflation report before its december rate vote",
@@ -5696,7 +5700,10 @@
   "dollar yen struggles near 160 as fed rate hike bets and intervention jitters pull in opposite directions",
   "iran war dominates oil market as rbc says opec decisions take a back seat",
   "gold holds below 3 700 as december fed hike odds reach 95",
-  "energy minister tells washington audience it s time to put down our differences"
+  "energy minister tells washington audience it s time to put down our differences",
+  "rupee surges 70 paise logs strongest monthly gain in 8 years india tribune",
+  "rising tech stocks help wall street trim its big november loss",
+  "xi wants canadian energy to fuel ai race with u s minister says"
  ],
  "sharp": {
   "WMT:CALL:2026-12-11:128": 129.96,
