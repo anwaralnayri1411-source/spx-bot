@@ -231,7 +231,12 @@
    "amazon walmart and costco battle for a record 15b in cyber monday sales",
    "walmart wmt post earnings stock helped by market turmoil",
    "walmart s holiday ham basket lists at 3 50 per person for 10",
-   "walmart stock price slides to 128 95 in monday trading"
+   "walmart stock price slides to 128 95 in monday trading",
+   "truist financial corporation tfc po stock price news quote history",
+   "walmart s fiscal q3 27 sees 2 9 comp growth pharmacy sales drag e commerce nears profitability",
+   "walmart post earnings stock helped by market turmoil",
+   "is ai frenzy pushing investors toward consumer staples see via etf lens",
+   "walmart shares slide as investors weigh valuation after recent beat and raise"
   ],
   "UBER:PUT": [
    "why is hertz htz stock soaring today",
@@ -1002,14 +1007,6 @@
    "intel intc securities class action hagens berman alerts investors to suit after 139b crash"
   ],
   "CVX:CALL": [
-   "ai concerns continue to hit big tech stocks friday as oil prices rise again",
-   "nasdaq 100 forecast ndx falls as the tech rout continues and oil prices soar",
-   "oil prices hit five month high and dow falls 700 points over fears of iran strikes ai spending",
-   "barrot new us iran escalation could push oil prices up",
-   "s p 500 forecast oil and ai spending risks test the path to 8 000",
-   "brent crude oil price rises amid middle east tensions",
-   "cruise stocks fall as oil price hits five month high norwegian sinks 6 royal caribbean and carnival drop 4",
-   "tiffany floats expansion of wisconsin s oil refinery to reduce reliance on middle east",
    "oil s well that ends well energy stocks ride the crude rally xle nysearca",
    "futures slip as big tech falters oil extends relentless advance",
    "oil prices rise as inventory draws and middle east tensions support crude",
@@ -1401,7 +1398,15 @@
    "oil set for first monthly decline since june on rising supply",
    "heating oil costs hit businesses and homeowners as winter looms in the north country",
    "gasoline prices fall 2 99 now most common price at gas stations gasbuddy says",
-   "gas prices approaching 3 50 per gallon aaa"
+   "gas prices approaching 3 50 per gallon aaa",
+   "georgia gas prices drop after thanksgiving but still higher than last year",
+   "5 oil stocks to watch as opec leaves 2027 wide open",
+   "chevron cvx enters guinea bissau offshore exploration",
+   "current price of oil as of november 30 2026",
+   "dangote refinery ipo raises 2 billion amid strong interest",
+   "oil edges up as opec punts on key decisions capping a bruising month",
+   "gas prices continue to drop in rhode island",
+   "oil s 100 war premium is fading what are investors doing with uso and xle"
   ],
   "TSLA:CALL": [
    "tesla stock consolidates after potential tesla spacex merger exploration increases uncertainty",
@@ -2828,7 +2833,8 @@
    "apple expands product red lineup for world aids day aapl stoc",
    "apple s 32 rally crushes the magnificent seven as services and iphone share hit records",
    "openai files countersuit against apple over all",
-   "apple unveils all new red collection to mark 20 years of partnership against aids"
+   "apple unveils all new red collection to mark 20 years of partnership against aids",
+   "apple officially launches all new red collection"
   ],
   "BA:PUT": [
    "boeing nyse ba sets new 52 week low on disappointing earnings",
@@ -3244,7 +3250,9 @@
    "general motors company gm stock price news quote history",
    "ford ceo hints at new performance vehicles that could surprise buyers",
    "ford eyes venezuela import rebound rules out plant restart bloomberg",
-   "i really like the ford f 150 lobo just not for the price"
+   "i really like the ford f 150 lobo just not for the price",
+   "ford eyes 600b space market with satellite startup bet picks up minority stake in revolution space",
+   "worst ceos of 2026 rivian s rj scaringe"
   ],
   "XOM:PUT": [
    "us gas prices fall for six weeks but thanksgiving fuel costs may hit record despite recent decline hindustan times",
@@ -4873,7 +4881,8 @@
   "INTC:CALL": [
    "intel intc stock recovers 25 as coreweave earnings boost chip stocks",
    "intel stocks climb 5 23 as softbank reveals 7 4 billion raised against intel shares",
-   "intel stock nasdaq intc jumps 8 on robotics plans"
+   "intel stock nasdaq intc jumps 8 on robotics plans",
+   "this ai stock has a different path to doubling than nvidia"
   ],
   "RIVN:PUT": [
    "ubs thinks rivian stock can hit 17 is it a buy",
@@ -4974,7 +4983,8 @@
    "ast spacemobile just dropped 36 in a month should you buy or sell asts stock after the barclays upgrade and price target",
    "arete sees 18 downside in at t as spacex comes for its phone customers",
    "7 big funds bought at t last quarter while 9 sold who s right",
-   "last chance the best apple cyber monday deals are back in stock"
+   "last chance the best apple cyber monday deals are back in stock",
+   "arete downgrades at t and verizon on spacex wireless threat"
   ]
  },
  "fired": {
@@ -4994,7 +5004,8 @@
    "news:at t nyse t stock rating cut to sell at arete research",
    "news:telecom stocks face spacex threat arete sees new entrant taking 8 of us postpaid phone gross adds by 2030",
    "news:at t downgraded by arete with a new price target",
-   "sharp@2026-11-30T09:46-05:00"
+   "sharp@2026-11-30T09:46-05:00",
+   "news:arete downgrades at t and verizon on spacex wireless threat"
   ],
   "F:CALL:2026-12-11:11.5": [
    "down-0.15",
@@ -5033,25 +5044,18 @@
    "news:commodities update oil prices up as opec meeting ends with members agreeing to continue talks",
    "news:argentina greenlights 50 billion lng megaproject with eni and adnoc",
    "news:oil prices rise amid escalating middle east conflict",
-   "news:oil set for first monthly decline since june on rising supply"
+   "news:oil set for first monthly decline since june on rising supply",
+   "news:chevron cvx enters guinea bissau offshore exploration"
   ],
-  "INTC:CALL:2026-12-18:60": []
+  "INTC:CALL:2026-12-18:60": [
+   "sharp@2026-11-30T11:34-05:00"
+  ],
+  "INTC:CALL:2026-12-18:61": [
+   "sharp@2026-11-30T11:34-05:00"
+  ]
  },
  "stock_level": {},
  "seen_macro": [
-  "stock market today dow jones s p 500 nasdaq 100 futures rise after ant ipo and friday s ai rout orcl",
-  "gold rebounds as traders reduce fed rate hike bets",
-  "gold rebounds as traders reduce fed rate hike expectations",
-  "the fed isn t riding to the rescue wall street still sees a december rate hike after tech s worst week since 2020 chart ",
-  "wall street looks set for a rebound from the ai driven selloff",
-  "u s trade rep says deal with canada fairly close",
-  "us stock futures bounce after ai driven correction markets wrap",
-  "us dollar steadies near 19 month high as fed rate expectations shift",
-  "s p lowers india fy28 growth forecast to 7",
-  "stock market today dow s p 500 and nasdaq surge as nvidia leads a major ai rebound",
-  "anthropic committed to spend 900 billion wall street expects its debt to be junk",
-  "gold rebounds 2 1 percent as dollar rally loses momentum",
-  "is the stock market open on thanksgiving black friday",
   "oil market predictions of surplus amidst ongoing volatility",
   "eight eu countries join forces to defend carbon market against calls for delay",
   "futures rally after wall street s nightmare week",
@@ -5638,10 +5642,25 @@
   "lw hospitality advisors lwha q3 2026 major u s hotel sales survey lodging sector overview",
   "rising tech stocks help wall street trim its big loss for november",
   "telangana agriculture minister urges investment in edible oil sector to boost self reliance reduce depen",
-  "wall street is sleeping on these 4 elite dividend stocks that pay you every quarter"
+  "wall street is sleeping on these 4 elite dividend stocks that pay you every quarter",
+  "us dollar jobs figures set to underpin fed rate hike bets ing",
+  "roblox upgraded progressive downgraded wall street s top analyst calls",
+  "stock market today update at 10 30 am et",
+  "gold faces further downside as the fed makes a major policy mistake jay hatfield",
+  "wall street goes cyber monday shopping for chip stocks just not nvidia",
+  "us dollar index dxy nears 20 month highs on ai recovery and fed tightening bets",
+  "feds shutter bank in biggest failure since 2024",
+  "tsx futures rise ahead of canada gdp data",
+  "us stock market today s p dow in green nasdaq up nearly 1 nvidia slumps even as other chip stocks rise",
+  "us readies tariffs over manufacturing capacity production concerns",
+  "gold above 3 600 hatfield warns hawkish fed is a policy error news and statistics",
+  "stock market today dow s p 500 and nasdaq in focus at the opening bell",
+  "usd inr forecast death cross could push rupee higher as rbi prepares rate hike"
  ],
  "sharp": {
   "WMT:CALL:2026-12-11:128": 129.96,
-  "T:CALL:2026-12-11:20.5": 22.83
+  "T:CALL:2026-12-11:20.5": 22.83,
+  "INTC:CALL:2026-12-18:60": 58.595,
+  "INTC:CALL:2026-12-18:61": 58.595
  }
 }
