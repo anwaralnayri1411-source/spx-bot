@@ -1017,16 +1017,6 @@
    "intel intc securities class action hagens berman alerts investors to suit after 139b crash"
   ],
   "CVX:CALL": [
-   "michigan gas prices jump 32 cents since last week",
-   "current price of oil as of october 26 2026",
-   "us dollar steadies ahead of fed decision as oil prices and treasury yields retreat",
-   "gold rebounds above 4 000 as lower oil prices ease fed tightening concerns kitco am report",
-   "trump ignores his own team s advice celebrates higher oil prices",
-   "russia s arctic oil shortcut runs into a wall of ice",
-   "update us equity futures rise pre bell as traders assess declining oil prices await fed rate decision this week",
-   "energy stocks slip as oil and gas prices pull back",
-   "oil price rally doesn t mean an african crude boom",
-   "gas prices across georgia still going down says aaa",
    "montana gas prices get slightly closer to the national average still a ways away",
    "aaa new york gas average falls to 4 38 as prices remain high",
    "gold prices squeezed between rising oil and falling yields fresnillo silver output declines in 2026 heraeus",
@@ -1416,7 +1406,17 @@
    "gas prices are tumbling in md and could fall even more",
    "tsx futures gain as oil gold prices advance",
    "oil steadies after first monthly drop since june as supply rises",
-   "big changes at the pump for nj drivers see the latest prices"
+   "big changes at the pump for nj drivers see the latest prices",
+   "own energy but make room for midstream mlps",
+   "aaa as holiday season begins gas prices continue to fall",
+   "alberta expecting 18b budget turnaround propelled by oil royalties",
+   "gas is about to get more expensive again now s the time to buy a motorcycle",
+   "california sues berkshire s pilot unit for allegedly manipulating gas prices",
+   "us s p global manufacturing pmi final nov 53 8 vs exp 54 5 prev 54 9",
+   "dutch inflation falls in november but expect it to go higher",
+   "pakistan inflation stays above target despite oil price relief",
+   "thornton seeing low prices at the pumps",
+   "canada commodities oil prices rise on renewed attacks on shipping in the strait of hormuz"
   ],
   "TSLA:CALL": [
    "tesla stock consolidates after potential tesla spacex merger exploration increases uncertainty",
@@ -2860,7 +2860,8 @@
    "apple stock faces fresh scrutiny after major insider sale",
    "apple aapl expands openai lawsuit alleges 481 trade secrets were stolen",
    "big short investor michael burry shorts ten blue chip stocks including apple costco and jpmorgan",
-   "apple nasdaq aapl stock edges lower pre market today what is behind the escalating openai legal dispute"
+   "apple nasdaq aapl stock edges lower pre market today what is behind the escalating openai legal dispute",
+   "aapl apple defined key history primary product lineup"
   ],
   "BA:PUT": [
    "boeing nyse ba sets new 52 week low on disappointing earnings",
@@ -4958,7 +4959,9 @@
    "how is intel s stock performance compared to other semiconductor stocks",
    "trump weighs nvidia stock nvda stake after taking equity in intel globalfoundries alongside rigetti and d wave",
    "intel pcs aren t everything nasdaq intc",
-   "intel stock just had its worst november since 2008 buy the dip"
+   "intel stock just had its worst november since 2008 buy the dip",
+   "markets stocks",
+   "nvidia falls 19 ytd why investors should hold nvda stock for now"
   ],
   "RIVN:PUT": [
    "ubs thinks rivian stock can hit 17 is it a buy",
@@ -5064,7 +5067,8 @@
    "telecom stocks to research november 30th",
    "asts stock gains 15 4 in a week can the rebound hold from here",
    "at t inc t interactive stock chart yahoo finance",
-   "is at t stock underperforming the s p 500"
+   "is at t stock underperforming the s p 500",
+   "can at t s tie up with aws boost its ai ready connectivity business"
   ]
  },
  "fired": {
@@ -5077,7 +5081,9 @@
    "news:flipkart s longtime ceo is stepping down as walmart delays its ipo",
    "sharp@2026-11-30T09:46-05:00",
    "news:walmart nears its best quarter ever with strong holiday sales and 23 e commerce growth in q3 2026",
-   "down-0.15"
+   "down-0.15",
+   "down-0.3",
+   "sharp@2026-12-01T10:10-05:00"
   ],
   "T:CALL:2026-12-11:20.5": [
    "down-0.15",
@@ -5163,7 +5169,8 @@
    "news:oil price forecast brent jumps 3 as middle east supply risks return",
    "sharp@2026-12-01T09:47-05:00",
    "news:wti oil climbs back above 83 00 amid mounting attacks on the strait of hormuz",
-   "news:oil steadies after first monthly drop since june as supply rises"
+   "news:oil steadies after first monthly drop since june as supply rises",
+   "news:canada commodities oil prices rise on renewed attacks on shipping in the strait of hormuz"
   ],
   "INTC:CALL:2026-12-18:60": [
    "sharp@2026-11-30T11:34-05:00",
@@ -5177,7 +5184,8 @@
   "INTC:CALL:2026-12-18:62": [
    "sharp@2026-11-30T13:14-05:00",
    "stock1"
-  ]
+  ],
+  "DIS:CALL:2026-12-18:130": []
  },
  "stock_level": {
   "INTC:CALL:2026-12-18:62": 1,
@@ -5185,11 +5193,6 @@
   "F:CALL:2026-12-11:11.5": 1
  },
  "seen_macro": [
-  "oil prices decline amid supply concerns and geopolitical risks",
-  "why did suncor energy tsx su fall 1 201 on november 23 2026",
-  "india dashboard upgrade night light toll satellite enter economy crystal ball",
-  "oil prices fall to near three month lows as rising supply eases market concerns",
-  "bofa raises concerns over greater global energy market vulnerability with low petroleum inventories",
   "next batch of trump tariffs are coming soon as g 20 looms",
   "oil prices sink near three month lows despite strait of hormuz risks",
   "america readies new tariffs on china will bitcoin and stocks sink again",
@@ -5784,10 +5787,15 @@
   "icc s john denton says trump tariff round unlikely to trigger trade war news and statistics",
   "top cd rates today dec 1 2026 lock in up to up to 5 10",
   "what is happening wall street s smart money took a stand on the extreme scenario where did 2 9 trillion go",
-  "rupee stages strong comeback biggest monthly gain in eight years"
+  "rupee stages strong comeback biggest monthly gain in eight years",
+  "nvidia and other ai stocks rise and help wall street recover more of its sell off",
+  "cash management matters make it rewarding with cshi",
+  "economic calendar us manufacturing ism and jolts data in focus",
+  "us stock market today s p 500 dow in green nasdaq rises as nvidia other chip stocks surge up to 4",
+  "5 stocks to buy now according to wall street experts"
  ],
  "sharp": {
-  "WMT:CALL:2026-12-11:128": 129.96,
+  "WMT:CALL:2026-12-11:128": 127.52,
   "T:CALL:2026-12-11:20.5": 22.83,
   "INTC:CALL:2026-12-18:60": 58.595,
   "INTC:CALL:2026-12-18:61": 58.595,
