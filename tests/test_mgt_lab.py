@@ -331,3 +331,17 @@ def test_s0j_adx_rising_and_day_stops():
     s0 = ml.strat_variants(D)[0]
     s0["closed"] = v["closed"]
     assert not ml.j_block(s0, {}, now, 16.0, D)                       # s0 لا تتأثر
+
+
+def test_day_capital_and_split_totals():
+    v = {"vid": "s0", "params": ml.V9, "open": [{"tdate": D, "t": f"{D}T11:00-05:00", "entry": 5.0}],
+         "closed": [{"tdate": D, "t": f"{D}T10:00-05:00", "exit_t": "10:30", "entry": 5.0, "usd": 500.0},
+                    {"tdate": D, "t": f"{D}T10:10-05:00", "exit_t": "11:00", "entry": 4.0, "usd": -240.0},
+                    {"tdate": "2026-01-01", "t": "2026-01-01T10:00-05:00", "exit_t": "10:30", "entry": 9.0, "usd": 900.0}]}
+    assert ml.day_capital(v, D) == 900.0                       # 5$ و4$ مفتوحان معاً؛ خروج 11:00 قبل دخول 11:00
+    line = ml.day_line(v, D)
+    assert "+260$" in line and "2 صفقة" in line and "900$" in line and "+1,160" not in line
+    st = {"gen": 1, "variants": ml.initial_variants(D), "strat": [v], "mirror": [], "vp": []}
+    tot = ml.totals_text(st, D)
+    assert "الإجمالي" in tot and "s0: +1,160$ في 3 صفقة" in tot
+    assert "رأس المال" in ml.strat_text(st, D) and "+1,160" not in ml.strat_text(st, D)

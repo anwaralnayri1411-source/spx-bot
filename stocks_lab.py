@@ -64,6 +64,37 @@ def score(v, days, tk=None):
     return round(sum(c["pnl"] for c in cl), 2), len(cl)
 
 
+def day_capital(v, day):
+    """أعلى رأس مال في صفقات مفتوحة معاً في اليوم (كل صفقة = UNIT دولار)."""
+    from datetime import datetime as _dt, timedelta as _td
+    ev = []
+    for e in v["open"] + v["closed"]:
+        if e.get("tdate") != day or not e.get("t"):
+            continue
+        a = _dt.fromisoformat(e["t"])
+        if e.get("exit_t"):
+            h, m = map(int, e["exit_t"].split(":"))
+            b = a.replace(hour=h, minute=m)
+            b = b if b >= a else b + _td(days=1)
+        else:
+            b = _dt.max.replace(tzinfo=a.tzinfo)
+        ev += [(a, 0, UNIT), (b, -1, -UNIT)]
+    cur = peak = 0.0
+    for _, _, x in sorted(ev, key=lambda z: (z[0], z[1])):
+        cur += x
+        peak = max(peak, cur)
+    return peak
+
+
+def day_line(v, day):
+    """نتيجة اليوم وحده: الصافي وعدد الصفقات ورأس المال المطلوب."""
+    sc, n = score(v, [day])
+    cap = day_capital(v, day)
+    if not n and not cap:
+        return "لا صفقات اليوم"
+    return f"اليوم {sc:+,.0f}$ في {n} صفقة · رأس المال المطلوب {cap:,.0f}$"
+
+
 def window_days(st):
     return sorted({c["tdate"] for v in st["variants"] for c in v["closed"]})[-WINDOW:]
 
@@ -336,9 +367,7 @@ def vp_manage(e, bid, df, now):
 def vp_text(st, day):
     L = ["", "📊 **البروفايل والتدفق (p0/p1، ثابتة):**"]
     for v in st.get("vp", []):
-        s_d, n_d = score(v, [day])
-        s_all, n_all = sum(c["pnl"] for c in v["closed"]), len(v["closed"])
-        L.append(f"- {v['vid']} {VP_NAMES[v['vid']]}: اليوم {s_d:+,.0f}$ ({n_d}) · المجموع {s_all:+,.0f}$ ({n_all})")
+        L.append(f"- {v['vid']} {VP_NAMES[v['vid']]}: {day_line(v, day)}")
     return "\n".join(L)
 
 
@@ -372,20 +401,33 @@ def leaderboard(st, day):
     L = [f"🧬 **مختبر الشركات (ورقي)** · {day}", "",
          f"{len(ranked)} نسخة على {' '.join(TICKERS)}: اليوم {sum(s > 0 for s, n in today)} رابحة · "
          f"{sum(s < 0 for s, n in today)} خاسرة · {sum(n == 0 for s, n in today)} بلا صفقات",
-         "النتيجة = $ لكل 1000$ في كل صفقة.", "", "**أفضل 3 نسخ (آخر 5 أيام):**"]
+         f"النتيجة = $ لكل {UNIT:,.0f}$ في كل صفقة.", "", "**أفضل 3 نسخ (الترتيب بآخر 5 أيام، والأرقام لليوم فقط):**"]
     for medal, v in zip("🥇🥈🥉", [v for v in ranked if not v.get("control")][:3]):
-        s, n = score(v, tds)
-        L.append(f"{medal} **{v['vid']}: {s:+,.0f}$** في {n} صفقة\n   {plain(v['params'])}")
+        L.append(f"{medal} **{v['vid']}**: {day_line(v, day)}\n   {plain(v['params'])}")
     ctl = next((v for v in ranked if v.get("control")), None)
     if ctl:
-        s, n = score(ctl, tds)
-        L += ["", f"🧪 **الضابطة (قريبة من بوت الشركات): {s:+,.0f}$** في {n} صفقة"]
+        L += ["", f"🧪 **الضابطة (قريبة من بوت الشركات)**: {day_line(ctl, day)}"]
+    return "\n".join(L)
+
+
+def totals_text(st, day):
+    """الإجمالي منفصلاً عن نتيجة اليوم."""
+    tds = window_days(st)
+    ranked = sorted(st["variants"], key=lambda v: score(v, tds)[0], reverse=True)
+    L = ["", "📈 **الإجمالي (منفصل عن نتيجة اليوم):**", f"آخر {len(tds)} أيام:"]
+    for v in [v for v in ranked if not v.get("control")][:3] + [v for v in ranked if v.get("control")]:
+        sc, n = score(v, tds)
+        L.append(f"- {v['vid']}{' (الضابطة)' if v.get('control') else ''}: {sc:+,.0f}$ في {n} صفقة")
     L += ["", "**الأفضل لكل سهم (آخر 5 أيام):**"]
     for tk in TICKERS:
         best = max(st["variants"], key=lambda v: score(v, tds, tk)[0])
-        s, n = score(best, tds, tk)
-        L.append(f"- {tk}: " + (f"{best['vid']} {s:+,.0f}$ في {n} ({best['params']['dte']} يوم، دلتا {best['params']['delta']}، "
+        sc, n = score(best, tds, tk)
+        L.append(f"- {tk}: " + (f"{best['vid']} {sc:+,.0f}$ في {n} ({best['params']['dte']} يوم، دلتا {best['params']['delta']}، "
                                 f"{best['params']['exit']})" if n else "لا صفقات"))
+    if st.get("vp"):
+        L.append("كل الأيام (p0/p1):")
+        for v in st["vp"]:
+            L.append(f"- {v['vid']}: {sum(c['pnl'] for c in v['closed']):+,.0f}$ في {len(v['closed'])} صفقة")
     return "\n".join(L)
 
 
@@ -507,7 +549,7 @@ def main(argv):
         os.makedirs(DIR, exist_ok=True)
         with open(GENS, "a", encoding="utf-8") as f:
             f.write(gen_txt + "\n\n")
-        msg = board + "\n" + vp_text(st, day) + "\n\n" + changes_text(st)
+        msg = board + "\n" + vp_text(st, day) + "\n" + totals_text(st, day) + "\n\n" + changes_text(st)
         print(msg)
         if not no_send:
             import analyst as an

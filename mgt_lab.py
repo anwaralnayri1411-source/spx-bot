@@ -68,6 +68,40 @@ def score(v, days):
     return sum(c["usd"] for c in cl), len(cl)
 
 
+def _span(e):
+    """(وقت الدخول، وقت الخروج) لعقد؛ المفتوح خروجه لا نهائي."""
+    a = datetime.fromisoformat(e["t"])
+    if not e.get("exit_t"):
+        return a, datetime.max.replace(tzinfo=a.tzinfo)
+    h, m = map(int, e["exit_t"].split(":"))
+    b = a.replace(hour=h, minute=m)
+    return a, (b if b >= a else b + timedelta(days=1))
+
+
+def day_capital(v, day):
+    """أعلى رأس مال كان مدفوعاً في عقود مفتوحة معاً في اليوم (سعر الشراء × 100)."""
+    ev = []
+    for e in v["open"] + v["closed"]:
+        if e.get("tdate") != day or not e.get("t") or e.get("entry") is None:
+            continue
+        a, b = _span(e)
+        ev += [(a, 0, e["entry"] * 100), (b, -1, -e["entry"] * 100)]
+    cur = peak = 0.0
+    for _, _, x in sorted(ev, key=lambda z: (z[0], z[1])):
+        cur += x
+        peak = max(peak, cur)
+    return peak
+
+
+def day_line(v, day):
+    """نتيجة اليوم وحده: الصافي وعدد الصفقات ورأس المال المطلوب."""
+    s, n = score(v, [day])
+    cap = day_capital(v, day)
+    if not n and not cap:
+        return "لا صفقات اليوم"
+    return f"اليوم {s:+,.0f}$ في {n} صفقة · رأس المال المطلوب {cap:,.0f}$"
+
+
 def evolve(st, day, rng):
     """يرتّب ويستبدل الأسوأ. يرجع نص ما حدث."""
     tds = sorted({c["tdate"] for v in st["variants"] for c in v["closed"]})[-WINDOW:]
@@ -281,8 +315,7 @@ def open_mirrors(st, e0, now, chain_fn=None, spot_fn=None):
 def mirror_text(st, day):
     L = ["", "🪞 **مرآة v9 (SPY وNDXP):**"]
     for v in st.get("mirror", []):
-        s_d, n_d = score(v, [day])
-        L.append(f"- {v['root']}: اليوم {s_d:+,.0f}$ ({n_d}) · المجموع {sum(c['usd'] for c in v['closed']):+,.0f}$ ({len(v['closed'])})")
+        L.append(f"- {v['root']}: {day_line(v, day)}")
     return "\n".join(L)
 
 
@@ -507,9 +540,7 @@ def j_block(v, st, now, adx_v, tdate):
 def strat_text(st, day):
     L = ["", "📐 **الاستراتيجية (s0←s3، ثابتة):**"]
     for v in st.get("strat", []):
-        s_d, n_d = score(v, [day])
-        s_all, n_all = sum(c["usd"] for c in v["closed"]), len(v["closed"])
-        L.append(f"- {v['vid']} {STRAT_NAMES[v['vid']]}: اليوم {s_d:+,.0f}$ ({n_d}) · المجموع {s_all:+,.0f}$ ({n_all})")
+        L.append(f"- {v['vid']} {STRAT_NAMES[v['vid']]}: {day_line(v, day)}")
     return "\n".join(L)
 
 
@@ -585,9 +616,7 @@ def vp_morning(spy, day):
 def vp_text(st, day):
     L = ["", "📊 **البروفايل والتدفق (p0/p1، ثابتة):**"]
     for v in st.get("vp", []):
-        s_d, n_d = score(v, [day])
-        s_all, n_all = sum(c["usd"] for c in v["closed"]), len(v["closed"])
-        L.append(f"- {v['vid']} {VP_NAMES[v['vid']]}: اليوم {s_d:+,.0f}$ ({n_d}) · المجموع {s_all:+,.0f}$ ({n_all})")
+        L.append(f"- {v['vid']} {VP_NAMES[v['vid']]}: {day_line(v, day)}")
     return "\n".join(L)
 
 
@@ -625,15 +654,29 @@ def leaderboard(st, day):
     today = [score(v, [day]) for v in st["variants"]]
     L = [f"🧬 **مختبر التطور (ورقي)** · {day}", "",
          f"{len(ranked)} نسخة تتنافس: اليوم {sum(s > 0 for s, n in today)} رابحة · {sum(s < 0 for s, n in today)} خاسرة · "
-         f"{sum(n == 0 for s, n in today)} بلا صفقات", "", "**أفضل 3 نسخ (آخر 5 أيام):**"]
+         f"{sum(n == 0 for s, n in today)} بلا صفقات", "", "**أفضل 3 نسخ (الترتيب بآخر 5 أيام، والأرقام لليوم فقط):**"]
     top = [v for v in ranked if not v.get("control")][:3]
     for medal, v in zip("🥇🥈🥉", top):
-        s, n = score(v, tds)
-        L.append(f"{medal} **{v['vid']}: {s:+,.0f}$** في {n} صفقة\n   {plain(v['params'])}{left_text(v, day)}")
+        L.append(f"{medal} **{v['vid']}**: {day_line(v, day)}\n   {plain(v['params'])}{left_text(v, day)}")
     ctl = next((v for v in ranked if v.get("control")), None)
     if ctl:
-        s, n = score(ctl, tds)
-        L += ["", f"🧪 **الضابطة (إعدادات MGT الأصلية): {s:+,.0f}$** في {n} صفقة"]
+        L += ["", f"🧪 **الضابطة (إعدادات MGT الأصلية)**: {day_line(ctl, day)}"]
+    return "\n".join(L)
+
+
+def totals_text(st, day):
+    """الإجمالي منفصلاً عن نتيجة اليوم: آخر 5 أيام للمتطورة، وكل الأيام للثابتة."""
+    tds = sorted({c["tdate"] for v in st["variants"] for c in v["closed"]})[-WINDOW:]
+    ranked = sorted(st["variants"], key=lambda v: score(v, tds)[0], reverse=True)
+    L = ["", "📈 **الإجمالي (منفصل عن نتيجة اليوم):**", f"آخر {len(tds)} أيام:"]
+    for v in [v for v in ranked if not v.get("control")][:3] + [v for v in ranked if v.get("control")]:
+        s, n = score(v, tds)
+        L.append(f"- {v['vid']}{' (الضابطة)' if v.get('control') else ''}: {s:+,.0f}$ في {n} صفقة")
+    fixed = st.get("strat", []) + st.get("mirror", []) + st.get("vp", [])
+    if fixed:
+        L.append("كل الأيام (النسخ الثابتة):")
+        for v in fixed:
+            L.append(f"- {v.get('root') or v['vid']}: {sum(c['usd'] for c in v['closed']):+,.0f}$ في {len(v['closed'])} صفقة")
     return "\n".join(L)
 
 
@@ -742,7 +785,8 @@ def main(argv):
         ensure_exits(st)
         with open(GENS, "a", encoding="utf-8") as f:
             f.write(gen_txt + "\n\n")
-        msg = board + "\n" + strat_text(st, day) + mirror_text(st, day) + "\n" + vp_text(st, day) + "\n\n" + changes_text(st)
+        msg = (board + "\n" + strat_text(st, day) + mirror_text(st, day) + "\n" + vp_text(st, day) + "\n" + totals_text(st, day)
+               + "\n\n" + changes_text(st))
         print(msg)
         if not no_send:
             import analyst as an

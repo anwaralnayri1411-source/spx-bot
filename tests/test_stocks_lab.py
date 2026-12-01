@@ -95,5 +95,16 @@ def test_evolve_and_report():
     assert len(st["last_changes"]) >= 1 and all(c["old"] != "v0" for c in st["last_changes"])
     st2 = {"gen": 1, "variants": sl.initial_variants("2026-11-12")}
     st2["variants"][3]["closed"] = [{"tdate": "2026-11-12", "tk": "NVDA", "pnl": 250.0}]
-    board = sl.leaderboard(st2, "2026-11-12")
+    board = sl.leaderboard(st2, "2026-11-12") + sl.totals_text(st2, "2026-11-12")
     assert "مختبر الشركات" in board and "NVDA: v3 +250$" in board and "TSLA: لا صفقات" in board
+
+
+def test_day_capital_and_split_totals():
+    D2 = "2026-11-12"
+    v = {"vid": "v1", "params": sl.CONTROL, "open": [{"tdate": D2, "t": "2026-11-12T11:00-05:00"}],
+         "closed": [{"tdate": D2, "t": "2026-11-12T10:00-05:00", "exit_t": "10:30", "pnl": 120.0},
+                    {"tdate": D2, "t": "2026-11-12T10:15-05:00", "exit_t": "11:30", "pnl": -50.0}]}
+    assert sl.day_capital(v, D2) == 2 * sl.UNIT                       # أعلى تزامن صفقتان
+    line = sl.day_line(v, D2)
+    assert "+70$" in line and "2 صفقة" in line and "2,000$" in line
+    assert sl.day_line({"open": [], "closed": []}, D2) == "لا صفقات اليوم"
