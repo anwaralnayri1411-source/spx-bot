@@ -33,9 +33,9 @@
    "edge": "7.0",
    "strength": "8.1",
    "occ": "DIS261218C00129000",
-   "peak_pnl": 0.327,
-   "close_pnl": 0.322,
-   "quotes": 118,
+   "peak_pnl": 0.362,
+   "close_pnl": 0.362,
+   "quotes": 119,
    "out": "",
    "out_time": "",
    "out_pnl": ""
@@ -54,8 +54,8 @@
    "strength": "6.0",
    "occ": "SPY261201C00733000",
    "peak_pnl": 0.428,
-   "close_pnl": 0.428,
-   "quotes": 84,
+   "close_pnl": 0.296,
+   "quotes": 85,
    "out": "",
    "out_time": "",
    "out_pnl": ""
@@ -93,9 +93,9 @@
    "edge": "4.0",
    "strength": "6.5",
    "occ": "DIS261218C00129000",
-   "peak_pnl": 0.404,
-   "close_pnl": 0.399,
-   "quotes": 59,
+   "peak_pnl": 0.441,
+   "close_pnl": 0.441,
+   "quotes": 60,
    "out": "",
    "out_time": "",
    "out_pnl": ""
@@ -114,8 +114,8 @@
    "strength": "7.3",
    "occ": "GOOGL261209C00305000",
    "peak_pnl": 0.201,
-   "close_pnl": 0.023,
-   "quotes": 35,
+   "close_pnl": 0.063,
+   "quotes": 36,
    "out": "",
    "out_time": "",
    "out_pnl": ""
@@ -134,8 +134,8 @@
    "strength": "6.0",
    "occ": "SPY261202C00737000",
    "peak_pnl": 0.275,
-   "close_pnl": 0.261,
-   "quotes": 12,
+   "close_pnl": 0.114,
+   "quotes": 13,
    "out": "",
    "out_time": "",
    "out_pnl": ""
@@ -154,8 +154,8 @@
    "strength": "6.7",
    "occ": "WMT261218P00127000",
    "peak_pnl": 0.029,
-   "close_pnl": -0.041,
-   "quotes": 7,
+   "close_pnl": -0.02,
+   "quotes": 8,
    "out": "",
    "out_time": "",
    "out_pnl": ""
@@ -173,9 +173,9 @@
    "edge": "5.5",
    "strength": "8.0",
    "occ": "PLTR261211C00185000",
-   "peak_pnl": 0.109,
-   "close_pnl": 0.109,
-   "quotes": 7,
+   "peak_pnl": 0.158,
+   "close_pnl": 0.158,
+   "quotes": 8,
    "out": "",
    "out_time": "",
    "out_pnl": ""
@@ -195,7 +195,7 @@
    "occ": "SNAP261218C00005000",
    "peak_pnl": 0.0,
    "close_pnl": -0.087,
-   "quotes": 7,
+   "quotes": 8,
    "out": "",
    "out_time": "",
    "out_pnl": ""
@@ -214,8 +214,8 @@
    "strength": "7.3",
    "occ": "CVX261218C00220000",
    "peak_pnl": 0.061,
-   "close_pnl": 0.061,
-   "quotes": 4,
+   "close_pnl": 0.036,
+   "quotes": 5,
    "out": "",
    "out_time": "",
    "out_pnl": ""
@@ -234,8 +234,8 @@
    "strength": "8.0",
    "occ": "HOOD261218C00078000",
    "peak_pnl": 0.0,
-   "close_pnl": -0.069,
-   "quotes": 1,
+   "close_pnl": -0.047,
+   "quotes": 2,
    "out": "",
    "out_time": "",
    "out_pnl": ""
@@ -3198,7 +3198,8 @@
   "20261201T1045|spx|v9_mode|SPY|CALL|739|2026-12-02",
   "20261201T1042|stocks|chase_em|CVX|CALL|220|2026-12-18",
   "20261201T1042|stocks|chase_em|SNAP|CALL|5|2026-12-18",
-  "20261201T1042|stocks|chase_em|HOOD|CALL|78|2026-12-18"
+  "20261201T1042|stocks|chase_em|HOOD|CALL|78|2026-12-18",
+  "20261201T1050|spx|v9_mode|SPY|CALL|738|2026-12-02"
  ],
  "last": {
   "spx|CALL|SPY": "2026-12-01T09:45-05:00",
