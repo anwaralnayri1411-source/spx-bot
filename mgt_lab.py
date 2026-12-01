@@ -208,14 +208,16 @@ def left_text(v, day):
 # ====================== استراتيجية «استمرار الترند بعد التصحيح» (H-TRENDPB) ======================
 # نسخ ثابتة لا تدخل التطور: كل نسخة تضيف شيئاً واحداً على سابقتها (التسجيل في CLAUDE.md 13/11/2026).
 V9 = {"score": 4, "adx": 15, "price": 5.0, "stop": 0.6, "exit": "tp100", "ladder": 10, "cap": 12, "sess": "rth", "trig": "any"}
-STRAT = [("s0", 0), ("s1", 1), ("s2", 2), ("s3", 3), ("s0b", 0), ("s0f", 0), ("s0v", 0), ("s0q", 0)]   # المستوى: 1 خروج الهيكل، 2 فلتر اليوم، 3 دخول الهيكل
+STRAT = [("s0", 0), ("s1", 1), ("s2", 2), ("s3", 3), ("s0b", 0), ("s0f", 0), ("s0v", 0), ("s0q", 0), ("s0j", 0)]   # المستوى: 1 خروج الهيكل، 2 فلتر اليوم، 3 دخول الهيكل
 STRAT_NAMES = {"s0": "v9 مجمّدة", "s1": "+ خروج يتبع الهيكل", "s2": "+ فلتر نوع اليوم", "s3": "+ دخول الهيكل (MSS ثم FVG)",
                "s0b": "v7g7 مجمّدة (سلّم 5ن×6)", "s0f": "v9 + الانقلاب (إغلاق ثم عكس)",
-               "s0v": "v9 + VWAP مُصلَح + الارتداد السريع", "s0q": "v9 على فريمي الدقيقة و5د"}
+               "s0v": "v9 + VWAP مُصلَح + الارتداد السريع", "s0q": "v9 على فريمي الدقيقة و5د",
+               "s0j": "v9 + ADX صاعد + 3 وقوف لليوم"}
 STRAT_PARAMS = {"s0b": {"ladder": 5, "cap": 6},                    # s0b (24/11/2026): v7g7 بالقيد الشرعي، CLAUDE.md
                 "s0f": {"flip": True},                             # s0f (25/11/2026): H-FLIP، CLAUDE.md
                 "s0v": {"vwap": True, "fastrev": True},            # s0v (30/11/2026): H-FASTREV، CLAUDE.md
-                "s0q": {"fast": True, "score": 3}}                 # s0q (1/12/2026): H-FASTTF، CLAUDE.md
+                "s0q": {"fast": True, "score": 3},                 # s0q (1/12/2026): H-FASTTF، CLAUDE.md
+                "s0j": {"adx": 20, "adx_up": True, "day_stops": 3}}   # s0j (1/12/2026): حماية J، CLAUDE.md
 RETIRED = {"s0c"}   # H-CHOP أُلغي قبل أن يتداول (1/12/2026)
 S_FIRST, S_LAST, S_FORCE = ms.dtime(10, 0), ms.dtime(14, 30), ms.dtime(15, 45)
 S3_CAP, SMC_N = 3, 3
@@ -479,6 +481,29 @@ def fastrev_block(v, det, side):
     return any(e["side"] == side for e in v["open"]) and det.get("M1") == -d and det.get("M5") == -d
 
 
+def note_adx(st, now, adx_v):
+    """يحفظ ADX كل دقيقة (آخر 20 دقيقة) لشرط «ADX صاعد» في s0j."""
+    h = [x for x in st.get("adx_hist", []) if datetime.fromisoformat(x[0]) > now - timedelta(minutes=20)]
+    if isinstance(adx_v, (int, float)) and adx_v == adx_v and (not h or h[-1][0] != now.isoformat(timespec="minutes")):
+        h.append([now.isoformat(timespec="minutes"), round(float(adx_v), 2)])
+    st["adx_hist"] = h
+
+
+def adx_rising(st, now, adx_v, mins=5):
+    """ADX الآن أعلى من آخر قيمة محفوظة قبل mins دقائق أو أكثر؛ بلا تاريخ = لا."""
+    prev = [a for t, a in st.get("adx_hist", []) if datetime.fromisoformat(t) <= now - timedelta(minutes=mins)]
+    return bool(prev) and isinstance(adx_v, (int, float)) and adx_v == adx_v and adx_v > prev[-1]
+
+
+def j_block(v, st, now, adx_v, tdate):
+    """حماية J (s0j): لا دخول إن لم يكن ADX صاعداً، أو بلغت وقوف اليوم الحد."""
+    p = v["params"]
+    if p.get("adx_up") and not adx_rising(st, now, adx_v):
+        return True
+    n = p.get("day_stops")
+    return bool(n) and sum(1 for e in v["closed"] if e["tdate"] == tdate and e.get("why") == "وقف") >= n
+
+
 def strat_text(st, day):
     L = ["", "📐 **الاستراتيجية (s0←s3، ثابتة):**"]
     for v in st.get("strat", []):
@@ -586,6 +611,7 @@ def save(st):
 
 
 def log_trade(v, e, why):
+    e["why"] = why
     os.makedirs(DIR, exist_ok=True)
     row = {"vid": v["vid"], "params": fmt(v["params"]), **{k: e.get(k) for k in
            ("t", "sess", "tdate", "side", "strike", "entry", "S", "trigger", "score", "adx", "peak", "usd")}, "why": why,
@@ -738,6 +764,7 @@ def main(argv):
         return
     S, total, det, new_bar, hit = eng["S"], eng["total"], eng["det"], eng["new_bar"], eng["hit"]
     st["last_bar"] = eng["bar"]
+    note_adx(st, now, det.get("adx"))
     tdate = ms.trade_date(now).isoformat()
     chain = None
     for v in st["variants"]:
@@ -774,6 +801,8 @@ def main(argv):
         vw_spy = spy_vwap(now) if any(v["params"].get("vwap") for v in st.get("strat", [])) else None
         for v in st.get("strat", []):
             if sctx is None and v["level"] >= 2:
+                continue
+            if j_block(v, st, now, det["adx"], tdate):
                 continue
             tv = vwap_total(total, det, S, eng.get("so"), vw_spy) if v["params"].get("vwap") else total
             if v["params"].get("fast"):

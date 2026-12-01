@@ -136,19 +136,20 @@ def _ctx(st5=None, h1="up", m5=None, orng=None):
 
 def test_strat_variants_fixed_and_outside_evolution():
     sv = ml.strat_variants(D)
-    names = ["s0", "s1", "s2", "s3", "s0b", "s0f", "s0v", "s0q"]
+    names = ["s0", "s1", "s2", "s3", "s0b", "s0f", "s0v", "s0q", "s0j"]
     assert [v["vid"] for v in sv] == names and all(v["pinned"] for v in sv)
     assert sv[0]["params"] == ml.V9 and all(v["params"] == dict(ml.V9, exit="struct") for v in sv[1:4])
     assert sv[4]["params"] == dict(ml.V9, ladder=5, cap=6) and sv[4]["level"] == 0       # v7g7 مجمّدة
     assert sv[5]["params"] == dict(ml.V9, flip=True) and sv[5]["level"] == 0             # H-FLIP
     assert sv[6]["params"] == dict(ml.V9, vwap=True, fastrev=True) and sv[6]["level"] == 0   # H-FASTREV
     assert sv[7]["params"] == dict(ml.V9, fast=True, score=3) and sv[7]["level"] == 0   # H-FASTTF
+    assert sv[8]["params"] == dict(ml.V9, adx=20, adx_up=True, day_stops=3) and sv[8]["level"] == 0   # حماية J
     st = {"gen": 1, "variants": ml.initial_variants(D), "strat": sv}
     for v in st["variants"]:
         v["closed"] = [{"tdate": D, "usd": -500.0}] * 3
     ml.evolve(st, D, random.Random(1))
     assert [v["vid"] for v in st["strat"]] == names   # التطور لا يمس النسخ الثابتة
-    assert len(ml.all_variants(st)) == 20
+    assert len(ml.all_variants(st)) == 21
     old = {"strat": [dict(v, closed=[{"tdate": D, "usd": 1.0}]) for v in sv[:4]]}
     ml.ensure_strat(old, D)
     assert [v["vid"] for v in old["strat"]] == names and old["strat"][0]["closed"]
@@ -308,3 +309,25 @@ def test_fast_frames_total_agree_and_retired():
     st = {"strat": [{"vid": "s0c", "open": [], "closed": []}, {"vid": "s0", "open": [], "closed": []}], "chop_hist": []}
     ml.ensure_strat(st, D)
     assert "s0c" not in [x["vid"] for x in st["strat"]] and "s0q" in [x["vid"] for x in st["strat"]] and "chop_hist" not in st
+
+
+def test_s0j_adx_rising_and_day_stops():
+    from datetime import datetime, timedelta
+    now = datetime(2026, 12, 2, 10, 30, tzinfo=ml.NY)
+    v = [x for x in ml.strat_variants(D) if x["vid"] == "s0j"][0]
+    st = {}
+    assert ml.j_block(v, st, now, 25.0, D)                           # بلا تاريخ = لا دخول
+    for i, a in enumerate((20.0, 21.0, 22.0, 23.0, 24.0, 25.0)):
+        ml.note_adx(st, now - timedelta(minutes=6 - i), a)
+    assert not ml.adx_rising(st, now, 21.0) and ml.adx_rising(st, now, 21.5)   # قبل 5د كانت 21
+    assert not ml.j_block(v, st, now, 26.0, D)
+    assert ml.j_block(v, st, now, 20.5, D)                           # هابط
+    ml.note_adx(st, now, float("nan"))                                # NaN لا يُحفظ
+    assert all(a == a for _, a in st["adx_hist"])
+    v["closed"] = [{"tdate": D, "why": "وقف"}] * 2 + [{"tdate": D, "why": "هدف"}]
+    assert not ml.j_block(v, st, now, 26.0, D)
+    v["closed"].append({"tdate": D, "why": "وقف"})
+    assert ml.j_block(v, st, now, 26.0, D)                           # 3 وقوف = توقف اليوم
+    s0 = ml.strat_variants(D)[0]
+    s0["closed"] = v["closed"]
+    assert not ml.j_block(s0, {}, now, 16.0, D)                       # s0 لا تتأثر
