@@ -246,7 +246,8 @@
    "is the real bubble in walmart and costco they trade at more than 3x alphabet s multiple",
    "innovator capital management llc makes new investment in walmart inc wmt",
    "walmart stock slips to 127 38 as shares lag the s p 500",
-   "walmart shares weekly forecast technical consolidation follows recent rally"
+   "walmart shares weekly forecast technical consolidation follows recent rally",
+   "why is walmart stock sliding today by investing com"
   ],
   "UBER:PUT": [
    "why is hertz htz stock soaring today",
@@ -495,7 +496,8 @@
    "walt disney stock is dis outperforming the communication services sector",
    "vsnt vs dis which stock is the better value option",
    "disney is sitting on its high with 2 2x volume and i own it with a stop at 118 30",
-   "walt disney nyse dis hits new 1 year high should you buy"
+   "walt disney nyse dis hits new 1 year high should you buy",
+   "disney folds live tv into disney for hulu live tv subscribers dis"
   ],
   "NFLX:PUT": [
    "djt stock plummets to new lows trump appeal fades as 2026 midterms draw closer",
@@ -703,7 +705,8 @@
    "visa v added monad to its stablecoin settlement network",
    "guggenheim initiates coverage of block mastercard at buy visa at neutral xyz nyse",
    "visa stock guggenheim starts coverage with neutral rating",
-   "visa at ubs tech and ai conference growth broadens beyond core cards"
+   "visa at ubs tech and ai conference growth broadens beyond core cards",
+   "mastercard visa face new uk financial reporting rules on card operations"
   ],
   "PLTR:CALL": [
    "palantir sees ark invest reduce position and uk fund review pltr remains under pressure",
@@ -1024,11 +1027,6 @@
    "intel intc securities class action hagens berman alerts investors to suit after 139b crash"
   ],
   "CVX:CALL": [
-   "oil futures pull back amid middle east uncertainty",
-   "interactive detroit drivers are paying 4 87 a gallon what s that costing you",
-   "rand under pressure as oil prices and middle east tensions dominate week ahead",
-   "trump says making a fortune is more important than fixing gas prices",
-   "chevron nyse cvx reaches new 1 year high here s why",
    "gas prices are trickling down but analyst says relief remains elusive",
    "gas prices drop in birmingham averaging 3 75 per gallon",
    "tsx edges higher as oil prices ease",
@@ -1423,7 +1421,12 @@
    "gas prices are tumbling in va and could fall even more",
    "sensex falls 538 points as rising oil prices weigh on indian markets",
    "florida gas prices continue steep fall since october as some counties near 3 a gallon",
-   "dollar climbs after data as oil prices jump"
+   "dollar climbs after data as oil prices jump",
+   "oil prices jump over 4 after renewed attacks in strait of hormuz",
+   "oil markets have become dangerously comfortable with tanker attacks",
+   "holiday gas price relief is here but beware spectacular spike in 2027",
+   "europe wins the race for u s spot lng as china steps back",
+   "implications of iea hormuz scenarios energy supply scarcity for prices"
   ],
   "TSLA:CALL": [
    "tesla stock consolidates after potential tesla spacex merger exploration increases uncertainty",
@@ -1507,9 +1510,6 @@
    "tesla turned 1 000 into 30 078 in a decade without ever paying a cash dividend"
   ],
   "XOM:CALL": [
-   "trump uses defense act as fuel prices surge",
-   "us equity indexes mixed amid surging crude oil prices moderate buying in technology",
-   "aaa national average falls 6 cents crude oil nears 100 barrel",
    "gas prices drop for second straight week",
    "european stocks post weekly loss as france turmoil oil prices dent earnings optimism",
    "wall street mostly loses ground under pressure from rising oil prices",
@@ -1906,7 +1906,10 @@
    "sensex falls 538 points as rising oil prices weigh on indian markets",
    "gas prices are tumbling in va and could fall even more",
    "florida gas prices continue steep fall since october as some counties near 3 a gallon",
-   "dollar climbs after data as oil prices jump"
+   "dollar climbs after data as oil prices jump",
+   "oil markets have become dangerously comfortable with tanker attacks",
+   "holiday gas price relief is here but beware spectacular spike in 2027",
+   "europe wins the race for u s spot lng as china steps back"
   ],
   "JPM:PUT": [
    "bank of america may need a new ceo",
@@ -2876,7 +2879,9 @@
    "apple nasdaq aapl stock edges lower pre market today what is behind the escalating openai legal dispute",
    "aapl apple defined key history primary product lineup",
    "apple aapl stock valuation is the tech giant modestly overvalued",
-   "apple shares technical analysis downward price move intensifies near 352 32 support"
+   "apple shares technical analysis downward price move intensifies near 352 32 support",
+   "insider alert apple coo sabih khan dumps nearly 39 million in stock",
+   "the new tariffs spare taiwan s chips what it means for taiwan semiconductor and apple stock"
   ],
   "BA:PUT": [
    "boeing nyse ba sets new 52 week low on disappointing earnings",
@@ -5206,7 +5211,9 @@
    "news:world oil prices soar on escalating mideast attacks",
    "news:north american refiners benefit from strong margins as distillate markets remain tight",
    "news:us pain at the pump worsens after more us iran fighting lifts oil prices",
-   "news:dollar climbs after data as oil prices jump"
+   "news:dollar climbs after data as oil prices jump",
+   "news:oil prices jump over 4 after renewed attacks in strait of hormuz",
+   "news:implications of iea hormuz scenarios energy supply scarcity for prices"
   ],
   "INTC:CALL:2026-12-18:60": [
    "sharp@2026-11-30T11:34-05:00",
@@ -5216,17 +5223,21 @@
    "up0.25"
   ],
   "INTC:CALL:2026-12-18:61": [
-   "sharp@2026-11-30T11:34-05:00"
+   "sharp@2026-11-30T11:34-05:00",
+   "up0.25"
   ],
   "INTC:CALL:2026-12-18:62": [
    "sharp@2026-11-30T13:14-05:00",
-   "stock1"
+   "stock1",
+   "up0.25"
   ],
   "DIS:CALL:2026-12-18:130": [
    "up0.25"
   ],
   "V:CALL:2026-12-11:440": [
-   "down-0.15"
+   "down-0.15",
+   "down-0.3",
+   "news:mastercard visa face new uk financial reporting rules on card operations"
   ],
   "RIVN:CALL:2026-12-18:12": [],
   "BA:CALL:2026-12-11:175": [
@@ -5239,7 +5250,9 @@
    "down-0.15",
    "news:dollar climbs after data as oil prices jump"
   ],
-  "DIS:CALL:2026-12-18:131": [],
+  "DIS:CALL:2026-12-18:131": [
+   "up0.25"
+  ],
   "NFLX:CALL:2026-12-18:62": []
  },
  "stock_level": {
@@ -5248,11 +5261,6 @@
   "F:CALL:2026-12-11:11.5": 1
  },
  "seen_macro": [
-  "gold struggles to extend rebound as fed rate hike bets pressure silver kitco am report",
-  "us stock futures fall as nvidia shares drop 5 percent",
-  "the country seeks to balance its relationships with the united states and with iran in their conflict in the strait of h",
-  "gold rebound loses steam as fed interest rate hike bets weigh",
-  "how the federal reserve bank stays connected to you",
   "watch canada s prime minister on negotiating with president trump",
   "china makes fresh move on critical minerals in us trade war",
   "us dollar hits 20 month high before wednesday s big inflation test",
@@ -5847,7 +5855,12 @@
   "federal reserve rate hike outlook complicated by ai risks bny",
   "stock market today dow flat s p 500 up 0 37 nasdaq gains 0 53 as nvidia leads chip rebound",
   "today s mortgage rates edge up to 7 363 dec 1 2026",
-  "euro reverses gains as strong us economic data reinforce fed rate hike bets"
+  "euro reverses gains as strong us economic data reinforce fed rate hike bets",
+  "global central banks hike interest rates amid high energy prices",
+  "d wave quantum shed nearly 70 this year 280 returns await those who get in now according to this wall street pro",
+  "jensen huang s big week on capitol hill",
+  "u s treasury yields rise on wall street optimism eurozone yields shake off lower inflation data",
+  "yen briefly touches 160 level weakest in about two weeks on dollar buying spurred by rising u s rates and strong ism"
  ],
  "sharp": {
   "WMT:CALL:2026-12-11:128": 127.52,
