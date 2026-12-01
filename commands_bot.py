@@ -29,14 +29,25 @@ CHAT_ID = ob.CHAT_ID
 ALIASES = {"update": "company", "تحديث": "company", "شركة": "company", "company": "company",
            "status": "status", "حالة": "status", "positions": "status", "عقود": "status",
            "لوحة": "board", "board": "board", "تقرير": "report", "report": "report",
-           "spx": "spx", "سعر": "price", "price": "price", "help": "help", "مساعدة": "help", "start": "help", "مساعده": "help"}
+           "spx": "spx", "سعر": "price", "price": "price", "help": "help", "مساعدة": "help", "start": "help", "مساعده": "help",
+           "card": "card", "بطاقة": "card", "قراءة": "card", "index": "card", "المؤشر": "card", "مؤشر": "card",
+           "الموشر": "card", "موشر": "card", "لوحة_المؤشر": "card", "لوحة_الموشر": "card",
+           "spxboard": "spxboard", "سبكس": "spxboard", "لوحة_سبكس": "spxboard", "v9": "spxboard",
+           "stocksboard": "stocksboard", "شركات": "stocksboard", "لوحة_الشركات": "stocksboard",
+           "lab": "lab", "مختبر": "lab", "المختبر": "lab",
+           "stockslab": "stockslab", "مختبر_الشركات": "stockslab",
+           "commands": "commands", "الأوامر": "commands", "الاوامر": "commands"}
+PHRASES = {"لوحة المؤشر": "card", "لوحة الموشر": "card", "مختبر الشركات": "stockslab", "لوحة الشركات": "stocksboard",
+           "لوحة سبكس": "spxboard"}
 
 
 LOOP_S = 14 * 60       # مدة التشغيل الواحد في وضع --loop (المؤقت كل 15 دقيقة)
 POLL_S = 25            # انتظار تيليجرام الطويل: يرجع فور وصول رسالة
-MENU = [("status", "العقود المفتوحة"), ("board", "لوحة العقود بصورة"), ("report", "تقرير SPX اليومي"),
-        ("spx", "حالة SPX وآخر إشارة"), ("update", "تحليل شركة: /update NVDA"), ("help", "قائمة الأوامر")]
-KEYBOARD = json.dumps({"keyboard": [["حالة", "لوحة", "تقرير"], ["spx", "مساعدة"]],
+MENU = [("index", "لوحة المؤشر: قراءة السوق الآن"), ("spxboard", "توصيات SPX اليوم (v9)"),
+        ("stocksboard", "عقود الشركات المفتوحة بصورة"), ("lab", "لوحة مختبر SPX الآن"), ("stockslab", "لوحة مختبر الشركات الآن"),
+        ("status", "العقود المفتوحة"), ("report", "تقرير SPX اليومي"), ("spx", "حالة SPX وآخر إشارة"),
+        ("update", "تحليل شركة: /update NVDA"), ("help", "قائمة الأوامر")]
+KEYBOARD = json.dumps({"keyboard": [["المؤشر", "سبكس", "شركات"], ["مختبر", "مختبر الشركات"], ["حالة", "تقرير", "مساعدة"]],
                        "resize_keyboard": True, "is_persistent": True}, ensure_ascii=False)
 TICKER = re.compile(r"^\$?[A-Za-z]{1,5}$")
 
@@ -79,6 +90,9 @@ def parse(text):
     t = (text or "").strip()
     if not t:
         return None, None
+    phrase = t.lstrip("/").replace("_", " ")
+    if phrase in PHRASES:
+        return PHRASES[phrase], None
     parts = t.split()
     word = parts[0].lstrip("/").split("@")[0].lower()
     cmd = ALIASES.get(word)
@@ -113,18 +127,22 @@ def eval_positions(plist, n):
 
 
 def help_text():
-    return ("🤖 <b>أوامر البوت</b>\n"
-            "• <code>/تحديث NVDA</code> تحليل الشركة وعقودك المفتوحة عليها\n"
+    return ("🤖 <b>أوامر البوت</b> (اكتبها بشرطة أو بدونها، أو اضغط الأزرار)\n\n"
+            "📊 <b>اللوحات</b>\n"
+            "• <code>المؤشر</code> لوحة المؤشر: بطاقة قراءة SPX الآن بصورة\n"
+            "• <code>سبكس</code> توصيات SPX اليوم (v9): المفتوحة والمغلقة وصافي اليوم\n"
+            "• <code>شركات</code> عقود الشركات المفتوحة بصورة\n"
+            "• <code>مختبر</code> لوحة مختبر SPX الآن (اليوم منفصل عن الإجمالي)\n"
+            "• <code>مختبر الشركات</code> لوحة مختبر الشركات الآن\n\n"
+            "📋 <b>العقود والتقارير</b>\n"
             "• <code>/حالة</code> كل العقود المفتوحة (نص)\n"
-            "• <code>/لوحة</code> العقود المفتوحة بصورة\n"
             "• <code>/تقرير</code> تقرير SPX اليومي بصورة\n"
             "• <code>/spx</code> حالة SPX وآخر إشارة\n"
+            "• <code>/تحديث NVDA</code> تحليل الشركة وعقودك المفتوحة عليها (أو اكتب الرمز وحده)\n"
             "• <code>/سعر NVDA 1.95</code> سعر دخولك الفعلي لعقد اشتريته (وعدد العقود اختياري: <code>/سعر NVDA 1.95 2</code>)\n\n"
             "🔘 تحت كل توصية شركات زرّان: <b>👀 مراقبة</b> أو <b>🛒 اشتريت</b>.\n"
-            "💬 أو اكتب سؤالك بكلامك، مثل: <i>ابحث لي عن توصية في SPX</i> أو <i>ليش دخلت INTC؟</i> (المساعد يقرأ ويشرح فقط).\n"
-            "⚡ اختصارات: الأزرار تحت خانة الكتابة، وقائمة زر «/»، واكتب رمز السهم وحده (مثل <code>NVDA</code>) لتحليله.\n"
-            "⏱️ أرد خلال ثوانٍ في أي وقت.\n"
-            "📉 البيانات مجانية ومتأخرة نحو 15 دقيقة.")
+            "💬 أو اكتب سؤالك بكلامك، مثل: <i>ليش دخل البوت PUT؟</i> (المساعد يقرأ ويشرح فقط).\n"
+            "⏱️ أرد خلال ثوانٍ في أي وقت. كل شيء ورقي للدراسة وليس توصية مالية.")
 
 
 def company_text(tk, n):
@@ -318,9 +336,87 @@ def price_text(text, n):
             f"{f' × {qty}' if qty else ''}{more}. سيُحسب ربحك على هذا السعر في «عقودي المشتراة».")
 
 
+def _md_html(t):
+    """نص المختبر (**عريض**) إلى HTML تيليجرام."""
+    out = ob.esc(t)
+    parts = out.split("**")
+    return "".join(f"<b>{x}</b>" if k % 2 else x for k, x in enumerate(parts))
+
+
+def spx_board_text(n):
+    """توصيات SPX اليوم بقواعد v9 (s0 في مختبر التطور، كما يرسلها v9_live)."""
+    import mgt_lab as ml
+    day = n.date().isoformat()
+    try:
+        st = json.load(open(ml.STATE, encoding="utf-8"))
+    except Exception:
+        return "تعذر قراءة توصيات v9 الآن."
+    s0 = next((v for v in st.get("strat", []) if v["vid"] == "s0"), None)
+    if not s0:
+        return "لا توجد بيانات v9."
+    op = [e for e in s0.get("open", []) if e.get("tdate") == day and e.get("sess") == "rth"]
+    cl = [c for c in s0.get("closed", []) if c.get("tdate") == day and c.get("sess") == "rth"]
+    if not op and not cl:
+        return f"لا توصيات SPX (v9) اليوم {day} حتى الآن."
+    L = [f"📋 <b>توصيات SPX اليوم (v9)</b> · {day}"]
+    if op:
+        L.append(f"\n🟢 <b>مفتوحة ({len(op)})</b>")
+        for e in op:
+            pk = e.get("peak") or e["entry"]
+            L.append(f"• {e['t'][11:16]} {e['side']} {e['strike']:g} · دخول {e['entry']:.2f}$ · أعلى سعر {pk:.2f}$ "
+                     f"({(pk / e['entry'] - 1) * 100:+.0f}%) · الهدف {e['entry'] * 2:.2f}$ · الوقف {e['entry'] * 0.4:.2f}$")
+    if cl:
+        L.append(f"\n⚪ <b>مغلقة ({len(cl)})</b>")
+        for c in cl:
+            L.append(f"• {c['t'][11:16]} {c['side']} {c['strike']:g} · {c['entry']:.2f}$ ← {c.get('exit_px', 0):.2f}$ "
+                     f"عند {c.get('exit_t', '')} · <b>{c['usd']:+,.0f}$</b>")
+    L.append(f"\n💵 صافي المغلقة اليوم: <b>{sum(c['usd'] for c in cl):+,.0f}$</b> لعقد واحد في كل توصية.")
+    L.append("<i>ورقي للدراسة؛ يتحدث كل دقيقة.</i>")
+    return "\n".join(L)
+
+
+def lab_text(n, stocks=False):
+    """لوحة المختبر الآن: نتيجة اليوم منفصلة عن الإجمالي (قراءة فقط، لا تحفظ الحالة)."""
+    import importlib
+    lab = importlib.import_module("stocks_lab" if stocks else "mgt_lab")
+    day = n.date().isoformat()
+    st = lab.load_state(day)
+    if stocks:
+        msg = lab.leaderboard(st, day) + "\n" + lab.vp_text(st, day) + "\n" + lab.totals_text(st, day)
+    else:
+        msg = (lab.leaderboard(st, day) + "\n" + lab.strat_text(st, day) + lab.mirror_text(st, day) + "\n"
+               + lab.vp_text(st, day) + "\n" + lab.totals_text(st, day))
+    return _md_html(msg) + "\n\n<i>⚠️ ورقي للدراسة؛ يتداول الاتجاهين، فليس توصية.</i>"
+
+
+def card_cmd():
+    """بطاقة قراءة السوق الآن (نفس market_read). تُحسب حياً على الخادم؛ تعيد صورة أو رسالة خطأ."""
+    try:
+        import market_read
+        import market_read_card
+        d = market_read.gather()
+        png = market_read_card.card_png(d)
+    except Exception as e:
+        print("تعذر إنشاء بطاقة القراءة:", e)
+        return f"تعذر إنشاء بطاقة القراءة الآن: {ob.esc(e)}"
+    return ("photo", png, "🧭 <b>قراءة السوق · SPX</b> #قراءة\n🧪 قراءة وليست توصية دخول.")
+
+
 def handle(cmd, arg, n):
     if cmd == "help":
         return help_text()
+    if cmd == "commands":
+        return help_text()
+    if cmd == "card":
+        return card_cmd()
+    if cmd == "spxboard":
+        return spx_board_text(n)
+    if cmd == "stocksboard":
+        return handle("board", arg, n)
+    if cmd == "lab":
+        return lab_text(n)
+    if cmd == "stockslab":
+        return lab_text(n, stocks=True)
     if cmd == "status":
         return status_text(n)
     if cmd == "spx":
