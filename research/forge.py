@@ -79,7 +79,7 @@ def build_days():
         days.append({"day": str(day), "end": (g["t"].dt.hour * 60 + g["t"].dt.minute).to_numpy() + 5,
                      "o": o * f, "h": h * f, "l": l * f, "c": c * f, "vw": vw * f, "e5": g["e5"].to_numpy() * f,
                      "score": g["m5"].to_numpy() + g["m15"].to_numpy() + g["m30"].to_numpy() + sess,
-                     "m30": g["m30"].to_numpy(), "adx": g["adx"].to_numpy(), "O": O * f})
+                     "m30": g["m30"].to_numpy(), "adx": g["adx"].to_numpy(), "O": O * f, "f": f, "v": v})
     return days
 
 
