@@ -6733,3 +6733,14 @@ time,pos_id,ticker,side,event,detail,entry,val,pnl,spot,need,tdays,advice,reason
 2026-12-01T10:56-05:00,WMT:CALL:2026-12-11:128,WMT,CALL,macro,against/weak/high: Israel Was 'A Step Away' From Striking Iran. Oil Just Jumped Nearly 5% - NDTV Profit,3.05,1.76,-0.423,127.405,0.0286,9,الأفضل الخروج,العقد تجاوز الوقف (-42%)
 2026-12-01T11:00-05:00,F:CALL:2026-12-11:11.5,F,CALL,news,"against/medium: Ford to Halt Car Production at Cologne Plant in 2028, Affecting 2,300 Jobs - Benzinga",0.85,0.68,-0.2,12.135,0.0177,9,فكّر بالخروج,خبر ضد العقد
 2026-12-01T11:00-05:00,CVX:CALL:2026-12-18:220,CVX,CALL,news,with/medium: US Pain at the Pump Worsens After More US-Iran Fighting Lifts Oil Prices - EnergyNow.com,3.13,2.87,-0.0831,215.05,0.0376,14,أبقِ,الخبر في صالح العقد
+2026-12-01T11:06-05:00,BA:CALL:2026-12-11:175,BA,CALL,contract,-16%,2.87,2.42,-0.1568,172.25,0.0326,9,أبقِ,الفكرة قائمة لكن العقد -16%؛ التزم بالوقف عند −40%
+2026-12-01T11:11-05:00,INTC:CALL:2026-12-18:60,INTC,CALL,contract,+26%,3.6,4.53,0.2583,61.4,0.0358,14,أبقِ,لا جديد يغيّر فكرة الصفقة
+2026-12-01T11:11-05:00,BA:CALL:2026-12-11:175,BA,CALL,sharp,-0.76% في 15د,2.87,2.47,-0.1394,172.145,0.0333,9,فكّر بالخروج,السهم يتحرك ضدك
+2026-12-01T11:16-05:00,DIS:CALL:2026-12-18:130,DIS,CALL,contract,+26%,2.08,2.63,0.2644,130.26,0.014,14,أبقِ,لا جديد يغيّر فكرة الصفقة
+2026-12-01T11:16-05:00,XOM:CALL:2026-12-18:165,XOM,CALL,contract,-18%,3.46,2.83,-0.1821,162.66,0.0357,14,أبقِ,الفكرة قائمة لكن العقد -18%؛ التزم بالوقف عند −40%
+2026-12-01T11:22-05:00,CVX:CALL:2026-12-18:220,CVX,CALL,news,with/medium: Dollar climbs after data as oil prices jump - marketscreener.com,3.13,2.7,-0.1374,214.7,0.0393,14,أبقِ,الخبر في صالح العقد
+2026-12-01T11:22-05:00,XOM:CALL:2026-12-18:165,XOM,CALL,news,with/medium: Dollar climbs after data as oil prices jump - marketscreener.com,3.46,2.9,-0.1618,163.075,0.033,14,أبقِ,الخبر في صالح العقد | الفكرة قائمة لكن العقد -16%؛ التزم بالوقف عند −40%
+2026-12-01T11:27-05:00,NFLX:CALL:2026-12-18:62,NFLX,CALL,macro_quiet,against/weak/medium: Federal Reserve: Rate hike outlook complicated by AI risks - BNY - www.tmgm.com,1.78,1.62,-0.0899,61.48,0.0374,14,أبقِ,خبر ضد العقد لكن تأثيره محدود، راقب
+2026-12-01T11:27-05:00,RIVN:CALL:2026-12-18:12,RIVN,CALL,macro_quiet,against/weak/medium: Federal Reserve: Rate hike outlook complicated by AI risks - BNY - www.tmgm.com,1.06,1.01,-0.0472,12.555,0.0402,14,أبقِ,خبر ضد العقد لكن تأثيره محدود، راقب
+2026-12-01T11:27-05:00,NFLX:CALL:2026-12-18:62,NFLX,CALL,macro_quiet,against/weak/medium: Euro reverses gains as strong US economic data reinforce Fed rate hike bets - FXStreet,1.78,1.62,-0.0899,61.48,0.0374,14,أبقِ,خبر ضد العقد لكن تأثيره محدود، راقب
+2026-12-01T11:27-05:00,RIVN:CALL:2026-12-18:12,RIVN,CALL,macro_quiet,against/weak/medium: Euro reverses gains as strong US economic data reinforce Fed rate hike bets - FXStreet,1.06,1.01,-0.0472,12.555,0.0402,14,أبقِ,خبر ضد العقد لكن تأثيره محدود، راقب
