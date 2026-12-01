@@ -1,6 +1,21 @@
 {
- "cash": 3509.0,
- "positions": [],
+ "cash": 2459.0,
+ "positions": [
+  {
+   "id": "1201-1116-SPX-CALL-7410",
+   "symbol": "SPXW  261201C07410000",
+   "under": "SPX",
+   "side": "CALL",
+   "strike": 7410.0,
+   "expiry": "2026-12-01",
+   "qty": 1,
+   "entry": 10.5,
+   "time": "2026-12-01T11:16-05:00",
+   "stop": 7.5,
+   "target": 15.0,
+   "invalidation": "تُلغى الفكرة إذا أغلق SPX دون 7384 (VWAP والمتوسط السريع) أو تجاوز الدعم 7350 بعد الظهر، أو إذا انعكس ES وأصبح المؤشر دون إغلاق أمس 7338 مع ارتفاع VIX."
+  }
+ ],
  "closed": [
   {
    "id": "1105-0946-PUT-757",
@@ -871,8 +886,8 @@
    "pnl": -226.0
   }
  ],
- "decisions": 387,
+ "decisions": 388,
  "report_day": "2026-11-30",
  "day": "2026-12-01",
- "decisions_today": 6
+ "decisions_today": 7
 }
