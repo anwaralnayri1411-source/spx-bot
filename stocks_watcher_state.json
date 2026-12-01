@@ -1054,10 +1054,6 @@
    "intel intc securities class action hagens berman alerts investors to suit after 139b crash"
   ],
   "CVX:CALL": [
-   "idaho gas prices fall 13 cents but are drivers in for a jump scare",
-   "oil s 2 drop lifts gold above us 4 000 offering miners potential cost relief",
-   "how trump s energy dominance turned into hubris",
-   "kazakhstan faces 12 billion oil setback as new investment plans take shape",
    "aaa tennessee gas prices fall 3 cents",
    "eqt bets on record u s gas demand with 50 billion range takeover",
    "merced county drivers seeing lower gas prices major relief remains elusive",
@@ -1453,7 +1449,11 @@
    "iran claims three oil tankers struck mines near strait of hormuz",
    "oil futures rise as middle east tensions persist",
    "world chip trade passes oil and gas ita data show",
-   "bp lse bp stock could trade below fair value on cash flow"
+   "bp lse bp stock could trade below fair value on cash flow",
+   "us chip stocks surge late in the session amd up over 6 nio plunges more than 7 oil prices jump nearly 5 in a single day",
+   "nat gas prices jump as us temperatures cool",
+   "gas prices fall below 3 50 for the first time since early days of iran war",
+   "russia targets ukraine s energy grid as ceasefire diplomacy continues"
   ],
   "TSLA:CALL": [
    "tesla stock consolidates after potential tesla spacex merger exploration increases uncertainty",
@@ -1537,7 +1537,6 @@
    "tesla turned 1 000 into 30 078 in a decade without ever paying a cash dividend"
   ],
   "XOM:CALL": [
-   "european gas prices soar to four year high over winter supply fears",
    "houthis claim attacks on saudi arabia s east west oil pipeline",
    "ftse 100 rises as falling oil prices boost risk appetite",
    "michigan gas prices jump since last week here s how much",
@@ -1936,7 +1935,8 @@
    "world chip trade passes oil and gas ita data show",
    "us chip stocks surge late in the session amd up over 6 nio plunges more than 7 oil prices jump nearly 5 in a single day",
    "nat gas prices jump as us temperatures cool",
-   "gas prices fall below 3 50 for the first time since early days of iran war"
+   "gas prices fall below 3 50 for the first time since early days of iran war",
+   "russia targets ukraine s energy grid as ceasefire diplomacy continues"
   ],
   "JPM:PUT": [
    "bank of america may need a new ceo",
@@ -3371,7 +3371,8 @@
    "ford now yields 6 2 these 3 consumer dividend stocks stand out in december",
    "most active s p 500 stocks in today s us session",
    "ford stock nyse f slips as ford abandons germany",
-   "dividend stocks to add to your watchlist december 1st"
+   "dividend stocks to add to your watchlist december 1st",
+   "marlin global acquires 37 876 shares for treasury under buyback"
   ],
   "XOM:PUT": [
    "us gas prices fall for six weeks but thanksgiving fuel costs may hit record despite recent decline hindustan times",
@@ -5155,7 +5156,9 @@
    "defense stocks to consider december 1st",
    "is the airplane unit carrying boeing stock",
    "archer aviation had a negative november but it s up 6 today can the buyers get achr stock to 4 this year",
-   "fedex puts in big new order boeing stock nyse ba gains"
+   "fedex puts in big new order boeing stock nyse ba gains",
+   "emplocity announces shareholding change",
+   "adani power reports kfin technologies corporate office address change"
   ],
   "NFLX:CALL": [
    "can netflix nasdaq nflx maintain its competitive edge",
@@ -5292,7 +5295,9 @@
    "news:oil price surges 5 as trump shuts down another iran deal prospect",
    "news:crude oil prices soar on global supply concerns",
    "news:iran claims three oil tankers struck mines near strait of hormuz",
-   "news:oil futures rise as middle east tensions persist"
+   "news:oil futures rise as middle east tensions persist",
+   "news:us chip stocks surge late in the session amd up over 6 nio plunges more than 7 oil prices jump nearly 5 in a single day",
+   "news:gas prices fall below 3 50 for the first time since early days of iran war"
   ],
   "INTC:CALL:2026-12-18:60": [
    "sharp@2026-11-30T11:34-05:00",
@@ -5372,7 +5377,6 @@
   "NFLX:CALL:2026-12-18:62": 1
  },
  "seen_macro": [
-  "trump s jensen huang snapback carries deeper risks",
   "chinese cars can t cross from canada to u s trump s envoy says",
   "have robotaxis hit a tipping point wall street and experts are split",
   "nvidia and other ai stocks fall but the rest of wall street rises with confidence in the us economy",
@@ -5971,7 +5975,8 @@
   "trump says tariffs making us rich",
   "philippines taps japan to study oil reserves as import risks grow",
   "morning brief insider buying of us stocks hit 18 month high huang heads to congress eurozone cpi came below expectations",
-  "trump tariffs breaking news on reciprocal tariffs economic impact policies more"
+  "trump tariffs breaking news on reciprocal tariffs economic impact policies more",
+  "red cat had a nasty november but it s up 10 today is 2 50 the permanent floor for rcat stock"
  ],
  "sharp": {
   "WMT:CALL:2026-12-11:128": 127.52,
