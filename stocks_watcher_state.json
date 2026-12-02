@@ -159,7 +159,9 @@
    "nvidia stock price prediction could nvda reach 300 by 2028",
    "amazon stock amzn slips on news of twitch ceo dan clancy s departure",
    "twitch ceo dan clancy steps down what it means for amazon amzn",
-   "amazon amzn stock plans 13 billion convertible note sale to fund ai expansion"
+   "amazon amzn stock plans 13 billion convertible note sale to fund ai expansion",
+   "amazon s ai announcements give wall street a new reason to be bullish",
+   "amzn stock alert what to know as amazon lays off hundreds more workers"
   ],
   "WMT:CALL": [
    "walmart slashes membership fees with this new bundle",
@@ -276,7 +278,8 @@
    "walmart wmt forms golden cross but gf value flags stock as modestly overvalued",
    "walmart stock at 127 82 as advertising growth supports outlook",
    "s p 500 gains nearly 1 percent as chip stocks rally",
-   "target s bold store makeover fuels remarkable stock rally"
+   "target s bold store makeover fuels remarkable stock rally",
+   "best retail stocks to keep an eye on december 2nd"
   ],
   "UBER:PUT": [
    "why is hertz htz stock soaring today",
@@ -5088,7 +5091,8 @@
    "microsoft stock suddenly has an anthropic problem",
    "evercore plays down microsoft 365 disruption fears after anthropic s claude sheets launch not yet a substitute for excel",
    "microsoft stock at risk of giving up gains amid potential ai winter is microsoft a sell now",
-   "three servers 13 minutes microsoft stock nasdaq msft slips as it talks ai assisted isp attack"
+   "three servers 13 minutes microsoft stock nasdaq msft slips as it talks ai assisted isp attack",
+   "evalopt advancing open ended task evaluation with human feedback"
   ],
   "INTC:CALL": [
    "intel intc stock recovers 25 as coreweave earnings boost chip stocks",
@@ -5160,7 +5164,8 @@
    "bofa adds boeing intel hershey others to its global defenders list spy nysearca",
    "taiwan semiconductor is up 24 this year but it s lagging behind intel and amd could tsm stock catch up and hit 500 in 20",
    "why is intel stock dropping today",
-   "asml expands high na ties with samsung and intel as ai demand builds"
+   "asml expands high na ties with samsung and intel as ai demand builds",
+   "intel stock at 61 14 as tesla chipmaking talks emerge"
   ],
   "RIVN:PUT": [
    "ubs thinks rivian stock can hit 17 is it a buy",
@@ -5228,7 +5233,10 @@
    "ford stock plunges what s going on",
    "ford motor f fundamental analysis valuation technical structure",
    "ford recalls more than 700 000 vehicles after 2 reported deaths",
-   "ford recalls 704 000 escape and bronco sport suvs over deadly carbon monoxide risk"
+   "ford recalls 704 000 escape and bronco sport suvs over deadly carbon monoxide risk",
+   "f stock heads to 10 on ford facing recall fallout over carbon monoxide leak risk as us car buyers feel the affordability",
+   "why is ford stock sliding today",
+   "ford nyse f falls 5 as a fresh regulatory filing reveals charges of up to 2 2 billion tied to closing the cologne factor"
   ],
   "T:CALL": [
    "form 8k at t for 24 november by investing com",
@@ -5292,7 +5300,8 @@
    "spacex s terrestrial data center push worth betting on the stock",
    "want super safe dividend income these 4 communication services stocks have cash flow to spare",
    "at t t faces spacex fears on downgrade is the stock still cheap",
-   "want 6 700 in passive income invest 50 000 in each of these 4 dividend stocks"
+   "want 6 700 in passive income invest 50 000 in each of these 4 dividend stocks",
+   "best telecom stocks to watch today december 2nd"
   ],
   "BA:CALL": [
    "boeing stock price today ba rises to 172 76",
@@ -5485,7 +5494,8 @@
    "news:tesla had recent conversations with intel about manufacturing ai chips report tsla nasdaq",
    "news:intel sinks 5 as chip stocks retreat on nvidia s china probe headlines",
    "news:intel intc in talks with tesla on terafab ai chip manufacturing",
-   "news:asml expands high na ties with samsung and intel as ai demand builds"
+   "news:asml expands high na ties with samsung and intel as ai demand builds",
+   "news:intel stock at 61 14 as tesla chipmaking talks emerge"
   ],
   "INTC:CALL:2026-12-18:61": [
    "sharp@2026-11-30T11:34-05:00",
@@ -5582,7 +5592,8 @@
   "AMZN:CALL:2026-12-11:272.5": [
    "news:amazon amzn stock rises as aws brings openai models into customer data centers",
    "news:amazon amzn opens claude managed agents on bedrock to enterprise ai builders",
-   "down-0.15"
+   "down-0.15",
+   "news:amzn stock alert what to know as amazon lays off hundreds more workers"
   ],
   "AMZN:CALL:2026-12-11:270": [
    "down-0.15"
@@ -5594,7 +5605,9 @@
    "news:f stock heads to 10 on ford faces recall fallout over carbon monoxide leak risk as us car buyers feel the affordability ",
    "news:ford stock drops after 700k cars recalled for possible carbon monoxide leaks",
    "news:ford recalls more than 700 000 vehicles after 2 reported deaths",
-   "news:ford recalls 704 000 escape and bronco sport suvs over deadly carbon monoxide risk"
+   "news:ford recalls 704 000 escape and bronco sport suvs over deadly carbon monoxide risk",
+   "news:f stock heads to 10 on ford facing recall fallout over carbon monoxide leak risk as us car buyers feel the affordability",
+   "news:ford nyse f falls 5 as a fresh regulatory filing reveals charges of up to 2 2 billion tied to closing the cologne factor"
   ],
   "XOM:CALL:2026-12-18:167.5": [
    "down-0.15"
@@ -5603,7 +5616,9 @@
    "down-0.15"
   ],
   "MSFT:PUT:2026-12-11:450": [
-   "down-0.15"
+   "down-0.15",
+   "stock1",
+   "down-0.3"
   ],
   "PFE:CALL:2026-12-18:28": [
    "down-0.15"
@@ -5617,14 +5632,10 @@
  "stock_level": {
   "INTC:CALL:2026-12-18:62": 1,
   "AAPL:CALL:2026-12-11:365": 1,
-  "SNAP:CALL:2026-12-18:5": 1
+  "SNAP:CALL:2026-12-18:5": 1,
+  "MSFT:PUT:2026-12-11:450": 1
  },
  "seen_macro": [
-  "trump administration unveils new tariffs on china e u and other u s trading partners",
-  "inflation rises and income is stout as u s imposes new tariffs",
-  "what is the impact of trump s new tariffs on america s trading partners",
-  "usd zar forecast here s why the south african rand is falling against the dollar",
-  "us new home sales surge to 10 month high in october",
   "final inflation test before fed meeting",
   "stock market today huangover is causing headache for tech stocks",
   "gold extends decline 21 karat loses egp 80 as ounce falls below 3 500",
@@ -6219,7 +6230,12 @@
   "ex acting us solicitor general challenges trump trade measures flags tariff burden on india",
   "oil glut fears ease as global crude inventories show signs of tightening",
   "why geopolitical risks could outweigh oil supply glut fears",
-  "bill ackman economists warn fed against december rate hike as us recession fears grow hindustan times"
+  "bill ackman economists warn fed against december rate hike as us recession fears grow hindustan times",
+  "gold price forecast how will the fed s fomc meeting results impact precious metals prices is now a good time to buy",
+  "poll us fed to raise interest rates this month again early next year",
+  "wall street is missing the bigger picture on marvell technology s ai surge",
+  "australian dollar maintains gains despite divergence in fed and rba rate expectations",
+  "diverging fed and rba rate expectations fail to dent australian dollar gains"
  ],
  "sharp": {
   "WMT:CALL:2026-12-11:128": 127.52,
