@@ -2418,3 +2418,6 @@ id,time,project,tag,sym,root,side,strike,exp,entry,spot,edge,strength
 20261202T1512|stocks|btc_against|HOOD|CALL|78|2026-12-18,2026-12-02T15:12-05:00,stocks,btc_against,HOOD,HOOD,CALL,78.0,2026-12-18,3.13,75.25,5.5,7.8
 20261202T1512|stocks|open_same_dir|DIS|CALL|132|2026-12-18,2026-12-02T15:12-05:00,stocks,open_same_dir,DIS,DIS,CALL,132.0,2026-12-18,2.13,131.09,6.5,8.1
 20261202T1512|stocks|open_same_dir|CVX|CALL|220|2026-12-18,2026-12-02T15:12-05:00,stocks,open_same_dir,CVX,CVX,CALL,220.0,2026-12-18,2.93,215.06,5.5,7.3
+20261202T1527|stocks|btc_against|HOOD|CALL|78|2026-12-18,2026-12-02T15:27-05:00,stocks,btc_against,HOOD,HOOD,CALL,78.0,2026-12-18,3.09,75.27,5.5,7.8
+20261202T1527|stocks|open_same_dir|DIS|CALL|132|2026-12-18,2026-12-02T15:27-05:00,stocks,open_same_dir,DIS,DIS,CALL,132.0,2026-12-18,2.11,131.17,7.0,8.9
+20261202T1527|stocks|open_same_dir|CVX|CALL|220|2026-12-18,2026-12-02T15:27-05:00,stocks,open_same_dir,CVX,CVX,CALL,220.0,2026-12-18,2.75,215.06,4.5,7.0
