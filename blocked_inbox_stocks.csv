@@ -2392,3 +2392,7 @@ id,time,project,tag,sym,root,side,strike,exp,entry,spot,edge,strength
 20261202T1327|stocks|btc_against|HOOD|CALL|78|2026-12-18,2026-12-02T13:27-05:00,stocks,btc_against,HOOD,HOOD,CALL,78.0,2026-12-18,3.2,75.34,5.5,7.8
 20261202T1327|stocks|open_same_dir|DIS|CALL|132|2026-12-18,2026-12-02T13:27-05:00,stocks,open_same_dir,DIS,DIS,CALL,132.0,2026-12-18,1.99,130.83,7.5,8.6
 20261202T1327|stocks|same_contract_open|CVX|CALL|220|2026-12-18,2026-12-02T13:27-05:00,stocks,same_contract_open,CVX,CVX,CALL,220.0,2026-12-18,3.08,216.2,5.5,7.5
+20261202T1342|stocks|chase_em|V|CALL|440|2026-12-11,2026-12-02T13:42-05:00,stocks,chase_em,V,V,CALL,440.0,2026-12-11,2.78,431.41,5.5,7.0
+20261202T1342|stocks|btc_against|HOOD|CALL|78|2026-12-18,2026-12-02T13:42-05:00,stocks,btc_against,HOOD,HOOD,CALL,78.0,2026-12-18,3.17,75.3,5.5,7.8
+20261202T1342|stocks|open_same_dir|DIS|CALL|132|2026-12-18,2026-12-02T13:42-05:00,stocks,open_same_dir,DIS,DIS,CALL,132.0,2026-12-18,2.07,130.98,7.5,8.6
+20261202T1342|stocks|open_same_dir|CVX|CALL|220|2026-12-18,2026-12-02T13:42-05:00,stocks,open_same_dir,CVX,CVX,CALL,220.0,2026-12-18,3.32,216.31,5.5,7.8
