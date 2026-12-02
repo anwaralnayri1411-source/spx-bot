@@ -33,7 +33,9 @@ MEMORY = os.path.join(ROOT, "ai_trader_b_memory.json")
 MAX_LESSONS, MAX_NEW, RULE_DAYS = 15, 3, 3
 DAILY_USD = 1.0
 START_CASH = 2000.0
-MAX_POS_PCT, MAX_OPEN = 0.30, 3
+MAX_POS_PCT, MAX_OPEN = 0.30, 3                  # الصقر (falcon) يستعمل هذه
+FREE_POS_PCT, FREE_OPEN = 0.50, 4                # المتداول الذكي A والمتعلّم B مستقلان بمخاطرة أعلى (H-AIFREE 2/12/2026)
+FREE_EVERY_MIN = 5                               # قرار A وB كل 5 دقائق
 OPEN_T, DECIDE_FROM, LAST_DECIDE, LAST_BUY = dtime(9, 30), dtime(9, 45), dtime(15, 45), dtime(15, 15)
 CLOSE_TODAY_AT, REPORT_AT, END_T = dtime(15, 50), dtime(16, 0), dtime(16, 10)
 BAND = 0.03
@@ -80,6 +82,14 @@ RULES = """أنت متداول خيارات محترف تدير محفظة **و�
 (السترايك والانتهاء والدلتا والسعر والفرق والسيولة)، وكيف اخترته، وما البدائل التي رفضتها ولماذا، والوقف والهدف وشرط إلغاء الفكرة.
 وفي short_reason اكتب سبب الشراء في جملة واحدة قصيرة واضحة (أقل من 20 كلمة) دون مصطلحات إنجليزية.
 اكتب كل النصوص بالعربية. عند عدم الشراء اجعل buy.symbol فارغاً وqty = 0. الثقة رقم من 0 إلى 1."""
+
+RULES_FREE = """
+تحديث 2/12/2026 بقرار المستخدم: أنت الآن **مستقل**. نقاط البوت وتوصياته وصفقات V9 مرجع ومعلومة فقط، لا أوامر.
+V9 خسرت في الجلسات المتذبذبة الأخيرة لأنها تدخل بعد اندفاع 30–60 نقطة ثم يرتد السعر؛ وصفقاتك الأخيرة خسرت بالطريقة نفسها.
+ابنِ قراءتك من «مسار السعر اليوم» ومن «سجلك»: هل اليوم اتجاه أم تذبذب ولماذا، وأين السعر الآن من أطراف اليوم، وكم تحرك في آخر 20 دقيقة.
+اختر أسلوبك بنفسك (ركوب الاتجاه بعد تصحيح، أو الشراء قرب أطراف النطاق في اتجاه الارتداد، أو الانتظار) واذكره في market_read.
+المخاطرة المسموحة الآن أعلى: العقد حتى 50% من المحفظة، وحتى 4 مراكز، والوقف والهدف تختارهما بنفسك ضيّقين أو واسعين.
+القيود الثابتة باقية: الشرط الشرعي، لا شراء بعد 15:15، الإغلاق 15:50."""
 
 SCHEMA_B = copy.deepcopy(SCHEMA)
 SCHEMA_B["required"].append("lessons_used")
@@ -184,22 +194,24 @@ def find_row(menu, sym):
     return next((r for r in menu if r["symbol"].replace(" ", "").upper() == k), None) if k else None
 
 
-def validate_buy(st, menu, buy, now, marks):
+def validate_buy(st, menu, buy, now, marks, pct=None, max_open=None):
     """(None، كمية) إن صح الشراء، أو (سبب الرفض، 0)."""
+    pct = MAX_POS_PCT if pct is None else pct
+    max_open = MAX_OPEN if max_open is None else max_open
     qty = int(buy.get("qty") or 0)
     row = find_row(menu, buy.get("symbol"))
     if row is None:
         return "العقد ليس في القائمة", 0
     if now.time() > LAST_BUY:
         return "لا شراء بعد 15:15", 0
-    if len(st["positions"]) >= MAX_OPEN:
-        return "بلغ حد 3 مراكز", 0
+    if len(st["positions"]) >= max_open:
+        return f"بلغ حد {max_open} مراكز", 0
     if any(p["side"] != row["side"] and p.get("under", "SPY") == row.get("under", "SPY") for p in st["positions"]):
         return "مركز معاكس مفتوح (الشرط الشرعي)", 0
     ask = float(row["ask"] or 0)
     if ask <= 0:
         return "لا سعر طلب", 0
-    cap = min(st["cash"], MAX_POS_PCT * equity(st, marks))
+    cap = min(st["cash"], pct * equity(st, marks))
     qty = min(max(qty, 0), int(cap // (ask * 100)))
     if qty < 1:
         return "الميزانية لا تكفي عقداً واحداً", 0
@@ -539,7 +551,7 @@ def send(text, no_send):
         an.send(text, "ai_trader")
 
 
-def execute(st, d, menu, marks, now, spot, no_send):
+def execute(st, d, menu, marks, now, spot, no_send, pct=None, max_open=None):
     """ينفّذ قرار Claude ضمن القيود. يرجع (الصف، الكمية، منفَّذ؟، ملاحظة)."""
     row, qty, note = None, 0, ""
     if d["action"] == "بيع":
@@ -553,7 +565,7 @@ def execute(st, d, menu, marks, now, spot, no_send):
         return None, 0, bool(done), ("باع " + ", ".join(done)) if done else "لا مركز مطابق للبيع"
     if d["action"] == "شراء":
         row = find_row(menu, d["buy"].get("symbol"))
-        why, qty = validate_buy(st, menu, d["buy"], now, marks)
+        why, qty = validate_buy(st, menu, d["buy"], now, marks, pct, max_open)
         if why:
             send(f"🤖 المتداول الذكي أراد الشراء ({d['buy'].get('symbol')}) لكن الكود رفض: {why}", no_send)
             return row, 0, False, f"رُفض: {why}"
@@ -651,6 +663,63 @@ def today_recs(day):
         return []
 
 
+def path_summary(bars, ratio=1.0):
+    """نص مسار السعر اليوم من شموع 5د (DataFrame بأعمدة Open/High/Low/Close وفهرس نيويورك). مستقل للاختبار."""
+    if bars is None or len(bars) == 0:
+        return "## مسار السعر اليوم: لا شموع"
+    b = bars.astype(float) * ratio
+    c = b["Close"]
+    hi_t, lo_t = b["High"].idxmax(), b["Low"].idxmin()
+    hi, lo, last, o0 = float(b["High"].max()), float(b["Low"].min()), float(c.iloc[-1]), float(b["Open"].iloc[0])
+
+    def back(n):
+        return float(last - c.iloc[-1 - n]) if len(c) > n else float(last - o0)
+    L = [f"## مسار السعر اليوم (شموع 5د، بمستوى {'SPX' if ratio != 1.0 else 'SPY'})",
+         f"الافتتاح {o0:,.2f} | أعلى {hi:,.2f} ({hi_t:%H:%M}) | أدنى {lo:,.2f} ({lo_t:%H:%M}) | الآن {last:,.2f} | "
+         f"مدى اليوم {hi - lo:,.1f} | من الافتتاح {last - o0:+,.1f} | آخر 20د {back(4):+,.1f} | آخر 60د {back(12):+,.1f} | "
+         f"تحت القمة {hi - last:,.1f} | فوق القاع {last - lo:,.1f}",
+         "الوقت|افتتاح|أعلى|أدنى|إغلاق"]
+    L += [f"{t:%H:%M}|{r.Open:.1f}|{r.High:.1f}|{r.Low:.1f}|{r.Close:.1f}" for t, r in b.iterrows()]
+    return "\n".join(L)
+
+
+def price_path(now, spot):
+    try:
+        import live_bars
+        bars = live_bars.spy_bars(now)
+        bars = bars[bars.index.date == now.date()]
+        ratio = 1.0
+        if isinstance(spot, dict) and spot.get("SPX") and spot.get("SPY"):
+            ratio = float(spot["SPX"]) / float(spot["SPY"])
+        return path_summary(bars, ratio)
+    except Exception as e:  # noqa: BLE001
+        return f"## مسار السعر اليوم: تعذر ({type(e).__name__})"
+
+
+def own_record(st, now):
+    """آخر 12 صفقة مغلقة ومجموع آخر 5 جلسات، وصفقات V9 (s0) اليوم."""
+    cl = st.get("closed") or []
+    L = ["## سجلك (آخر 12 صفقة مغلقة: الدخول، العقد، الدخول←الخروج، النتيجة، السبب)"]
+    L += [f"- {c.get('time', '')[:16]} {c.get('under', '')} {c.get('side', '')} {c.get('strike', '')} ×{c.get('qty')}: "
+          f"{c.get('entry')}←{c.get('exit')} ({c.get('exit_time', '')[11:16]}) = {c.get('pnl', 0):+,.0f}$ | {short(c.get('why', ''), 60)}"
+          for c in cl[-12:]] or ["- لا صفقات بعد"]
+    by_day = {}
+    for c in cl:
+        by_day[c.get("exit_time", "")[:10]] = by_day.get(c.get("exit_time", "")[:10], 0) + float(c.get("pnl") or 0)
+    last5 = sorted(by_day)[-5:]
+    if last5:
+        L.append("مجموع آخر 5 جلسات: " + "، ".join(f"{d} {by_day[d]:+,.0f}$" for d in last5))
+    try:
+        t = pd.read_csv(os.path.join(os.getenv("SPXBOT_DATA", "/opt/spxbot/data"), "mgt_lab", "trades.csv"), dtype=str)
+        t = t[(t.vid == "s0") & (t.tdate == now.date().isoformat())]
+        L.append("## صفقات V9 (s0) اليوم ونتيجتها (عقد واحد)")
+        L += [f"- {r.t[11:16]} {r.side} {r.strike} عند SPX {float(r.S):,.1f} (أصوات {r.score}) ← {r.why} {r.closed_at[11:16]} = {float(r.usd):+,.0f}$"
+              for r in t.itertuples()] or ["- لا صفقات مغلقة لـV9 اليوم"]
+    except Exception:  # noqa: BLE001
+        pass
+    return "\n".join(L)
+
+
 def run_book(now, force, no_send, no_ai, cache, learner=False):
     """دورة محفظة واحدة. cache: مدخلات مشتركة بين المحفظتين في التشغيل نفسه."""
     st = load_state()
@@ -661,20 +730,23 @@ def run_book(now, force, no_send, no_ai, cache, learner=False):
     marks = {q["symbol"]: q for q in quotes([p["symbol"] for p in st["positions"]])} if st["positions"] else {}
     for rec in auto_exits(st, marks, now):
         send(sell_message(rec, rec["why"]), quiet)
-    decide_slot = now.minute % 15 < 5 and DECIDE_FROM <= now.time() <= LAST_DECIDE
+    decide_slot = now.minute % FREE_EVERY_MIN < 5 and DECIDE_FROM <= now.time() <= LAST_DECIDE
     if (decide_slot or force) and not no_ai:
         if "g" not in cache:
             cache["g"] = gather(now)
         text, menu, spot, recs = cache["g"]
+        if "path" not in cache:
+            cache["path"] = price_path(now, spot)
         marks.update({m["symbol"]: m for m in menu})
         mem = load_memory() if learner else None
-        head = text + ("\n\n" + memory_text(mem) if learner else "")
-        prompt = head + "\n\n" + portfolio_text(st, marks, now) + f"\n\nالوقت الآن {now:%H:%M} نيويورك. قرّر."
-        d = ask_claude(prompt, now, SCHEMA_B, RULES_B) if learner else ask_claude(prompt, now)
+        head = text + "\n\n" + cache["path"] + ("\n\n" + memory_text(mem) if learner else "")
+        prompt = (head + "\n\n" + own_record(st, now) + "\n\n" + portfolio_text(st, marks, now)
+                  + f"\n\nالوقت الآن {now:%H:%M} نيويورك. قرّر.")
+        d = ask_claude(prompt, now, SCHEMA_B, RULES_B + RULES_FREE) if learner else ask_claude(prompt, now, None, RULES + RULES_FREE)
         if d:
             st["decisions"] = st.get("decisions", 0) + 1
             st["decisions_today"] = st.get("decisions_today", 0) + 1
-            row, qty, ok, note = execute(st, d, menu, marks, now, spot, quiet)
+            row, qty, ok, note = execute(st, d, menu, marks, now, spot, quiet, FREE_POS_PCT, FREE_OPEN)
             if learner and d.get("lessons_used"):
                 mark_used(mem, d["lessons_used"])
                 save_memory(mem)

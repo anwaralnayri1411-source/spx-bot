@@ -83,6 +83,7 @@ def test_main_flow_with_fakes(tmp_path, monkeypatch):
         monkeypatch.setattr(at, k, str(tmp_path / f))
     monkeypatch.setattr(at, "gather", lambda n, max_ask=None: ("مدخلات", MENU, 767.2, []))
     monkeypatch.setattr(at, "ask_claude", lambda p, n, *a, **k: _dec())
+    monkeypatch.setattr(at, "price_path", lambda n, s: "## مسار السعر اليوم")
     monkeypatch.setattr(at, "quotes", lambda syms, meta=None: [{"symbol": s, "bid": 2.95, "ask": 3.0} for s in syms])
 
     class FakeDT(datetime):
@@ -92,7 +93,7 @@ def test_main_flow_with_fakes(tmp_path, monkeypatch):
     monkeypatch.setattr(at, "datetime", FakeDT)
     at.main(["--no-send"])
     st = at.load_state()
-    assert len(st["positions"]) == 1 and st["positions"][0]["qty"] == 2 and st["decisions_today"] == 1
+    assert len(st["positions"]) == 1 and st["positions"][0]["qty"] == 3 and st["decisions_today"] == 1   # 50% (H-AIFREE)
     j = (tmp_path / "j.md").read_text(encoding="utf-8")
     assert "لماذا" in j and "رفض 768C اليوم" in j and "نُفّذ" in j
     assert "اشترى" in (tmp_path / "log.csv").read_text(encoding="utf-8")
@@ -216,3 +217,29 @@ def test_after_exit_recorded_and_shown(monkeypatch):
     assert c["after_hi"] == 9.5 and c["after_last"] == 4.0 and len(calls) == 1
     assert "ثم بلغ 9.50" in at.day_report(st, N.replace(hour=16, minute=5), [])
     assert "أعلى 9.50" in at.after_exit([c])[c["id"]]
+
+
+def test_free_mode_higher_risk():
+    st = at.new_state()
+    why, q = at.validate_buy(st, MENU, _dec()["buy"], N, {}, at.FREE_POS_PCT, at.FREE_OPEN)
+    assert why is None and q == 3                         # 50% من 2,000 = 1,000$ ← 3 عقود بـ300$
+    for _ in range(3):
+        at.open_position(st, MENU[0], 1, _dec(sym=MENU[0]["symbol"])["buy"], N)
+    assert at.validate_buy(st, MENU, _dec()["buy"], N, {}, at.FREE_POS_PCT, at.FREE_OPEN)[0] is None
+    at.open_position(st, MENU[0], 1, _dec(sym=MENU[0]["symbol"])["buy"], N)
+    assert at.validate_buy(st, MENU, _dec()["buy"], N, {}, at.FREE_POS_PCT, at.FREE_OPEN)[0] == "بلغ حد 4 مراكز"
+
+
+def test_path_summary_and_record():
+    import pandas as pd
+    idx = pd.date_range("2026-12-02 09:30", periods=6, freq="5min", tz=at.NY)
+    b = pd.DataFrame({"Open": [100, 101, 102, 103, 104, 103], "High": [101, 102, 103, 105, 104, 103.5],
+                      "Low": [99.5, 100.5, 101.5, 102.5, 102.8, 102.0], "Close": [101, 102, 103, 104, 103, 102.5]}, index=idx)
+    t = at.path_summary(b, 10.0)
+    assert "أعلى 1,050.00 (09:45)" in t and "أدنى 995.00 (09:30)" in t and "آخر 20د +5.0" in t and t.count("|") > 20
+    assert "لا شموع" in at.path_summary(b.iloc[:0])
+    st = at.new_state()
+    p = at.open_position(st, MENU[0], 1, _dec(sym=MENU[0]["symbol"])["buy"], N)
+    at.close_position(st, p, 1.0, N.replace(hour=11), "وقف")
+    r = at.own_record(st, N)
+    assert "-55$" in r and "مجموع آخر 5 جلسات" in r
