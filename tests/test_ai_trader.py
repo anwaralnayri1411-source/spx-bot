@@ -93,7 +93,7 @@ def test_main_flow_with_fakes(tmp_path, monkeypatch):
     monkeypatch.setattr(at, "datetime", FakeDT)
     at.main(["--no-send"])
     st = at.load_state()
-    assert len(st["positions"]) == 1 and st["positions"][0]["qty"] == 3 and st["decisions_today"] == 1   # 50% (H-AIFREE)
+    assert len(st["positions"]) == 1 and st["positions"][0]["qty"] == 5 and st["decisions_today"] == 1   # بلا سقف: الكمية المطلوبة (H-AIFREE)
     j = (tmp_path / "j.md").read_text(encoding="utf-8")
     assert "لماذا" in j and "رفض 768C اليوم" in j and "نُفّذ" in j
     assert "اشترى" in (tmp_path / "log.csv").read_text(encoding="utf-8")
@@ -219,15 +219,14 @@ def test_after_exit_recorded_and_shown(monkeypatch):
     assert "أعلى 9.50" in at.after_exit([c])[c["id"]]
 
 
-def test_free_mode_higher_risk():
+def test_free_mode_no_caps():
     st = at.new_state()
-    why, q = at.validate_buy(st, MENU, _dec()["buy"], N, {}, at.FREE_POS_PCT, at.FREE_OPEN)
-    assert why is None and q == 3                         # 50% من 2,000 = 1,000$ ← 3 عقود بـ300$
-    for _ in range(3):
+    why, q = at.validate_buy(st, MENU, dict(_dec()["buy"], qty=50), N, {}, at.FREE_POS_PCT, at.FREE_OPEN)
+    assert why is None and q == 6                         # كل النقد 2,000$ ← 6 عقود بـ300$
+    for _ in range(5):
         at.open_position(st, MENU[0], 1, _dec(sym=MENU[0]["symbol"])["buy"], N)
     assert at.validate_buy(st, MENU, _dec()["buy"], N, {}, at.FREE_POS_PCT, at.FREE_OPEN)[0] is None
-    at.open_position(st, MENU[0], 1, _dec(sym=MENU[0]["symbol"])["buy"], N)
-    assert at.validate_buy(st, MENU, _dec()["buy"], N, {}, at.FREE_POS_PCT, at.FREE_OPEN)[0] == "بلغ حد 4 مراكز"
+    assert at.validate_buy(at.new_state(), MENU, _dec()["buy"], N, {})[1] == 2   # الصقر يبقى 30%
 
 
 def test_path_summary_and_record():
