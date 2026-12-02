@@ -279,8 +279,8 @@ main() {
       msg="ai trader" ;;
     rule_c)
       group=rule-c; envs="ALPACA"   # مراقبة القاعدة C (H-NOCHASE للأمام): تسجيل فقط بعد الإغلاق، لا رسائل
-      cmds=("$py rule_c_shadow.py" "$py orb_shadow.py")   # orb_shadow: ظل كسر الافتتاح S2V1 (H-VEHICLE، 1/12/2026)
-      files="rule_c_log.csv orb_shadow_log.csv orb_shadow_log.csv.days"
+      cmds=("$py rule_c_shadow.py" "$py orb_shadow.py" "$py pcs_shadow.py")   # orb_shadow: ظل كسر الافتتاح S2V1 (H-VEHICLE، 1/12/2026)؛ pcs_shadow: ظل سبريد PUT (H-PCSFWD، 3/12/2026)
+      files="rule_c_log.csv orb_shadow_log.csv orb_shadow_log.csv.days pcs_shadow_log.csv"
       msg="rule c shadow" ;;
     paper_book)
       group=analyst; envs="TG"   # الدفتر الورقي بالدولار (H-PAPER): أسبوعياً بعد المحلل
