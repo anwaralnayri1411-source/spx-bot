@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """ظل سبريد PUT للأمام (H-PCSFWD، مسجّل في CLAUDE.md 3/12/2026). تسجيل فقط، لا رسائل ولا تغيير في البوت ولا مال.
 
-أول جلسة من كل أسبوع لكل من QQQ وIWM وDIA: S = افتتاح شمعة 10:00؛ بيع PUT أقرب سترايك إلى 0.95×S وشراء PUT
+أول جلسة من كل أسبوع لكل من QQQ وIWM وDIA وSPY وSPXW (H-PCS2): S = افتتاح شمعة 10:00؛ بيع PUT أقرب سترايك إلى 0.95×S وشراء PUT
 أقرب إلى 0.90×S (أقل منه)، الانتهاء الشهري (الجمعة الثالثة) بين 30 و50 يوماً؛ السعر vw اليومي من Alpaca.
 الإغلاق في أول جلسة يبقى فيها < 21 يوماً بسعر vw ذلك اليوم. $ لكل سبريد بنصف فرق 2.5% (الحكم) و1% (وصفي).
 تشغيل: python pcs_shadow.py   (ALPACA_KEY/ALPACA_SECRET)
@@ -20,7 +20,9 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 NY = ZoneInfo("America/New_York")
 LOG = os.path.join(ROOT, "pcs_shadow_log.csv")
 START = "2026-11-30"             # أول أسبوع بعد نهاية بيانات البحث (25/11)
-SYMS = ("QQQ", "IWM", "DIA")
+SYMS = ("QQQ", "IWM", "DIA", "SPY", "SPXW")
+YF = {"SPXW": "^GSPC"}
+STEP = {"SPXW": 5}
 Q_SHORT, Q_LONG, MIN_LEFT = 0.95, 0.90, 21
 COMM = 0.0065
 COLS = ["id", "sym", "d_in", "S", "exp", "k_short", "k_long", "occ_short", "occ_long", "in_short", "in_long",
@@ -74,7 +76,14 @@ def pnl(in_s, in_l, out_s, out_l, hs):
 
 
 def daily_vw(symbols, day):
-    q = {"symbols": ",".join(dict.fromkeys(symbols)), "timeframe": "1Day", "start": day, "end": day + "T23:59:00Z", "limit": 10000}
+    syms, out = list(dict.fromkeys(symbols)), {}
+    for i in range(0, len(syms), 90):
+        out.update(_daily_vw(syms[i:i + 90], day))
+    return out
+
+
+def _daily_vw(symbols, day):
+    q = {"symbols": ",".join(symbols), "timeframe": "1Day", "start": day, "end": day + "T23:59:00Z", "limit": 10000}
     req = urllib.request.Request("https://data.alpaca.markets/v1beta1/options/bars?" + urllib.parse.urlencode(q),
                                  headers={"APCA-API-KEY-ID": os.getenv("ALPACA_KEY", "").strip(),
                                           "APCA-API-SECRET-KEY": os.getenv("ALPACA_SECRET", "").strip()})
@@ -94,7 +103,7 @@ def etf_p10():
     import yfinance as yf
     out = {}
     for s in SYMS:
-        h = yf.Ticker(s).history(period="30d", interval="5m", auto_adjust=False)
+        h = yf.Ticker(YF.get(s, s)).history(period="30d", interval="5m", auto_adjust=False)
         h.index = h.index.tz_convert(NY)
         x = h[(h.index.hour == 10) & (h.index.minute == 0)]["Open"]
         out[s] = {t.date().isoformat(): float(v) for t, v in x.items()}
@@ -118,7 +127,8 @@ def main():
             e = expiry(date.fromisoformat(d))
             if rid in have or not S or e is None:
                 continue
-            cands = [occ(sym, e, k) for k in range(int(Q_LONG * S) - 3, int(Q_SHORT * S) + 4)]
+            st = STEP.get(sym, 1)
+            cands = [occ(sym, e, k * st) for k in range(int(Q_LONG * S / st) - 3, int(Q_SHORT * S / st) + 4)]
             pr = daily_vw(cands, d)
             kk = pick(pr, sym, e, S)
             if not kk:

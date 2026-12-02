@@ -27,3 +27,10 @@ def test_pick_needs_lower_strike():
 def test_pnl_win_when_decays():
     assert ps.pnl(5.0, 2.0, 1.0, 0.3, 0.0) == round(((5 - 2 - 0.013) - (1 - 0.3 + 0.013)) * 100, 2)
     assert ps.pnl(5.0, 2.0, 1.0, 0.3, 0.025) < ps.pnl(5.0, 2.0, 1.0, 0.3, 0.0)
+
+
+def test_spxw_root_and_step():
+    e = date(2027, 1, 15)
+    assert ps.occ("SPXW", e, 6550) == "SPXW270115P06550000"
+    pr = {ps.occ("SPXW", e, k): 5.0 for k in range(6000, 6700, 5)}
+    assert ps.pick(pr, "SPXW", e, 6900.0) == (6555.0, 6210.0)
