@@ -155,7 +155,9 @@
    "amazon stock rises what s going on",
    "amazon amzn stock rises as aws brings openai models into customer data centers",
    "amazon amzn opens claude managed agents on bedrock to enterprise ai builders",
-   "amazon s new custom silicon and ai model strengthen its position analysts"
+   "amazon s new custom silicon and ai model strengthen its position analysts",
+   "nvidia stock price prediction could nvda reach 300 by 2028",
+   "amazon stock amzn slips on news of twitch ceo dan clancy s departure"
   ],
   "WMT:CALL": [
    "walmart slashes membership fees with this new bundle",
@@ -1100,9 +1102,6 @@
    "intel intc securities class action hagens berman alerts investors to suit after 139b crash"
   ],
   "CVX:CALL": [
-   "big oil s windfall is in the refinery where your diesel dollar goes",
-   "bank of canada higher oil prices support a rate hike nbc",
-   "chevron eyes a q3 earnings beat should you buy the stock now",
    "ubs sees brent near 110 by year end on supply risks high freight costs",
    "tennessee gas prices drop three cents remain higher than last year",
    "bitcoin faces further downside as oil surge ai fears weigh on risk appetite",
@@ -1499,7 +1498,10 @@
    "benchmarks slide nearly 1 amid rising oil prices sensex declines 850 pts",
    "oil prices climb as gulf shipping risks escalate",
    "open consultation on methodology for global palm oil prices",
-   "oil breaches 96 as hormuz tensions unsettle markets despite supply gains"
+   "oil breaches 96 as hormuz tensions unsettle markets despite supply gains",
+   "why governments are walking back nuclear power phaseouts",
+   "high diesel prices continue to hamper nh infrastructure home prices",
+   "china s crude imports return to prewar levels in november rebound supported by lower oil prices and higher fuel export q"
   ],
   "TSLA:CALL": [
    "tesla stock consolidates after potential tesla spacex merger exploration increases uncertainty",
@@ -1583,9 +1585,6 @@
    "tesla turned 1 000 into 30 078 in a decade without ever paying a cash dividend"
   ],
   "XOM:CALL": [
-   "canada hikes rates to contain oil price surge caused by iran war",
-   "energy prices to climb 32 this year as global shocks mount world bank says",
-   "ubs bank expects oil prices to remain high with brent reaching 110 dollars until the end of 2026",
    "equinor nearly doubles third quarter earnings on higher commodity prices production gains",
    "trahan highlights 142 million in heating assistance as winter costs rise",
    "la orange county gas prices coming down",
@@ -1982,7 +1981,10 @@
    "benchmarks slide nearly 1 amid rising oil prices sensex declines 850 pts",
    "oil prices climb as gulf shipping risks escalate",
    "open consultation on methodology for global palm oil prices",
-   "oil breaches 96 as hormuz tensions unsettle markets despite supply gains"
+   "oil breaches 96 as hormuz tensions unsettle markets despite supply gains",
+   "why governments are walking back nuclear power phaseouts",
+   "high diesel prices continue to hamper nh infrastructure home prices",
+   "china s crude imports return to prewar levels in november rebound supported by lower oil prices and higher fuel export q"
   ],
   "JPM:PUT": [
    "bank of america may need a new ceo",
@@ -5215,7 +5217,11 @@
    "how ford s investigation into suv exhaust defects unfolded",
    "ford stock drops after 700k cars recalled for possible carbon monoxide leaks",
    "s p 500 top movers today s us session gainers and losers",
-   "ford motor nyse f stock falls 5 3 time to sell"
+   "ford motor nyse f stock falls 5 3 time to sell",
+   "ford stock plunges what s going on",
+   "ford motor f fundamental analysis valuation technical structure",
+   "ford recalls more than 700 000 vehicles after 2 reported deaths",
+   "ford recalls 704 000 escape and bronco sport suvs over deadly carbon monoxide risk"
   ],
   "T:CALL": [
    "form 8k at t for 24 november by investing com",
@@ -5306,7 +5312,8 @@
    "joby aviation slides 5 as air taxi stocks retreat ehang drops 5 archer aviation declines 2 despite closing boeing s wisk",
    "ba stock rises to 174 44 as archer deal closes",
    "top defense stocks to research december 2nd",
-   "bofa adds boeing intel hershey others to its global defenders list spy nysearca"
+   "bofa adds boeing intel hershey others to its global defenders list spy nysearca",
+   "mq 28 ghost bat makes first air to ground attack run boeing stock nyse ba ticks up"
   ],
   "NFLX:CALL": [
    "can netflix nasdaq nflx maintain its competitive edge",
@@ -5574,7 +5581,9 @@
    "news:ford f november u s sales fall 8 9 as ev deliveries plunge 72 5",
    "news:ford falls 4 as it recalls over 704 000 vehicles for carbon monoxide risk lucid slides 5 as uber backed motional goes dr",
    "news:f stock heads to 10 on ford faces recall fallout over carbon monoxide leak risk as us car buyers feel the affordability ",
-   "news:ford stock drops after 700k cars recalled for possible carbon monoxide leaks"
+   "news:ford stock drops after 700k cars recalled for possible carbon monoxide leaks",
+   "news:ford recalls more than 700 000 vehicles after 2 reported deaths",
+   "news:ford recalls 704 000 escape and bronco sport suvs over deadly carbon monoxide risk"
   ],
   "XOM:CALL:2026-12-18:167.5": [
    "down-0.15"
@@ -5596,10 +5605,6 @@
   "AAPL:CALL:2026-12-11:365": 1
  },
  "seen_macro": [
-  "us new tariff list of countries china european union japan and oda countries wey dey affected by trump fresh tariff",
-  "us gdp growth revised sharply higher to 4 3 in third quarter on strong consumer spending ai investment",
-  "trump announces new trade tariffs which countries will they target",
-  "trump proposing new tariffs on 14 partners including china and european union",
   "trump announces new tariffs on eu china and other trading partners what we know",
   "your thanksgiving meal costs more as us food inflation returns",
   "nasdaq plunges 3 8 as ai stocks slide and inflation fuels fed rate hike bets",
@@ -6195,7 +6200,11 @@
   "study kalshi economic forecasts outperform traditional models",
   "will the fed shock people at its december 2026 meeting fed s waller thinks a half point hike may be needed",
   "citi expects back to back fed rate hikes warns higher borrowing costs could slow ai spending",
-  "australian dollar holds gains despite diverging fed and rba rate expectations"
+  "australian dollar holds gains despite diverging fed and rba rate expectations",
+  "it s really hard to see how trump s tariff regime survives",
+  "warren buffett left wall street one final investing tip",
+  "asx set to rise wall street mixed as nvidia leads tech slump",
+  "china s exports in 2026 customs data key trends for businesses"
  ],
  "sharp": {
   "WMT:CALL:2026-12-11:128": 127.52,
