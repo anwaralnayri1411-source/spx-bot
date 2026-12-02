@@ -7207,3 +7207,5 @@ time,pos_id,ticker,side,event,detail,entry,val,pnl,spot,need,tdays,advice,reason
 2026-12-02T15:44-05:00,SNAP:CALL:2026-12-18:5,SNAP,CALL,stock,-2.13% منذ الدخول,0.91,,,5.745,0.0287,13,فكّر بالخروج,السهم يتحرك ضدك
 2026-12-02T15:49-05:00,CVX:CALL:2026-12-18:220,CVX,CALL,news,with/medium: Oil Climbs as Supply Risks Intensify - Rigzone,3.13,2.79,-0.1086,215.25,0.0366,13,أبقِ,الخبر في صالح العقد
 2026-12-02T15:49-05:00,XOM:CALL:2026-12-18:165,XOM,CALL,news,with/medium: Oil Climbs as Supply Risks Intensify - Rigzone,3.46,2.81,-0.1879,162.87,0.0343,13,أبقِ,الخبر في صالح العقد | الفكرة قائمة لكن العقد -19%؛ التزم بالوقف عند −40%
+2026-12-02T15:55-05:00,CVX:CALL:2026-12-18:220,CVX,CALL,news,against/medium: Gas prices fall below $3.50 for the first time since Trump started war with Iran - The Independent,3.13,2.65,-0.1534,215.47,0.0356,13,فكّر بالخروج,خبر ضد العقد
+2026-12-02T15:55-05:00,XOM:CALL:2026-12-18:165,XOM,CALL,news,against/medium: Gas prices fall below $3.50 for the first time since Trump started war with Iran - The Independent,3.46,2.94,-0.1503,162.87,0.0343,13,فكّر بالخروج,خبر ضد العقد

@@ -1120,8 +1120,6 @@
    "intel intc securities class action hagens berman alerts investors to suit after 139b crash"
   ],
   "CVX:CALL": [
-   "a smaller weaker opec could reduce global oil prices bob mcnally argues",
-   "oil gains lift uae stocks amid gulf supply disruption fears",
    "ai investment endures as experts highlight power communications infrastructure",
    "soaring fuel prices threaten to push more airlines into bankruptcy",
    "gold s biggest challenge is no longer the fed says economist robin brooks we are back to oil as the principal risk facto",
@@ -1519,7 +1517,9 @@
    "promising dividend stocks to follow now december 2nd",
    "hybrids hit a record 19 of u s retail auto sales as gas prices bite",
    "gas prices have tumbled in fl could they fall even more",
-   "oil climbs as supply risks intensify"
+   "oil climbs as supply risks intensify",
+   "gas prices fall below 3 50 for the first time since trump started war with iran",
+   "wawa speedway sued over ai tool that allegedly raised gas prices"
   ],
   "TSLA:CALL": [
    "tesla stock consolidates after potential tesla spacex merger exploration increases uncertainty",
@@ -1603,8 +1603,6 @@
    "tesla turned 1 000 into 30 078 in a decade without ever paying a cash dividend"
   ],
   "XOM:CALL": [
-   "washington gas prices continue october decline but remain well above year ago levels",
-   "ubs sees 110 brent by year end as gulf flows stay below prewar levels",
    "europe s stoxx 600 subdued as earnings and oil prices weigh",
    "exxonmobil xom stock still looks undervalued on its 231 run",
    "midwest gasoline supplies hit lowest on record",
@@ -2002,7 +2000,9 @@
    "california sues pilot for allegedly manipulating gas prices in 2023",
    "hybrids hit a record 19 of u s retail auto sales as gas prices bite",
    "gas prices have tumbled in fl could they fall even more",
-   "oil climbs as supply risks intensify"
+   "oil climbs as supply risks intensify",
+   "gas prices fall below 3 50 for the first time since trump started war with iran",
+   "wawa speedway sued over ai tool that allegedly raised gas prices"
   ],
   "JPM:PUT": [
    "bank of america may need a new ceo",
@@ -5517,7 +5517,8 @@
    "news:energy briefs tankers struck oil moves up iran s economy worsens",
    "news:crude prices underpinned by global supply disruptions",
    "news:russia reinstates fuel rationing as gasoline prices surge",
-   "news:oil climbs as supply risks intensify"
+   "news:oil climbs as supply risks intensify",
+   "news:gas prices fall below 3 50 for the first time since trump started war with iran"
   ],
   "INTC:CALL:2026-12-18:60": [
    "sharp@2026-11-30T11:34-05:00",
@@ -5619,7 +5620,8 @@
    "news:energy briefs tankers struck oil moves up iran s economy worsens",
    "news:crude prices underpinned by global supply disruptions",
    "news:russia reinstates fuel rationing as gasoline prices surge",
-   "news:oil climbs as supply risks intensify"
+   "news:oil climbs as supply risks intensify",
+   "news:gas prices fall below 3 50 for the first time since trump started war with iran"
   ],
   "DIS:CALL:2026-12-18:131": [
    "up0.25",
