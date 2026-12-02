@@ -347,3 +347,17 @@ def test_day_capital_and_split_totals():
     tot = ml.totals_text(st, D)
     assert "الإجمالي" in tot and "s0: +1,160$ في 3 صفقة" in tot
     assert "رأس المال" in ml.strat_text(st, D) and "+1,160" not in ml.strat_text(st, D)
+
+
+def test_chase_block_s0_only():
+    import pandas as pd
+    import mgt_lab as ml
+    now = pd.Timestamp("2026-12-02 09:50", tz=ml.NY).to_pydatetime()
+    idx = pd.date_range(now - pd.Timedelta(minutes=30), now, freq="1min")
+    m1 = pd.DataFrame({"c": [7385.0] * 11 + [7385.0 + i * 1.65 for i in range(1, 21)]}, index=idx)   # +33 في 20د
+    s0, s0f = {"vid": "s0"}, {"vid": "s0f"}
+    assert ml.chase_block(s0, m1, now, "CALL") == 33.0
+    assert ml.chase_block(s0, m1, now, "PUT") is None
+    assert ml.chase_block(s0f, m1, now, "CALL") is None
+    calm = m1.assign(c=7400.0)
+    assert ml.chase_block(s0, calm, now, "CALL") is None and ml.chase_block(s0, None, now, "CALL") is None

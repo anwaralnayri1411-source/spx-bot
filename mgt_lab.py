@@ -509,6 +509,21 @@ def fast_agree(det, side):
     return det.get("M1") == d and det.get("M5") == d
 
 
+NOCHASE_VIDS, NOCHASE_PTS, NOCHASE_MIN = {"s0"}, 25.0, 20   # H-NOCHASE9 (2/12/2026، قرار المستخدم): على V9 الحية
+
+
+def chase_block(v, m1, now, side):
+    """H-NOCHASE9: لا دخول ولا إضافة في جهة تحرك فيها السعر ≥ 25 نقطة في آخر 20 دقيقة. يرجع الحركة إن مُنع، وإلا None."""
+    if v["vid"] not in NOCHASE_VIDS or m1 is None or len(m1) < 2:
+        return None
+    c = m1["c"]
+    past = c[c.index <= now - pd.Timedelta(minutes=NOCHASE_MIN)]
+    if past.empty:
+        return None
+    mv = (float(c.iloc[-1]) - float(past.iloc[-1])) * (1 if side == "CALL" else -1)
+    return round(mv, 1) if mv >= NOCHASE_PTS else None
+
+
 def fastrev_block(v, det, side):
     """H-FASTREV: لا إضافة ولا دخول في جهة مفتوحة إذا كان M1 وM5 كلاهما ضدها."""
     if not v["params"].get("fastrev"):
@@ -857,6 +872,11 @@ def main(argv):
             flip_close(v, tv, det["adx"], new_bar, qs, now)
             for sd in ("CALL", "PUT"):
                 if fastrev_block(v, det, sd):
+                    continue
+                mv = chase_block(v, eng.get("m1"), now, sd)
+                if mv is not None:
+                    if strat_wants(v, sctx, now, sd, tv, det["adx"], S, tdate, new_bar)[0]:
+                        print("منع المطاردة", v["vid"], sd, f"تحرك {mv:+.1f} نقطة في {NOCHASE_MIN}د")
                     continue
                 if v["params"].get("fast") and not fast_agree(det, sd):
                     continue
