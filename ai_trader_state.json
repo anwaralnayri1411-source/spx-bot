@@ -910,11 +910,14 @@
    "exit": 4.9,
    "exit_time": "2026-12-02T10:51-05:00",
    "why": "بلغ الوقف الذي حدده (5.00)",
-   "pnl": -350.0
+   "pnl": -350.0,
+   "after_hi": 5.3,
+   "after_lo": 0.03,
+   "after_last": 0.05
   }
  ],
  "decisions": 465,
- "report_day": "2026-12-01",
+ "report_day": "2026-12-02",
  "day": "2026-12-02",
  "decisions_today": 60
 }
