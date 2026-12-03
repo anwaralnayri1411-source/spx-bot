@@ -837,7 +837,8 @@
    "v reiterated buy by seaport global price target raised to 462",
    "10 stocks the best fund managers have been selling",
    "bruno mars is expected to host after parties for eligible visa infinite cardholders after select shows",
-   "financial stocks to watch today december 3rd"
+   "financial stocks to watch today december 3rd",
+   "keefe bruyette woods forecasts strong price appreciation for visa nyse v stock"
   ],
   "PLTR:CALL": [
    "palantir sees ark invest reduce position and uk fund review pltr remains under pressure",
@@ -1162,8 +1163,6 @@
    "intel intc securities class action hagens berman alerts investors to suit after 139b crash"
   ],
   "CVX:CALL": [
-   "oil prices rebound but remain on track for a monthly decline",
-   "global oil prices expected to post 20 fall in november",
    "commodities update oil prices up as opec meeting ends with members agreeing to continue talks",
    "ukraine signals readiness for ceasefire as pressure mounts on putin",
    "oil prices remain high boon for conocophillips energy operations",
@@ -1561,7 +1560,9 @@
    "your winter heating bill depends on one fuel switch oil jumps 21 to 2 115 while natural gas drops 9",
    "malaysian palm oil prices decline on expectations of record inventories",
    "eia winter fuels outlook 2026 27 heating oil jumps 21 gas falls",
-   "oil prices retreat as rising supplies offset gulf shipping concerns"
+   "oil prices retreat as rising supplies offset gulf shipping concerns",
+   "america s oil cushion is back to 1982 levels as gulf shipping attacks climb",
+   "energy industry faces a costly encryption reset after nsa s ai warning"
   ],
   "TSLA:CALL": [
    "tesla stock consolidates after potential tesla spacex merger exploration increases uncertainty",
@@ -5110,7 +5111,8 @@
    "google s biggest growth opportunity may surprise investors",
    "former google chief scientist dean raises 1 2b for new ai focused startup goog nasdaq",
    "alphabet shares technical analysis conflicting signals with 305 87 resistance in focus",
-   "google says medgemma 2 ai model now widely available goog nasdaq"
+   "google says medgemma 2 ai model now widely available goog nasdaq",
+   "alphabet unveils medgemma 2 healthcare ai googl stock analysis"
   ],
   "PFE:PUT": [
    "medicus pharma unveils capital strategy centered on novel cancer pipeline",
@@ -5250,7 +5252,8 @@
    "intel stock rallies amid strong short term momentum and ongoing buyer support",
    "own intel its shortage isn t reaching the cash yet",
    "intel corp stock intc moved up by 4 03 on dec 3 key drivers unveiled",
-   "tesla stock nasdaq tsla notches up with new ai chip plans"
+   "tesla stock nasdaq tsla notches up with new ai chip plans",
+   "why amd and intel stocks are rising today"
   ],
   "RIVN:PUT": [
    "ubs thinks rivian stock can hit 17 is it a buy",
@@ -5627,7 +5630,8 @@
    "news:dow jones top energy headlines at 7 am et oil prices fall as rising u s inventories offset middle east supply fears",
    "news:russia s oil and gas revenue jumps 45 in november as iran war lifts prices",
    "news:us gasoline prices drop nearly 1 per gallon amid lower crude oil costs",
-   "news:oil prices retreat as rising supplies offset gulf shipping concerns"
+   "news:oil prices retreat as rising supplies offset gulf shipping concerns",
+   "news:america s oil cushion is back to 1982 levels as gulf shipping attacks climb"
   ],
   "INTC:CALL:2026-12-18:60": [
    "sharp@2026-11-30T11:34-05:00",
@@ -5720,7 +5724,9 @@
   "PLTR:CALL:2026-12-11:190@2026-12-03": [],
   "GOOGL:CALL:2026-12-11:302.5": [],
   "PLTR:CALL:2026-12-11:192.5": [
-   "down-0.15"
+   "down-0.15",
+   "stock1",
+   "down-0.3"
   ],
   "BAC:PUT:2026-12-18:48": []
  },
@@ -5728,16 +5734,10 @@
   "INTC:CALL:2026-12-18:62": 1,
   "WMT:CALL:2026-12-11:128": 1,
   "BA:CALL:2026-12-18:177.5": 1,
-  "BA:CALL:2026-12-18:180": 1
+  "BA:CALL:2026-12-18:180": 1,
+  "PLTR:CALL:2026-12-11:192.5": 1
  },
  "seen_macro": [
-  "nasdaq s p 500 ease but off lows of the day as investors seek bargains",
-  "how democrats could or could not impact trump s new tariffs",
-  "stocks slump again as investors fret about a i tariffs and inflation",
-  "evening digest us inflation rises trump proposes fresh tariffs on 14 economies",
-  "2 45pm markets update",
-  "gold falls to more than one year low after data shows us inflation rose further",
-  "trump imposes new tariffs as inflation continues to rise",
   "gold prices collapse 37 from record high even inflation and market turmoil can t stop the sell off",
   "us stock market on black friday is wall street open today nov 27 dow jones nasdaq and s p 500 trading",
   "stock futures rip on thanksgiving night as s p 500 futures top 7 300",
@@ -6330,7 +6330,14 @@
   "stock market today s p 500 spx nasdaq ixic dow dji slip 7 500 target as bitcoin sinks",
   "stock market today dec 3 wall street s ai trade takes a turn as cybersecurity stocks surge and nvidia ceo faces congress",
   "overseas overnight trading asian stocks rally",
-  "cboe volatility index vix price today and wall street s 2027 forecast"
+  "cboe volatility index vix price today and wall street s 2027 forecast",
+  "fidelity highlights fed outlook as rate hike probability reaches 99",
+  "mortgage rates hold at 7 21 as fed decision looms next week",
+  "a dec 9 fed rate hike looks almost certain here s what could still surprise stock investors",
+  "arch mi secures 202 5 mn in mortgage reinsurance through bellemeade re",
+  "ionq nyse ionq stock price forecast wall street sees 59 upside",
+  "stock market today anthropic hits record high as cyber stocks soar bitcoin slides",
+  "treasury yields ease with 10 year above 5 ahead of jobs report"
  ],
  "sharp": {
   "WMT:CALL:2026-12-11:128": 127.52,
