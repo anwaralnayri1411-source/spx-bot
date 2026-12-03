@@ -277,6 +277,11 @@ main() {
       cmds=("$py ai_trader.py")
       files="ai_trader_state.json ai_trader_log.csv ai_trader_usage.csv research/ai_trader_journal.md messages_ai_trader.jsonl ai_trader_b_state.json ai_trader_b_log.csv ai_trader_b_usage.csv ai_trader_b_memory.json research/ai_trader_b_journal.md ai_trader_b_flow.json"
       msg="ai trader" ;;
+    trade_memory)
+      group=trade-memory; envs="ALPACA LQ"   # ذاكرة الصفقات الحية لـB (H-TRADEMEM، 3/12/2026): بعد الإغلاق، البيانات في SPXBOT_DATA (لا git)
+      cmds=("$py trade_memory.py")
+      files=""
+      msg="trade memory" ;;
     calendar_watch)
       group=calendar-watch; envs="TG"   # تنبيه «التقويم الصاعد» (H-SYS1FWD، 3/12/2026): 15:40 نيويورك، رسالة عند فتح/غلق النافذة فقط، بلا مال
       cmds=("$py calendar_watch.py")

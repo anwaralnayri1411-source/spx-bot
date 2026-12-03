@@ -307,6 +307,11 @@ def build(now, menu, spot):
             parts.append(analog_text(A, ft, k, float(spot.get("SPX") or 0) or float(a[k, 3]) * ratio if isinstance(spot, dict) else float(a[k, 3])))
     except Exception as e:  # noqa: BLE001
         parts.append(f"## أيام مشابهة: تعذر ({type(e).__name__})")
+    try:  # ذاكرة صفقاتنا الحية (H-TRADEMEM)
+        import trade_memory as tm
+        parts.append(tm.live_text(now, b5))
+    except Exception as e:  # noqa: BLE001
+        parts.append(f"## ذاكرة الصفقات: تعذرت ({type(e).__name__})")
     try:
         st = json.load(open(SNAP, encoding="utf-8")) if os.path.exists(SNAP) else {}
         prev = st.get("snap", {}) if st.get("day") == now.date().isoformat() else {}

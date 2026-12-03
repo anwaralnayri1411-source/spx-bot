@@ -59,6 +59,7 @@ grid_bot|*-*-* *:02/5:00
 grid_eth|*-*-* *:03/5:00
 rule_c|Mon..Fri *-*-* 21:40:00
 calendar_watch|Mon..Fri *-*-* 19:40:00;Mon..Fri *-*-* 20:40:00
+trade_memory|Mon..Fri *-*-* 21:30:00
 ai_trader|Mon..Fri *-*-* 14..21:01/5:00
 mgt_shadow|*-*-* *:*:30
 mgt_lab|*-*-* *:*:05
