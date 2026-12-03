@@ -343,7 +343,9 @@ def similar(c, f, side, n=10):
 def example(r):
     ret = f" {r['ret']:+.0%}" if np.isfinite(r["ret"]) else ""
     extra = "؛ ".join(x for x in (r["news"], r["event"]) if x)
-    return (f"  - {r['t']:%m/%d %H:%M} {r['side']} ({r['srcs']}): دخل لأن {r['why_in'][:110]} ← {'ربح' if r['win'] else 'خسر'}{ret}. "
+    n, wr = int(r.get("n", 1) or 1), float(r.get("wr_in", float(r["win"])))
+    res = f"نتيجة مختلطة ({wr:.0%} من {n} صفقات رابحة){ret}" if n > 1 and 0 < wr < 1 else f"{'ربح' if r['win'] else 'خسر'}{ret}"
+    return (f"  - {r['t']:%m/%d %H:%M} {r['side']} ({r['srcs']}): دخل لأن {r['why_in'][:110]} ← {res}. "
             f"التشخيص: {r['diag']}" + (f"؛ {extra}" if extra else "") + f"؛ اليوم انتهى {r['day_type']}")
 
 
@@ -381,16 +383,37 @@ def live_text(now, b5):
 
 
 # ---------- البناء بعد الإغلاق ----------
+def fetch_5m(start, end):
+    """شموع SPY 5د للجلسة الرسمية من Alpaca IEX مع تتبع الصفحات."""
+    import urllib.parse
+    import live_quotes as lq
+    rows, tok = [], None
+    while True:
+        q = {"timeframe": "5Min", "start": start.tz_convert("UTC").strftime("%Y-%m-%dT%H:%M:%SZ"),
+             "end": end.tz_convert("UTC").strftime("%Y-%m-%dT%H:%M:%SZ"), "feed": "iex", "limit": 10000, "adjustment": "raw"}
+        if tok:
+            q["page_token"] = tok
+        r = lq._get(f"{lq.DATA}/v2/stocks/SPY/bars?{urllib.parse.urlencode(q)}")
+        rows += r.get("bars") or []
+        tok = r.get("next_page_token")
+        if not tok:
+            break
+    if not rows:
+        return None
+    idx = pd.DatetimeIndex([pd.Timestamp(b["t"]) for b in rows]).tz_convert(NY)
+    b = pd.DataFrame({"Open": [x["o"] for x in rows], "High": [x["h"] for x in rows], "Low": [x["l"] for x in rows],
+                      "Close": [x["c"] for x in rows], "Volume": [x.get("v", 0) for x in rows]}, index=idx).astype(float)
+    return b[(b.index.time >= pd.Timestamp("09:30").time()) & (b.index.time < pd.Timestamp("16:00").time())]
+
+
 def update_bars(now):
     bars = pickle.load(open(BARS, "rb")) if os.path.exists(BARS) else {}
-    import trader_context as tc
-    have = sorted(bars)
-    since = pd.Timestamp(have[-1], tz=NY) if have else pd.Timestamp(START, tz=NY)
-    b = tc.fetch_bars(now, "5Min", max(2, (now - since).days + 2))
+    have = sorted(d for d, g in bars.items() if len(g) >= 70)
+    since = pd.Timestamp(have[-1], tz=NY) + pd.Timedelta(days=1) if have else pd.Timestamp(START, tz=NY)
+    b = fetch_5m(since, pd.Timestamp(now))
     if b is not None:
         for d, g in b.groupby(b.index.date):
-            if len(g) >= 70 or d == now.date():
-                bars[d.isoformat()] = g
+            bars[d.isoformat()] = g
         pickle.dump(bars, open(BARS, "wb"))
     return bars
 
