@@ -284,7 +284,7 @@ def clusters(e):
         h.update({"n": len(g), "win": bool(g["win"].mean() >= 0.5), "wr_in": float(g["win"].mean()),
                   "ret": float(g["ret"].mean()) if g["ret"].notna().any() else np.nan,
                   "srcs": "، ".join(SRC_AR[s] for s in g["src"].drop_duplicates())})
-        h["diag"] = g["diag"].mode().iloc[0] if not h["win"] else "الدخول صحيح: مشى السعر معها"
+        h["diag"] = g[~g["win"].astype(bool)]["diag"].mode().iloc[0] if not h["win"] else "الدخول صحيح: مشى السعر معها"
         out.append(h)
     return pd.DataFrame(out).sort_values("t").reset_index(drop=True)
 
