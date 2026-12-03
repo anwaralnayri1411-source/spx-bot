@@ -315,7 +315,8 @@
    "promising retail stocks worth watching december 3rd",
    "flipkart names rohit bhagat ceo executive chair",
    "costco s november sales surge as its value strategy pays off",
-   "walmart nasdaq wmt lifts annual targets after strong performance"
+   "walmart nasdaq wmt lifts annual targets after strong performance",
+   "warren buffett named his own investing mistakes"
   ],
   "UBER:PUT": [
    "why is hertz htz stock soaring today",
@@ -1188,7 +1189,6 @@
    "intel intc securities class action hagens berman alerts investors to suit after 139b crash"
   ],
   "CVX:CALL": [
-   "georgia gas prices drop after thanksgiving but still higher than last year",
    "5 oil stocks to watch as opec leaves 2027 wide open",
    "chevron cvx enters guinea bissau offshore exploration",
    "current price of oil as of november 30 2026",
@@ -1587,7 +1587,8 @@
    "toy prices up 13 2 ahead of the holiday shopping season",
    "buying property sometimes an alternative to drilling new oil wells",
    "europe lng rush could hit korea s energy prices this winter",
-   "canton man sues gas stations alleges they use ai to inflate prices"
+   "canton man sues gas stations alleges they use ai to inflate prices",
+   "oil falls nearly 2 as market weighs mounting supply and gulf tanker attacks"
   ],
   "TSLA:CALL": [
    "tesla stock consolidates after potential tesla spacex merger exploration increases uncertainty",
@@ -5145,7 +5146,8 @@
    "google undercuts openai and elon musk s spacexai with faster cheaper voice ai",
    "the biggest ai opportunity of 2027 might not be where you think",
    "ai sector activity may deepen risk context for alphabet shares",
-   "ms and jefferies back alphabet as google spacex agreement revives goog stock"
+   "ms and jefferies back alphabet as google spacex agreement revives goog stock",
+   "alphabet stock to avoid or once in a decade buying opportunity"
   ],
   "PFE:PUT": [
    "medicus pharma unveils capital strategy centered on novel cancer pipeline",
@@ -5710,7 +5712,8 @@
    "news:oil prices drop as us inventories surge brent dips below 94",
    "news:crude oil tumbles as u s inventory data overshadows concerns of gulf supply disruptions",
    "news:after the bell soy complex falls under pressure from lower crude prices",
-   "news:risk off sentiment in asset markets pressures crude prices"
+   "news:risk off sentiment in asset markets pressures crude prices",
+   "news:oil falls nearly 2 as market weighs mounting supply and gulf tanker attacks"
   ],
   "INTC:CALL:2026-12-18:60": [
    "sharp@2026-11-30T11:34-05:00",
@@ -5810,7 +5813,9 @@
    "news:ms and jefferies back alphabet as google spacex agreement revives goog stock"
   ],
   "PLTR:CALL:2026-12-11:190@2026-12-03": [
-   "down-0.15"
+   "down-0.15",
+   "sharp@2026-12-03T15:51-05:00",
+   "stock1"
   ],
   "GOOGL:CALL:2026-12-11:302.5": [
    "down-0.15"
@@ -5818,11 +5823,14 @@
   "PLTR:CALL:2026-12-11:192.5": [
    "down-0.15",
    "stock1",
-   "down-0.3"
+   "down-0.3",
+   "sharp@2026-12-03T15:51-05:00"
   ],
   "BAC:PUT:2026-12-18:48": [],
   "NFLX:PUT:2026-12-24:59": [
-   "down-0.15"
+   "down-0.15",
+   "stock1",
+   "down-0.3"
   ]
  },
  "stock_level": {
@@ -5830,7 +5838,9 @@
   "WMT:CALL:2026-12-11:128": 1,
   "BA:CALL:2026-12-18:177.5": 1,
   "BA:CALL:2026-12-18:180": 1,
-  "PLTR:CALL:2026-12-11:192.5": 1
+  "PLTR:CALL:2026-12-11:192.5": 1,
+  "NFLX:PUT:2026-12-24:59": 1,
+  "PLTR:CALL:2026-12-11:190@2026-12-03": 1
  },
  "seen_macro": [
   "dow jones s p 500 nasdaq futures hint gap up open on black friday us tech and ai stocks to watch today",
@@ -6443,6 +6453,8 @@
   "CVX:CALL:2026-12-18:220": 214.82,
   "BA:CALL:2026-12-11:175": 172.145,
   "BA:CALL:2026-12-18:180": 176.2,
-  "F:PUT:2026-12-18:11.82": 11.32
+  "F:PUT:2026-12-18:11.82": 11.32,
+  "PLTR:CALL:2026-12-11:190@2026-12-03": 181.43,
+  "PLTR:CALL:2026-12-11:192.5": 181.43
  }
 }
