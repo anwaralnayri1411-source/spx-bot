@@ -7525,3 +7525,5 @@ time,pos_id,ticker,side,event,detail,entry,val,pnl,spot,need,tdays,advice,reason
 2026-12-03T13:25-05:00,V:CALL:2026-12-11:440,V,CALL,news,"with/medium: V Price Target Raised to $500 by Keefe, Bruyette & Woods - GuruFocus",1.82,1.77,-0.0275,428.69,0.0306,7,أبقِ,الخبر في صالح العقد
 2026-12-03T13:36-05:00,CVX:CALL:2026-12-18:220,CVX,CALL,news,against/medium: Investors Break Oil Gains Pattern As Glut Signs Persist And Middle East Concerns Dim - Ship & Bunker,3.13,2.13,-0.3195,213.595,0.0446,12,فكّر بالخروج,خبر ضد العقد | العقد خسر 32% (الوقف عند −40%)
 2026-12-03T13:36-05:00,GOOGL:CALL:2026-12-11:302.5,GOOGL,CALL,contract,-17%,2.53,2.1,-0.17,290.27,0.0508,7,أبقِ,الفكرة قائمة لكن العقد -17%؛ التزم بالوقف عند −40%
+2026-12-03T14:00-05:00,GOOGL:CALL:2026-12-11:300,GOOGL,CALL,news,"with/medium: Google Undercuts OpenAI and Elon Musk's SpaceXAI With Faster, Cheaper Voice AI - Benzinga",2.99,2.8,-0.0635,291.11,0.0408,7,أبقِ,الخبر في صالح العقد
+2026-12-03T14:05-05:00,INTC:CALL:2026-12-18:60,INTC,CALL,news,"with/medium: Intel CFO says foundry customers interested in investing in company, CTech says - TipRanks",3.6,4.56,0.2667,61.855,0.0282,12,أبقِ,الخبر في صالح العقد
