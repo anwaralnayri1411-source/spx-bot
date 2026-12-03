@@ -2497,3 +2497,8 @@ id,time,project,tag,sym,root,side,strike,exp,entry,spot,edge,strength
 20261203T1312|stocks|open_same_dir|F|PUT|11.82|2026-12-18,2026-12-03T13:12-05:00,stocks,open_same_dir,F,F,PUT,11.82,2026-12-18,3.4,11.2,7.5,8.1
 20261203T1312|stocks|open_same_dir|DIS|CALL|132|2026-12-18,2026-12-03T13:12-05:00,stocks,open_same_dir,DIS,DIS,CALL,132.0,2026-12-18,1.78,130.71,4.5,7.0
 20261203T1312|stocks|open_same_dir|V|CALL|440|2026-12-11,2026-12-03T13:12-05:00,stocks,open_same_dir,V,V,CALL,440.0,2026-12-11,2.23,429.8,3.5,5.4
+20261203T1327|stocks|chase_em|COIN|PUT|90|2026-12-11,2026-12-03T13:27-05:00,stocks,chase_em,COIN,COIN,PUT,90.0,2026-12-11,2.9,97.16,6.5,8.1
+20261203T1327|stocks|chase_em|NFLX|PUT|59|2026-12-18,2026-12-03T13:27-05:00,stocks,chase_em,NFLX,NFLX,PUT,59.0,2026-12-18,1.78,59.02,3.5,6.9
+20261203T1327|stocks|open_same_dir|F|PUT|11.82|2026-12-18,2026-12-03T13:27-05:00,stocks,open_same_dir,F,F,PUT,11.82,2026-12-18,3.4,11.18,7.5,8.1
+20261203T1327|stocks|open_same_dir|AMZN|CALL|265|2026-12-11,2026-12-03T13:27-05:00,stocks,open_same_dir,AMZN,AMZN,CALL,265.0,2026-12-11,3.35,259.46,5.5,7.8
+20261203T1327|stocks|open_same_dir|DIS|CALL|132|2026-12-18,2026-12-03T13:27-05:00,stocks,open_same_dir,DIS,DIS,CALL,132.0,2026-12-18,1.83,130.48,5.0,7.0
