@@ -85,3 +85,23 @@ def test_rejected_buy_not_retried_and_reconcile(tmp_path, monkeypatch):
 def test_main_without_keys(monkeypatch):
     monkeypatch.delenv("DESK_ALPACA_KEY", raising=False)
     assert bm.main([]) == 0
+
+
+def test_options_settings(tmp_path, monkeypatch):
+    monkeypatch.setattr(bm, "LOG", str(tmp_path / "log.csv"))
+    f = tmp_path / "o.json"
+    monkeypatch.setattr(bm, "OPTIONS", str(f))
+    assert bm.load_options() == {"enabled": True, "underlyings": ["SPX", "SPY"], "max_qty": 10}
+    f.write_text('{"enabled": true, "underlyings": ["SPY"], "max_qty": 3}', encoding="utf-8")
+    assert bm.plan({"positions": [pos()]}, fresh(), NOW) == []          # SPX غير مسموح
+    spy = pos(pid="s", sym="SPY   261207P00713000", qty=8)
+    api, mst = FakeApi(), fresh()
+    bm.step(api, {"positions": [spy]}, mst, NOW)
+    assert api.orders[0][1] == 3
+    f.write_text('{"enabled": false}', encoding="utf-8")                   # إيقاف: لا شراء، والإغلاق يستمر
+    assert bm.plan({"positions": [pos(pid="n")]}, fresh(), NOW) == []
+    api.held = {"SPY261207P00713000": 3}
+    bm.step(api, {"positions": [], "closed": []}, mst, NOW)
+    assert api.orders[-1][2] == "sell"
+    f.write_text("not json", encoding="utf-8")
+    assert bm.load_options()["enabled"] is True

@@ -25,6 +25,26 @@ LOG_COLS = ["time", "b_id", "action", "symbol", "qty", "b_price", "order_id", "s
 MAX_QTY = 10
 MAX_AGE_MIN = 30
 ALLOWED = ("SPXW", "SPY")
+OPTIONS = os.getenv("PLATFORM_OPTIONS_FILE", "/var/lib/spxbot-platform/options.json")
+PREFIX = {"SPX": "SPXW", "SPY": "SPY"}
+
+
+def load_options():
+    """إعدادات المنصة (يكتبها المكتب). غيابها أو تلفها = الافتراضي."""
+    d = {"enabled": True, "underlyings": ["SPX", "SPY"], "max_qty": MAX_QTY}
+    try:
+        o = json.load(open(OPTIONS, encoding="utf-8"))
+        if isinstance(o.get("enabled"), bool):
+            d["enabled"] = o["enabled"]
+        u = [x for x in o.get("underlyings") or [] if x in PREFIX]
+        if u:
+            d["underlyings"] = u
+        q = int(o.get("max_qty", MAX_QTY))
+        if 1 <= q <= MAX_QTY:
+            d["max_qty"] = q
+    except Exception:  # noqa: BLE001
+        pass
+    return d
 
 
 def occ(sym):
@@ -32,9 +52,9 @@ def occ(sym):
     return "".join(str(sym or "").split())
 
 
-def allowed(sym):
+def allowed(sym, roots=ALLOWED):
     s = occ(sym)
-    return any(s.startswith(a) and s[len(a):len(a) + 1].isdigit() for a in ALLOWED)
+    return any(s.startswith(a) and s[len(a):len(a) + 1].isdigit() for a in roots)
 
 
 class Alpaca:
@@ -99,12 +119,14 @@ def _age_min(t, now):
         return 1e9
 
 
-def plan(bst, mst, now):
-    """قائمة الأوامر المطلوبة: (action, b_pos). لا اتصال بالشبكة هنا."""
+def plan(bst, mst, now, opts=None):
+    """قائمة الأوامر المطلوبة: (action, b_pos). لا اتصال بالشبكة هنا. الإيقاف يمنع الشراء فقط."""
+    opts = opts or load_options()
+    roots = tuple(PREFIX[u] for u in opts["underlyings"]) if opts["enabled"] else ()
     known = set(mst["open"]) | set(mst["done"])
     out = []
     for p in bst.get("positions") or []:
-        if p["id"] in known or not allowed(p.get("symbol")):
+        if p["id"] in known or not roots or not allowed(p.get("symbol"), roots):
             continue
         if _age_min(p.get("time"), now) > MAX_AGE_MIN:
             continue
@@ -116,14 +138,15 @@ def plan(bst, mst, now):
     return out
 
 
-def step(api, bst, mst, now):
-    acts = plan(bst, mst, now)
+def step(api, bst, mst, now, opts=None):
+    opts = opts or load_options()
+    acts = plan(bst, mst, now, opts)
     if acts and not api.is_open():
         return acts, "market closed"
     for action, p in acts:
         sym = occ(p["symbol"])
         if action == "buy":
-            qty = max(1, min(int(p.get("qty") or 1), MAX_QTY))
+            qty = max(1, min(int(p.get("qty") or 1), opts["max_qty"], MAX_QTY))
             cid = "bm-" + p["id"]
             c, d = api.order(sym, qty, "buy", cid)
             ok = c in (200, 201)
