@@ -110,12 +110,28 @@ def news(now, hours=36, n=10):
                  direction=r.get("direction", "")) for _, r in d.iterrows()]
 
 
+def mirror(n=12):
+    """تنفيذ B الفعلي على حساب Alpaca الورقي (H-BMIRROR)."""
+    try:
+        d = pd.read_csv(os.path.join(DATA, "b_mirror_log.csv"), dtype=str, keep_default_na=False)
+    except Exception:  # noqa: BLE001
+        d = pd.DataFrame()
+    try:
+        st = json.load(open(os.path.join(DATA, "b_mirror_state.json"), encoding="utf-8"))
+    except Exception:  # noqa: BLE001
+        st = {}
+    rows = [{k: r.get(k, "") for k in ("time", "b_id", "action", "symbol", "qty", "b_price", "status", "fill_price", "note")}
+            for _, r in d.tail(n).iloc[::-1].iterrows()] if len(d) else []
+    return dict(account="PA3Z8V8XL", open=[dict(v, id=k) for k, v in (st.get("open") or {}).items()], log=rows)
+
+
 def build(now=None):
     now = now or datetime.now(timezone.utc)
     a, b = trader("A"), trader("B")
     last = b.get("last") or a.get("last") or {}
     return dict(generated=now.isoformat(timespec="seconds"), spy=last.get("spy"), traders=dict(A=a, B=b),
-                bot=bot(), news=news(now), note="عرض فقط؛ تداول ورقي للمراقبة والاختبار، ليس نصيحة استثمارية.")
+                bot=bot(), news=news(now), mirror=mirror(),
+                note="عرض فقط؛ تداول ورقي للمراقبة والاختبار، ليس نصيحة استثمارية.")
 
 
 def write(snap):

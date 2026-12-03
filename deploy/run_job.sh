@@ -273,8 +273,8 @@ main() {
       files=""
       msg="mgt shadow" ;;
     ai_trader)
-      group=ai-trader; envs="TG ANTHROPIC ALPACA LQ TASTY"; extra_env="LIVE_BARS_SPX=1"   # المتداول الذكي الورقي (H-AITRADER): لـTELEGRAM_CHAT_ID وحده، لا أوامر حقيقية
-      cmds=("$py ai_trader.py" "$py platform_export.py")   # platform_export: لقطة «SPX الآن» لمكتب التداول (H-PLATFORM1)، يخرج دائماً بـ0
+      group=ai-trader; envs="TG ANTHROPIC ALPACA LQ TASTY DESKALPACA"; extra_env="LIVE_BARS_SPX=1"   # المتداول الذكي الورقي (H-AITRADER): لـTELEGRAM_CHAT_ID وحده، لا أوامر حقيقية
+      cmds=("$py ai_trader.py" "$py b_mirror.py" "$py platform_export.py")   # b_mirror: مرآة B على Alpaca الورقي (H-BMIRROR)؛ platform_export: لقطة «SPX الآن» لمكتب التداول (H-PLATFORM1)، يخرج دائماً بـ0
       files="ai_trader_state.json ai_trader_log.csv ai_trader_usage.csv research/ai_trader_journal.md messages_ai_trader.jsonl ai_trader_b_state.json ai_trader_b_log.csv ai_trader_b_usage.csv ai_trader_b_memory.json research/ai_trader_b_journal.md ai_trader_b_flow.json"
       msg="ai trader" ;;
     trade_memory)
@@ -440,6 +440,7 @@ run_env() {
       ALPACA) e+=(ALPACA_KEY="${ALPACA_KEY:-}" ALPACA_SECRET="${ALPACA_SECRET:-}") ;;
       ANTHROPIC) e+=(ANTHROPIC_API_KEY="${ANTHROPIC_API_KEY:-}") ;;
       TASTY) e+=(TASTY_CLIENT_SECRET="${TASTY_CLIENT_SECRET:-}" TASTY_REFRESH_TOKEN="${TASTY_REFRESH_TOKEN:-}") ;;
+      DESKALPACA) [ "$mode" = live ] && e+=(DESK_ALPACA_KEY="${DESK_ALPACA_KEY:-}" DESK_ALPACA_SECRET="${DESK_ALPACA_SECRET:-}") ;;   # حساب المكتب الورقي (H-BMIRROR)
       LQ) e+=(LIVE_QUOTES_SPX="${LIVE_QUOTES_SPX:-shadow}" LIVE_BARS_SPX="${LIVE_BARS_SPX:-shadow}") ;;
       LQS) e+=(LIVE_QUOTES_STOCKS="${LIVE_QUOTES_STOCKS:-shadow}") ;;
       OKX) [ "$mode" = live ] && e+=(OKX_API_KEY="${OKX_API_KEY:-}" OKX_API_SECRET="${OKX_API_SECRET:-}" OKX_API_PASSPHRASE="${OKX_API_PASSPHRASE:-}" OKX_MODE="${OKX_MODE:-demo}" OKX_LIVE_CONFIRM="${OKX_LIVE_CONFIRM:-}" OKX_MAX_USD="${OKX_MAX_USD:-1000}" OKX_MAX_LOSS_USD="${OKX_MAX_LOSS_USD:-300}" GRID_MAX_USD="${GRID_MAX_USD:-1000}" GRID_RANGE="${GRID_RANGE:-0.10}" GRID_CELLS="${GRID_CELLS:-20}" GRID_ENABLED="${GRID_ENABLED:-1}" GRID_LIVE="${GRID_LIVE:-}" GRID_SOL_MAX_USD="${GRID_SOL_MAX_USD:-}" GRID_SOL_RANGE="${GRID_SOL_RANGE:-}" GRID_SOL_CELLS="${GRID_SOL_CELLS:-}" GRID_SOL_ENABLED="${GRID_SOL_ENABLED:-}" GRID_ETH_MAX_USD="${GRID_ETH_MAX_USD:-}" GRID_ETH_RANGE="${GRID_ETH_RANGE:-}" GRID_ETH_CELLS="${GRID_ETH_CELLS:-}" GRID_ETH_ENABLED="${GRID_ETH_ENABLED:-}") ;;   # وضع الظل بلا مفاتيح: إشارة فقط
