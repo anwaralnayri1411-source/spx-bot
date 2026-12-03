@@ -935,7 +935,8 @@
    "pltr palantir stock price today premarket and aftermarket price news trading ideas",
    "palantir stock advance sets up profit opportunity with a bull put spread",
    "cathie wood sells 10 9 million of surging ai stock",
-   "nvda pltr cathie wood s ark invest continues to trim stakes in these tech stocks"
+   "nvda pltr cathie wood s ark invest continues to trim stakes in these tech stocks",
+   "palantir stock monitors multiple buy points wall street watches"
   ],
   "GOOGL:PUT": [
    "wall street continues to systematically undervalue alphabet so i continue to buy",
@@ -1187,11 +1188,6 @@
    "intel intc securities class action hagens berman alerts investors to suit after 139b crash"
   ],
   "CVX:CALL": [
-   "new record price of diesel comment",
-   "oil set for first monthly decline since june on rising supply",
-   "heating oil costs hit businesses and homeowners as winter looms in the north country",
-   "gasoline prices fall 2 99 now most common price at gas stations gasbuddy says",
-   "gas prices approaching 3 50 per gallon aaa",
    "georgia gas prices drop after thanksgiving but still higher than last year",
    "5 oil stocks to watch as opec leaves 2027 wide open",
    "chevron cvx enters guinea bissau offshore exploration",
@@ -1586,7 +1582,12 @@
    "why is oil down today wti falls 3 1 to 84 31 a barrel as brent trades at 96 30 despite iran risks",
    "bp sets aside 6 1 billion for deepwater horizon",
    "renewables really do lower electricity prices the bill is hiding it",
-   "after the bell soy complex falls under pressure from lower crude prices"
+   "after the bell soy complex falls under pressure from lower crude prices",
+   "risk off sentiment in asset markets pressures crude prices",
+   "toy prices up 13 2 ahead of the holiday shopping season",
+   "buying property sometimes an alternative to drilling new oil wells",
+   "europe lng rush could hit korea s energy prices this winter",
+   "canton man sues gas stations alleges they use ai to inflate prices"
   ],
   "TSLA:CALL": [
    "tesla stock consolidates after potential tesla spacex merger exploration increases uncertainty",
@@ -5291,7 +5292,9 @@
    "intel cfo says foundry customers interested in investing in company ctech says",
    "intel nasdaq intc stock adds 5 as data center and ai sales leap 78 in quarterly report",
    "intel stock nasdaq intc gains despite terafab delay",
-   "intc investor alert class expanded to all intel securities"
+   "intc investor alert class expanded to all intel securities",
+   "intel intc cfo says foundry customers weigh equity stakes or prepayments",
+   "intel cfo says some foundry clients considering equity investment intc nasdaq"
   ],
   "RIVN:PUT": [
    "ubs thinks rivian stock can hit 17 is it a buy",
@@ -5378,7 +5381,8 @@
    "ford motor company f stock price news quote history",
    "ford can t stop beating itself up",
    "what is ford motor f signaling by closing its historic cologne plant",
-   "ford shares fall 7 as exhaust defect prompts recall of nearly 800 000 suvs"
+   "ford shares fall 7 as exhaust defect prompts recall of nearly 800 000 suvs",
+   "ford fathom will have hands free driving system ford stock nyse f slides regardless"
   ],
   "T:CALL": [
    "form 8k at t for 24 november by investing com",
@@ -5519,7 +5523,14 @@
    "borlease otomotiv sets 2025 ordinary general assembly agenda",
    "fabege signs agreement to sell h rnan 1 to solna",
    "solution dynamics acquires 10 000 shares under buyback",
-   "kalyon g ne reports share buyback update"
+   "kalyon g ne reports share buyback update",
+   "eurozone producer prices ease but surprise markets",
+   "merko gida repurchases shares under buy back program",
+   "cad mxn slides 0 37",
+   "otsig raises cmx stake through 2 6 million warrant exercise",
+   "freightways announces cio matthew cocker s intended 2027 retirement",
+   "cmx director exercises options for 450 000 shares",
+   "mxn cad rises 0 40"
   ],
   "NFLX:CALL": [
    "can netflix nasdaq nflx maintain its competitive edge",
@@ -5698,7 +5709,8 @@
    "news:oil prices fall as us inventories rise but gulf risks limit losses",
    "news:oil prices drop as us inventories surge brent dips below 94",
    "news:crude oil tumbles as u s inventory data overshadows concerns of gulf supply disruptions",
-   "news:after the bell soy complex falls under pressure from lower crude prices"
+   "news:after the bell soy complex falls under pressure from lower crude prices",
+   "news:risk off sentiment in asset markets pressures crude prices"
   ],
   "INTC:CALL:2026-12-18:60": [
    "sharp@2026-11-30T11:34-05:00",
@@ -5716,7 +5728,8 @@
    "news:intel stock at 61 14 as tesla chipmaking talks emerge",
    "news:intel stocks fall 3 02 despite report of tesla chipmaking talks",
    "news:intel cfo says foundry customers interested in investing in company ctech says",
-   "news:intel nasdaq intc stock adds 5 as data center and ai sales leap 78 in quarterly report"
+   "news:intel nasdaq intc stock adds 5 as data center and ai sales leap 78 in quarterly report",
+   "news:intel cfo says some foundry clients considering equity investment intc nasdaq"
   ],
   "INTC:CALL:2026-12-18:61": [
    "sharp@2026-11-30T11:34-05:00",
@@ -5808,7 +5821,9 @@
    "down-0.3"
   ],
   "BAC:PUT:2026-12-18:48": [],
-  "NFLX:PUT:2026-12-24:59": []
+  "NFLX:PUT:2026-12-24:59": [
+   "down-0.15"
+  ]
  },
  "stock_level": {
   "INTC:CALL:2026-12-18:62": 1,
@@ -5818,8 +5833,6 @@
   "PLTR:CALL:2026-12-11:192.5": 1
  },
  "seen_macro": [
-  "oil posts weekly gains as middle east tensions outweigh signs of supply recovery",
-  "week ahead for fx bonds key labor data in focus ahead of fed s december rate decision",
   "dow jones s p 500 nasdaq futures hint gap up open on black friday us tech and ai stocks to watch today",
   "fed likely to raise rates by 25 bps in december amid inflation concerns",
   "the strategic petroleum reserves market is projected to grow at a 6 3 cagr through 2030",
@@ -6417,7 +6430,9 @@
   "taiwan semiconductor is up 24 this year can tsm stock hit wall street s 590 target by 2028",
   "national ogse blueprint forum 2026 positioning local players for global growth",
   "asx set to edge up wall street swings on nvidia bitcoin plunges after encryption warning",
-  "trump calls for lower us interest rates after warsh praises economy"
+  "trump calls for lower us interest rates after warsh praises economy",
+  "trump says us should lower interest rates spoke with fed chair warsh",
+  "nvidia nasdaq nvda stock price forecast after jensen huang s senate hearing"
  ],
  "sharp": {
   "WMT:CALL:2026-12-11:128": 127.52,
