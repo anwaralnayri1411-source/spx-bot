@@ -7520,3 +7520,8 @@ time,pos_id,ticker,side,event,detail,entry,val,pnl,spot,need,tdays,advice,reason
 2026-12-03T13:08-05:00,BAC:PUT:2026-12-18:48,BAC,PUT,macro_quiet,"with/weak/medium: Treasury yields ease, with 10-year above 5%, ahead of jobs report - richtv.io",1.42,1.33,-0.0634,47.695,0.0234,12,أبقِ,الخبر في صالح العقد
 2026-12-03T13:10-05:00,PLTR:CALL:2026-12-11:192.5,PLTR,CALL,stock,-1.04% منذ الدخول,2.89,,,182.765,0.0691,7,أبقِ,لا جديد يغيّر فكرة الصفقة
 2026-12-03T13:13-05:00,PLTR:CALL:2026-12-11:192.5,PLTR,CALL,contract,-31%,2.89,1.98,-0.3149,182.75,0.0692,7,فكّر بالخروج,العقد خسر 31% (الوقف عند −40%)
+2026-12-03T13:18-05:00,CVX:CALL:2026-12-18:220,CVX,CALL,macro,against/strong/medium: Oil loses $2 as US inventory build offsets Strait of Hormuz tensions - Businessamlive,3.13,2.02,-0.3546,213.645,0.0444,12,فكّر بالخروج,خبر ضد العقد | العقد خسر 35% (الوقف عند −40%)
+2026-12-03T13:19-05:00,PLTR:CALL:2026-12-11:190@2026-12-03,PLTR,CALL,contract,-17%,3.17,2.64,-0.1672,182.43,0.0589,7,أبقِ,الفكرة قائمة لكن العقد -17%؛ التزم بالوقف عند −40%
+2026-12-03T13:25-05:00,V:CALL:2026-12-11:440,V,CALL,news,"with/medium: V Price Target Raised to $500 by Keefe, Bruyette & Woods - GuruFocus",1.82,1.77,-0.0275,428.69,0.0306,7,أبقِ,الخبر في صالح العقد
+2026-12-03T13:36-05:00,CVX:CALL:2026-12-18:220,CVX,CALL,news,against/medium: Investors Break Oil Gains Pattern As Glut Signs Persist And Middle East Concerns Dim - Ship & Bunker,3.13,2.13,-0.3195,213.595,0.0446,12,فكّر بالخروج,خبر ضد العقد | العقد خسر 32% (الوقف عند −40%)
+2026-12-03T13:36-05:00,GOOGL:CALL:2026-12-11:302.5,GOOGL,CALL,contract,-17%,2.53,2.1,-0.17,290.27,0.0508,7,أبقِ,الفكرة قائمة لكن العقد -17%؛ التزم بالوقف عند −40%

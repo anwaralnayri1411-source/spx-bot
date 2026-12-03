@@ -301,7 +301,8 @@
    "walmart stock wmt slides as it appoints finance guru to stem flipkart e commerce losses",
    "the dow posts a seventh straight gain its longest run since may 2025",
    "walmart stock flashes bullish signal for first time in four years",
-   "walmart wmt adds four texas clubs as mexico ai store rollout expands"
+   "walmart wmt adds four texas clubs as mexico ai store rollout expands",
+   "conagra and kraft heinz lead most shorted consumer staples stocks above 2b ko nyse"
   ],
   "UBER:PUT": [
    "why is hertz htz stock soaring today",
@@ -582,7 +583,9 @@
    "dis vs gdhg stock comparison side by side",
    "disney is now just 10 away from netflix s market cap as streaming profit nearly doubles",
    "disney dis super bowl showcase highlights one disney strategy",
-   "disney delivered more than 1 000 toys to children at a san diego hospital"
+   "disney delivered more than 1 000 toys to children at a san diego hospital",
+   "disney stock dis dips even with a new marvel s iron man game trailer",
+   "the walt disney company dis stock expands military family support with blue star families"
   ],
   "NFLX:PUT": [
    "djt stock plummets to new lows trump appeal fades as 2026 midterms draw closer",
@@ -838,7 +841,9 @@
    "10 stocks the best fund managers have been selling",
    "bruno mars is expected to host after parties for eligible visa infinite cardholders after select shows",
    "financial stocks to watch today december 3rd",
-   "keefe bruyette woods forecasts strong price appreciation for visa nyse v stock"
+   "keefe bruyette woods forecasts strong price appreciation for visa nyse v stock",
+   "v price target raised to 500 by keefe bruyette woods",
+   "can visa turn ai powered fraud protection into revenue growth"
   ],
   "PLTR:CALL": [
    "palantir sees ark invest reduce position and uk fund review pltr remains under pressure",
@@ -911,7 +916,8 @@
    "will palantir stock test 190 6 resistance amid sustained upward momentum",
    "palantir stock rises to 183 17 outpacing s p 500",
    "palantir is down 13 from its high here s the price at which i d buy",
-   "pltr palantir stock price today premarket and aftermarket price news trading ideas"
+   "pltr palantir stock price today premarket and aftermarket price news trading ideas",
+   "palantir stock advance sets up profit opportunity with a bull put spread"
   ],
   "GOOGL:PUT": [
    "wall street continues to systematically undervalue alphabet so i continue to buy",
@@ -1163,10 +1169,6 @@
    "intel intc securities class action hagens berman alerts investors to suit after 139b crash"
   ],
   "CVX:CALL": [
-   "commodities update oil prices up as opec meeting ends with members agreeing to continue talks",
-   "ukraine signals readiness for ceasefire as pressure mounts on putin",
-   "oil prices remain high boon for conocophillips energy operations",
-   "aaa thanksgiving is in the rearview but georgia gas prices keep shifting",
    "iraq weighs opec exit as trump s campaign to weaken oil alliance gains ground",
    "oil prices rise but head for first monthly loss since june as supply and middle east risks collide",
    "gas price moves closer to 3 in parts of florida",
@@ -1562,7 +1564,11 @@
    "eia winter fuels outlook 2026 27 heating oil jumps 21 gas falls",
    "oil prices retreat as rising supplies offset gulf shipping concerns",
    "america s oil cushion is back to 1982 levels as gulf shipping attacks climb",
-   "energy industry faces a costly encryption reset after nsa s ai warning"
+   "energy industry faces a costly encryption reset after nsa s ai warning",
+   "gold rallies to over 2 week high on softer fed rate outlook crypto sell off",
+   "investors break oil gains pattern as glut signs persist and middle east concerns dim",
+   "czech refiner takes its tax battle to brussels",
+   "dangote eyes third megarefinery as european refiners retreat"
   ],
   "TSLA:CALL": [
    "tesla stock consolidates after potential tesla spacex merger exploration increases uncertainty",
@@ -5253,7 +5259,8 @@
    "own intel its shortage isn t reaching the cash yet",
    "intel corp stock intc moved up by 4 03 on dec 3 key drivers unveiled",
    "tesla stock nasdaq tsla notches up with new ai chip plans",
-   "why amd and intel stocks are rising today"
+   "why amd and intel stocks are rising today",
+   "intel even doubling cpu capacity won t be enough rating downgrade nasdaq intc"
   ],
   "RIVN:PUT": [
    "ubs thinks rivian stock can hit 17 is it a buy",
@@ -5337,7 +5344,8 @@
    "auto manufacturers stock performance",
    "ford motor company falls 2 today",
    "ford price gives in to negative pressures forecast today 03 12 2026",
-   "ford motor company f stock price news quote history"
+   "ford motor company f stock price news quote history",
+   "ford can t stop beating itself up"
   ],
   "T:CALL": [
    "form 8k at t for 24 november by investing com",
@@ -5631,7 +5639,8 @@
    "news:russia s oil and gas revenue jumps 45 in november as iran war lifts prices",
    "news:us gasoline prices drop nearly 1 per gallon amid lower crude oil costs",
    "news:oil prices retreat as rising supplies offset gulf shipping concerns",
-   "news:america s oil cushion is back to 1982 levels as gulf shipping attacks climb"
+   "news:america s oil cushion is back to 1982 levels as gulf shipping attacks climb",
+   "news:investors break oil gains pattern as glut signs persist and middle east concerns dim"
   ],
   "INTC:CALL:2026-12-18:60": [
    "sharp@2026-11-30T11:34-05:00",
@@ -5674,7 +5683,8 @@
    "up0.25",
    "news:visa closes biocatch acquisition",
    "news:seaport global adjusts price target on visa to 462 from 411",
-   "news:v reiterated buy by seaport global price target raised to 462"
+   "news:v reiterated buy by seaport global price target raised to 462",
+   "news:v price target raised to 500 by keefe bruyette woods"
   ],
   "BA:CALL:2026-12-11:175": [
    "down-0.15",
@@ -5721,8 +5731,12 @@
    "up0.25"
   ],
   "GOOGL:CALL:2026-12-11:300": [],
-  "PLTR:CALL:2026-12-11:190@2026-12-03": [],
-  "GOOGL:CALL:2026-12-11:302.5": [],
+  "PLTR:CALL:2026-12-11:190@2026-12-03": [
+   "down-0.15"
+  ],
+  "GOOGL:CALL:2026-12-11:302.5": [
+   "down-0.15"
+  ],
   "PLTR:CALL:2026-12-11:192.5": [
    "down-0.15",
    "stock1",
@@ -5738,11 +5752,6 @@
   "PLTR:CALL:2026-12-11:192.5": 1
  },
  "seen_macro": [
-  "gold prices collapse 37 from record high even inflation and market turmoil can t stop the sell off",
-  "us stock market on black friday is wall street open today nov 27 dow jones nasdaq and s p 500 trading",
-  "stock futures rip on thanksgiving night as s p 500 futures top 7 300",
-  "nasdaq futures surge as investors pile back into battered ai stocks",
-  "why did stock futures surge before black friday tech rebounds after selloff",
   "spacex cratered 13 5 this month near 300 returns to materialize at today s price according to this pro analyst",
   "crude oil prices near 97 as west asia tensions revive supply fears opec meeting in focus",
   "republicans rethink tariffs giving democrats an opening to challenge trump",
@@ -6337,7 +6346,12 @@
   "arch mi secures 202 5 mn in mortgage reinsurance through bellemeade re",
   "ionq nyse ionq stock price forecast wall street sees 59 upside",
   "stock market today anthropic hits record high as cyber stocks soar bitcoin slides",
-  "treasury yields ease with 10 year above 5 ahead of jobs report"
+  "treasury yields ease with 10 year above 5 ahead of jobs report",
+  "oil loses 2 as us inventory build offsets strait of hormuz tensions",
+  "poilievre talks carbon taxes avoids criticizing carney at conservative forum in d c",
+  "nvidia could be doing the fed s job without raising interest rates",
+  "bitcoin rebounds at the wall street open as crypto ceos calm encryption fears",
+  "senator elizabeth warren probes 1 83 bn united fidelity bank failure"
  ],
  "sharp": {
   "WMT:CALL:2026-12-11:128": 127.52,
