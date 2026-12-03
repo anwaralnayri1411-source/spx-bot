@@ -26,3 +26,4 @@ time,kind,model,input,output,usd,status
 2026-11-30T16:50:05-05:00,daily,claude-haiku-5-5,5184,4806,0.00292,ok
 2026-12-01T16:50:04-05:00,daily,claude-haiku-5-5,7311,3222,0.00234,ok
 2026-12-02T16:50:05-05:00,daily,claude-haiku-5-5,9176,4772,0.0033,ok
+2026-12-03T16:50:07-05:00,daily,claude-haiku-5-5,8602,3199,0.00246,ok
