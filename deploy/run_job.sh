@@ -275,7 +275,7 @@ main() {
     ai_trader)
       group=ai-trader; envs="TG ANTHROPIC ALPACA LQ TASTY"; extra_env="LIVE_BARS_SPX=1"   # المتداول الذكي الورقي (H-AITRADER): لـTELEGRAM_CHAT_ID وحده، لا أوامر حقيقية
       cmds=("$py ai_trader.py")
-      files="ai_trader_state.json ai_trader_log.csv ai_trader_usage.csv research/ai_trader_journal.md messages_ai_trader.jsonl ai_trader_b_state.json ai_trader_b_log.csv ai_trader_b_usage.csv ai_trader_b_memory.json research/ai_trader_b_journal.md"
+      files="ai_trader_state.json ai_trader_log.csv ai_trader_usage.csv research/ai_trader_journal.md messages_ai_trader.jsonl ai_trader_b_state.json ai_trader_b_log.csv ai_trader_b_usage.csv ai_trader_b_memory.json research/ai_trader_b_journal.md ai_trader_b_flow.json"
       msg="ai trader" ;;
     calendar_watch)
       group=calendar-watch; envs="TG"   # تنبيه «التقويم الصاعد» (H-SYS1FWD، 3/12/2026): 15:40 نيويورك، رسالة عند فتح/غلق النافذة فقط، بلا مال

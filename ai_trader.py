@@ -99,6 +99,11 @@ RULES_B = RULES + """
 لديك دروس من جلساتك السابقة في قسم «دروسك». «قاعدة» تأكدت في أيام مختلفة، و«فرضية» لم تتأكد بعد. طبّق ما ينطبق شرطه الآن،
 واذكر في lessons_used أرقام الدروس التي أثرت في قرارك (مثل L1)، واتركها فارغة إن لم يؤثر درس. الدروس لا تتجاوز القواعد الثابتة."""
 
+try:
+    from trader_context import PLAYBOOK as B_PLAYBOOK  # دفتر اللعب لـB (3/12/2026)
+except Exception:  # noqa: BLE001
+    B_PLAYBOOK = ""
+
 LESSON = {"type": "object", "additionalProperties": False, "required": ["condition", "action", "evidence"],
           "properties": {"condition": {"type": "string"}, "action": {"type": "string"}, "evidence": {"type": "string"}}}
 REVIEW_SCHEMA = {"type": "object", "additionalProperties": False, "required": ["summary", "new", "confirmed", "contradicted"],
@@ -741,9 +746,15 @@ def run_book(now, force, no_send, no_ai, cache, learner=False):
         marks.update({m["symbol"]: m for m in menu})
         mem = load_memory() if learner else None
         head = text + "\n\n" + cache["path"] + ("\n\n" + memory_text(mem) if learner else "")
+        if learner:  # عقل المتداول (3/12/2026): الفريمات والبروفايل وتضخم العقود ونوافذ التقويم لـB وحده؛ A يبقى ضابطاً
+            try:
+                import trader_context as tc
+                head += "\n\n" + tc.build(now, menu, spot)
+            except Exception as e:  # noqa: BLE001
+                head += f"\n\n## سياق المتداول: تعذر ({type(e).__name__})"
         prompt = (head + "\n\n" + own_record(st, now) + "\n\n" + portfolio_text(st, marks, now)
                   + f"\n\nالوقت الآن {now:%H:%M} نيويورك. قرّر.")
-        d = ask_claude(prompt, now, SCHEMA_B, RULES_B + RULES_FREE) if learner else ask_claude(prompt, now, None, RULES + RULES_FREE)
+        d = ask_claude(prompt, now, SCHEMA_B, RULES_B + RULES_FREE + B_PLAYBOOK) if learner else ask_claude(prompt, now, None, RULES + RULES_FREE)
         if d:
             st["decisions"] = st.get("decisions", 0) + 1
             st["decisions_today"] = st.get("decisions_today", 0) + 1

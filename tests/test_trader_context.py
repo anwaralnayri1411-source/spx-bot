@@ -1,0 +1,56 @@
+from datetime import datetime
+from zoneinfo import ZoneInfo
+
+import numpy as np
+import pandas as pd
+
+import trader_context as tc
+
+NY = ZoneInfo("America/New_York")
+
+
+def bars(day, n=78, base=500.0, rng=1.0, vol=None):
+    idx = pd.date_range(f"{day} 09:30", periods=n, freq="5min", tz=NY)
+    o = base + np.zeros(n)
+    return pd.DataFrame({"Open": o, "High": o + rng / 2, "Low": o - rng / 2, "Close": o,
+                         "Volume": vol if vol is not None else np.ones(n) * 1000}, index=idx)
+
+
+def test_volume_profile_poc_at_heavy_price():
+    b = pd.concat([bars("2026-12-01", 10, 500.0, 0.2, np.ones(10) * 100), bars("2026-12-01", 10, 502.0, 0.2, np.ones(10) * 5000)])
+    poc, val, vah = tc.volume_profile(b)
+    assert abs(poc - 502.0) <= 0.25 and val <= poc <= vah
+
+
+def test_volume_profile_none_without_volume():
+    assert tc.volume_profile(bars("2026-12-01", vol=np.zeros(78))) is None
+
+
+def test_open_type_calm_vs_choppy():
+    hist = pd.concat([bars(d, rng=1.0) for d in ("2026-11-24", "2026-11-25", "2026-11-27", "2026-11-30")])
+    calm = pd.concat([hist, bars("2026-12-01", rng=0.3)])
+    chop = pd.concat([hist, bars("2026-12-01", rng=3.0)])
+    day = datetime(2026, 12, 1).date()
+    assert tc.open_type(calm, day)[0] == "هادئ"
+    assert tc.open_type(chop, day)[0] == "متذبذب"
+
+
+def test_surge_ranks_volume_increase():
+    prev = {"A": [100, 1.0], "B": [100, 2.0]}
+    menu = [{"symbol": "A", "volume": 150, "bid": 1.1, "ask": 1.3, "side": "CALL", "strike": 500, "expiry": "x"},
+            {"symbol": "B", "volume": 900, "bid": 1.5, "ask": 1.7, "side": "PUT", "strike": 495, "expiry": "x"}]
+    r = tc.surge(prev, menu)
+    assert [x[1] for x in r] == ["B", "A"] and r[0][3] < 0
+    assert "+800" in tc.surge_text(r)
+
+
+def test_mtf_text_has_levels():
+    b5 = pd.concat([bars("2026-11-30", base=600), bars("2026-12-01", base=602)])
+    now = datetime(2026, 12, 1, 12, 0, tzinfo=NY)
+    t = tc.mtf_text(b5, None, now)
+    assert "أمس" in t and "بروفايل اليوم" in t and "الساعة" in t
+
+
+def test_hourly_resample_starts_930():
+    h = tc.hourly(bars("2026-12-01"))
+    assert h.index[0].strftime("%H:%M") == "09:30" and len(h) == 7
