@@ -54,3 +54,23 @@ def test_mtf_text_has_levels():
 def test_hourly_resample_starts_930():
     h = tc.hourly(bars("2026-12-01"))
     assert h.index[0].strftime("%H:%M") == "09:30" and len(h) == 7
+
+
+def _day(drift, gap=0.0, n=78):
+    o = 100 * (1 + gap) + np.cumsum(np.full(n, drift))
+    return np.column_stack([o, o + 0.1, o - 0.1, o, np.ones(n)])
+
+
+def test_analogs_pick_similar_shape_and_report_after():
+    hist = [(f"2020-01-{i:02d}", _day(0.05), 100.0) for i in range(1, 11)] + [(f"2020-02-{i:02d}", _day(-0.05), 100.0) for i in range(1, 11)]
+    A, t = tc.analogs(hist, _day(0.05)[:20], 100.0, 19, n=5)
+    assert all(d.startswith("2020-01") for d in A.day) and (A.rest > 0).all()
+    txt = tc.analog_text(A, t, 19, 6800)
+    assert "صعد 100%" in txt
+
+
+def test_flow_balance_ratio():
+    menu = [{"symbol": "a", "under": "SPX", "side": "CALL", "expiry": "2026-12-03", "volume": 100},
+            {"symbol": "b", "under": "SPX", "side": "PUT", "expiry": "2026-12-03", "volume": 300},
+            {"symbol": "c", "under": "SPX", "side": "PUT", "expiry": "2026-12-04", "volume": 999}]
+    assert "PUT/CALL 3.00" in tc.flow_balance(menu)

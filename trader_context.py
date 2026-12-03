@@ -170,6 +170,97 @@ def surge_text(rows):
         f"- +{dv:,.0f} {m.get('under', '')} {m['side']} {m['strike']:g} ({m['expiry']}) سعره {'+' if dp >= 0 else ''}{dp:.2f}" for dv, _, m, dp in rows)
 
 
+# ====================== الخبرة: الأيام المشابهة من التاريخ ======================
+FEATS = ("gap", "mv", "rng", "pos", "m30")
+
+
+def day_feats(a, pc, k):
+    """ميزات اليوم حتى الشمعة k: a مصفوفة (n,5) o,h,l,c,v؛ pc إغلاق أمس."""
+    o0, c = a[0, 0], a[k, 3]
+    hi, lo = a[:k + 1, 1].max(), a[:k + 1, 2].min()
+    return {"gap": o0 / pc - 1, "mv": c / o0 - 1, "rng": (hi - lo) / o0,
+            "pos": (c - lo) / (hi - lo) if hi > lo else 0.5, "m30": c / a[max(k - 6, 0), 3] - 1}
+
+
+def analogs(hist, today_a, pc, k, n=30):
+    """hist: [(يوم، مصفوفة 78×5، إغلاق أمس)]. يعيد DataFrame لأقرب n يوماً مع ما حدث بعد الشمعة k."""
+    rows = []
+    for d, a, p in hist:
+        f = day_feats(a, p, k)
+        c = a[k, 3]
+        f.update(day=d, rest=a[77, 3] / c - 1, up=a[k + 1:, 1].max() / c - 1 if k < 77 else 0.0,
+                 dn=a[k + 1:, 2].min() / c - 1 if k < 77 else 0.0)
+        rows.append(f)
+    H = pd.DataFrame(rows)
+    t = day_feats(today_a, pc, k)
+    sd = H[list(FEATS)].std().replace(0, 1)
+    dist = sum(((H[f] - t[f]) / sd[f]) ** 2 for f in FEATS) ** 0.5
+    return H.assign(dist=dist).nsmallest(n, "dist"), t
+
+
+def analog_text(A, t, k, spx):
+    if A is None or not len(A):
+        return "## أيام مشابهة: لا بيانات"
+    pts = lambda x: x * spx  # noqa: E731
+    rev = ((A.rest * t["mv"]) < 0).mean()
+    tm = f"{(9 * 60 + 35 + 5 * k) // 60}:{(9 * 60 + 35 + 5 * k) % 60:02d}"
+    return (f"## خبرة: أقرب {len(A)} يوماً لليوم حتى {tm} (فجوة {t['gap']:+.2%}، من الافتتاح {t['mv']:+.2%}، مدى {t['rng']:.2%}، موقع {t['pos']:.0%}) منذ 2019\n"
+            f"بعدها حتى الإغلاق: صعد {(A.rest > 0).mean():.0%}، الوسيط {pts(A.rest.median()):+.1f} نقطة SPX، متوسط الحركة المطلقة {pts(A.rest.abs().mean()):.1f}؛ "
+            f"وسيط أقصى صعود لاحق +{pts(A.up.median()):.1f} وأقصى هبوط لاحق {pts(A.dn.median()):.1f}؛ انعكس عن اتجاه الافتتاح {rev:.0%}.\n"
+            f"أمثلة: " + "، ".join(f"{r.day} ({pts(r.rest):+.0f})" for r in A.head(6).itertuples())
+            + "\n(خبرة إحصائية لأيام بشكل مشابه، ليست توقعاً؛ اجمعها مع بقية الصورة)")
+
+
+HIST_CACHE = os.path.join(os.getenv("SPXBOT_DATA", "/opt/spxbot/data"), "analog_days.pkl")
+
+
+def load_hist():
+    """[(يوم، مصفوفة، إغلاق أمس)] من spy_5m.csv.gz عبر catalog، مخزنة مؤقتاً."""
+    import pickle
+    src = os.path.join(os.getenv("SPXBOT_DATA", "/opt/spxbot/data"), "spy_5m.csv.gz")
+    if os.path.exists(HIST_CACHE) and os.path.getmtime(HIST_CACHE) >= os.path.getmtime(src):
+        return pickle.load(open(HIST_CACHE, "rb"))
+    import sys
+    sys.path.insert(0, os.path.join(ROOT, "research"))
+    import catalog as cat
+    D = cat.load_days()
+    days = sorted(D)
+    hist = [(days[i], np.asarray(D[days[i]], float), float(D[days[i - 1]][77, 3])) for i in range(1, len(days))]
+    pickle.dump(hist, open(HIST_CACHE, "wb"))
+    return hist
+
+
+def flow_balance(menu):
+    """حجم CALL مقابل PUT لأقرب انتهاء في القائمة."""
+    if not menu:
+        return ""
+    e = min(m["expiry"] for m in menu)
+    out = []
+    for u in sorted({m.get("under", "SPY") for m in menu}):
+        cv = sum(float(m.get("volume") or 0) for m in menu if m["expiry"] == e and m.get("under", "SPY") == u and m["side"] == "CALL")
+        pv = sum(float(m.get("volume") or 0) for m in menu if m["expiry"] == e and m.get("under", "SPY") == u and m["side"] == "PUT")
+        if cv + pv:
+            out.append(f"{u}: CALL {cv:,.0f} مقابل PUT {pv:,.0f} (نسبة PUT/CALL {pv / cv if cv else float('inf'):.2f})")
+    return ("## توازن العقود (حجم اليوم لأقرب انتهاء ضمن ±3%): " + " | ".join(out)) if out else ""
+
+
+def events_text(now):
+    try:
+        import macro_events as me
+        today = now.date()
+        ev = me.between(today, today + timedelta(days=2))
+        if not ev:
+            return "## أحداث اقتصادية خلال يومين: لا"
+        L = ["## أحداث اقتصادية خلال يومين: " + "، ".join(f"{n} {d.isoformat()} {me.time_of(n)}" for d, n in ev)]
+        for _, n in ev:
+            x = me.impact_line(n, "SPY", "السوق")
+            if x:
+                L.append(x)
+        return "\n".join(L)
+    except Exception as e:  # noqa: BLE001
+        return f"## الأحداث: تعذر ({type(e).__name__})"
+
+
 # ====================== الجلب ======================
 def fetch_bars(now, timeframe="5Min", days=7):
     import live_quotes as lq
@@ -201,6 +292,21 @@ def build(now, menu, spot):
     except Exception as e:  # noqa: BLE001
         parts.append(f"## الفريمات المتعددة: تعذرت ({type(e).__name__})")
     parts.append(calendar_text(now, daily))
+    parts.append(events_text(now))
+    fb = flow_balance(menu)
+    if fb:
+        parts.append(fb)
+    try:
+        t = b5[b5.index.date == now.date()] if b5 is not None else None
+        prev = [x for x in sorted(set(b5.index.date)) if x < now.date()] if b5 is not None else []
+        if t is not None and len(t) >= 2 and prev:
+            pc = float(b5[b5.index.date == prev[-1]]["Close"].iloc[-1])
+            a = t[["Open", "High", "Low", "Close", "Volume"]].to_numpy(float)
+            k = min(len(a) - 1, 76)
+            A, ft = analogs([h for h in load_hist() if h[0] < now.date().isoformat()], a, pc, k)
+            parts.append(analog_text(A, ft, k, float(spot.get("SPX") or 0) or float(a[k, 3]) * ratio if isinstance(spot, dict) else float(a[k, 3])))
+    except Exception as e:  # noqa: BLE001
+        parts.append(f"## أيام مشابهة: تعذر ({type(e).__name__})")
     try:
         st = json.load(open(SNAP, encoding="utf-8")) if os.path.exists(SNAP) else {}
         prev = st.get("snap", {}) if st.get("day") == now.date().isoformat() else {}
