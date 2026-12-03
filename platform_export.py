@@ -125,12 +125,69 @@ def mirror(n=12):
     return dict(account="PA3Z8V8XL", open=[dict(v, id=k) for k, v in (st.get("open") or {}).items()], log=rows)
 
 
+def _today_rows(name, day, col="time", prefix=True):
+    d = _csv(name)
+    if not len(d) or col not in d:
+        return d.iloc[0:0] if len(d) else d
+    return d[d[col].str.startswith(day)] if prefix else d[d[col] == day]
+
+
+def market(day):
+    """للشارت: نسبة SPX/SPY، ميل الاتجاه، السيولة (الجدران/الغاما/الدلتا)، مستويات اليوم المتوقعة."""
+    out = dict(ratio=None, bias=None, flow=None, flow_hist=[], levels=None)
+    lb = _csv("live_bars_log.csv")
+    if len(lb):
+        ok = lb[lb.get("status", "") == "ok"] if "status" in lb else lb
+        if len(ok):
+            r = ok.iloc[-1]
+            out["ratio"] = _num(r.get("ratio"))
+            if str(r.get("time", "")).startswith(day):
+                out["bias"] = dict(time=r.get("time", ""), spx=_num(r.get("S_live")), bull=_num(r.get("bull_live")),
+                                   bear=_num(r.get("bear_live")), side=r.get("side_live", ""), r30=_num(r.get("r30_live")))
+    fl = _today_rows("spx_flow_log.csv", day, "date", prefix=False)
+    if len(fl):
+        r = fl.iloc[-1]
+        out["flow"] = {k: (_num(r.get(k)) if k != "time" else r.get(k)) for k in
+                       ("time", "spot", "call_wall", "put_wall", "vol_call_wall", "vol_put_wall", "net_gex_m", "flip",
+                        "call_prem", "put_prem", "net_delta")}
+        out["flow_hist"] = [dict(time=x["time"], net_delta=_num(x.get("net_delta")), call_prem=_num(x.get("call_prem")),
+                                 put_prem=_num(x.get("put_prem"))) for _, x in fl.tail(80).iterrows()]
+    lv = _today_rows("levels_log.csv", day)
+    if len(lv):
+        r = lv.iloc[-1]
+        out["levels"] = {k: (_num(r.get(k)) if k != "time" else r.get(k)) for k in
+                         ("time", "support", "resistance", "gravity", "flip", "em_1h", "em_rest", "atm_iv")}
+    return out
+
+
+def markers(day):
+    """علامات الشارت: دخول/خروج A وB اليوم، وتوصيات v9."""
+    out = []
+    for key in ("A", "B"):
+        sfile, _, _ = TRADERS[key]
+        st = _json(sfile, {}) or {}
+        for p in (st.get("positions") or []) + (st.get("closed") or []):
+            if str(p.get("time", ""))[:10] == day:
+                out.append(dict(who=key, kind="in", time=p["time"], side=p.get("side", ""), strike=p.get("strike"),
+                                price=p.get("entry")))
+            if str(p.get("exit_time", ""))[:10] == day:
+                out.append(dict(who=key, kind="out", time=p["exit_time"], side=p.get("side", ""), strike=p.get("strike"),
+                                price=p.get("exit"), pnl=p.get("pnl")))
+    z = _csv("zero_dte_log.csv")
+    if len(z) and "date" in z:
+        for _, r in z[z["date"] == day].iterrows():
+            out.append(dict(who="v9", kind="sig", time=f"{day}T{str(r.get('time', ''))[:5]}", side=r.get("side", ""),
+                            strike=_num(r.get("strike"))))
+    return out
+
+
 def build(now=None):
     now = now or datetime.now(timezone.utc)
     a, b = trader("A"), trader("B")
     last = b.get("last") or a.get("last") or {}
     return dict(generated=now.isoformat(timespec="seconds"), spy=last.get("spy"), traders=dict(A=a, B=b),
                 bot=bot(), news=news(now), mirror=mirror(),
+                market=market(b.get("day") or a.get("day") or ""), markers=markers(b.get("day") or a.get("day") or ""),
                 note="عرض فقط؛ تداول ورقي للمراقبة والاختبار، ليس نصيحة استثمارية.")
 
 
