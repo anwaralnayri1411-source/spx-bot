@@ -93,7 +93,10 @@
    "bank of america nyse bac pushes corporate banking automation forward",
    "bank of america bac 10 owner bank of america corp de bought 4 591 shares for 39 7k at 8 65",
    "costco stock cost why analysts are split even as q1 sales rise 13 to 65 98b",
-   "costco stock cost why analysts are split even as q1 sales rise 13 to 74b"
+   "costco stock cost why analysts are split even as q1 sales rise 13 to 74b",
+   "bank of america bac auto callable notes on nasdaq 100 and s p 500 due december 2029",
+   "bank of america nyse bac slips as third quarter net interest income climbs to 16 4 billion",
+   "bank of america call volume above normal and directionally bullish"
   ],
   "AMZN:CALL": [
    "starting jan 1 2027 amazon seasonal workers get day one health coverage if they work at least 30 hours a week",
@@ -311,7 +314,8 @@
    "top ecommerce stocks to consider december 3rd",
    "promising retail stocks worth watching december 3rd",
    "flipkart names rohit bhagat ceo executive chair",
-   "costco s november sales surge as its value strategy pays off"
+   "costco s november sales surge as its value strategy pays off",
+   "walmart nasdaq wmt lifts annual targets after strong performance"
   ],
   "UBER:PUT": [
    "why is hertz htz stock soaring today",
@@ -929,7 +933,9 @@
    "palantir stock rises to 183 17 outpacing s p 500",
    "palantir is down 13 from its high here s the price at which i d buy",
    "pltr palantir stock price today premarket and aftermarket price news trading ideas",
-   "palantir stock advance sets up profit opportunity with a bull put spread"
+   "palantir stock advance sets up profit opportunity with a bull put spread",
+   "cathie wood sells 10 9 million of surging ai stock",
+   "nvda pltr cathie wood s ark invest continues to trim stakes in these tech stocks"
   ],
   "GOOGL:PUT": [
    "wall street continues to systematically undervalue alphabet so i continue to buy",
@@ -1181,12 +1187,6 @@
    "intel intc securities class action hagens berman alerts investors to suit after 139b crash"
   ],
   "CVX:CALL": [
-   "iraq weighs freezing opec membership after saudi snub",
-   "national gas prices reach lowest average since march 2026",
-   "opec s grip on global oil is under threat",
-   "oil prices fly blind as the hormuz enigma deepens bousso",
-   "gasoline prices fall for a fourth week in natrona county nationwide",
-   "oil prices rise amid escalating middle east conflict",
    "new record price of diesel comment",
    "oil set for first monthly decline since june on rising supply",
    "heating oil costs hit businesses and homeowners as winter looms in the north country",
@@ -1580,7 +1580,13 @@
    "oil prices fall as us inventories rise but gulf risks limit losses",
    "chevron nyse cvx stock eases as 9 9 billion third quarter earnings precede december 10 dividend",
    "oil prices drop as us inventories surge brent dips below 94",
-   "energy briefs what s affecting crude oil prices"
+   "energy briefs what s affecting crude oil prices",
+   "crude oil tumbles as u s inventory data overshadows concerns of gulf supply disruptions",
+   "chevron nyse cvx shifts focus toward international development projects",
+   "why is oil down today wti falls 3 1 to 84 31 a barrel as brent trades at 96 30 despite iran risks",
+   "bp sets aside 6 1 billion for deepwater horizon",
+   "renewables really do lower electricity prices the bill is hiding it",
+   "after the bell soy complex falls under pressure from lower crude prices"
   ],
   "TSLA:CALL": [
    "tesla stock consolidates after potential tesla spacex merger exploration increases uncertainty",
@@ -5136,7 +5142,9 @@
    "google releases pillowfort an ai tool for building 2d and 3d games",
    "zscaler stock soars after nsa urges post quantum cryptography",
    "google undercuts openai and elon musk s spacexai with faster cheaper voice ai",
-   "the biggest ai opportunity of 2027 might not be where you think"
+   "the biggest ai opportunity of 2027 might not be where you think",
+   "ai sector activity may deepen risk context for alphabet shares",
+   "ms and jefferies back alphabet as google spacex agreement revives goog stock"
   ],
   "PFE:PUT": [
    "medicus pharma unveils capital strategy centered on novel cancer pipeline",
@@ -5282,7 +5290,8 @@
    "intc shareholder alert january 12 2027 lead plaintiff deadline in intel corporation securities class action contact suew",
    "intel cfo says foundry customers interested in investing in company ctech says",
    "intel nasdaq intc stock adds 5 as data center and ai sales leap 78 in quarterly report",
-   "intel stock nasdaq intc gains despite terafab delay"
+   "intel stock nasdaq intc gains despite terafab delay",
+   "intc investor alert class expanded to all intel securities"
   ],
   "RIVN:PUT": [
    "ubs thinks rivian stock can hit 17 is it a buy",
@@ -5368,7 +5377,8 @@
    "ford price gives in to negative pressures forecast today 03 12 2026",
    "ford motor company f stock price news quote history",
    "ford can t stop beating itself up",
-   "what is ford motor f signaling by closing its historic cologne plant"
+   "what is ford motor f signaling by closing its historic cologne plant",
+   "ford shares fall 7 as exhaust defect prompts recall of nearly 800 000 suvs"
   ],
   "T:CALL": [
    "form 8k at t for 24 november by investing com",
@@ -5502,7 +5512,14 @@
    "ai era corp announces ceo transition and new appointment",
    "ekos reports share buybacks under repurchase program",
    "gbp mxn slides 0 69 as rsi signals bearish momentum",
-   "orinoquia real estate board approves interim dividend from current year earnings"
+   "orinoquia real estate board approves interim dividend from current year earnings",
+   "biomea fusion receives nasdaq bid price compliance notice",
+   "borlease board proposes no dividend for 2025",
+   "ennoconn discloses loans to kontron subsidiaries",
+   "borlease otomotiv sets 2025 ordinary general assembly agenda",
+   "fabege signs agreement to sell h rnan 1 to solna",
+   "solution dynamics acquires 10 000 shares under buyback",
+   "kalyon g ne reports share buyback update"
   ],
   "NFLX:CALL": [
    "can netflix nasdaq nflx maintain its competitive edge",
@@ -5538,7 +5555,8 @@
    "down-0.15",
    "down-0.3",
    "sharp@2026-12-01T10:10-05:00",
-   "stock1"
+   "stock1",
+   "news:walmart nasdaq wmt lifts annual targets after strong performance"
   ],
   "T:CALL:2026-12-11:20.5": [
    "down-0.15",
@@ -5678,7 +5696,9 @@
    "news:america s oil cushion is back to 1982 levels as gulf shipping attacks climb",
    "news:investors break oil gains pattern as glut signs persist and middle east concerns dim",
    "news:oil prices fall as us inventories rise but gulf risks limit losses",
-   "news:oil prices drop as us inventories surge brent dips below 94"
+   "news:oil prices drop as us inventories surge brent dips below 94",
+   "news:crude oil tumbles as u s inventory data overshadows concerns of gulf supply disruptions",
+   "news:after the bell soy complex falls under pressure from lower crude prices"
   ],
   "INTC:CALL:2026-12-18:60": [
    "sharp@2026-11-30T11:34-05:00",
@@ -5760,7 +5780,8 @@
    "news:ford motor november us sales fall 8 9",
    "news:latest recall sends ford stock nyse f careening over 5",
    "news:ford sinks 5 on deadly carbon monoxide recall of 704 000 suvs weaker november sales",
-   "sharp@2026-12-03T09:57-05:00"
+   "sharp@2026-12-03T09:57-05:00",
+   "news:ford shares fall 7 as exhaust defect prompts recall of nearly 800 000 suvs"
   ],
   "BA:CALL:2026-12-18:177.5": [
    "down-0.15",
@@ -5772,7 +5793,8 @@
    "news:netflix spent a record 4 8 billion on its own stock its ad forecast just shrank by 300 million"
   ],
   "GOOGL:CALL:2026-12-11:300": [
-   "news:google undercuts openai and elon musk s spacexai with faster cheaper voice ai"
+   "news:google undercuts openai and elon musk s spacexai with faster cheaper voice ai",
+   "news:ms and jefferies back alphabet as google spacex agreement revives goog stock"
   ],
   "PLTR:CALL:2026-12-11:190@2026-12-03": [
    "down-0.15"
@@ -5785,7 +5807,8 @@
    "stock1",
    "down-0.3"
   ],
-  "BAC:PUT:2026-12-18:48": []
+  "BAC:PUT:2026-12-18:48": [],
+  "NFLX:PUT:2026-12-24:59": []
  },
  "stock_level": {
   "INTC:CALL:2026-12-18:62": 1,
@@ -5795,8 +5818,6 @@
   "PLTR:CALL:2026-12-11:192.5": 1
  },
  "seen_macro": [
-  "news by cnbc tv18 on tradingview 2026 11 27 cnbctv f43e8503d094b 0",
-  "us stock market today dow nasdaq futures climb as tech stocks recover",
   "oil posts weekly gains as middle east tensions outweigh signs of supply recovery",
   "week ahead for fx bonds key labor data in focus ahead of fed s december rate decision",
   "dow jones s p 500 nasdaq futures hint gap up open on black friday us tech and ai stocks to watch today",
@@ -6394,7 +6415,9 @@
   "asx set to edge up wall street swings on nvidia bitcoin falls sharply after warning",
   "bitcoin falls sharply while u s stocks swing in the wake of nvidia s moves",
   "taiwan semiconductor is up 24 this year can tsm stock hit wall street s 590 target by 2028",
-  "national ogse blueprint forum 2026 positioning local players for global growth"
+  "national ogse blueprint forum 2026 positioning local players for global growth",
+  "asx set to edge up wall street swings on nvidia bitcoin plunges after encryption warning",
+  "trump calls for lower us interest rates after warsh praises economy"
  ],
  "sharp": {
   "WMT:CALL:2026-12-11:128": 127.52,
