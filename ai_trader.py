@@ -31,6 +31,7 @@ MODEL = os.getenv("AI_TRADER_MODEL", "claude-haiku-5-5")
 REVIEW_MODEL = os.getenv("AI_REVIEW_MODEL", "claude-sonnet-5-5")
 MEMORY = os.path.join(ROOT, "ai_trader_b_memory.json")
 MAX_LESSONS, MAX_NEW, RULE_DAYS = 15, 3, 3
+MISS_PCT, MISS_MIN = 0.5, 60   # H-BLEARN: حركة SPY ≥0.5% خلال 60د بعد انتظار بسبب درس = فرصة فائتة
 DAILY_USD = 1.0
 START_CASH = 2000.0
 MAX_POS_PCT, MAX_OPEN = 0.30, 3                  # الصقر (falcon) يستعمل هذه
@@ -97,7 +98,10 @@ SCHEMA_B["required"].append("lessons_used")
 SCHEMA_B["properties"]["lessons_used"] = {"type": "array", "items": {"type": "string"}}
 RULES_B = RULES + """
 لديك دروس من جلساتك السابقة في قسم «دروسك». «قاعدة» تأكدت في أيام مختلفة، و«فرضية» لم تتأكد بعد. طبّق ما ينطبق شرطه الآن،
-واذكر في lessons_used أرقام الدروس التي أثرت في قرارك (مثل L1)، واتركها فارغة إن لم يؤثر درس. الدروس لا تتجاوز القواعد الثابتة."""
+واذكر في lessons_used أرقام الدروس التي أثرت في قرارك (مثل L1)، واتركها فارغة إن لم يؤثر درس. الدروس لا تتجاوز القواعد الثابتة.
+تحديث H-BLEARN: الدروس إرشاد مبني على أيام قليلة، لا أوامر. بجانب كل درس عدد أيامه المؤيدة والمعارضة والفرص التي فوّتها.
+للانتظار تكلفة: كل مرة يجعلك درس تنتظر ثم يتحرك السعر ≥0.5% خلال ساعة تُحسب ضده. ذاكرة صفقاتنا الحية أوسع دليلاً من درس صفقة أو صفقتين؛
+إن تعارضا فاتبع الذاكرة والقراءة الحالية. لا تجعل درساً واحداً سبباً للانتظار طوال الجلسة."""
 
 try:
     from trader_context import PLAYBOOK as B_PLAYBOOK  # دفتر اللعب لـB (3/12/2026)
@@ -118,6 +122,8 @@ REVIEW_RULES = """أنت مدرب تداول يراجع جلسة متداول خ
 - evidence: الدليل من صفقات اليوم بالأرقام الموجودة فقط، دون حساب مجاميع جديدة.
 ممنوع الدرس الاتجاهي العام مثل «اشترِ PUT» أو «السوق هابط»: يجب أن يصلح في يوم صاعد وهابط وعرضي.
 ممنوع اقتراح تجاوز حدود المحفظة أو الشرط الشرعي.
+لا تكتب درساً جديداً من صفقة أو صفقتين إلا إن أيدته «ذاكرة صفقاتنا الحية» المرفقة، واذكر في evidence عدد الصفقات التي بُني عليها.
+انظر «تكلفة الانتظار»: إن جعل درسٌ المتداول ينتظر ثم تحرك السعر ≥0.5% ففوّت الفرصة، فضع الدرس في contradicted. يوم بلا صفقات لا يؤكد درساً.
 في confirmed وcontradicted ضع أرقام الدروس القديمة التي انطبق شرطها اليوم فقط: confirmed إن صدقت، وcontradicted إن خالفتها النتيجة.
 summary: جملتان بالعربية عن أهم ما حدث في الجلسة. اكتب كل شيء بالعربية الواضحة دون أسماء حقول."""
 
@@ -127,21 +133,62 @@ def new_memory():
     return {"next": 1, "lessons": [], "reviews": []}
 
 
+def _neg(x):
+    return len(x["against"]) + len(x.get("missed", []))
+
+
 def lesson_status(x):
-    seen, against = len(x["seen"]), len(x["against"])
-    return "قاعدة" if seen >= RULE_DAYS and seen >= 2 * against else "فرضية"
+    seen = len(x["seen"])
+    return "قاعدة" if seen >= RULE_DAYS and seen >= 2 * _neg(x) else "فرضية"
 
 
-def apply_review(mem, rv, day):
-    """يطبّق مراجعة يوم مرة واحدة. يرجع الدروس الجديدة المقبولة."""
+def missed_moves(bars, waits, minutes=MISS_MIN):
+    """H-BLEARN: لكل درس استُشهد به في قرار انتظار، أقصى حركة SPY ٪ (أي اتجاه) خلال minutes بعده. waits: [(وقت، [L..])]."""
+    out = {}
+    if bars is None or not len(bars):
+        return out
+    for t, ids in waits:
+        t = pd.Timestamp(t)
+        w = bars[(bars.index > t) & (bars.index <= t + pd.Timedelta(minutes=minutes))]
+        ref = bars[bars.index <= t]
+        if not len(w) or not len(ref):
+            continue
+        px = float(ref["Close"].iloc[-1])
+        mv = max(float(w["High"].max()) / px - 1, 1 - float(w["Low"].min()) / px) * 100
+        for i in ids:
+            out[i] = max(out.get(i, 0.0), mv)
+    return out
+
+
+def waits_from_log(log, day):
+    """قرارات الانتظار اليوم مع الدروس المستشهد بها من عمود الملاحظة."""
+    out = []
+    if log is None or not len(log):
+        return out
+    d = log[(log["time"].str[:10] == day) & (log["action"] == "انتظار")]
+    for r in d.itertuples():
+        note = str(r.note)
+        if "دروس:" in note:
+            ids = [x.strip() for x in note.split("دروس:")[1].split("|")[0].split(",") if x.strip()]
+            out.append((r.time, ids))
+    return out
+
+
+def apply_review(mem, rv, day, traded=True, missed=None):
+    """يطبّق مراجعة يوم مرة واحدة. يرجع الدروس الجديدة المقبولة.
+    H-BLEARN: لا «تأييد» في يوم بلا صفقات (traded=False)، والحركة الفائتة ≥ MISS_PCT بعد انتظار بسبب درس تُسجَّل ضده."""
     if day in [r["day"] for r in mem["reviews"]]:
         return []
     by_id = {x["id"]: x for x in mem["lessons"]}
-    for key, ids in (("seen", rv.get("confirmed")), ("against", rv.get("contradicted"))):
+    for key, ids in (("seen", rv.get("confirmed") if traded else []), ("against", rv.get("contradicted"))):
         for i in ids or []:
             if i in by_id and day not in by_id[i][key]:
                 by_id[i][key].append(day)
-    mem["lessons"] = [x for x in mem["lessons"] if not (len(x["against"]) >= 2 and len(x["against"]) >= len(x["seen"]))]
+    if not traded:
+        for i, mv in (missed or {}).items():
+            if i in by_id and mv >= MISS_PCT and day not in by_id[i].setdefault("missed", []) and day not in by_id[i]["against"]:
+                by_id[i]["missed"].append(day)
+    mem["lessons"] = [x for x in mem["lessons"] if not (_neg(x) >= 2 and _neg(x) >= len(x["seen"]))]
     added = []
     for n in (rv.get("new") or [])[:MAX_NEW]:
         cond, act = str(n.get("condition") or "").strip(), str(n.get("action") or "").strip()
@@ -162,7 +209,8 @@ def apply_review(mem, rv, day):
 def memory_text(mem):
     L = ["## دروسك من الجلسات السابقة"]
     for x in mem["lessons"]:
-        L.append(f"- [{x['id']}] ({lesson_status(x)}) إذا {x['condition']} ← {x['action']}")
+        L.append(f"- [{x['id']}] ({lesson_status(x)}؛ أيدته {len(x['seen'])} أيام تداول، ضده {len(x['against'])}، "
+                 f"فوّت فرصاً {len(x.get('missed', []))} أيام) إذا {x['condition']} ← {x['action']}")
     if len(L) == 1:
         L.append("- لا دروس بعد.")
     return "\n".join(L)
@@ -612,7 +660,14 @@ def after_exit(cl):
     return {c["id"]: f"بعد الخروج: أعلى {c['after_hi']:.2f} وأدنى {c['after_lo']:.2f} وآخر سعر {c['after_last']:.2f}" for c in cl if "after_hi" in c}
 
 
-def review_prompt(st, day, mem, log_path, post):
+def wait_cost_text(missed):
+    if not missed:
+        return "## تكلفة الانتظار: لا انتظار بسبب درس اليوم"
+    return "## تكلفة الانتظار (أقصى حركة SPY خلال ساعة بعد انتظار بسبب الدرس)\n" + "\n".join(
+        f"- {i}: {mv:.2f}%{' ← فرصة فائتة' if mv >= MISS_PCT else ''}" for i, mv in sorted(missed.items()))
+
+
+def review_prompt(st, day, mem, log_path, post, missed=None):
     today = [c for c in st["closed"] if c["exit_time"][:10] == day]
     L = [f"## جلسة {day}: {len(today)} صفقات، {sum(c['pnl'] > 0 for c in today)} رابحة بمجموع {sum(c['pnl'] for c in today if c['pnl'] > 0):+,.0f}$، "
          f"و{sum(c['pnl'] <= 0 for c in today)} خاسرة بمجموع {sum(c['pnl'] for c in today if c['pnl'] <= 0):+,.0f}$", "## الصفقات المغلقة"]
@@ -626,7 +681,30 @@ def review_prompt(st, day, mem, log_path, post):
             L.append(f"- {r.time[11:16]} | {r.spot} | {r.action} | {r.confidence} | {r.market_read[:260]} | {r.wait_reason[:220]}")
     except Exception as e:  # noqa: BLE001
         L.append(f"- لا سجل قرارات ({type(e).__name__})")
-    return "\n".join(L) + "\n\n" + memory_text(mem)
+    extra = wait_cost_text(missed)
+    try:
+        import pickle
+        import trade_memory as tm
+        extra += "\n\n## ذاكرة صفقاتنا الحية (للمقارنة)\n" + pickle.load(open(tm.OUT, "rb")).get("lessons", "")
+    except Exception:  # noqa: BLE001
+        pass
+    return "\n".join(L) + "\n\n" + extra + "\n\n" + memory_text(mem)
+
+
+def day_missed(now, log_path):
+    """الحركة الفائتة لكل درس اليوم (H-BLEARN). يفشل بصمت."""
+    day = now.date().isoformat()
+    try:
+        log = pd.read_csv(log_path, dtype=str, keep_default_na=False)
+        waits = waits_from_log(log, day)
+        if not waits:
+            return {}
+        import trader_context as tc
+        b = tc.fetch_bars(now, "5Min", 1)
+        return missed_moves(b[b.index.date == now.date()] if b is not None else None, waits)
+    except Exception as e:  # noqa: BLE001
+        print("تكلفة الانتظار:", type(e).__name__, e)
+        return {}
 
 
 def run_review(st, now, log_path, mem=None):
@@ -636,10 +714,12 @@ def run_review(st, now, log_path, mem=None):
     if day in [r["day"] for r in mem["reviews"]]:
         return "", []
     cl = [c for c in st["closed"] if c["exit_time"][:10] == day]
-    rv = ask_claude(review_prompt(st, day, mem, log_path, after_exit(cl)), now, REVIEW_SCHEMA, REVIEW_RULES, REVIEW_MODEL, "review")
+    traded = any(c["time"][:10] == day for c in st["closed"])
+    missed = day_missed(now, log_path)
+    rv = ask_claude(review_prompt(st, day, mem, log_path, after_exit(cl), missed), now, REVIEW_SCHEMA, REVIEW_RULES, REVIEW_MODEL, "review")
     if not rv:
         return "", []
-    added = apply_review(mem, rv, day)
+    added = apply_review(mem, rv, day, traded, missed)
     save_memory(mem)
     return rv.get("summary", ""), added
 

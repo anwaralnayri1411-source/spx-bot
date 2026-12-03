@@ -129,7 +129,7 @@ def test_memory_lifecycle():
     m = at.new_memory()
     assert [x["id"] for x in at.apply_review(m, _rv([L1]), "2026-11-05")] == ["L1"]
     assert at.apply_review(m, _rv([L1]), "2026-11-05") == [] and len(m["lessons"]) == 1     # مرة واحدة لليوم
-    assert at.lesson_status(m["lessons"][0]) == "فرضية" and "[L1] (فرضية) إذا السعر" in at.memory_text(m)
+    assert at.lesson_status(m["lessons"][0]) == "فرضية" and "[L1] (فرضية؛ أيدته 0 أيام تداول، ضده 0، فوّت فرصاً 0 أيام) إذا السعر" in at.memory_text(m)
     for d in ("2026-11-06", "2026-11-09", "2026-11-10"):
         at.apply_review(m, _rv(confirmed=["L1", "L9"]), d)
     assert at.lesson_status(m["lessons"][0]) == "قاعدة"
@@ -242,3 +242,30 @@ def test_path_summary_and_record():
     at.close_position(st, p, 1.0, N.replace(hour=11), "وقف")
     r = at.own_record(st, N)
     assert "-55$" in r and "مجموع آخر 5 جلسات" in r
+
+
+def test_blearn_wait_days_do_not_confirm_and_missed_counts_against():
+    m = at.new_memory()
+    at.apply_review(m, _rv([L1]), "2026-11-05")
+    at.apply_review(m, _rv(confirmed=["L1"]), "2026-11-06", traded=False, missed={"L1": 0.3})
+    x = m["lessons"][0]
+    assert x["seen"] == [] and x.get("missed", []) == []                    # انتظار بلا فرصة فائتة: لا تأييد ولا ضد
+    at.apply_review(m, _rv(confirmed=["L1"]), "2026-11-09", traded=False, missed={"L1": 0.8})
+    assert m["lessons"][0]["missed"] == ["2026-11-09"]
+    at.apply_review(m, _rv(), "2026-11-10", traded=False, missed={"L1": 0.6})
+    assert not m["lessons"]                                                  # فرصتان فائتتان دون تأييد ← يُحذف
+
+
+def test_blearn_missed_moves_and_waits_from_log():
+    import numpy as np
+    import pandas as pd
+    idx = pd.date_range("2026-12-03 09:30", periods=30, freq="5min", tz="America/New_York")
+    c = np.r_[np.full(10, 700.0), np.linspace(700, 706, 20)]
+    b = pd.DataFrame({"Open": c, "High": c, "Low": c, "Close": c}, index=idx)
+    log = pd.DataFrame({"time": ["2026-12-03T10:20-05:00", "2026-12-03T10:25-05:00", "2026-12-02T10:00-05:00"],
+                        "action": ["انتظار", "شراء", "انتظار"], "note": ["x | دروس: L2, L4", "دروس: L2", "دروس: L9"]})
+    w = at.waits_from_log(log, "2026-12-03")
+    assert w == [("2026-12-03T10:20-05:00", ["L2", "L4"])]
+    mv = at.missed_moves(b, w)
+    assert mv["L2"] > 0.5 and mv["L2"] == mv["L4"]
+    assert "فرصة فائتة" in at.wait_cost_text(mv)
