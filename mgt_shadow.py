@@ -4,6 +4,7 @@
 ينسخ طريقة MGT كما استنتجناها (research/mgt_reverse_results.md): تصويت فريمات + ADX، زناد إغلاق 5د عبر خط Murrey Math،
 عقد SPXW بسعر ≈ 3.50$ يتحرك مع VIX ووقف 50%، وسلّم كل 5 نقاط، وفي الجلستين الليلية والرسمية، والاتجاهان معاً كما يفعلون.
 الإصدار 2 (8/11/2026): سقف السلّم 50، وأطراف النطاق في يوم التذبذب مع خروج سريع (CLAUDE.md).
+الإصدار 3 (5/12/2026، H-MGTAGENT): وكيل Claude يقرر الدخول بدروس طريقتهم (mgt_agent.py)، ويُدار بقاعدتهم ±100$.
 يسجّل كل دخول بكل ما كان حوله (القاما والدلتا والزخم…) ثم مسار العقد كل دقيقة، وتقرير نهاية الجلسة.
 الملفات في SPXBOT_DATA/mgt_shadow/ (خارج git). تشغيل كل دقيقة: python mgt_shadow.py [--force] [--no-send]
 """
@@ -17,6 +18,8 @@ from zoneinfo import ZoneInfo
 
 import numpy as np
 import pandas as pd
+
+import mgt_agent as ag
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 NY = ZoneInfo("America/New_York")
@@ -414,10 +417,31 @@ def block_line(b):
             + f"\n   النتيجة: {res} = **{sum(e['usd_real'] for e in b):+,.0f}$**")
 
 
+def agent_report(v3, day):
+    """قسم الوكيل (الإصدار 3): كل دخول بنتيجته بقاعدتهم ±100$ وبإدارته هو، ثم المطابقة مع MGT."""
+    L = [f"🤖 **وكيل ظل MGT (ورقي)** · عقود {day}", ""]
+    if v3:
+        r100, own = sum(ag.usd_rule100(e) for e in v3), sum(ag.usd_agent(e) for e in v3)
+        w = sum(ag.usd_rule100(e) > 0 for e in v3)
+        L += [f"**قاعدتهم (أول ±100$): {r100:+,.0f}$** · {w} من {len(v3)} بلغت +100$ أولاً",
+              f"**إدارته هو بعد +100$: {own:+,.0f}$**", "", "**دخولاته (نيويورك):**"]
+        for e in sorted(v3, key=lambda x: x["t"]):
+            ex = (f"خرج {e['exit']:.2f} {e.get('exit_t', '')} ({e.get('exit_why', '')})" if e.get("exit") is not None
+                  else f"الآن {e.get('last_bid', e['entry']):.2f}")
+            L.append(f"• {e['t'][11:16]} {'🌙' if e['sess'] == 'gth' else '☀️'} {e['side']} {e['strike']:g} بـ{e['entry']:.2f}$ "
+                     f"| SPX {e['S']:,.0f} | {ex} | ±100: {ag.usd_rule100(e):+.0f}$\n   لماذا: {e.get('reason', '')[:160]}")
+    else:
+        L.append("لم يدخل اليوم.")
+    L += ["", "**مطابقة مع MGT:**", ag.match(day, v3)["text"]]
+    return "\n".join(L)
+
+
 def report(st, day):
-    es = [e for e in st["closed"] + st["open"] if e["tdate"] == day]
+    allv = [e for e in st["closed"] + st["open"] if e["tdate"] == day]
+    v3 = [e for e in allv if e.get("version") == 3]
+    es = [e for e in allv if e.get("version") != 3]
     if not es:
-        return f"🧪 **ظل MGT** {day}: لا دخولات."
+        return agent_report(v3, day) + "\n\n⚠️ ورقي للدراسة، وليس توصية."
     rs = [dict(e, **results(e)) for e in es]
     df = pd.DataFrame(rs)
     L = [f"🧪 **ظل MGT (ورقي)** · عقود {day}", "",
@@ -430,6 +454,8 @@ def report(st, day):
           f"• احتفاظ حتى الإغلاق دون وقف: {df.usd_hold.sum():+,.0f}$",
           f"• سقف نظري بطريقة MGT (البيع عند القمة، حتى بعد ضرب الوقف): {df.usd_mgt.sum():+,.0f}$",
           "", "⚠️ ورقي للدراسة، وليس توصية. يتداول الاتجاهين كما يفعل MGT."]
+    if v3:
+        L = [agent_report(v3, day), "", "—", ""] + L
     return "\n".join(L)
 
 
@@ -437,6 +463,11 @@ def main(argv):
     now = datetime.now(NY)
     force, no_send = "--force" in argv, "--no-send" in argv
     st = load_state()
+    if "--match" in argv:
+        day = argv[argv.index("--match") + 1]
+        v3 = [e for e in st["open"] + st["closed"] if e["tdate"] == day and e.get("version") == 3]
+        print(agent_report(v3, day).replace("**", ""))
+        return
     sess = session(now)
     tdate = trade_date(now).isoformat()
     # 1) متابعة المفتوح
@@ -451,6 +482,13 @@ def main(argv):
             q = qs.get(e["symbol"])
             if q:
                 update_path(e, q["bid"], q["ask"], now)
+                if e.get("version") == 3 and ag.manage(e, q["bid"], now) == "ask_hold":
+                    hm = now.strftime("%H:%M")
+                    d = ag.ask(ag.hold_prompt(e, q["bid"], st.get("last_S"), hm), now, ag.HOLD_SCHEMA, "mgt_hold")
+                    ag.apply_hold(e, d, q["bid"], hm)
+                    ag.log_decision({"time": now.isoformat(timespec="minutes"), "action": "hold:" + ((d or {}).get("action") or "none"),
+                                     "side": e["side"], "strike": e["strike"], "events": "+100$",
+                                     "wait_for": f"stop {e.get('stop_px')}", "reason": e.get("hold_why", "")})
                 append(PATHS, {"time": now.isoformat(timespec="minutes"), "id": e["id"], "bid": q["bid"], "ask": q["ask"],
                                "delta": q["delta"], "iv": q["iv"]})
             expired = now.date().isoformat() >= e["tdate"] and now.time() >= RTH_END
@@ -458,7 +496,8 @@ def main(argv):
         st["open"] = keep
     # 2) تقرير نهاية الجلسة
     today = now.date().isoformat()
-    if now.weekday() < 5 and now.time() >= REPORT_AT and st.get("report_day") != today and             any(e["tdate"] == today for e in st["open"] + st["closed"]):
+    if now.weekday() < 5 and now.time() >= REPORT_AT and st.get("report_day") != today and \
+            (any(e["tdate"] == today for e in st["open"] + st["closed"]) or st.get("agent_day") == today):
         txt = report(st, today)
         os.makedirs(DIR, exist_ok=True)
         with open(REPORT_MD, "a", encoding="utf-8") as f:
@@ -468,6 +507,16 @@ def main(argv):
             import analyst as an
             an.send(txt, "mgt_shadow")
         st["report_day"] = today
+        save(st)
+        v3 = [e for e in st["open"] + st["closed"] if e["tdate"] == today and e.get("version") == 3]
+        try:
+            decs = pd.read_csv(ag.DECISIONS, dtype=str, keep_default_na=False)
+            decs = decs[decs["time"] >= f"{now.date() - timedelta(days=1)}T20:00"].to_dict("records")
+        except Exception:  # noqa: BLE001
+            decs = []
+        rv = ag.review(today, v3, decs, ag.match(today, v3)["text"], now)
+        if rv:
+            print("مراجعة الوكيل:", rv.get("summary"))
     # 3) دخول جديد
     can_enter = sess == "gth" or (sess == "rth" and now.time() <= RTH_LAST_ENTRY)
     if not (can_enter or force):
@@ -518,7 +567,8 @@ def main(argv):
     vw = float((sb["c"] * sb["v"]).sum() / sb["v"].sum()) if len(sb) and sb["v"].sum() > 0 else None
     pressure = spy_pressure(now) if sess == "rth" else 0.0
     fl = flow_now(now) if sess == "rth" else {}
-    side, score, det = decide(m1, sess_open, vw, pressure, fl.get("flow_lean_30m", 0) or 0)
+    _side, score, det = decide(m1, sess_open, vw, pressure, fl.get("flow_lean_30m", 0) or 0)
+    st["last_S"] = round(S, 2)
     m5 = resample(m1, "5min")
     done5 = m5[m5.index + pd.Timedelta(minutes=5) <= now]
     if len(done5) < 3:
@@ -527,56 +577,68 @@ def main(argv):
     last_bar = done5.index[-1].isoformat()
     new_bar = st.get("last_bar") != last_bar
     st["last_bar"] = last_bar
-    rng5 = float(m1["h"].max() - m1["l"].min())
-    octv = octave(rng5)
-    c = m1["c"]
-    r30 = S / float(c.iloc[-31]) - 1 if len(c) > 31 else None
-    hit, trigger = None, None
-    if side is None:
-        fs = fade_side(sb, S, r30) if sess == "rth" and FADE_FROM <= now.time() <= FADE_TO and new_bar else None
-        if not fs or not fade_ok(st, fs, now):
-            save(st)
-            print("لا قرار:", side, score, {k: det[k] for k in ("M1", "M5", "M15", "M30", "session", "adx")})
-            return
-        side, trigger = fs, "fade"
-        st.setdefault("last_fade", {})[side] = now.isoformat(timespec="minutes")
-    else:
-        hit = crossed_line(float(done5["c"].iloc[-2]), float(done5["c"].iloc[-1]), mml_lines(S, octv), side) if new_bar else None
-        ladder = may_ladder(st, side, S, tdate) and any(e["side"] == side and e["tdate"] == tdate for e in st["open"] + st["closed"])
-        if not (hit or ladder) or not may_ladder(st, side, S, tdate):
-            save(st)
-            print("لا زناد:", side, score)
-            return
-        trigger = "mml" if hit else "ladder"
+    if not new_bar:                                  # الوكيل يُسأل عند إغلاق شمعة 5د فقط
+        save(st)
+        return
+    octv = octave(float(m1["h"].max() - m1["l"].min()))
+    pending = st.get("pending")
+    if pending:
+        pending["bars"] = pending.get("bars", 0) + 1
+        if pending["bars"] > ag.PENDING_BARS or pending.get("sess") != sess:
+            print("انتهت المرتقبة:", pending.get("wait_for"))
+            pending = st["pending"] = None
+    ev = ag.events(done5, sess_start, [lv for lv, _ in mml_lines(S, octv)])
+    if not ev and not pending:
+        save(st)
+        print("لا حدث في الشمعة.")
+        return
     try:
         ch = chain(date.fromisoformat(tdate), S)
     except Exception as e:  # noqa: BLE001
         print("السلسلة:", e)
         save(st)
         return
-    k = pick_contract(ch, side, S, st.get("vix"))
-    if not k:
+    cands = ag.candidates(ch, S)
+    c = m1["c"]
+    rr = lambda n: round((S / float(c.iloc[-n - 1]) - 1) * 100, 3) if len(c) > n + 1 else None  # noqa: E731
+    ctx = {"now": now.strftime("%Y-%m-%d %H:%M"), "sess": "ليلية" if sess == "gth" else "رسمية", "tdate": tdate, "S": S,
+           "hi": float(sb["h"].max()), "lo": float(sb["l"].min()), "vwap": vw, "events": ev,
+           "r15": rr(15), "r30": rr(30), "r60": rr(60), "es_close": round((es / _prev - 1) * 100, 3) if _prev else None,
+           "votes": {k: det[k] for k in ("M1", "M5", "M15", "M30")}, "adx": det.get("adx"), "rsi": det.get("rsi")}
+    mine = [e for e in st["open"] + st["closed"] if e["tdate"] == tdate and e.get("version") == 3]
+    d = ag.ask(ag.decide_prompt(ctx, cands, mine, pending), now, ag.DECIDE_SCHEMA, "mgt_decide")
+    st["agent_day"] = trade_date(now).isoformat()
+    if not d:
         save(st)
-        print("لا عقد ضمن نطاق السعر", price_band(st.get("vix")))
         return
-    em = (st.get("vix") or 17) / 100 / math.sqrt(252) * S
+    ag.log_decision({"time": now.isoformat(timespec="minutes"), "action": d["action"], "side": d.get("side", ""),
+                     "strike": d.get("strike", ""), "events": "، ".join(ev), "wait_for": d.get("wait_for", ""),
+                     "reason": d.get("reason", "")})
+    print("قرار الوكيل:", d["action"], d.get("side"), d.get("strike"), d.get("reason", "")[:100])
+    if d["action"] == "wait":
+        st["pending"] = {"t": now.isoformat(timespec="minutes"), "side": d.get("side", ""), "wait_for": d.get("wait_for", ""),
+                         "bars": 0, "sess": sess}
+        save(st)
+        return
+    st["pending"] = None
+    side = d.get("side")
+    if d["action"] != "enter" or side not in ("CALL", "PUT") or not cands.get(side):
+        save(st)
+        return
+    k = min(cands[side], key=lambda r: abs(r["strike"] - float(d.get("strike") or 0)))
     e = {"id": f"{now:%m%d-%H%M}-{side}-{k['strike']:g}", "t": now.isoformat(timespec="minutes"), "sess": sess, "tdate": tdate,
          "side": side, "strike": k["strike"], "symbol": k["symbol"], "entry": k["ask"], "bid0": k["bid"], "S": round(S, 2),
-         "es": es, "basis": round(basis, 2), "trigger": trigger, "version": 2, "mml": f"{hit[0]:.2f} ({hit[1]}/16)" if hit else "",
-         "octave": octv, "otm_pts": round(abs(k["strike"] - S), 1), "delta": k["delta"], "iv": k["iv"], "oi": k["oi"],
+         "es": es, "basis": round(basis, 2), "trigger": "agent", "version": 3, "events": "، ".join(ev),
+         "reason": d.get("reason", ""), "waited": pending.get("wait_for", "") if pending else "",
+         "otm_pts": round(abs(k["strike"] - S), 1), "delta": k["delta"], "iv": k["iv"], "oi": k["oi"],
          "volume": k["volume"], "spread": round(k["ask"] - k["bid"], 2), **{kk: det[kk] for kk in det},
-         "from_sess_open_em": round((S - sess_open) / em, 3) if sess_open else None,
-         "vwap_dist_em": round((S - vw) / em, 3) if vw else None,
-         "r15": round(S / float(c.iloc[-16]) - 1, 5) if len(c) > 16 else None,
-         "r30": round(S / float(c.iloc[-31]) - 1, 5) if len(c) > 31 else None,
-         "r60": round(S / float(c.iloc[-61]) - 1, 5) if len(c) > 61 else None,
-         "es_vs_prev_settle": round(es / _prev - 1, 5) if _prev else None, **fl,
-         "peak": k["ask"], "t_peak": now.strftime("%H:%M"), "t_stop": None}
+         "vwap": round(vw, 2) if vw else None, "r15": ctx["r15"], "r30": ctx["r30"], "r60": ctx["r60"],
+         "es_vs_prev_settle": ctx["es_close"], **fl,
+         "peak": k["ask"], "t_peak": now.strftime("%H:%M"), "t_stop": None, "stop_px": round(k["ask"] - ag.STEP, 2)}
     st["open"].append(e)
     append(ENTRIES, {kk: v for kk, v in e.items()})
-    print("دخول ظل MGT:", e["id"], e["trigger"], e["mml"], "score", score)
+    print("دخول وكيل MGT:", e["id"], e["reason"][:100])
     save(st)
-
 
 if __name__ == "__main__":
     main(sys.argv[1:])

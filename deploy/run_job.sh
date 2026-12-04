@@ -268,7 +268,7 @@ main() {
       files=""
       msg="stocks lab" ;;
     mgt_shadow)
-      group=mgt-shadow; envs="TG ALPACA LQ TASTY"   # ظل MGT (H-MGTCLONE): كل دقيقة في الجلستين، البيانات في SPXBOT_DATA/mgt_shadow (لا git)، تقرير الجلسة لـTELEGRAM_CHAT_ID وحده
+      group=mgt-shadow; envs="TG ALPACA LQ TASTY ANTHROPIC"   # ظل MGT (H-MGTCLONE، والوكيل H-MGTAGENT): كل دقيقة في الجلستين، البيانات في SPXBOT_DATA/mgt_shadow (لا git)، تقرير الجلسة لـTELEGRAM_CHAT_ID وحده
       cmds=("$py mgt_shadow.py")
       files=""
       msg="mgt shadow" ;;
