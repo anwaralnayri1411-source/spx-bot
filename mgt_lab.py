@@ -242,19 +242,20 @@ def left_text(v, day):
 # ====================== استراتيجية «استمرار الترند بعد التصحيح» (H-TRENDPB) ======================
 # نسخ ثابتة لا تدخل التطور: كل نسخة تضيف شيئاً واحداً على سابقتها (التسجيل في CLAUDE.md 13/11/2026).
 V9 = {"score": 4, "adx": 15, "price": 5.0, "stop": 0.6, "exit": "tp100", "ladder": 10, "cap": 12, "sess": "rth", "trig": "any"}
-STRAT = [("s0", 0), ("s1", 1), ("s2", 2), ("s3", 3), ("s0b", 0), ("s0f", 0), ("s0v", 0), ("s0q", 0), ("s0j", 0), ("s0x", 0), ("s0h", 0)]   # المستوى: 1 خروج الهيكل، 2 فلتر اليوم، 3 دخول الهيكل
+STRAT = [("s0", 0), ("s1", 1), ("s2", 2), ("s3", 3), ("s0b", 0), ("s0f", 0), ("s0v", 0), ("s0q", 0), ("s0j", 0), ("s0x", 0), ("s0h", 0), ("s0d", 0)]   # المستوى: 1 خروج الهيكل، 2 فلتر اليوم، 3 دخول الهيكل
 STRAT_NAMES = {"s0": "v9 مجمّدة", "s1": "+ خروج يتبع الهيكل", "s2": "+ فلتر نوع اليوم", "s3": "+ دخول الهيكل (MSS ثم FVG)",
                "s0b": "v7g7 مجمّدة (سلّم 5ن×6)", "s0f": "v9 + الانقلاب (إغلاق ثم عكس)",
                "s0v": "v9 + VWAP مُصلَح + الارتداد السريع", "s0q": "v9 على فريمي الدقيقة و5د",
                "s0j": "v9 + ADX صاعد + 3 وقوف لليوم",
-               "s0x": "v9 + حماية J + خروج نصفي متحرك", "s0h": "v9 + خروج نصفي متحرك"}
+               "s0x": "v9 + حماية J + خروج نصفي متحرك", "s0h": "v9 + خروج نصفي متحرك", "s0d": "v9 + ميل اليوم + لا دخول قبل 09:45"}
 STRAT_PARAMS = {"s0b": {"ladder": 5, "cap": 6},                    # s0b (24/11/2026): v7g7 بالقيد الشرعي، CLAUDE.md
                 "s0f": {"flip": True},                             # s0f (25/11/2026): H-FLIP، CLAUDE.md
                 "s0v": {"vwap": True, "fastrev": True},            # s0v (30/11/2026): H-FASTREV، CLAUDE.md
                 "s0q": {"fast": True, "score": 3},                 # s0q (1/12/2026): H-FASTTF، CLAUDE.md
                 "s0j": {"adx": 20, "adx_up": True, "day_stops": 3},   # s0j (1/12/2026): حماية J، CLAUDE.md
                 "s0x": {"adx": 20, "adx_up": True, "day_stops": 3, "exit": "half"},   # s0x (1/12/2026)، CLAUDE.md
-                "s0h": {"exit": "half"}}                           # s0h (1/12/2026): خروج v4g14 وحده، CLAUDE.md
+                "s0h": {"exit": "half"},                           # s0h (1/12/2026): خروج v4g14 وحده، CLAUDE.md
+                "s0d": {"daybias": 3, "not_before": "09:45"}}      # s0d (4/12/2026): H-DAYBIAS9، CLAUDE.md
 RETIRED = {"s0c"}   # H-CHOP أُلغي قبل أن يتداول (1/12/2026)
 S_FIRST, S_LAST, S_FORCE = ms.dtime(10, 0), ms.dtime(14, 30), ms.dtime(15, 45)
 S3_CAP, SMC_N = 3, 3
@@ -553,6 +554,47 @@ def j_block(v, st, now, adx_v, tdate):
         return True
     n = p.get("day_stops")
     return bool(n) and sum(1 for e in v["closed"] if e["tdate"] == tdate and e.get("why") == "وقف") >= n
+
+
+def day_bias(tdate, now, path=None):
+    """H-DAYBIAS9: (صعود، هبوط) من آخر صف ok لليوم في live_bars_log وقته ≤ الآن؛ None إن لم يوجد."""
+    path = path or os.path.join(os.path.dirname(os.path.abspath(__file__)), "live_bars_log.csv")
+    try:
+        d = pd.read_csv(path, dtype=str, keep_default_na=False)
+    except Exception:  # noqa: BLE001
+        return None
+    if not len(d) or "time" not in d:
+        return None
+    d = d[d["time"].str.startswith(tdate) & (d.get("status", "ok") == "ok")]
+    best = None
+    for _, r in d.iterrows():
+        try:
+            t = datetime.fromisoformat(r["time"])
+        except ValueError:
+            continue
+        if t > now:
+            continue
+        for b, e in (("bull_live", "bear_live"), ("bull_yahoo", "bear_yahoo")):
+            try:
+                best = (float(r[b]), float(r[e]))
+                break
+            except (KeyError, ValueError, TypeError):
+                continue
+    return best
+
+
+def bias_block(v, now, side, tdate, bias=None):
+    """H-DAYBIAS9 (s0d): لا دخول قبل 09:45، ولا دخول عكس ميل اليوم الواضح (فارق ≥3)، وبلا ميل لا دخول."""
+    p = v["params"]
+    if not p.get("daybias"):
+        return False
+    if p.get("not_before") and now.strftime("%H:%M") < p["not_before"]:
+        return True
+    b = day_bias(tdate, now) if bias is None else bias
+    if not b:
+        return True
+    bull, bear = b
+    return (bear - bull >= p["daybias"]) if side == "CALL" else (bull - bear >= p["daybias"])
 
 
 def strat_text(st, day):
@@ -871,7 +913,7 @@ def main(argv):
                 tv = fast_total(det)
             flip_close(v, tv, det["adx"], new_bar, qs, now)
             for sd in ("CALL", "PUT"):
-                if fastrev_block(v, det, sd):
+                if fastrev_block(v, det, sd) or bias_block(v, now, sd, tdate):
                     continue
                 mv = chase_block(v, eng.get("m1"), now, sd)
                 if mv is not None:

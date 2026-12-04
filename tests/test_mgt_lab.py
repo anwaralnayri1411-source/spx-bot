@@ -136,7 +136,7 @@ def _ctx(st5=None, h1="up", m5=None, orng=None):
 
 def test_strat_variants_fixed_and_outside_evolution():
     sv = ml.strat_variants(D)
-    names = ["s0", "s1", "s2", "s3", "s0b", "s0f", "s0v", "s0q", "s0j", "s0x", "s0h"]
+    names = ["s0", "s1", "s2", "s3", "s0b", "s0f", "s0v", "s0q", "s0j", "s0x", "s0h", "s0d"]
     assert [v["vid"] for v in sv] == names and all(v["pinned"] for v in sv)
     assert sv[0]["params"] == ml.V9 and all(v["params"] == dict(ml.V9, exit="struct") for v in sv[1:4])
     assert sv[4]["params"] == dict(ml.V9, ladder=5, cap=6) and sv[4]["level"] == 0       # v7g7 مجمّدة
@@ -146,12 +146,13 @@ def test_strat_variants_fixed_and_outside_evolution():
     assert sv[8]["params"] == dict(ml.V9, adx=20, adx_up=True, day_stops=3) and sv[8]["level"] == 0   # حماية J
     assert sv[9]["params"] == dict(ml.V9, adx=20, adx_up=True, day_stops=3, exit="half")             # s0x
     assert sv[10]["params"] == dict(ml.V9, exit="half") and sv[10]["level"] == 0                     # s0h
+    assert sv[11]["params"] == dict(ml.V9, daybias=3, not_before="09:45") and sv[11]["level"] == 0  # s0d
     st = {"gen": 1, "variants": ml.initial_variants(D), "strat": sv}
     for v in st["variants"]:
         v["closed"] = [{"tdate": D, "usd": -500.0}] * 3
     ml.evolve(st, D, random.Random(1))
     assert [v["vid"] for v in st["strat"]] == names   # التطور لا يمس النسخ الثابتة
-    assert len(ml.all_variants(st)) == 23
+    assert len(ml.all_variants(st)) == 24
     old = {"strat": [dict(v, closed=[{"tdate": D, "usd": 1.0}]) for v in sv[:4]]}
     ml.ensure_strat(old, D)
     assert [v["vid"] for v in old["strat"]] == names and old["strat"][0]["closed"]
@@ -361,3 +362,27 @@ def test_chase_block_s0_only():
     assert ml.chase_block(s0f, m1, now, "CALL") is None
     calm = m1.assign(c=7400.0)
     assert ml.chase_block(s0, calm, now, "CALL") is None and ml.chase_block(s0, None, now, "CALL") is None
+
+
+def test_s0d_day_bias_block(tmp_path, monkeypatch):
+    D = "2026-12-04"
+    v = [x for x in ml.strat_variants(D) if x["vid"] == "s0d"][0]
+    s0 = [x for x in ml.strat_variants(D) if x["vid"] == "s0"][0]
+    t935 = datetime(2026, 12, 4, 9, 35, tzinfo=ml.ms.NY)
+    t1000 = t935.replace(hour=10, minute=0)
+    assert ml.bias_block(v, t935, "PUT", D, bias=(1.0, 5.0))            # قبل 09:45
+    assert ml.bias_block(v, t1000, "CALL", D, bias=(1.0, 5.0))          # عكس الميل الهابط
+    assert not ml.bias_block(v, t1000, "PUT", D, bias=(1.0, 5.0))
+    assert not ml.bias_block(v, t1000, "CALL", D, bias=(3.0, 4.0))      # فارق 1 = مسموح
+    assert ml.bias_block(v, t1000, "PUT", D, bias=(5.0, 2.0))
+    assert not ml.bias_block(s0, t935, "CALL", D, bias=(1.0, 7.0))      # s0 لا تتأثر
+    f = tmp_path / "lb.csv"
+    f.write_text("\n".join(["time,status,bull_live,bear_live,bull_yahoo,bear_yahoo",
+                            "2026-12-03T15:00-05:00,ok,6,1,6,1",
+                            "2026-12-04T09:45-05:00,ok,1.0,5.0,1,6",
+                            "2026-12-04T09:50-05:00,ok,,,2,7",
+                            "2026-12-04T10:30-05:00,ok,4,0,4,0"]) + "\n", encoding="utf-8")
+    assert ml.day_bias(D, t935, str(f)) is None                          # لا صف لليوم بعد
+    assert ml.day_bias(D, t935.replace(hour=9, minute=47), str(f)) == (1.0, 5.0)
+    assert ml.day_bias(D, t1000, str(f)) == (2.0, 7.0)                  # احتياط ياهو
+    assert ml.day_bias(D, t1000.replace(hour=11), str(f)) == (4.0, 0.0)
