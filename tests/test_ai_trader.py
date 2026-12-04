@@ -365,3 +365,44 @@ def test_commit2_stale_and_break():
     assert at.trigger_check(brk, bars.iloc[:1], 7360.0, 10.0, now) == ("wait", None)           # الكسر لا يبطل بالابتعاد
     assert "إغلاق 5د فوق" in at.trigger_text(brk, "wait", None)
     assert "kind" in at.SCHEMA_B["properties"]["trigger"]["required"]
+
+
+# ---------- H-TRUETRADER (5/12/2026) ----------
+def test_truetrader_schema_rules_and_brief():
+    assert "scenarios" in at.SCHEMA_B["required"] and "scenarios" not in at.SCHEMA_A["required"]
+    assert at.FEAR_LINE not in at.RULES_FREE_B and "بلا تأكيد ثانٍ" not in at.RULES_B
+    assert "مطر" in at.B_KNOWLEDGE and "الجهتين" in at.RULES_TRUE
+    note = at.scenario_note({"scenarios": {"day_type": "نطاق", "likely": "CALL من 7300", "alt": "PUT تحت 7288", "cancel": "إغلاق تحت 7288"}})
+    assert note.startswith("يوم: نطاق") and "بديل: PUT" in note and at.scenario_note({}) == ""
+
+
+def test_truetrader_hit_text_not_obligation():
+    trig = {"side": "PUT", "kind": "break", "low": 7288.0, "high": 7288.0, "stop": 7315.0, "until": "15:15", "note": "", "set": "2026-12-04T14:56-05:00"}
+    t = at.trigger_text(trig, "hit", "15:05")
+    assert "⚡ شرطك تحقق" in t and "بلا تأكيد" not in t and "اقرأ رد فعل السعر" in t
+
+
+def test_stop_uses_mid_not_collapsed_bid():
+    st = at.new_state()
+    p = at.open_position(st, MENU[1], 1, _dec(stop=9.0, target=15.5)["buy"], N)
+    assert not at.auto_exits(st, {p["symbol"]: {"bid": 6.3, "ask": 12.5}}, N)          # منتصف 9.4 فوق الوقف
+    out = at.auto_exits(st, {p["symbol"]: {"bid": 8.0, "ask": 9.6}}, N)                  # منتصف 8.8
+    assert out and "الوقف" in out[0]["why"] and out[0]["exit"] == 8.0
+
+
+def test_day_swings_and_opps_text():
+    idx = pd.date_range("2026-12-04 09:30", periods=8, freq="5min", tz="America/New_York")
+    c = [730.0, 728.0, 726.0, 727.0, 729.0, 731.0, 730.5, 728.5]
+    b = pd.DataFrame({"Open": c, "High": [x + 0.2 for x in c], "Low": [x - 0.2 for x in c], "Close": c}, index=idx)
+    s = at.day_swings(b)
+    assert [round(x[4], 1) for x in s][:2] == [-0.6, 0.7] and s[0][1] == idx[2]
+    txt = at.opps_text(s, [{"time": "2026-12-04T09:40-05:00", "exit_time": "2026-12-04T10:00-05:00", "side": "CALL", "id": "c1", "pnl": 120}], "2026-12-04")
+    assert "PUT" in txt and "فرصة فائتة" in txt and "كنت فيها: c1 +120$" in txt
+    assert at.day_swings(None) == [] and "لا حركة" in at.opps_text([], [], "2026-12-04")
+
+
+def test_review_rules_and_prompt_carry_opportunities(tmp_path):
+    assert "ممنوع الدرس المانع" in at.REVIEW_RULES and "فرص اليوم" in at.REVIEW_RULES
+    st = at.new_state()
+    txt = at.review_prompt(st, "2026-12-04", at.new_memory(), str(tmp_path / "none.csv"), {}, None, "## فرص اليوم\n- x")
+    assert "## فرص اليوم" in txt

@@ -126,8 +126,37 @@ RULES_B = RULES + """
 ووقف SPX الذي يلغي الفكرة، وحتى أي ساعة (HH:MM نيويورك)، وملاحظة قصيرة. بلا شرط: side فارغ وأصفار.
 تحديث H-COMMIT2: kind="zone" يتحقق بلمس المنطقة low–high (إعادة اختبار)، وkind="break" يتحقق بإغلاق شمعة 5د فوق high لـCALL أو تحت low لـPUT
 (انطلاق من نطاق). شرط «zone» يُلغى إذا ابتعد السعر 15 نقطة في اتجاه فكرتك دون لمسها؛ عندها ضع شرطاً جديداً من البنية الحالية.
-الشرط التزام: إن ظهر لك «⚡ شرطك الملتزم تحقق» فاشترِ الآن في جهته، بلا تأكيد ثانٍ ولا إعادة تعريف للمنطقة ولا وصفه بالمطاردة؛
-لا تتركه إلا لسبب جديد ملموس لم يكن موجوداً عند وضعه، واكتبه في wait_reason. وإن غيّرت شرطاً قائماً لم يتحقق فاذكر السبب في trigger.note."""
+تحديث H-TRUETRADER (5/12/2026): الشرط خطتك المكتوبة لا أمر. إن ظهر «⚡ شرطك تحقق» فأعد قراءة رد فعل السعر عند المستوى والسياق:
+ادخل إن صمدت الفكرة، أو اتركها واذكر في wait_reason ما الذي تغيّر. وإن غيّرت شرطاً قائماً لم يتحقق فاذكر السبب في trigger.note."""
+
+# H-TRUETRADER (5/12/2026، قرار المستخدم): معرفة + حرية + تفكير بالجهتين + خريطة مستويات، لـB وحده
+SCHEMA_B["required"].append("scenarios")
+SCHEMA_B["properties"]["scenarios"] = {
+    "type": "object", "additionalProperties": False, "required": ["day_type", "likely", "alt", "cancel"],
+    "properties": {"day_type": {"type": "string", "enum": ["اتجاه صاعد", "اتجاه هابط", "نطاق", "غير محسوم"]},
+                   "likely": {"type": "string"}, "alt": {"type": "string"}, "cancel": {"type": "string"}}}
+RULES_TRUE = """
+تحديث H-TRUETRADER (5/12/2026) بقرار المستخدم: أنت متداول حقيقي لا منفّذ قواعد. في scenarios اكتب كل مرة: نوع اليوم (أو «غير محسوم»)،
+والسيناريو الأرجح بجهته ومستواه، والبديل في الجهة الأخرى بشرطه، وما الذي يلغي الأرجح. **اقرأ الجهتين دائماً**: لا تحسم الاتجاه مسبقاً،
+ودع رد فعل السعر عند مستويات «خريطة المستويات» يقرر. الوقف والهدف والحجم قرارك. دروسك ملاحظات حالات من أيامك، لا ممنوعات."""
+
+
+def _load_brief():
+    try:
+        return "\n" + open(os.path.join(ROOT, "knowledge", "agent_brief_ar.md"), encoding="utf-8").read()
+    except Exception:  # noqa: BLE001
+        return ""
+
+
+B_KNOWLEDGE = _load_brief()
+RULES_FREE_B = RULES_FREE.replace(FEAR_LINE, "الدخول بعد اندفاع كبير خسر في أيام التذبذب وربح في أيام الاتجاه؛ احكم بنوع اليوم لا بخسارة سابقة.")
+
+
+def scenario_note(d):
+    s = d.get("scenarios") or {}
+    if not s:
+        return ""
+    return f"يوم: {s.get('day_type', '')} | أرجح: {short(s.get('likely', ''), 90)} | بديل: {short(s.get('alt', ''), 90)}"
 
 try:
     from trader_context import PLAYBOOK as B_PLAYBOOK  # دفتر اللعب لـB (3/12/2026)
@@ -151,7 +180,11 @@ REVIEW_RULES = """أنت مدرب تداول يراجع جلسة متداول خ
 لا تكتب درساً جديداً من صفقة أو صفقتين إلا إن أيدته «ذاكرة صفقاتنا الحية» المرفقة، واذكر في evidence عدد الصفقات التي بُني عليها.
 انظر «تكلفة الانتظار»: إن جعل درسٌ المتداول ينتظر ثم تحرك السعر ≥0.5% ففوّت الفرصة، فضع الدرس في contradicted. يوم بلا صفقات لا يؤكد درساً.
 في confirmed وcontradicted ضع أرقام الدروس القديمة التي انطبق شرطها اليوم فقط: confirmed إن صدقت، وcontradicted إن خالفتها النتيجة.
-summary: جملتان بالعربية عن أهم ما حدث في الجلسة. اكتب كل شيء بالعربية الواضحة دون أسماء حقول."""
+summary: جملتان بالعربية عن أهم ما حدث في الجلسة. اكتب كل شيء بالعربية الواضحة دون أسماء حقول.
+تحديث H-TRUETRADER (5/12/2026): اكتب الدروس الجديدة «ملاحظات حالات»: condition = الإعداد كما يُرى وقت القرار (نوع اليوم، المستوى، رد فعل السعر)،
+وaction = ما نجح أو كان سينجح (الجهة، ومكان الدخول، والوقف، والهدف)، وevidence = ما حدث بالأرقام. انظر «فرص اليوم»: كل حركة كبيرة لم يكن فيها
+المتداول فرصة فائتة، فاكتب ما كان سيلتقطها وكم تحرك السعر. **ممنوع الدرس المانع** (انتظر، لا تشترِ، قلّل) إلا إن أيدته «ذاكرة صفقاتنا الحية»
+بعشر صفقات على الأقل، واذكر العدد."""
 
 
 # ====================== الذاكرة (دوال صافية) ======================
@@ -328,9 +361,11 @@ def auto_exits(st, marks, now):
         if not q:
             continue
         bid = float(q.get("bid") or 0)
+        ask = float(q.get("ask") or 0)
+        mid = (bid + ask) / 2 if ask >= bid > 0 else bid   # H-TRUETRADER: الوقف على المنتصف؛ عرض منهار وحده لا يُخرج
         if p["expiry"] <= now.date().isoformat() and now.time() >= CLOSE_TODAY_AT:
             out.append(close_position(st, p, bid, now, "إغلاق عقد اليوم 15:50"))
-        elif p["stop"] > 0 and bid <= p["stop"]:
+        elif p["stop"] > 0 and mid <= p["stop"]:
             out.append(close_position(st, p, bid, now, f"بلغ الوقف الذي حدده ({p['stop']:.2f})"))
         elif p["target"] > 0 and bid >= p["target"]:
             out.append(close_position(st, p, bid, now, f"بلغ الهدف الذي حدده ({p['target']:.2f})"))
@@ -693,7 +728,61 @@ def wait_cost_text(missed):
         f"- {i}: {mv:.2f}%{' ← فرصة فائتة' if mv >= MISS_PCT else ''}" for i, mv in sorted(missed.items()))
 
 
-def review_prompt(st, day, mem, log_path, post, missed=None):
+def day_swings(bars, pct=0.3):
+    """H-TRUETRADER: حركات اليوم ≥ pct% بين قمة وقاع متتاليين (زيغزاغ على أعلى/أدنى شموع 5د).
+    يرجع [(وقت البداية، وقت النهاية، من، إلى، النسبة)]."""
+    if bars is None or len(bars) < 2:
+        return []
+    H, L, T = bars["High"].astype(float).values, bars["Low"].astype(float).values, list(bars.index)
+    out, piv_t, piv, trend = [], T[0], (H[0] + L[0]) / 2, 0
+    ext_t, ext = T[0], piv
+    for t, h, lo in zip(T, H, L):
+        if trend >= 0 and h > ext:
+            ext, ext_t = h, t
+        if trend <= 0 and lo < ext:
+            ext, ext_t = lo, t
+        if trend == 0:
+            if h >= piv * (1 + pct / 100):
+                trend, ext, ext_t = 1, h, t
+            elif lo <= piv * (1 - pct / 100):
+                trend, ext, ext_t = -1, lo, t
+            continue
+        if trend == 1 and lo <= ext * (1 - pct / 100):
+            out.append((piv_t, ext_t, piv, ext, (ext / piv - 1) * 100))
+            piv, piv_t, trend, ext, ext_t = ext, ext_t, -1, lo, t
+        elif trend == -1 and h >= ext * (1 + pct / 100):
+            out.append((piv_t, ext_t, piv, ext, (ext / piv - 1) * 100))
+            piv, piv_t, trend, ext, ext_t = ext, ext_t, 1, h, t
+    if trend and abs(ext / piv - 1) * 100 >= pct:
+        out.append((piv_t, ext_t, piv, ext, (ext / piv - 1) * 100))
+    return [s for s in out if abs(s[4]) >= pct]
+
+
+def opps_text(swings, closed, day):
+    """فرص اليوم وهل كان المتداول فيها بجهتها."""
+    if not swings:
+        return "## فرص اليوم: لا حركة ≥ 0.3%"
+    L = ["## فرص اليوم (حركات SPY ≥ 0.3% ≈ 22 نقطة SPX؛ ×10 تقريباً لمستوى SPX)"]
+    for t0, t1, a, b, p in swings:
+        side = "CALL" if p > 0 else "PUT"
+        inn = [c for c in closed if c["time"][:10] == day and c["side"] == side
+               and c["time"][11:16] <= f"{t1:%H:%M}" and c["exit_time"][11:16] >= f"{t0:%H:%M}"]
+        L.append(f"- {t0:%H:%M}→{t1:%H:%M} {side}: {a:.2f}→{b:.2f} ({p:+.2f}%) | "
+                 + ("كنت فيها: " + ", ".join(f"{c['id']} {c['pnl']:+.0f}$" for c in inn) if inn else "لم تكن فيها ← فرصة فائتة"))
+    return "\n".join(L)
+
+
+def day_opps(now, st):
+    try:
+        import trader_context as tc
+        b = tc.fetch_bars(now, "5Min", 1)
+        b = b[b.index.date == now.date()] if b is not None else None
+        return opps_text(day_swings(b), st["closed"], now.date().isoformat())
+    except Exception as e:  # noqa: BLE001
+        return f"## فرص اليوم: تعذرت ({type(e).__name__})"
+
+
+def review_prompt(st, day, mem, log_path, post, missed=None, opps=""):
     today = [c for c in st["closed"] if c["exit_time"][:10] == day]
     L = [f"## جلسة {day}: {len(today)} صفقات، {sum(c['pnl'] > 0 for c in today)} رابحة بمجموع {sum(c['pnl'] for c in today if c['pnl'] > 0):+,.0f}$، "
          f"و{sum(c['pnl'] <= 0 for c in today)} خاسرة بمجموع {sum(c['pnl'] for c in today if c['pnl'] <= 0):+,.0f}$", "## الصفقات المغلقة"]
@@ -707,7 +796,7 @@ def review_prompt(st, day, mem, log_path, post, missed=None):
             L.append(f"- {r.time[11:16]} | {r.spot} | {r.action} | {r.confidence} | {r.market_read[:260]} | {r.wait_reason[:220]}")
     except Exception as e:  # noqa: BLE001
         L.append(f"- لا سجل قرارات ({type(e).__name__})")
-    extra = wait_cost_text(missed)
+    extra = wait_cost_text(missed) + ("\n\n" + opps if opps else "")
     try:
         import pickle
         import trade_memory as tm
@@ -742,7 +831,8 @@ def run_review(st, now, log_path, mem=None):
     cl = [c for c in st["closed"] if c["exit_time"][:10] == day]
     traded = any(c["time"][:10] == day for c in st["closed"])
     missed = day_missed(now, log_path)
-    rv = ask_claude(review_prompt(st, day, mem, log_path, after_exit(cl), missed), now, REVIEW_SCHEMA, REVIEW_RULES, REVIEW_MODEL, "review")
+    rv = ask_claude(review_prompt(st, day, mem, log_path, after_exit(cl), missed, day_opps(now, st)), now, REVIEW_SCHEMA, REVIEW_RULES,
+                    REVIEW_MODEL, "review")
     if not rv:
         return "", []
     added = apply_review(mem, rv, day, traded, missed)
@@ -882,9 +972,9 @@ def trigger_text(trig, status, at):
         return (f"## شرطك السابق أُلغي\nوضعته الساعة {trig['set'][11:16]}: {z}. ابتعد السعر {STALE_PTS:g} نقطة أو أكثر "
                 "في اتجاه فكرتك دون أن يلمس المنطقة: الفكرة تحققت بدونك. ضع شرطاً جديداً من البنية الحالية (لمس منطقة أو كسر وثبات).")
     if status == "hit":
-        return (f"## ⚡ شرطك الملتزم تحقق\nوضعته الساعة {trig['set'][11:16]}: {z} ({trig.get('note', '')}).\n"
-                f"لمس السعر المنطقة الساعة {at} والوقف لم يُكسر. الالتزام: اشترِ الآن في جهة {trig['side']} "
-                "بلا تأكيد ثانٍ؛ لا تتركه إلا لسبب جديد ملموس لم يكن موجوداً عند وضعه، واكتبه في wait_reason.")
+        return (f"## ⚡ شرطك تحقق\nوضعته الساعة {trig['set'][11:16]}: {z} ({trig.get('note', '')}).\n"
+                f"تحقق الساعة {at} والوقف لم يُكسر. اقرأ رد فعل السعر عند المستوى الآن: إن صمدت فكرة {trig['side']} فادخل، "
+                "وإلا فاذكر في wait_reason ما الذي تغيّر.")
     return f"## شرطك الملتزم القائم (لم يتحقق بعد)\nوضعته الساعة {trig['set'][11:16]}: {z} ({trig.get('note', '')}). إن غيّرته فاذكر السبب في trigger.note."
 
 
@@ -1029,7 +1119,7 @@ def run_book(now, force, no_send, no_ai, cache, learner=False):
             head += "\n\n" + own_text(st, day)
         prompt = (head + "\n\n" + own_record(st, now) + "\n\n" + portfolio_text(st, marks, now)
                   + f"\n\nالوقت الآن {now:%H:%M} نيويورك. قرّر.")
-        d = (ask_claude(prompt, now, SCHEMA_B, RULES_B + RULES_FREE + B_PLAYBOOK) if learner
+        d = (ask_claude(prompt, now, SCHEMA_B, RULES_B + RULES_FREE_B + B_PLAYBOOK + B_KNOWLEDGE + RULES_TRUE) if learner
              else ask_claude(prompt, now, SCHEMA_A, RULES + RULES_FREE_A + RULES_A_OWN))
         if d:
             st["decisions"] = st.get("decisions", 0) + 1
@@ -1048,6 +1138,9 @@ def run_book(now, force, no_send, no_ai, cache, learner=False):
                 note = f"{note} | دروس: {', '.join(d['lessons_used'])}".strip(" |")
             if learner:
                 note = commit_update(st, d, ok, now, trig, t_status, t_at, note)
+                sn = scenario_note(d)
+                if sn:
+                    note = f"{note} | {sn}".strip(" |")
             log_row(now, spot, d, row, qty, ok, note)
             journal(now, spot, d, "نُفّذ" if ok else "لم يُنفَّذ", note)
     if now.time() >= REPORT_AT and st.get("report_day") != day:

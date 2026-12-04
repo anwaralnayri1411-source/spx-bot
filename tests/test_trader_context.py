@@ -74,3 +74,18 @@ def test_flow_balance_ratio():
             {"symbol": "b", "under": "SPX", "side": "PUT", "expiry": "2026-12-03", "volume": 300},
             {"symbol": "c", "under": "SPX", "side": "PUT", "expiry": "2026-12-04", "volume": 999}]
     assert "PUT/CALL 3.00" in tc.flow_balance(menu)
+
+
+def test_level_map_clusters_and_named_levels():
+    import pandas as pd
+    import trader_context as tc
+    idx = pd.date_range("2026-12-03 09:30", periods=40, freq="5min", tz="America/New_York").append(
+        pd.date_range("2026-12-04 09:30", periods=40, freq="5min", tz="America/New_York"))
+    base = [100 + (i % 20 if (i // 20) % 2 == 0 else 20 - i % 20) for i in range(80)]
+    b = pd.DataFrame({"High": [x + 1 for x in base], "Low": [x - 1 for x in base], "Close": base}, index=idx)
+    lv = tc.level_map(b, 110.0, ratio=1.0, n=3, tol=2.0, k=3)
+    assert lv and all(x["level"] > 110 for x in lv[:len([y for y in lv if y["level"] > 110])])
+    assert any(x["name"] == "إغلاق أمس" for x in lv) or any(x["name"] for x in lv)
+    t = tc.level_map_text(lv, 110.0)
+    assert "خريطة المستويات" in t and ("مقاومة" in t or "دعم" in t)
+    assert tc.level_map(None, 110.0) == [] and "لا بيانات" in tc.level_map_text([], 110.0)

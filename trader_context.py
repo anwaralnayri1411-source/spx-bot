@@ -278,6 +278,57 @@ def fetch_bars(now, timeframe="5Min", days=7):
     return b
 
 
+def level_map(b5, price, ratio=1.0, n=6, tol=4.0, k=4):
+    """H-TRUETRADER: خريطة المستويات بمستوى SPX من شموع 5د لعدة جلسات: قمم/قيعان متأرجحة (n شمعة كل جانب)
+    مجمّعة ضمن tol نقطة مع عدد اللمسات، وإغلاق آخر جلسة سابقة وأعلاها وأدناها. يرجع أقرب k فوق وk تحت السعر."""
+    if b5 is None or len(b5) < 2 * n + 1 or not price:
+        return []
+    b = b5[["High", "Low", "Close"]].astype(float) * ratio
+    H, L = b["High"].values, b["Low"].values
+    pts = []
+    for i in range(n, len(b) - n):
+        if H[i] == max(H[i - n:i + n + 1]):
+            pts.append((float(H[i]), "قمة"))
+        if L[i] == min(L[i - n:i + n + 1]):
+            pts.append((float(L[i]), "قاع"))
+    days = sorted(set(b.index.date))
+    named = []
+    if len(days) >= 2:
+        last = [d for d in days if d < b.index[-1].date()] or days[:-1]
+        y = b[b.index.date == last[-1]]
+        named = [(float(y["Close"].iloc[-1]), "إغلاق أمس"), (float(y["High"].max()), "أعلى أمس"), (float(y["Low"].min()), "أدنى أمس")]
+    clusters = []
+    for v, kind in sorted(pts):
+        if clusters and v - clusters[-1]["hi"] <= tol:
+            c = clusters[-1]
+            c["hi"], c["n"] = v, c["n"] + 1
+            c["sum"] += v
+        else:
+            clusters.append({"lo": v, "hi": v, "n": 1, "sum": v, "name": ""})
+    for v, name in named:
+        near = [c for c in clusters if c["lo"] - tol <= v <= c["hi"] + tol]
+        if near:
+            near[0]["name"] = name
+        else:
+            clusters.append({"lo": v, "hi": v, "n": 0, "sum": v, "name": name})
+    out = [{"level": round(c["sum"] / max(c["n"], 1) if c["n"] else c["lo"], 1), "lo": round(c["lo"], 1), "hi": round(c["hi"], 1),
+            "touches": c["n"], "name": c["name"]} for c in clusters]
+    above = sorted((x for x in out if x["level"] > price), key=lambda x: x["level"])[:k]
+    below = sorted((x for x in out if x["level"] <= price), key=lambda x: -x["level"])[:k]
+    return above[::-1] + below
+
+
+def level_map_text(levels, price):
+    if not levels:
+        return "## خريطة المستويات: لا بيانات"
+    L = [f"## خريطة المستويات (SPX، آخر 10 جلسات من 5د؛ اللمسات = قمم/قيعان متأرجحة عندها). السعر الآن {price:,.1f}"]
+    for x in levels:
+        zone = f"{x['lo']:,.1f}–{x['hi']:,.1f}" if x["hi"] - x["lo"] >= 1 else f"{x['level']:,.1f}"
+        tag = "مقاومة" if x["level"] > price else "دعم"
+        L.append(f"- {tag} {zone} | لمسات {x['touches']}{' | ' + x['name'] if x['name'] else ''} | يبعد {x['level'] - price:+,.1f}")
+    return "\n".join(L)
+
+
 def build(now, menu, spot):
     """النص الكامل لسياق المتداول. لا يرمي استثناء."""
     parts = []
@@ -291,6 +342,15 @@ def build(now, menu, spot):
         parts.append(mtf_text(b5, daily, now, ratio))
     except Exception as e:  # noqa: BLE001
         parts.append(f"## الفريمات المتعددة: تعذرت ({type(e).__name__})")
+    try:  # H-TRUETRADER: خريطة المستويات لعشر جلسات
+        b10 = fetch_bars(now, "5Min", 15)
+        px = float(spot.get("SPX") or 0) if isinstance(spot, dict) else 0.0
+        if b10 is not None and len(b10):
+            px = px or float(b10["Close"].iloc[-1]) * ratio
+            b10 = b10[b10.index.date >= sorted(set(b10.index.date))[-10]]
+        parts.append(level_map_text(level_map(b10, px, ratio), px))
+    except Exception as e:  # noqa: BLE001
+        parts.append(f"## خريطة المستويات: تعذرت ({type(e).__name__})")
     parts.append(calendar_text(now, daily))
     parts.append(events_text(now))
     fb = flow_balance(menu)
