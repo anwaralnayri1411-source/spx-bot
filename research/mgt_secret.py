@@ -283,8 +283,11 @@ def analyze():
     k = ent[ent["known"].fillna("") != ""].copy()
     best = "early"
     if len(k):
-        k["hm"] = _hm(k["t"])
-        k["err"] = k.apply(lambda r: abs((pd.Timestamp("2000-01-01 " + r["hm"]) - pd.Timestamp("2000-01-01 " + r["known"])).total_seconds() / 60), axis=1)
+        def kt(r):
+            hm = str(r["known"])[:5]
+            d = pd.Timestamp(r["day"]) - pd.Timedelta(days=1 if "(" in str(r["known"]) else 0)
+            return pd.Timestamp(f"{d.date()} {hm}", tz=NY)
+        k["err"] = k.apply(lambda r: abs((pd.Timestamp(r["t"]).tz_convert(NY) - kt(r)).total_seconds() / 60), axis=1)
         e = k.groupby("pick")["err"].median()
         best = e.idxmin()
         L += ["## 1) وقت الدخول", f"على {k.drop_duplicates(['day','strike','side']).shape[0]} صفقة بوقت معلن، وسيط الخطأ بالدقائق: "
