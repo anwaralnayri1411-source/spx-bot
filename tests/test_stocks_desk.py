@@ -56,3 +56,27 @@ def test_reading_cache_and_watchlist(monkeypatch, tmp_path):
     assert sr.read("TSLA", NOW + timedelta(minutes=10), snap=snap, ask=ask)["generated"] == r["generated"] and len(calls) == 1
     sr.read("TSLA", NOW + timedelta(minutes=16), snap=snap, ask=ask)
     assert len(calls) == 2
+
+
+def test_reading_queue(tmp_path, monkeypatch):
+    import stock_reading as sr
+    import stock_reading_queue as q
+    monkeypatch.setattr(sr, "DIR", str(tmp_path / "out"))
+    req = tmp_path / "req"
+    req.mkdir()
+    for n in ["TSLA", "NVDA", "evil..x", "ZZZZ"]:
+        (req / n).write_text("")
+    calls = []
+
+    def fake(t):
+        calls.append(t)
+        return {"day_type": "نطاق"} if t == "TSLA" else {"error": "x"}
+    done = q.run(str(req), read=fake, wl={"TSLA": 1, "NVDA": 1})
+    assert sorted(calls) == ["NVDA", "TSLA"] and sorted(done) == [("NVDA", "error"), ("TSLA", "ok")]
+    assert list(req.iterdir()) == []
+    err = tmp_path / "out" / "NVDA.json"
+    import json
+    import os
+    import time
+    assert json.loads(err.read_text(encoding="utf-8")) == {"error": "x"}
+    assert time.time() - os.path.getmtime(err) > 11 * 60

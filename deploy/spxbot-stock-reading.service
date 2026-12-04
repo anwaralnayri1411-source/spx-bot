@@ -1,0 +1,12 @@
+[Unit]
+Description=spx-bot: run desk stock-reading requests serially (H-STOCKSDESK)
+
+[Service]
+Type=oneshot
+User=spxbot
+UMask=0022
+EnvironmentFile=/etc/spxbot/env
+WorkingDirectory=/opt/spxbot/repo
+ExecStart=/usr/bin/flock -w 300 /run/lock/spxbot-stock-reading.lock /opt/spxbot/venv/bin/python /opt/spxbot/repo/stock_reading_queue.py
+ExecStartPost=/bin/sleep 2
+TimeoutStartSec=15min

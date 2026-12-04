@@ -1,0 +1,9 @@
+[Unit]
+Description=spx-bot: desk stock-reading requests (H-STOCKSDESK)
+
+[Path]
+DirectoryNotEmpty=/var/lib/spxbot-platform/reading_requests
+Unit=spxbot-stock-reading.service
+
+[Install]
+WantedBy=paths.target
