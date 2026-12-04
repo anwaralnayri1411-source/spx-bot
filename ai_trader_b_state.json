@@ -189,11 +189,11 @@
    "pnl": -700.0
   }
  ],
- "decisions": 574,
+ "decisions": 575,
  "report_day": "2026-12-03",
  "start_cash": 3195.0,
  "day": "2026-12-04",
- "decisions_today": 60,
+ "decisions_today": 61,
  "trigger": {
   "side": "PUT",
   "kind": "break",
