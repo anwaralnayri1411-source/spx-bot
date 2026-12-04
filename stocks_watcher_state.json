@@ -105,7 +105,8 @@
    "if you invested 1000 in bank of america stock 15 years ago you would have this much today",
    "bank of america nyse bac pushes digital innovation in business banking",
    "rising cybersecurity threats will bank of america s costs increase",
-   "morgan stanley downgrades bank of america on capital markets growth expense flexibility bac nyse"
+   "morgan stanley downgrades bank of america on capital markets growth expense flexibility bac nyse",
+   "oklo just sank 9 despite a buy rating from bank of america which cut its price target in half the nuclear stock is now d"
   ],
   "AMZN:CALL": [
    "starting jan 1 2027 amazon seasonal workers get day one health coverage if they work at least 30 hours a week",
@@ -337,7 +338,8 @@
    "ulta beauty analysts raise their forecasts following better than expected q3 results",
    "cohr or sym which technology services stock is a better buy now",
    "can dollar general return to a 6 7 operating margin over time",
-   "alibaba or walmart two retail giants two very different bets for 2027"
+   "alibaba or walmart two retail giants two very different bets for 2027",
+   "disney recruits the man who ran walmart for 12 years"
   ],
   "UBER:PUT": [
    "why is hertz htz stock soaring today",
@@ -551,7 +553,8 @@
    "ackman allocates 38 percent of new fund to three stocks",
    "why is pubmatic pubm stock up today trade desk rally lifts ad tech",
    "coherent sinks 7 astera labs down 7 as openai revenue shortfall report hits ai optics",
-   "eli lilly is up 29 in 2026 its december 7 innovation day must explain a 4 2 billion deal bill"
+   "eli lilly is up 29 in 2026 its december 7 innovation day must explain a 4 2 billion deal bill",
+   "old seminar rule an event after the cutoff date is not in the result"
   ],
   "DIS:CALL": [
    "skydance rises 5 as steep post merger slide pauses disney gains 2 netflix slips",
@@ -2163,15 +2166,6 @@
    "banco santander sa stock san opened up by 4 63 on nov 27 a full analysis"
   ],
   "COIN:PUT": [
-   "bitcoin price today at 11 35 am et prediction odds bitcoin",
-   "elon musk shares cz meme as crypto market selloff hits bitcoin",
-   "viabtc s jeff ko on how ai infrastructure demand is reshaping bitcoin mining q a",
-   "strive s bitcoin gains drive 509 million q3 profit as btc buying ramps up",
-   "did binance s 6 3 billion crypto hack just expose an even bigger risk for bitcoin investors",
-   "bitcoin open interest jumps amid selling pressure signaling long re entry",
-   "btc price on nov 6 2026 at 1pm est crypto prediction market",
-   "current price of ethereum for november 6 2026",
-   "bitcoin is falling but it seems the big btc whales have very different plans",
    "can bitcoin price defend 75k support as futures activity raises volatility concerns",
    "pepe price prediction pepe jumps 7 as bitcoin crashes toward 75k",
    "where does coinbase global coin value sit after its sales reset",
@@ -2562,7 +2556,16 @@
    "bitcoin breaks below 50 000 as quantum computing fears test investor confidence",
    "standard chartered halves bitcoin price targets through 2030 on ai and quantum risks",
    "the bull case for strategy stock is about more than bitcoin",
-   "galaxy research reports post quantum migration takes 16 days for 99 6 of bitcoin outputs"
+   "galaxy research reports post quantum migration takes 16 days for 99 6 of bitcoin outputs",
+   "bitcoin defends 50k as stocks ignore us jobs miss over nvidia woes",
+   "bitcoin crashes below 50k as crypto fear hits record low what s next",
+   "mstr coin stocks get upgrades on potential bitcoin bottom but monness crespi says macro cycle likely subsumes any recove",
+   "bitcoin crashes below 50k mstr coin stocks get upgrades as monness crespi calling potential bottom on btc",
+   "how much financial cushion does strategy have after bitcoin s crash below 52 000",
+   "bitcoin down to 51 000 is not entirely rational finance exec says",
+   "191 672 traders liquidated for 991m as bitcoin drops below 50k",
+   "xrp etf inflows defy crypto s quantum scare",
+   "bitcoin slips to 19th largest asset with a 1 002 trillion market cap"
   ],
   "HOOD:PUT": [
    "bitcoin btc drops under 64k pi network pi falls to new atl market watch",
@@ -5379,7 +5382,8 @@
    "can intel s latest gpu portfolio expansion boost its competitive edge",
    "why is intel stock down today shares fall 6 58 to 58 91 as nasdaq slides and thursday s rally fades",
    "elon musk s terafab talked to intel about making tesla ai chips this week today intel is falling 7 as openai s revenue r",
-   "intel intc gave the u s government a 9 9 stake"
+   "intel intc gave the u s government a 9 9 stake",
+   "intc upcoming deadline faruqi faruqi llp reminds intel nasdaq intc investors of securities class action lawsuit deadline"
   ],
   "RIVN:PUT": [
    "ubs thinks rivian stock can hit 17 is it a buy",
@@ -5488,7 +5492,9 @@
    "morgan stanley upgrades ford to overweight cites underappreciated ford energy upside",
    "morgan stanley s andrew percoco sees underappreciated valuation upside in ford energy ford is climbing 5 after his upgra",
    "ford stock is gaining 4 today why morgan stanley upgraded the stock",
-   "auto industry to see selective winners in 2027 morgan stanley f nyse"
+   "auto industry to see selective winners in 2027 morgan stanley f nyse",
+   "ford is having a terrible run this month why 2027 could be better for f stock",
+   "will ford stock break 12 37 resistance amid weak momentum signals"
   ],
   "T:CALL": [
    "form 8k at t for 24 november by investing com",
@@ -5845,11 +5851,16 @@
    "news:bitcoin s quantum scare puts investor confidence to the test as price drops below 50k",
    "news:bitcoin falls below 50 000 for the first time since august 2024",
    "news:bitcoin breaks below 50 000 as quantum computing fears test investor confidence",
-   "news:standard chartered halves bitcoin price targets through 2030 on ai and quantum risks"
+   "news:standard chartered halves bitcoin price targets through 2030 on ai and quantum risks",
+   "news:bitcoin crashes below 50k as crypto fear hits record low what s next",
+   "news:mstr coin stocks get upgrades on potential bitcoin bottom but monness crespi says macro cycle likely subsumes any recove",
+   "news:bitcoin crashes below 50k mstr coin stocks get upgrades as monness crespi calling potential bottom on btc",
+   "news:191 672 traders liquidated for 991m as bitcoin drops below 50k"
   ],
   "UBER:PUT:2026-12-24:65": [
    "up0.25"
-  ]
+  ],
+  "NFLX:PUT:2026-12-18:58": []
  },
  "stock_level": {
   "WMT:CALL:2026-12-11:128": 1,
@@ -5857,9 +5868,6 @@
   "NFLX:PUT:2026-12-24:59": 1
  },
  "seen_macro": [
-  "nasdaq futures jump 1 as ai stocks extend wall street s recovery",
-  "chief economic adviser highlights ongoing inflation risks across food and core sectors",
-  "new 301 tariff will again be in vain",
   "new tariffs test u s china trade truce",
   "oil prices face first monthly loss in five months",
   "the trade war is back and us farmers are paying the price the equation",
@@ -6456,7 +6464,10 @@
   "oil shipping shocks can raise inflation for two years",
   "best cd rates today earn up to 5 10 apy before the december fed meeting",
   "trump s plan to revive u s manufacturing hits a supply chain snag",
-  "wall street mixed as nvidia sinks nearly 8 ai stocks face fresh selling pressure"
+  "wall street mixed as nvidia sinks nearly 8 ai stocks face fresh selling pressure",
+  "watch wall street is preparing for a stock market that never sleeps",
+  "what australians think about china and the us",
+  "us jobs decline clouds outlook for fed rate hikes beyond next week"
  ],
  "sharp": {
   "WMT:CALL:2026-12-11:128": 127.52,
