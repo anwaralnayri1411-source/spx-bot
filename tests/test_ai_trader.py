@@ -326,3 +326,24 @@ def test_commit_same_trigger_keeps_set_time():
     note = at.commit_update(st, dict(action="انتظار", trigger=dict(tr, low=7310.0, high=7315.0)), False, t1.replace(minute=56),
                             st["trigger"], "wait", None, "")
     assert st["trigger"]["set"] == "2026-12-04T10:56-05:00" and "غيّر الشرط" in note
+
+
+def test_aown_limits_saved_enforced_and_shown():
+    now = datetime(2026, 12, 4, 11, 45, tzinfo=at.NY)
+    day = "2026-12-04"
+    st = at.new_state()
+    assert at.own_block(st, day) is None and "لم تضع قيوداً" in at.own_text(st, day)
+    lim = dict(rules=["لا أدخل وسط النطاق"], max_loss_day=200.0, max_trades_day=2, change_reason="أول قيود")
+    assert "قيوده" in at.own_update(st, dict(own_limits=lim), now)
+    assert at.own_update(st, dict(own_limits=dict(lim, change_reason="نفسه")), now) == ""     # بلا تغيير
+    assert len(st["own_hist"]) == 1 and "لا أدخل وسط النطاق" in at.own_text(st, day)
+    st["closed"] = [dict(time=f"{day}T10:00", exit_time=f"{day}T10:20", pnl=-150.0)]
+    assert at.own_block(st, day) is None
+    st["closed"].append(dict(time=f"{day}T10:30", exit_time=f"{day}T10:50", pnl=-60.0))
+    assert "حدك 200" in at.own_block(st, day)                                                  # خسارة 210 ≥ 200
+    st["own_limits"]["max_loss_day"] = 0
+    assert "صفقات اليوم 2" in at.own_block(st, day)
+    st["own_limits"]["max_trades_day"] = 0
+    assert at.own_block(st, day) is None
+    assert "own_limits" in at.SCHEMA_A["required"] and "own_limits" not in at.SCHEMA_B["required"]
+    assert at.FEAR_LINE in at.RULES_FREE and at.FEAR_LINE not in at.RULES_FREE_A

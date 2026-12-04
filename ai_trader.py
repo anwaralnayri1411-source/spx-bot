@@ -93,6 +93,20 @@ V9 خسرت في الجلسات المتذبذبة الأخيرة لأنها ت�
 هذا يلغي سقف 30% وحد 3 مراكز المذكورين أعلاه. تعلّم من سجلك: ما الذي ربح وما الذي خسر ولماذا، وعدّل أسلوبك.
 الباقي فقط: الشرط الشرعي، لا شراء بعد 15:15، إغلاق عقد اليوم 15:50."""
 
+# H-AOWN (4/12/2026، قرار المستخدم): A وحده بلا جملة الخوف من الملاحقة، ويضع قيوده بنفسه
+FEAR_LINE = "V9 خسرت في الجلسات المتذبذبة الأخيرة لأنها تدخل بعد اندفاع 30–60 نقطة ثم يرتد السعر؛ وصفقاتك الأخيرة خسرت بالطريقة نفسها."
+RULES_FREE_A = RULES_FREE.replace(FEAR_LINE, "الدخول بعد اندفاع كبير خسر في أيام التذبذب وربح في أيام الاتجاه؛ احكم بنوع اليوم لا بخسارة سابقة.")
+RULES_A_OWN = """
+تحديث H-AOWN (4/12/2026): القيود الشخصية قرارك أنت. في own_limits ضع قواعدك لنفسك (rules: جمل قصيرة)، وحد خسارة اليوم
+بالدولار max_loss_day (0 = بلا حد)، وأقصى عدد صفقات اليوم max_trades_day (0 = بلا حد)، وإن غيّرت قيودك السابقة فاذكر السبب في change_reason.
+الكود ينفّذ الحدين الرقميين على الشراء، والقواعد النصية التزام منك. ضع قيوداً تخدم الربح، لا قيوداً تمنعك من الفرص الواضحة."""
+SCHEMA_A = copy.deepcopy(SCHEMA)
+SCHEMA_A["required"].append("own_limits")
+SCHEMA_A["properties"]["own_limits"] = {
+    "type": "object", "additionalProperties": False, "required": ["rules", "max_loss_day", "max_trades_day", "change_reason"],
+    "properties": {"rules": {"type": "array", "items": {"type": "string"}}, "max_loss_day": {"type": "number"},
+                   "max_trades_day": {"type": "integer"}, "change_reason": {"type": "string"}}}
+
 SCHEMA_B = copy.deepcopy(SCHEMA)
 SCHEMA_B["required"].append("lessons_used")
 SCHEMA_B["properties"]["lessons_used"] = {"type": "array", "items": {"type": "string"}}
@@ -872,6 +886,50 @@ def own_record(st, now):
     return "\n".join(L)
 
 
+def own_day(st, day):
+    """H-AOWN: (خسارة/ربح اليوم المحقق، عدد صفقات اليوم)."""
+    pnl = sum(float(c.get("pnl") or 0) for c in st.get("closed") or [] if str(c.get("exit_time", ""))[:10] == day)
+    n = sum(1 for p in (st.get("positions") or []) + (st.get("closed") or []) if str(p.get("time", ""))[:10] == day)
+    return pnl, n
+
+
+def own_block(st, day):
+    """H-AOWN: سبب رفض الشراء بقيود A الرقمية التي وضعها لنفسه، أو None."""
+    lim = st.get("own_limits") or {}
+    pnl, n = own_day(st, day)
+    ml, mt = float(lim.get("max_loss_day") or 0), int(lim.get("max_trades_day") or 0)
+    if ml > 0 and pnl <= -ml:
+        return f"بلغت خسارة اليوم {pnl:,.0f}$ حدك {ml:,.0f}$"
+    if mt > 0 and n >= mt:
+        return f"بلغت صفقات اليوم {n} حدك {mt}"
+    return None
+
+
+def own_text(st, day):
+    lim = st.get("own_limits")
+    pnl, n = own_day(st, day)
+    if not lim:
+        return f"## قيودك التي وضعتها لنفسك\nلم تضع قيوداً بعد. اليوم: {n} صفقة، محقق {pnl:+,.0f}$."
+    rules = "\n".join(f"- {r}" for r in lim.get("rules") or []) or "- لا قواعد نصية"
+    return (f"## قيودك التي وضعتها لنفسك (منذ {str(lim.get('set', ''))[11:16]})\n{rules}\n"
+            f"حد خسارة اليوم: {float(lim.get('max_loss_day') or 0):,.0f}$ (0 = بلا حد) | أقصى صفقات اليوم: {int(lim.get('max_trades_day') or 0)} (0 = بلا حد)\n"
+            f"اليوم حتى الآن: {n} صفقة، محقق {pnl:+,.0f}$.")
+
+
+def own_update(st, d, now):
+    """H-AOWN: يحفظ قيود A الجديدة ويسجّل التغيير."""
+    new = d.get("own_limits")
+    if not isinstance(new, dict):
+        return ""
+    keep = {k: new.get(k) for k in ("rules", "max_loss_day", "max_trades_day")}
+    old = st.get("own_limits") or {}
+    if {k: old.get(k) for k in keep} == keep:
+        return ""
+    st["own_limits"] = dict(keep, set=now.isoformat(timespec="minutes"))
+    st.setdefault("own_hist", []).append([now.isoformat(timespec="minutes"), keep, new.get("change_reason", "")])
+    return f"قيوده: خسارة {keep['max_loss_day']}$، صفقات {keep['max_trades_day']}، قواعد {len(keep['rules'] or [])}"
+
+
 def commit_update(st, d, ok, now, trig, status, at, note):
     """H-COMMIT: يسجّل الوفاء بالشرط المتحقق ويحفظ الشرط الجديد عند الانتظار."""
     if trig and status == "hit":
@@ -938,13 +996,24 @@ def run_book(now, force, no_send, no_ai, cache, learner=False):
                 trig = None
             else:
                 head += "\n\n" + trigger_text(trig, t_status, t_at)
+        if not learner:
+            st.setdefault("aown_since", now.isoformat(timespec="minutes"))
+            head += "\n\n" + own_text(st, day)
         prompt = (head + "\n\n" + own_record(st, now) + "\n\n" + portfolio_text(st, marks, now)
                   + f"\n\nالوقت الآن {now:%H:%M} نيويورك. قرّر.")
-        d = ask_claude(prompt, now, SCHEMA_B, RULES_B + RULES_FREE + B_PLAYBOOK) if learner else ask_claude(prompt, now, None, RULES + RULES_FREE)
+        d = (ask_claude(prompt, now, SCHEMA_B, RULES_B + RULES_FREE + B_PLAYBOOK) if learner
+             else ask_claude(prompt, now, SCHEMA_A, RULES + RULES_FREE_A + RULES_A_OWN))
         if d:
             st["decisions"] = st.get("decisions", 0) + 1
             st["decisions_today"] = st.get("decisions_today", 0) + 1
-            row, qty, ok, note = execute(st, d, menu, marks, now, spot, quiet, FREE_POS_PCT, FREE_OPEN)
+            own_note = own_update(st, d, now) if not learner else ""
+            blocked = own_block(st, day) if not learner and d.get("action") == "شراء" else None
+            if blocked:
+                row, qty, ok, note = find_row(menu, (d.get("buy") or {}).get("symbol")), 0, False, f"رُفض بقيده: {blocked}"
+            else:
+                row, qty, ok, note = execute(st, d, menu, marks, now, spot, quiet, FREE_POS_PCT, FREE_OPEN)
+            if own_note:
+                note = f"{note} | {own_note}".strip(" |")
             if learner and d.get("lessons_used"):
                 mark_used(mem, d["lessons_used"])
                 save_memory(mem)
