@@ -889,7 +889,9 @@
    "visa cardholders from abroad can send one bag from seoul to busan free through feb 28 2027",
    "visa v teams with goodlugg on free luggage delivery for visitors to south korea",
    "ftse 100 opens higher while dax and cac 40 slip into the red",
-   "s p 500 drops nearly 1 as tech sells off at the open"
+   "s p 500 drops nearly 1 as tech sells off at the open",
+   "visa stock eyes new highs as bullish elliott wave structure remains intact",
+   "visa economic empowerment institute introduces financial connectivity indicator data tool"
   ],
   "PLTR:CALL": [
    "palantir sees ark invest reduce position and uk fund review pltr remains under pressure",
@@ -2134,14 +2136,6 @@
    "banco santander sa stock san opened up by 4 63 on nov 27 a full analysis"
   ],
   "COIN:PUT": [
-   "bitcoin drops to 75k amid rising volume and fe",
-   "bitcoin drops to seven week low amid ai stock s",
-   "btc price on nov 6 2026 at 10am est prediction market",
-   "hbar price prediction can hbar reach 0 08 after trailing a 5 market rally while meme coin buyers back pepeto",
-   "biggest bloodbaths in history bitcoin suddenly braced for fed price shock after serious gold and silver crash warning",
-   "bitcoin s 80k breakdown and copper slide raise year end selloff risks mcglone warns",
-   "bitcoin price prediction scaramucci sees second chance as btc revisits 76 000",
-   "bitcoin price sits at 75 500 after hot october jobs report",
    "bank of england raises rates to 4 as it forecasts inflation near 5 next year",
    "analyst warns bitcoin should be down 40 after two weeks of chaos",
    "bitcoin etfs see 430 million of outflows as u s market plunges",
@@ -2533,7 +2527,15 @@
    "why is coinbase stock falling on wednesday",
    "fidelity stays bullish on bitcoin citing its c",
    "coinbase stock falls amid sustained seller pressure and ongoing negative momentum",
-   "bitcoin drops 2 26 in four hours to 62 802 am"
+   "bitcoin drops 2 26 in four hours to 62 802 am",
+   "standard chartered halves long term bitcoin forecasts over ai quantum risks",
+   "bitcoin sell off deepens as fear gauge signals extreme market pessimism",
+   "xrp price prediction can xrp hold 0 80 after ripple pulls its quantum deadline forward to 2027",
+   "bitcoin value plunges what s going wrong",
+   "standard chartered halves bitcoin forecasts cites ai and quantum risks",
+   "coinbase stock coin drops nearly 5 after prosecutors reveal 6 million impersonation scam was 50 larger than first report",
+   "there isn t a credible threat michael saylor says of the quantum scare strategy still is still down 6 as bitcoin stocks ",
+   "record bitcoin etf outflows signal risk reduction rather than structural shift cryptex finance ceo says"
   ],
   "HOOD:PUT": [
    "bitcoin btc drops under 64k pi network pi falls to new atl market watch",
@@ -5342,7 +5344,8 @@
    "3 semiconductor stocks 3 different opportunities micron sandisk and intel",
    "intc investor alert intel corporation investors with substantial losses encouraged to contact hagens berman before jan 1",
    "intel shares technical analysis downtrend persists with 56 17 support in focus",
-   "intel corp stock intc moved down by 7 96 on dec 4 what signal does it send"
+   "intel corp stock intc moved down by 7 96 on dec 4 what signal does it send",
+   "intel slides over 6 as weakness across ai chip sector weighs jkn"
   ],
   "RIVN:PUT": [
    "ubs thinks rivian stock can hit 17 is it a buy",
@@ -5536,7 +5539,8 @@
    "wells fargo cuts t mobile stock to underweight calling starlink a negative catalyst",
    "hsbc adjusts at t price target to 24 50 from 27",
    "musk promises 100 times more communications capability from space that s a problem for verizon and at t",
-   "the best iphone duo deals are here get them while you can"
+   "the best iphone duo deals are here get them while you can",
+   "sell d wave quantum near 11 50 before this spending gap catches up"
   ],
   "BA:CALL": [
    "boeing stock price today ba rises to 172 76",
@@ -5600,7 +5604,8 @@
    "cmx director exercises options for 450 000 shares",
    "mxn cad rises 0 40",
    "this evtol stock could turn 1 000 into 100 000",
-   "archer aviation to cut 20 of workforce after acquiring boeing s units firm eyes up to 190m in annual savings"
+   "archer aviation to cut 20 of workforce after acquiring boeing s units firm eyes up to 190m in annual savings",
+   "3 global defenders stocks wall street thinks you should buy now for 2027"
   ],
   "NFLX:CALL": [
    "can netflix nasdaq nflx maintain its competitive edge",
@@ -5683,7 +5688,8 @@
    "news:intel nasdaq intc stock adds 5 as data center and ai sales leap 78 in quarterly report",
    "news:intel cfo says some foundry clients considering equity investment intc nasdaq",
    "down-0.15",
-   "sharp@2026-12-04T10:06-05:00"
+   "sharp@2026-12-04T10:06-05:00",
+   "news:intel slides over 6 as weakness across ai chip sector weighs jkn"
   ],
   "DIS:CALL:2026-12-18:130": [
    "up0.25"
@@ -5768,7 +5774,14 @@
    "down-0.3"
   ],
   "BAC:PUT:2026-12-18:47": [],
-  "RIVN:CALL:2026-12-18:12.5": []
+  "RIVN:CALL:2026-12-18:12.5": [],
+  "COIN:PUT:2026-12-18:85": [
+   "news:standard chartered halves long term bitcoin forecasts over ai quantum risks",
+   "news:bitcoin sell off deepens as fear gauge signals extreme market pessimism",
+   "news:standard chartered halves bitcoin forecasts cites ai and quantum risks",
+   "news:record bitcoin etf outflows signal risk reduction rather than structural shift cryptex finance ceo says"
+  ],
+  "UBER:PUT:2026-12-24:65": []
  },
  "stock_level": {
   "WMT:CALL:2026-12-11:128": 1,
@@ -5777,20 +5790,6 @@
   "NFLX:PUT:2026-12-24:59": 1
  },
  "seen_macro": [
-  "trump embraces xi then renews tariff pressure on china",
-  "is tsmc tsm a buy as wall street analysts look optimistic",
-  "stocks rise and keep wall street on track to close out an erratic week with big gains",
-  "today s mortgage rates 30 year fixed averages 7 21 while buyers turn to adjustable loans",
-  "us dollar rises above 104 points as treasury yields rebound",
-  "gold gains ground as thin holiday trading eases selling pressure even with a december hike in view",
-  "as trump targets 14 major economies with new tariffs china s 203 billion export surge into africa presents a new economi",
-  "gold s biggest challenge is no longer the fed says economist robin brooks we are back to oil as the principal risk facto",
-  "hot october cpi strengthens the case for further fed tightening",
-  "macro strategist greg faranello talks factors determining fed s rate timeline",
-  "why is the us stock market rising today dow s p 500 and nasdaq open higher as ai stocks rebound on black friday but nvid",
-  "new england economic conditions through november 19 2026",
-  "trump s new tariffs threaten to reignite us china trade tensions",
-  "wall street ends higher as battered ai stocks gain in volatile week",
   "the goods balance of trade is negative 149 5 billion approaching largest ever",
   "u s stock market today 3 strong black friday gains",
   "republican lawmakers signal openness to reviewing trump s tariff policies",
@@ -6376,7 +6375,21 @@
   "us loses 6 000 jobs in november as unemployment rate slips to 4",
   "strong growth could spur further federal reserve rate hikes nordea",
   "november jobs report low hire low fire in a nutshell but don t expect the fed to flinch",
-  "stock market today nasdaq slides 2 48 s p 500 drops 1 25 as chip stocks sink on openai worries"
+  "stock market today nasdaq slides 2 48 s p 500 drops 1 25 as chip stocks sink on openai worries",
+  "openai revenue shortfall report sparks fresh ai stock selloff",
+  "trump s tariffs face 31 billion refund lawsuit will americans benefit",
+  "nvidia and other ai stocks drag down wall street even as most us stocks rise",
+  "fed interest rate decision a december hike is expected what comes next",
+  "us loses jobs in november missing expectations ahead of fed meeting",
+  "gold falls 3 500 silver crashes nearly 9 500 as rbi rate hike and strong dollar hit bullion",
+  "uk approves 16 battery and pumped hydro storage projects",
+  "shockingly bad jobs report eases fed rate hike fears slightly",
+  "fed rate hike still on despite november s job loss numbers",
+  "mcx gold recovers 3 300 from day s low silver pares losses what changed after us jobs data ahead of us fed meet",
+  "stock market today dow s p 500 nasdaq 100 futures trade mixed as november nonfarm payrolls miss estima",
+  "wall street analysts see a 124 44 upside in d wave quantum qbts can the stock really move this high",
+  "jobs data key to bank of canada s policy path and canadian dollar bbh",
+  "surprising november payroll decline won t deter the fed from hiking"
  ],
  "sharp": {
   "WMT:CALL:2026-12-11:128": 127.52,
