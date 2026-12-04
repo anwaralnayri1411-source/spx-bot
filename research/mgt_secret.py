@@ -364,5 +364,192 @@ def analyze():
     print("\n".join(L))
 
 
+# ====================== المرحلة 2 (H-MGTSECRET2) ======================
+OUT2 = os.path.join(HERE, "mgt_secret2_results.md")
+ROWS2 = os.path.join(DATA, "mgt_secret2_rows.csv")
+TRIG = ["prev_bar", "day_hl", "vwap", "murrey", "orb", "round5", "round10", "round25"]
+
+
+def outcome(b, t0, entry, day):
+    """قاعدتهم: −1.00$ (−100$) أو +1.00$ (+100$) أيهما أولاً حتى 15:55؛ ووقف 50%؛ وبعد +100$ وقف عند الدخول حتى الإغلاق."""
+    end = pd.Timestamp(f"{day} 15:55", tz=NY)
+    x = b[(b.index >= t0) & (b.index <= end)]
+    if x.empty:
+        return {}
+    o = {"mfe": float(x["h"].max()) - entry, "close_px": float(x["c"].iloc[-1])}
+    res, res50, after = None, None, None
+    for i, (t, r) in enumerate(x.iterrows()):
+        if res is None:
+            if r["l"] <= entry - 1.0:
+                res = -100.0
+            elif r["h"] >= entry + 1.0:
+                res = 100.0
+                y = x.iloc[i + 1:]
+                hit = y[y["l"] <= entry]
+                after = 0.0 if len(hit) else (float(x["c"].iloc[-1]) - entry) * 100
+                o["t_win"] = t.isoformat()
+        if res50 is None:
+            if r["l"] <= entry * 0.5:
+                res50 = "stop"
+            elif r["h"] >= entry + 1.0:
+                res50 = "win"
+    o["res100"] = res if res is not None else (float(x["c"].iloc[-1]) - entry) * 100
+    o["res100_kind"] = "win" if res == 100 else ("loss" if res == -100 else "neither")
+    o["res50_kind"] = res50 or "neither"
+    o["hold_be"] = after if after is not None else o["res100"]
+    return o
+
+
+def spx5_day(es, spx5, day):
+    """شموع 5د لـSPX المكافئ (ES − الفرق الأساسي لليوم) في الجلسة الرسمية."""
+    d0 = pd.Timestamp(day, tz=NY)
+    e = es[(es.index >= d0 + pd.Timedelta(hours=9, minutes=30)) & (es.index < d0 + pd.Timedelta(hours=16))]
+    s = spx5[(spx5.index >= d0 + pd.Timedelta(hours=9, minutes=30)) & (spx5.index < d0 + pd.Timedelta(hours=16))]
+    j = e.join(s.rename("spx"), how="inner")
+    if len(j) < 10:
+        return None
+    basis = float((j["c"] - j["spx"]).median())
+    return e[["o", "h", "l", "c"]] - basis
+
+
+def events(b5, spy, sgn):
+    """لكل شمعة 5د (بوقت إغلاقها): أي مستوى عبره الإغلاق في اتجاه الصفقة."""
+    out = {}
+    vw = None
+    if spy is not None and len(spy):
+        d = spy[spy.index.strftime("%H:%M") >= "09:30"]
+        vw = ((d["c"] * d["v"]).cumsum() / d["v"].cumsum().replace(0, np.nan)).resample("5min").last()
+        ratio = float(b5["c"].median() / d["c"].median()) if len(d) else np.nan
+    orb = b5[b5.index.strftime("%H:%M") < "10:00"]
+    oh, ol = (float(orb["h"].max()), float(orb["l"].min())) if len(orb) >= 6 else (np.nan, np.nan)
+    for i in range(1, len(b5)):
+        t_close = b5.index[i] + pd.Timedelta(minutes=5)
+        c, pc = float(b5["c"].iloc[i]), float(b5["c"].iloc[i - 1])
+        ph, pl = float(b5["h"].iloc[i - 1]), float(b5["l"].iloc[i - 1])
+        hi_b, lo_b = float(b5["h"].iloc[:i].max()), float(b5["l"].iloc[:i].min())
+        ev = set()
+        if (sgn > 0 and c > ph) or (sgn < 0 and c < pl):
+            ev.add("prev_bar")
+        if (sgn > 0 and c > hi_b) or (sgn < 0 and c < lo_b):
+            ev.add("day_hl")
+        for name, step in (("murrey", MURREY), ("round5", 5), ("round10", 10), ("round25", 25)):
+            if np.floor(c / step) != np.floor(pc / step) and np.sign(c - pc) == sgn:
+                ev.add(name)
+        if t_close.strftime("%H:%M") > "10:00" and oh == oh and ((sgn > 0 and pc <= oh < c) or (sgn < 0 and pc >= ol > c)):
+            ev.add("orb")
+        if vw is not None:
+            v1, v0 = vw.get(b5.index[i]), vw.get(b5.index[i - 1])
+            if v1 == v1 and v0 == v0 and v1 is not None and v0 is not None:
+                a1, a0 = c - v1 * ratio, pc - v0 * ratio
+                if (sgn > 0 and a0 <= 0 < a1) or (sgn < 0 and a0 >= 0 > a1):
+                    ev.add("vwap")
+        out[t_close] = ev
+    return out
+
+
+def _block(w):
+    """أول كتلة متصلة من نافذة الدخول (فجوات ≤ دقيقتين)."""
+    end = w[0]
+    for t in w[1:]:
+        if (t - end).total_seconds() <= 120:
+            end = t
+        else:
+            break
+    return w[0], end
+
+
+def deep():
+    trades = mr.parse_trades()
+    trades = trades[trades["day"] >= "2026-10-14"]
+    es, spx5 = load_es()
+    rows = []
+    for day, g in trades.groupby("day"):
+        try:
+            bars = opt_bars([mr.occ(day, r.side, r.strike) for r in g.itertuples()], day)
+            spy = spy_1m(day)
+        except Exception as e:  # noqa: BLE001
+            print("فشل الجلب", day, type(e).__name__, e, flush=True)
+            continue
+        b5 = spx5_day(es, spx5, day)
+        spy_d = spy[spy.index.date == pd.Timestamp(day).date()]
+        ev = {1: events(b5, spy_d, 1), -1: events(b5, spy_d, -1)} if b5 is not None else None
+        for r in g.itertuples():
+            base = {"day": day, "side": r.side, "strike": r.strike, "entry": r.entry, "peak": r.peak}
+            b = bars.get(mr.occ(day, r.side, r.strike))
+            w = window(b, r.entry, r.peak) if b is not None and not b.empty else []
+            if not w:
+                rows.append(dict(base, kind="trade", ok=0))
+                continue
+            t0 = w[0]
+            row = dict(base, kind="trade", ok=1, t=t0.isoformat(), sess=session_of(t0))
+            row.update(outcome(b, t0, r.entry, day))
+            sgn = 1 if r.side == "CALL" else -1
+            a, z = _block(w)
+            row["win_len"] = (z - a).total_seconds() / 60 + 1
+            if ev is not None and row["sess"] == "rth" and row["win_len"] <= 15:
+                lo, hi = a - pd.Timedelta(minutes=5), z
+                hits = set().union(*[s for tc, s in ev[sgn].items() if lo <= tc <= hi + pd.Timedelta(minutes=1)] or [set()])
+                for k in TRIG:
+                    row[f"trg_{k}"] = int(k in hits)
+                L = hi - lo
+                rth0, rth1 = pd.Timestamp(f"{day} 09:40", tz=NY), pd.Timestamp(f"{day} 15:30", tz=NY)
+                for j in range(5):
+                    s0 = rth0 + pd.Timedelta(minutes=int(RNG.integers(0, int((rth1 - rth0 - L).total_seconds() // 60))))
+                    hc = set().union(*[s for tc, s in ev[sgn].items() if s0 <= tc <= s0 + L + pd.Timedelta(minutes=1)] or [set()])
+                    rows.append(dict(base, kind="ctrl", ok=1, t=s0.isoformat(), sess="rth", win_len=row["win_len"],
+                                     **{f"trg_{k}": int(k in hc) for k in TRIG}))
+            rows.append(row)
+        print(day, len(g), flush=True)
+    df = pd.DataFrame(rows)
+    df.to_csv(ROWS2, index=False)
+    analyze2(df)
+
+
+def analyze2(df=None):
+    df = pd.read_csv(ROWS2) if df is None else df
+    T = df[(df.kind == "trade") & (df.ok == 1)].copy()
+    n_all = int((df.kind == "trade").sum())
+    L = ["# فك طريقة دخول MGT — المرحلة 2 (H-MGTSECRET2)", "",
+         f"المصدر: `research/mgt_secret.py deep`، {datetime.now():%Y-%m-%d}. قراءة فقط.", "",
+         f"- صفقاتهم: {n_all}؛ وُجد لها وقت دخول من شموع العقد: {len(T)} (الوقت = أول دقيقة بلغ فيها العقد سعر دخولهم ثم بلغ قمتهم).", "",
+         "## أ) عقودهم بقاعدتهم: −100$ وقف أو +100$ ربح، أيهما أولاً", ""]
+    k = T["res100_kind"].value_counts()
+    n = len(T)
+    L += [f"- **رابحة +100$ أولاً: {k.get('win', 0)} ({k.get('win', 0) / n:.0%})** · خاسرة −100$ أولاً: {k.get('loss', 0)} ({k.get('loss', 0) / n:.0%}) · لا هذا ولا ذاك حتى الإغلاق: {k.get('neither', 0)}",
+          f"- صافي عقد واحد من كل توصية بهذه القاعدة: **{T['res100'].sum():+,.0f}$** ({T['res100'].mean():+.0f}$ للصفقة).",
+          f"- بعد +100$ مع وقف عند سعر الدخول حتى الإغلاق: {T['hold_be'].sum():+,.0f}$ ({T['hold_be'].mean():+.0f}$ للصفقة).",
+          f"- بوقف 50% بدل −100$: رابحة {(T['res50_kind'] == 'win').mean():.0%}، ضربت الوقف قبل +100$ {(T['res50_kind'] == 'stop').mean():.0%}.",
+          f"- أعلى ربح ممكن بعد الدخول (وسيط): {T['mfe'].median() * 100:+.0f}$ للعقد.", "",
+          "| اليوم | الصفقات | رابحة | خاسرة | لا هذا ولا ذاك | الصافي بقاعدتهم |", "|---|---|---|---|---|---|"]
+    for d, g in T.groupby("day"):
+        kk = g["res100_kind"].value_counts()
+        L.append(f"| {d} | {len(g)} | {kk.get('win', 0)} | {kk.get('loss', 0)} | {kk.get('neither', 0)} | {g['res100'].sum():+,.0f}$ |")
+    L += ["", "| الجلسة | الصفقات | رابحة | الصافي |", "|---|---|---|---|"]
+    for s, g in T.groupby("sess"):
+        L.append(f"| {s} | {len(g)} | {(g['res100_kind'] == 'win').mean():.0%} | {g['res100'].sum():+,.0f}$ |")
+    L += ["", "| الجهة | الصفقات | رابحة | الصافي |", "|---|---|---|---|"]
+    for s, g in T.groupby("side"):
+        L.append(f"| {s} | {len(g)} | {(g['res100_kind'] == 'win').mean():.0%} | {g['res100'].sum():+,.0f}$ |")
+    # ب) الزناد
+    E = T[T.get("trg_prev_bar").notna()] if "trg_prev_bar" in T else T.iloc[0:0]
+    C = df[df.kind == "ctrl"]
+    L += ["", "## ب) ماذا ينتظرون قبل أمر الدخول؟ (الجلسة الرسمية، نافذة دخول ≤15 دقيقة)", "",
+          f"صفقات بوقت دقيق: {len(E)}. لكل مستوى: نسبة نوافذ دخولهم التي فيها إغلاق شمعة 5د عبره في اتجاه الصفقة، مقابل نوافذ عشوائية بالطول نفسه.", "",
+          "| الزناد | عند دخولهم | عشوائي | الفرق | الحكم |", "|---|---|---|---|---|"]
+    for k_ in TRIG:
+        c = f"trg_{k_}"
+        if c in E and len(E):
+            a, b = E[c].mean(), C[c].mean()
+            ok = "مرجّح" if (a - b) >= 0.15 and len(E) >= 30 else "—"
+            L.append(f"| {k_} | {a:.0%} | {b:.0%} | {(a - b) * 100:+.0f} | {ok} |")
+    if len(E):
+        any_lv = E[[f"trg_{k_}" for k_ in TRIG if k_ != "prev_bar"]].max(axis=1).mean()
+        any_c = C[[f"trg_{k_}" for k_ in TRIG if k_ != "prev_bar"]].max(axis=1).mean()
+        L += ["", f"- أي مستوى (عدا الشمعة السابقة): دخولهم {any_lv:.0%} مقابل عشوائي {any_c:.0%}.",
+              f"- طول نافذة الدخول (وسيط): {E['win_len'].median():.0f} دقيقة."]
+    open(OUT2, "w", encoding="utf-8").write("\n".join(L) + "\n")
+    print("\n".join(L))
+
+
 if __name__ == "__main__":
-    {"collect": collect, "analyze": analyze}[sys.argv[1] if len(sys.argv) > 1 else "analyze"]()
+    {"collect": collect, "analyze": analyze, "deep": deep, "analyze2": analyze2}[sys.argv[1] if len(sys.argv) > 1 else "analyze"]()
