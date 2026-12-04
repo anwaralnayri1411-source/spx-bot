@@ -830,7 +830,7 @@ def trigger_check(trig, bars, spx_now, ratio, now):
     if now.strftime("%H:%M") > until or lo <= 0:
         return "void", None
     if bars is not None and len(bars):
-        b = bars[bars.index >= datetime.fromisoformat(trig["set"])].astype(float) * ratio   # شموع بدأت بعد وضع الشرط
+        b = bars[bars.index > datetime.fromisoformat(trig["set"]) - pd.Timedelta(minutes=5)].astype(float) * ratio   # من شمعة وضع الشرط
         for t, r in b.iterrows():
             if r["Low"] <= hi and r["High"] >= lo:
                 return "hit", t.strftime("%H:%M")
@@ -882,9 +882,12 @@ def commit_update(st, d, ok, now, trig, status, at, note):
         return note
     t = d.get("trigger") or {}
     if d.get("action") == "انتظار" and t.get("side") in ("CALL", "PUT") and float(t.get("low") or 0) > 0:
-        if st.get("trigger") and status == "wait":
+        old = st.get("trigger") if status == "wait" else None
+        same = old and old.get("side") == t["side"] and all(abs(float(old.get(k) or 0) - float(t.get(k) or 0)) < 0.5
+                                                            for k in ("low", "high", "stop"))
+        if old and not same:
             note = f"{note} | غيّر الشرط: {short(t.get('note', ''), 60)}".strip(" |")
-        st["trigger"] = dict(t, set=now.isoformat(timespec="minutes"))
+        st["trigger"] = dict(t, set=old["set"] if same else now.isoformat(timespec="minutes"))   # الشرط نفسه يحتفظ بوقت وضعه
         note = f"{note} | شرط: {t['side']} {t['low']:g}–{t['high']:g} وقف {t['stop']:g}".strip(" |")
     return note
 

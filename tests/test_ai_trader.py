@@ -288,7 +288,7 @@ def _bars(rows):
 
 def test_trigger_check_hit_wait_void():
     trig = dict(side="PUT", low=7342, high=7350, stop=7362, until="14:30", note="رفض", set="2026-12-04T09:51-05:00")
-    bars = _bars([(9, 50, 732.0, 735.2, 731.0, 733.0),      # قبل وضع الشرط: لا يُحسب
+    bars = _bars([(9, 50, 734.5, 735.2, 734.1, 734.6),      # شمعة وضع الشرط: تُحسب ولم تلمس
                   (9, 55, 733.0, 733.4, 732.5, 733.1),      # 733.4×10.017 ≈ 7346.6 داخل المنطقة
                   (10, 0, 732.5, 732.6, 731.5, 731.9)])
     now = datetime(2026, 12, 4, 10, 1, tzinfo=at.NY)
@@ -313,3 +313,16 @@ def test_commit_update_saves_logs_and_clears():
     note = at.commit_update(st, dict(action="شراء"), True, now, trig, "hit", "09:55", "")
     assert "← نُفّذ" in note and "trigger" not in st
     assert "⚡" in at.trigger_text(trig, "hit", "09:55") and "القائم" in at.trigger_text(trig, "wait", None)
+
+
+def test_commit_same_trigger_keeps_set_time():
+    st = {}
+    tr = dict(side="CALL", low=7298.0, high=7304.0, stop=7292.0, until="13:30", note="ارتداد")
+    t1 = datetime(2026, 12, 4, 10, 31, tzinfo=at.NY)
+    at.commit_update(st, dict(action="انتظار", trigger=tr), False, t1, None, None, None, "")
+    old = st["trigger"]
+    note = at.commit_update(st, dict(action="انتظار", trigger=dict(tr, note="نفسه")), False, t1.replace(minute=51), old, "wait", None, "")
+    assert st["trigger"]["set"] == "2026-12-04T10:31-05:00" and "غيّر" not in note
+    note = at.commit_update(st, dict(action="انتظار", trigger=dict(tr, low=7310.0, high=7315.0)), False, t1.replace(minute=56),
+                            st["trigger"], "wait", None, "")
+    assert st["trigger"]["set"] == "2026-12-04T10:56-05:00" and "غيّر الشرط" in note
