@@ -19,6 +19,10 @@ DATA = os.getenv("SPXBOT_DATA", "/opt/spxbot/data")
 OUT_DIR = os.path.join(DATA, "platform")
 OUT = os.path.join(OUT_DIR, "stocks_now.json")
 EARN = os.path.join(OUT_DIR, "stocks_earn.json")
+NEWS_AR = os.path.join(OUT_DIR, "stocks_news_ar.json")   # ذاكرة ترجمة العناوين: لا يُترجم العنوان إلا مرة
+TR_SCHEMA = {"type": "object", "additionalProperties": False, "required": ["items"], "properties": {"items": {"type": "array", "items": {
+    "type": "object", "additionalProperties": False, "required": ["i", "ar"],
+    "properties": {"i": {"type": "integer"}, "ar": {"type": "string"}}}}}}
 NY = "America/New_York"
 MOM_EDGE = 2.0          # فرق نقاط الصعود والهبوط ليُعدّ الزخم صاعداً أو هابطاً
 LEVEL_TOL_PCT = 0.25    # تجميع المستويات ضمن 0.25% من السعر
@@ -130,6 +134,43 @@ def news_for(news_log, tk, now, hours=72, n=4):
                  direction=r.get("direction", "")) for _, r in d.head(n).iterrows()]
 
 
+def _clean_title(title, source):
+    t = str(title or "").strip()
+    if source and t.endswith(" - " + source):
+        t = t[: -len(source) - 3].strip()
+    return t
+
+
+def translate(titles, now, ask=None, batch=60):
+    """ترجمة عربية لعناوين الأخبار مع ذاكرة دائمة؛ يُترجم الجديد فقط بطلب واحد لكل 60 عنواناً. يرجع {العنوان: الترجمة}."""
+    try:
+        cache = json.load(open(NEWS_AR, encoding="utf-8"))
+    except Exception:  # noqa: BLE001
+        cache = {}
+    todo = [t for t in dict.fromkeys(titles) if t and t not in cache]
+    if todo:
+        if ask is None:
+            import news_watch as nw
+            ask = lambda text: nw.ask(text, now, schema=TR_SCHEMA, kind="translate", max_tokens=6000)  # noqa: E731
+        for s in range(0, len(todo), batch):
+            part = todo[s:s + batch]
+            text = ("ترجم عناوين الأخبار المالية التالية إلى عربية واضحة ومختصرة كما يكتبها محرر أخبار أسواق. "
+                    "أبقِ أسماء الشركات والرموز والأرقام كما هي، ولا تضف شيئاً غير موجود في العنوان. أعد لكل عنوان رقمه.\n"
+                    + "\n".join(f"{i}. {t}" for i, t in enumerate(part)))
+            res = ask(text) or []
+            for it in res if isinstance(res, list) else []:
+                if isinstance(it, dict) and 0 <= it.get("i", -1) < len(part) and str(it.get("ar", "")).strip():
+                    cache[part[it["i"]]] = str(it["ar"]).strip()
+        try:
+            if len(cache) > 3000:
+                cache = dict(list(cache.items())[-3000:])
+            os.makedirs(OUT_DIR, exist_ok=True)
+            json.dump(cache, open(NEWS_AR, "w", encoding="utf-8"), ensure_ascii=False)
+        except Exception:  # noqa: BLE001
+            pass
+    return cache
+
+
 def bot_record(log, tk, n=5):
     """توصيات بوت الشركات على السهم ونتائجها."""
     if not len(log):
@@ -169,7 +210,7 @@ def earnings(tickers, now):
     return out
 
 
-def build(now=None, bars=None, earn=None):
+def build(now=None, bars=None, earn=None, tr=None):
     now = now or datetime.now(timezone.utc)
     wl = watchlist()
     tks = sorted(wl)
@@ -184,6 +225,17 @@ def build(now=None, bars=None, earn=None):
         rows.append(dict(ticker=tk, name=wl[tk], **p, levels=levels(b, p.get("price")), momentum=momentum(px_log, tk),
                          flow=flow(flow_log, tk, day) if day else None, news=news_for(news_log, tk, now),
                          earnings=earn.get(tk), bot=bot_record(log, tk)))
+    for r in rows:
+        for n in r["news"]:
+            n["title_en"] = _clean_title(n["title"], n.get("source"))
+    try:
+        ar = translate([n["title_en"] for r in rows for n in r["news"]], now, ask=tr)
+    except Exception as e:  # noqa: BLE001
+        print("translate:", type(e).__name__)
+        ar = {}
+    for r in rows:
+        for n in r["news"]:
+            n["title"] = ar.get(n["title_en"]) or n["title_en"]
     moms = [r["momentum"]["state"] for r in rows if r.get("momentum")]
     cv = sum((r["flow"] or {}).get("call_vol", 0) for r in rows if r.get("flow"))
     pv = sum((r["flow"] or {}).get("put_vol", 0) for r in rows if r.get("flow"))
