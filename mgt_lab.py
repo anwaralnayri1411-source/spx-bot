@@ -242,12 +242,12 @@ def left_text(v, day):
 # ====================== استراتيجية «استمرار الترند بعد التصحيح» (H-TRENDPB) ======================
 # نسخ ثابتة لا تدخل التطور: كل نسخة تضيف شيئاً واحداً على سابقتها (التسجيل في CLAUDE.md 13/11/2026).
 V9 = {"score": 4, "adx": 15, "price": 5.0, "stop": 0.6, "exit": "tp100", "ladder": 10, "cap": 12, "sess": "rth", "trig": "any"}
-STRAT = [("s0", 0), ("s1", 1), ("s2", 2), ("s3", 3), ("s0b", 0), ("s0f", 0), ("s0v", 0), ("s0q", 0), ("s0j", 0), ("s0x", 0), ("s0h", 0), ("s0d", 0)]   # المستوى: 1 خروج الهيكل، 2 فلتر اليوم، 3 دخول الهيكل
+STRAT = [("s0", 0), ("s1", 1), ("s2", 2), ("s3", 3), ("s0b", 0), ("s0f", 0), ("s0v", 0), ("s0q", 0), ("s0j", 0), ("s0x", 0), ("s0h", 0), ("s0d", 0), ("s0r", 0), ("s0k", 0)]   # المستوى: 1 خروج الهيكل، 2 فلتر اليوم، 3 دخول الهيكل
 STRAT_NAMES = {"s0": "v9 مجمّدة", "s1": "+ خروج يتبع الهيكل", "s2": "+ فلتر نوع اليوم", "s3": "+ دخول الهيكل (MSS ثم FVG)",
                "s0b": "v7g7 مجمّدة (سلّم 5ن×6)", "s0f": "v9 + الانقلاب (إغلاق ثم عكس)",
                "s0v": "v9 + VWAP مُصلَح + الارتداد السريع", "s0q": "v9 على فريمي الدقيقة و5د",
                "s0j": "v9 + ADX صاعد + 3 وقوف لليوم",
-               "s0x": "v9 + حماية J + خروج نصفي متحرك", "s0h": "v9 + خروج نصفي متحرك", "s0d": "v9 + ميل اليوم + لا دخول قبل 09:45"}
+               "s0x": "v9 + حماية J + خروج نصفي متحرك", "s0h": "v9 + خروج نصفي متحرك", "s0d": "v9 + ميل اليوم + لا دخول قبل 09:45", "s0r": "داخل النطاق (أطراف الصندوق)", "s0k": "كسر النطاق ثم إعادة الاختبار"}
 STRAT_PARAMS = {"s0b": {"ladder": 5, "cap": 6},                    # s0b (24/11/2026): v7g7 بالقيد الشرعي، CLAUDE.md
                 "s0f": {"flip": True},                             # s0f (25/11/2026): H-FLIP، CLAUDE.md
                 "s0v": {"vwap": True, "fastrev": True},            # s0v (30/11/2026): H-FASTREV، CLAUDE.md
@@ -255,7 +255,9 @@ STRAT_PARAMS = {"s0b": {"ladder": 5, "cap": 6},                    # s0b (24/11/
                 "s0j": {"adx": 20, "adx_up": True, "day_stops": 3},   # s0j (1/12/2026): حماية J، CLAUDE.md
                 "s0x": {"adx": 20, "adx_up": True, "day_stops": 3, "exit": "half"},   # s0x (1/12/2026)، CLAUDE.md
                 "s0h": {"exit": "half"},                           # s0h (1/12/2026): خروج v4g14 وحده، CLAUDE.md
-                "s0d": {"daybias": 3, "not_before": "09:45"}}      # s0d (4/12/2026): H-DAYBIAS9، CLAUDE.md
+                "s0d": {"daybias": 3, "not_before": "09:45"},      # s0d (4/12/2026): H-DAYBIAS9، CLAUDE.md
+                "s0r": {"box": "inside"},                          # s0r (4/12/2026): H-RANGEBOX، CLAUDE.md
+                "s0k": {"box": "break"}}                           # s0k (4/12/2026): H-RANGEBOX، CLAUDE.md
 RETIRED = {"s0c"}   # H-CHOP أُلغي قبل أن يتداول (1/12/2026)
 S_FIRST, S_LAST, S_FORCE = ms.dtime(10, 0), ms.dtime(14, 30), ms.dtime(15, 45)
 S3_CAP, SMC_N = 3, 3
@@ -597,7 +599,78 @@ def bias_block(v, now, side, tdate, bias=None):
     return (bear - bull >= p["daybias"]) if side == "CALL" else (bull - bear >= p["daybias"])
 
 
-REGIME_SKIP = {"s0"}   # H-REGIME (4/12/2026): v9 الحية مرجع بلا طبقة الحالة
+REGIME_SKIP = {"s0", "s0r", "s0k"}   # H-REGIME (4/12/2026): v9 الحية مرجع؛ s0r/s0k بمنطق الصندوق (H-RANGEBOX)
+BOX_MAX_W, BOX_MIN_W, BOX_MIN_N, BOX_TOUCH, BOX_LOOK, BOX_DAY_CAP = 40.0, 20.0, 8, 4.0, 6, 4
+
+
+def range_box(m1, now):
+    """H-RANGEBOX: dict(lo, hi, w, n, status, end) أو None. status: inside / break_up / break_down."""
+    sb = m1[m1.index >= datetime.combine(now.date(), ms.RTH_START, NY)]
+    if sb.empty:
+        return None
+    m5 = ms.resample(sb, "5min")
+    d5 = m5[m5.index + pd.Timedelta(minutes=5) <= now]
+    N = len(d5)
+    for m in range(0, BOX_LOOK + 1):
+        end = N - m
+        if end < BOX_MIN_N:
+            break
+        lo, hi, k = float(d5["l"].iloc[end - 1]), float(d5["h"].iloc[end - 1]), 1
+        for i in range(end - 2, -1, -1):
+            nlo, nhi = min(lo, float(d5["l"].iloc[i])), max(hi, float(d5["h"].iloc[i]))
+            if nhi - nlo > BOX_MAX_W:
+                break
+            lo, hi, k = nlo, nhi, k + 1
+        found = None
+        for s0 in range(end - k, end - BOX_MIN_N + 1):      # أطول صندوق صالح (يقصّ ذيل الاتجاه الداخل إليه)
+            seg = d5.iloc[s0:end]
+            lo, hi = float(seg["l"].min()), float(seg["h"].max())
+            if hi - lo >= BOX_MIN_W and int((seg["l"] <= lo + BOX_TOUCH).sum()) >= 2 and int((seg["h"] >= hi - BOX_TOUCH).sum()) >= 2:
+                found = (lo, hi, end - s0)
+                break
+        if not found:
+            continue
+        lo, hi, k = found
+        w = hi - lo
+        box = dict(lo=round(lo, 2), hi=round(hi, 2), w=round(w, 2), n=k, end=d5.index[end - 1].isoformat(), status="inside")
+        if m == 0:
+            return box
+        after = d5["c"].iloc[end:]
+        last = float(after.iloc[-1])
+        if (after > hi + 1).any() and last >= hi - 2:
+            box["status"] = "break_up"
+        elif (after < lo - 1).any() and last <= lo + 2:
+            box["status"] = "break_down"
+        return box
+    return None
+
+
+def box_wants(v, box, S, side):
+    """H-RANGEBOX: هل تدخل s0r/s0k الآن في الجهة side؟"""
+    if not box:
+        return False
+    lo, hi, w, stt = box["lo"], box["hi"], box["w"], box["status"]
+    if v["params"].get("box") == "inside":
+        return stt == "inside" and ((side == "CALL" and S <= lo + w / 4) or (side == "PUT" and S >= hi - w / 4))
+    if v["params"].get("box") == "break":
+        return (stt == "break_up" and side == "CALL" and hi - 2 <= S <= hi + 5) or \
+               (stt == "break_down" and side == "PUT" and lo - 5 <= S <= lo + 2)
+    return False
+
+
+def box_close_side(v, box, c5):
+    """H-RANGEBOX: الجهة التي تُغلق الآن (كسر ضدها أو فشل الكسر)، أو None."""
+    mode = v["params"].get("box")
+    if not box or not mode:
+        return None
+    if mode == "inside":
+        return {"break_up": "PUT", "break_down": "CALL"}.get(box["status"])
+    if c5 is not None and box["status"] == "inside":
+        if c5 < box["hi"] - 3:
+            return "CALL"
+        if c5 > box["lo"] + 3:
+            return "PUT"
+    return None
 
 
 def flow_walls(tdate, path=None):
@@ -666,9 +739,9 @@ def market_regime(m1, now, vw, bias, walls):
     return out("تذبذب", S <= lo + 0.3 * R, S >= hi - 0.3 * R, None, "الدخول عند الأطراف فقط")
 
 
-def regime_close(v, side, qs, now):
+def regime_close(v, side, qs, now, why="انقلاب الحالة"):
     """H-REGIME: يغلق عقود الجهة side المفتوحة بسعر العرض عند انقلاب الحالة. يرجع عدد ما أُغلق."""
-    if not side or v["vid"] in REGIME_SKIP:
+    if not side or (v["vid"] in REGIME_SKIP and why == "انقلاب الحالة"):
         return 0
     keep, n = [], 0
     for e in v["open"]:
@@ -681,7 +754,7 @@ def regime_close(v, side, qs, now):
         e["usd"] = round((bid - e["entry"]) * 100, 2)
         e["exit_px"], e["exit_t"] = bid, now.strftime("%H:%M")
         v["closed"].append(e)
-        log_trade(v, e, "انقلاب الحالة")
+        log_trade(v, e, why)
         n += 1
     v["open"] = keep
     return n
@@ -1008,7 +1081,49 @@ def main(argv):
                 n = regime_close(v, reg["close"], qs, now)
                 if n:
                     print("انقلاب الحالة", v["vid"], "أُغلق", n, reg["close"])
+        try:   # H-RANGEBOX: نسختا الصندوق بمنطقهما الخاص
+            box = range_box(eng["m1"], now)
+            st["box"] = dict(box, t=now.isoformat(timespec="minutes")) if box else None
+            if box:
+                print("الصندوق:", box)
+        except Exception as e:  # noqa: BLE001
+            print("الصندوق:", e)
+            box = None
+        m5b = ms.resample(eng["m1"], "5min")
+        d5b = m5b[m5b.index + pd.Timedelta(minutes=5) <= now]
+        c5 = float(d5b["c"].iloc[-1]) if len(d5b) else None
         for v in st.get("strat", []):
+            if not v["params"].get("box"):
+                continue
+            cs = box_close_side(v, box, c5)
+            if cs and new_bar:
+                n = regime_close(v, cs, qs, now, "صندوق")
+                if n:
+                    print("إغلاق الصندوق", v["vid"], cs, n)
+            if v["open"] or now.strftime("%H:%M") > "15:15" or \
+                    sum(1 for e in v["closed"] if e["tdate"] == tdate) >= BOX_DAY_CAP:
+                continue
+            for sd in ("CALL", "PUT"):
+                if not box_wants(v, box, S, sd):
+                    continue
+                if chain is None:
+                    try:
+                        chain = ms.chain(date.fromisoformat(tdate), S)
+                    except Exception as e:  # noqa: BLE001
+                        print("السلسلة:", e)
+                        chain = []
+                k = pick(chain, sd, S, v["params"]["price"])
+                if not k:
+                    continue
+                v["open"].append({"t": now.isoformat(timespec="minutes"), "sess": sess, "tdate": tdate, "side": sd,
+                                  "strike": k["strike"], "symbol": k["symbol"], "entry": k["ask"], "S": round(S, 2),
+                                  "score": total, "adx": round(det["adx"], 1), "trigger": "box", "peak": k["ask"],
+                                  "box": f"{box['lo']:.1f}-{box['hi']:.1f}/{box['status']}"})
+                print("دخول", v["vid"], sd, k["strike"], k["ask"], box["status"])
+                break
+        for v in st.get("strat", []):
+            if v["params"].get("box"):
+                continue
             if sctx is None and v["level"] >= 2:
                 continue
             if j_block(v, st, now, det["adx"], tdate):

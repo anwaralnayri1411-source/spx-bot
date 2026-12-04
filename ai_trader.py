@@ -112,8 +112,9 @@ SCHEMA_B["required"].append("lessons_used")
 SCHEMA_B["properties"]["lessons_used"] = {"type": "array", "items": {"type": "string"}}
 SCHEMA_B["required"].append("trigger")
 SCHEMA_B["properties"]["trigger"] = {       # H-COMMIT (4/12/2026): الشرط الملتزم
-    "type": "object", "additionalProperties": False, "required": ["side", "low", "high", "stop", "until", "note"],
-    "properties": {"side": {"type": "string", "enum": ["CALL", "PUT", ""]}, "low": {"type": "number"}, "high": {"type": "number"},
+    "type": "object", "additionalProperties": False, "required": ["side", "kind", "low", "high", "stop", "until", "note"],
+    "properties": {"side": {"type": "string", "enum": ["CALL", "PUT", ""]}, "kind": {"type": "string", "enum": ["zone", "break"]},
+                   "low": {"type": "number"}, "high": {"type": "number"},
                    "stop": {"type": "number"}, "until": {"type": "string"}, "note": {"type": "string"}}}
 RULES_B = RULES + """
 لديك دروس من جلساتك السابقة في قسم «دروسك». «قاعدة» تأكدت في أيام مختلفة، و«فرضية» لم تتأكد بعد. طبّق ما ينطبق شرطه الآن،
@@ -123,6 +124,8 @@ RULES_B = RULES + """
 إن تعارضا فاتبع الذاكرة والقراءة الحالية. لا تجعل درساً واحداً سبباً للانتظار طوال الجلسة.
 تحديث H-COMMIT (4/12/2026): عند «انتظار» حدّد في trigger شرط دخولك القادم بمستوى SPX: الجهة، والمنطقة low–high التي إن لمسها السعر دخلت،
 ووقف SPX الذي يلغي الفكرة، وحتى أي ساعة (HH:MM نيويورك)، وملاحظة قصيرة. بلا شرط: side فارغ وأصفار.
+تحديث H-COMMIT2: kind="zone" يتحقق بلمس المنطقة low–high (إعادة اختبار)، وkind="break" يتحقق بإغلاق شمعة 5د فوق high لـCALL أو تحت low لـPUT
+(انطلاق من نطاق). شرط «zone» يُلغى إذا ابتعد السعر 15 نقطة في اتجاه فكرتك دون لمسها؛ عندها ضع شرطاً جديداً من البنية الحالية.
 الشرط التزام: إن ظهر لك «⚡ شرطك الملتزم تحقق» فاشترِ الآن في جهته، بلا تأكيد ثانٍ ولا إعادة تعريف للمنطقة ولا وصفه بالمطاردة؛
 لا تتركه إلا لسبب جديد ملموس لم يكن موجوداً عند وضعه، واكتبه في wait_reason. وإن غيّرت شرطاً قائماً لم يتحقق فاذكر السبب في trigger.note."""
 
@@ -833,6 +836,9 @@ def date_context(now):
     return "\n".join(L)
 
 
+STALE_PTS = 15.0   # H-COMMIT2
+
+
 def trigger_check(trig, bars, spx_now, ratio, now):
     """H-COMMIT: (الحالة، وقت اللمس). الحالة: hit تحقق، wait لم يتحقق، void ألغي (وقف أو انتهاء وقت)."""
     if not trig or trig.get("side") not in ("CALL", "PUT"):
@@ -843,6 +849,16 @@ def trigger_check(trig, bars, spx_now, ratio, now):
         return "void", None
     if now.strftime("%H:%M") > until or lo <= 0:
         return "void", None
+    up = trig["side"] == "CALL"
+    if trig.get("kind") == "break":   # H-COMMIT2: إغلاق 5د مكتمل بعد وضع الشرط خلف المستوى
+        if bars is not None and len(bars):
+            b = bars[(bars.index >= datetime.fromisoformat(trig["set"]) - pd.Timedelta(minutes=5))
+                     & (bars.index + pd.Timedelta(minutes=5) <= now)].astype(float) * ratio
+            for t, r in b.iterrows():
+                if t + pd.Timedelta(minutes=5) > datetime.fromisoformat(trig["set"]) and \
+                        ((up and r["Close"] >= hi) or (not up and r["Close"] <= lo)):
+                    return "hit", (t + pd.Timedelta(minutes=5)).strftime("%H:%M")
+        return "wait", None
     if bars is not None and len(bars):
         b = bars[bars.index > datetime.fromisoformat(trig["set"]) - pd.Timedelta(minutes=5)].astype(float) * ratio   # من شمعة وضع الشرط
         for t, r in b.iterrows():
@@ -850,11 +866,21 @@ def trigger_check(trig, bars, spx_now, ratio, now):
                 return "hit", t.strftime("%H:%M")
     if spx_now is not None and lo <= spx_now <= hi:
         return "hit", now.strftime("%H:%M")
+    if spx_now is not None and ((up and spx_now >= hi + STALE_PTS) or (not up and spx_now <= lo - STALE_PTS)):
+        return "stale", None          # H-COMMIT2: الفكرة تحققت بدون لمس المنطقة
     return "wait", None
 
 
 def trigger_text(trig, status, at):
-    z = f"{trig['side']} عند لمس SPX {trig['low']:,.1f}–{trig['high']:,.1f}، وقف {trig['stop']:,.1f}، حتى {trig.get('until', '')}"
+    if trig.get("kind") == "break":
+        lvl = trig["high"] if trig["side"] == "CALL" else trig["low"]
+        z = (f"{trig['side']} عند إغلاق 5د {'فوق' if trig['side'] == 'CALL' else 'تحت'} SPX {lvl:,.1f}، "
+             f"وقف {trig['stop']:,.1f}، حتى {trig.get('until', '')}")
+    else:
+        z = f"{trig['side']} عند لمس SPX {trig['low']:,.1f}–{trig['high']:,.1f}، وقف {trig['stop']:,.1f}، حتى {trig.get('until', '')}"
+    if status == "stale":
+        return (f"## شرطك السابق أُلغي\nوضعته الساعة {trig['set'][11:16]}: {z}. ابتعد السعر {STALE_PTS:g} نقطة أو أكثر "
+                "في اتجاه فكرتك دون أن يلمس المنطقة: الفكرة تحققت بدونك. ضع شرطاً جديداً من البنية الحالية (لمس منطقة أو كسر وثبات).")
     if status == "hit":
         return (f"## ⚡ شرطك الملتزم تحقق\nوضعته الساعة {trig['set'][11:16]}: {z} ({trig.get('note', '')}).\n"
                 f"لمس السعر المنطقة الساعة {at} والوقف لم يُكسر. الالتزام: اشترِ الآن في جهة {trig['side']} "
@@ -941,12 +967,12 @@ def commit_update(st, d, ok, now, trig, status, at, note):
     t = d.get("trigger") or {}
     if d.get("action") == "انتظار" and t.get("side") in ("CALL", "PUT") and float(t.get("low") or 0) > 0:
         old = st.get("trigger") if status == "wait" else None
-        same = old and old.get("side") == t["side"] and all(abs(float(old.get(k) or 0) - float(t.get(k) or 0)) < 0.5
+        same = old and old.get("side") == t["side"] and old.get("kind", "zone") == t.get("kind", "zone") and all(abs(float(old.get(k) or 0) - float(t.get(k) or 0)) < 0.5
                                                             for k in ("low", "high", "stop"))
         if old and not same:
             note = f"{note} | غيّر الشرط: {short(t.get('note', ''), 60)}".strip(" |")
         st["trigger"] = dict(t, set=old["set"] if same else now.isoformat(timespec="minutes"))   # الشرط نفسه يحتفظ بوقت وضعه
-        note = f"{note} | شرط: {t['side']} {t['low']:g}–{t['high']:g} وقف {t['stop']:g}".strip(" |")
+        note = f"{note} | شرط{' كسر' if t.get('kind') == 'break' else ''}: {t['side']} {t['low']:g}–{t['high']:g} وقف {t['stop']:g}".strip(" |")
     return note
 
 
@@ -991,7 +1017,9 @@ def run_book(now, force, no_send, no_ai, cache, learner=False):
             ratio = (float(spot["SPX"]) / float(spot["SPY"])) if isinstance(spot, dict) and spot.get("SPX") and spot.get("SPY") else 1.0
             spx_now = float(spot["SPX"]) if isinstance(spot, dict) and spot.get("SPX") else None
             t_status, t_at = trigger_check(trig, tb, spx_now, ratio, now)
-            if t_status == "void":
+            if t_status in ("void", "stale"):
+                if t_status == "stale":     # H-COMMIT2: يُقال لـB إن فكرته تحققت بدونه
+                    head += "\n\n" + trigger_text(trig, t_status, t_at)
                 st.pop("trigger", None)
                 trig = None
             else:

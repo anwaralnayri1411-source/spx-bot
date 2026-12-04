@@ -347,3 +347,21 @@ def test_aown_limits_saved_enforced_and_shown():
     assert at.own_block(st, day) is None
     assert "own_limits" in at.SCHEMA_A["required"] and "own_limits" not in at.SCHEMA_B["required"]
     assert at.FEAR_LINE in at.RULES_FREE and at.FEAR_LINE not in at.RULES_FREE_A
+
+
+def test_commit2_stale_and_break():
+    now = datetime(2026, 12, 4, 11, 50, tzinfo=at.NY)
+    trig = dict(side="CALL", kind="zone", low=7298, high=7304, stop=7292, until="13:30", note="", set="2026-12-04T10:56-05:00")
+    assert at.trigger_check(trig, None, 7318.0, 10.0, now) == ("wait", None)
+    assert at.trigger_check(trig, None, 7320.0, 10.0, now) == ("stale", None)                 # +16 فوق المنطقة
+    assert "أُلغي" in at.trigger_text(trig, "stale", None)
+    put = dict(trig, side="PUT", low=7340, high=7345, stop=7360)
+    assert at.trigger_check(put, None, 7324.0, 10.0, now) == ("stale", None)
+    brk = dict(side="CALL", kind="break", low=7300, high=7330, stop=7318, until="14:30", note="", set="2026-12-04T11:30-05:00")
+    bars = _bars([(11, 30, 732.0, 732.8, 731.9, 732.6),       # 7326 تحت المستوى
+                  (11, 35, 732.6, 733.4, 732.5, 733.2),       # إغلاق 7332 ≥ 7330
+                  (11, 40, 733.2, 733.9, 733.0, 733.5)])
+    assert at.trigger_check(brk, bars, 7335.0, 10.0, now) == ("hit", "11:40")
+    assert at.trigger_check(brk, bars.iloc[:1], 7360.0, 10.0, now) == ("wait", None)           # الكسر لا يبطل بالابتعاد
+    assert "إغلاق 5د فوق" in at.trigger_text(brk, "wait", None)
+    assert "kind" in at.SCHEMA_B["properties"]["trigger"]["required"]

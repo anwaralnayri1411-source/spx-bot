@@ -136,7 +136,7 @@ def _ctx(st5=None, h1="up", m5=None, orng=None):
 
 def test_strat_variants_fixed_and_outside_evolution():
     sv = ml.strat_variants(D)
-    names = ["s0", "s1", "s2", "s3", "s0b", "s0f", "s0v", "s0q", "s0j", "s0x", "s0h", "s0d"]
+    names = ["s0", "s1", "s2", "s3", "s0b", "s0f", "s0v", "s0q", "s0j", "s0x", "s0h", "s0d", "s0r", "s0k"]
     assert [v["vid"] for v in sv] == names and all(v["pinned"] for v in sv)
     assert sv[0]["params"] == ml.V9 and all(v["params"] == dict(ml.V9, exit="struct") for v in sv[1:4])
     assert sv[4]["params"] == dict(ml.V9, ladder=5, cap=6) and sv[4]["level"] == 0       # v7g7 مجمّدة
@@ -152,7 +152,7 @@ def test_strat_variants_fixed_and_outside_evolution():
         v["closed"] = [{"tdate": D, "usd": -500.0}] * 3
     ml.evolve(st, D, random.Random(1))
     assert [v["vid"] for v in st["strat"]] == names   # التطور لا يمس النسخ الثابتة
-    assert len(ml.all_variants(st)) == 24
+    assert len(ml.all_variants(st)) == 26
     old = {"strat": [dict(v, closed=[{"tdate": D, "usd": 1.0}]) for v in sv[:4]]}
     ml.ensure_strat(old, D)
     assert [v["vid"] for v in old["strat"]] == names and old["strat"][0]["closed"]
@@ -441,3 +441,28 @@ def test_flow_walls(tmp_path):
                  "2026-12-04,10:27,7313,7400,7300,7400,7300\n2026-12-04,10:32,7320,7400,7300,7350,7290\n", encoding="utf-8")
     assert ml.flow_walls("2026-12-04", str(f)) == ([7300.0, 7290.0], [7400.0, 7350.0])
     assert ml.flow_walls("2026-12-05", str(f)) == ([], [])
+
+
+def test_range_box_inside_break_and_entries():
+    t = lambda m: datetime(2026, 12, 4, 9, 30, tzinfo=ml.ms.NY) + pd.Timedelta(minutes=m)
+    # هبوط ثم صندوق 7300–7330 لقرابة 90 دقيقة ثم كسر فوق 7330
+    pts = [(0, 7374), (40, 7302)]
+    for i in range(9):
+        pts += [(45 + i * 10, 7328), (50 + i * 10, 7302)]
+    m1 = _m1(pts)
+    b = ml.range_box(m1, t(136))
+    assert b and b["status"] == "inside" and 7300 <= b["lo"] <= 7302 and 7328 <= b["hi"] <= 7330 and b["n"] >= 8
+    v_in = [x for x in ml.strat_variants(D) if x["vid"] == "s0r"][0]
+    v_bk = [x for x in ml.strat_variants(D) if x["vid"] == "s0k"][0]
+    assert ml.box_wants(v_in, b, 7304.0, "CALL") and not ml.box_wants(v_in, b, 7315.0, "CALL")
+    assert ml.box_wants(v_in, b, 7326.0, "PUT") and not ml.box_wants(v_bk, b, 7304.0, "CALL")
+    m1k = _m1(pts + [(150, 7345), (160, 7331)])                      # كسر ثم عودة لإعادة الاختبار
+    bk = ml.range_box(m1k, t(161))
+    assert bk["status"] == "break_up"
+    assert ml.box_wants(v_bk, bk, 7331.0, "CALL") and not ml.box_wants(v_bk, bk, 7345.0, "CALL")
+    assert ml.box_close_side(v_in, bk, 7331.0) == "PUT"              # الكسر يغلق PUT داخل النطاق
+    m1f = _m1(pts + [(145, 7336), (155, 7318)])                      # كسر فاشل
+    bf = ml.range_box(m1f, t(156))
+    assert bf["status"] == "inside" and ml.box_close_side(v_bk, bf, 7318.0) == "CALL"
+    assert ml.range_box(_m1([(0, 7354), (30, 7300)]), t(31)) is None
+    assert "s0r" in ml.REGIME_SKIP and "s0k" in ml.REGIME_SKIP
