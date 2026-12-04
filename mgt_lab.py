@@ -597,8 +597,101 @@ def bias_block(v, now, side, tdate, bias=None):
     return (bear - bull >= p["daybias"]) if side == "CALL" else (bull - bear >= p["daybias"])
 
 
+REGIME_SKIP = {"s0"}   # H-REGIME (4/12/2026): v9 الحية مرجع بلا طبقة الحالة
+
+
+def flow_walls(tdate, path=None):
+    """H-REGIME: ([جدران سفلية]، [جدران علوية]) من آخر صف لليوم في spx_flow_log."""
+    path = path or os.path.join(os.path.dirname(os.path.abspath(__file__)), "spx_flow_log.csv")
+    try:
+        d = pd.read_csv(path, dtype={"time": str})
+    except Exception:  # noqa: BLE001
+        return [], []
+    d = d[d["date"] == tdate]
+    if not len(d):
+        return [], []
+    r = d.iloc[-1]
+
+    def nums(*ks):
+        out = []
+        for k in ks:
+            try:
+                x = float(r[k])
+            except (KeyError, TypeError, ValueError):
+                continue
+            if x == x and x > 0 and x not in out:
+                out.append(x)
+        return out
+    return nums("put_wall", "vol_put_wall"), nums("call_wall", "vol_call_wall")
+
+
+def market_regime(m1, now, vw, bias, walls):
+    """H-REGIME: حالة المؤشر الآن وما تسمح به: dict(state, allow{CALL,PUT}, close, why, S, hi, lo, R)."""
+    sb = m1[m1.index >= datetime.combine(now.date(), ms.RTH_START, NY)]
+    if sb.empty:
+        return dict(state="لا بيانات", allow={"CALL": False, "PUT": False}, close=None, why="")
+    S = float(sb["c"].iloc[-1])
+    hi, lo = float(sb["h"].max()), float(sb["l"].min())
+    hi_t, lo_t = sb["h"].idxmax(), sb["l"].idxmin()
+    R = hi - lo
+    m5 = ms.resample(sb, "5min")
+    d5 = m5[m5.index + pd.Timedelta(minutes=5) <= now]
+    c5 = float(d5["c"].iloc[-1]) if len(d5) else S
+    bull, bear = bias or (0.0, 0.0)
+
+    def out(state, c, p, close=None, why=""):
+        return dict(state=state, allow={"CALL": bool(c), "PUT": bool(p)}, close=close, why=why,
+                    S=round(S, 1), hi=round(hi, 1), lo=round(lo, 1), R=round(R, 1))
+    q = pd.Timedelta(minutes=15)
+    if R >= 30:
+        if lo_t > hi_t and now - lo_t >= q and c5 >= lo + 0.33 * R and bear - bull < 3:
+            return out("انقلاب صاعد", True, False, "PUT", f"إغلاق 5د {c5:,.1f} ≥ القاع {lo:,.1f} + ثلث المدى، والميل الهابط ضعف")
+        if hi_t > lo_t and now - hi_t >= q and c5 <= hi - 0.33 * R and bull - bear < 3:
+            return out("انقلاب هابط", False, True, "CALL", f"إغلاق 5د {c5:,.1f} ≤ القمة {hi:,.1f} − ثلث المدى، والميل الصاعد ضعف")
+    lows, highs = walls or ([], [])
+    for w in lows:
+        if abs(lo - w) <= 6 and int((d5["l"] <= w + 6).sum()) >= 2 and not bool((d5["c"] < w - 3).any()) and S <= w + 20:
+            return out(f"صمود عند جدار {w:,.0f}", True, False, None, "لمسات متكررة بلا إغلاق تحته")
+    for w in highs:
+        if abs(hi - w) <= 6 and int((d5["h"] >= w - 6).sum()) >= 2 and not bool((d5["c"] > w + 3).any()) and S >= w - 20:
+            return out(f"صمود عند جدار {w:,.0f}", False, True, None, "لمسات متكررة بلا إغلاق فوقه")
+    past = sb["c"][sb.index <= now - q]
+    mv = S - float(past.iloc[-1]) if len(past) else 0.0
+    if bias and bear - bull >= 3 and vw and S < vw:
+        return out("اتجاه هابط", False, mv > -15, None, f"آخر 15د {mv:+.1f}")
+    if bias and bull - bear >= 3 and vw and S > vw:
+        return out("اتجاه صاعد", mv < 15, False, None, f"آخر 15د {mv:+.1f}")
+    if R < 15:
+        return out("نطاق ضيق", False, False)
+    return out("تذبذب", S <= lo + 0.3 * R, S >= hi - 0.3 * R, None, "الدخول عند الأطراف فقط")
+
+
+def regime_close(v, side, qs, now):
+    """H-REGIME: يغلق عقود الجهة side المفتوحة بسعر العرض عند انقلاب الحالة. يرجع عدد ما أُغلق."""
+    if not side or v["vid"] in REGIME_SKIP:
+        return 0
+    keep, n = [], 0
+    for e in v["open"]:
+        q = qs.get(e["symbol"])
+        if e["side"] != side or not q:
+            keep.append(e)
+            continue
+        bid = q["bid"]
+        e["peak"] = max(e.get("peak", e["entry"]), bid)
+        e["usd"] = round((bid - e["entry"]) * 100, 2)
+        e["exit_px"], e["exit_t"] = bid, now.strftime("%H:%M")
+        v["closed"].append(e)
+        log_trade(v, e, "انقلاب الحالة")
+        n += 1
+    v["open"] = keep
+    return n
+
+
 def strat_text(st, day):
     L = ["", "📐 **الاستراتيجية (s0←s3، ثابتة):**"]
+    rg = st.get("regime") or {}
+    if rg.get("t", "").startswith(day):
+        L.append(f"🧭 حالة المؤشر آخر قراءة ({rg['t'][11:16]}): {rg.get('state')} — تُطبَّق على كل النسخ عدا s0")
     for v in st.get("strat", []):
         L.append(f"- {v['vid']} {STRAT_NAMES[v['vid']]}: {day_line(v, day)}")
     return "\n".join(L)
@@ -784,7 +877,7 @@ def read_engine(now, sess, last_bar):
     lines = ms.mml_lines(S, ms.octave(float(m1["h"].max() - m1["l"].min())))
     hit = {sd: ms.crossed_line(float(done5["c"].iloc[-2]), float(done5["c"].iloc[-1]), lines, sd) if new_bar else None
            for sd in ("CALL", "PUT")}
-    return {"S": S, "total": total, "det": det, "new_bar": new_bar, "bar": bar, "hit": hit, "m1": m1, "so": so}
+    return {"S": S, "total": total, "det": det, "new_bar": new_bar, "bar": bar, "hit": hit, "m1": m1, "so": so, "vw": vw}
 
 
 def main(argv):
@@ -903,6 +996,18 @@ def main(argv):
             print("هيكل:", e)
             sctx = None
         vw_spy = spy_vwap(now) if any(v["params"].get("vwap") for v in st.get("strat", [])) else None
+        try:   # H-REGIME: حالة المؤشر لكل النسخ الثابتة عدا s0
+            reg = market_regime(eng["m1"], now, eng.get("vw"), day_bias(tdate, now), flow_walls(tdate))
+            st["regime"] = dict(reg, t=now.isoformat(timespec="minutes"))
+            print("حالة المؤشر:", reg["state"], reg.get("why", ""), reg["allow"])
+        except Exception as e:  # noqa: BLE001
+            print("حالة المؤشر:", e)
+            reg = None
+        if reg and reg.get("close") and new_bar:
+            for v in st.get("strat", []):
+                n = regime_close(v, reg["close"], qs, now)
+                if n:
+                    print("انقلاب الحالة", v["vid"], "أُغلق", n, reg["close"])
         for v in st.get("strat", []):
             if sctx is None and v["level"] >= 2:
                 continue
@@ -914,6 +1019,8 @@ def main(argv):
             flip_close(v, tv, det["adx"], new_bar, qs, now)
             for sd in ("CALL", "PUT"):
                 if fastrev_block(v, det, sd) or bias_block(v, now, sd, tdate):
+                    continue
+                if v["vid"] not in REGIME_SKIP and not (reg and reg["allow"][sd]):
                     continue
                 mv = chase_block(v, eng.get("m1"), now, sd)
                 if mv is not None:

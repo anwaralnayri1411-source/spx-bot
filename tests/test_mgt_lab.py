@@ -386,3 +386,58 @@ def test_s0d_day_bias_block(tmp_path, monkeypatch):
     assert ml.day_bias(D, t935.replace(hour=9, minute=47), str(f)) == (1.0, 5.0)
     assert ml.day_bias(D, t1000, str(f)) == (2.0, 7.0)                  # احتياط ياهو
     assert ml.day_bias(D, t1000.replace(hour=11), str(f)) == (4.0, 0.0)
+
+
+def _m1(points):
+    """شموع دقيقة من [(دقائق منذ 09:30، سعر)] بخطوط مستقيمة بينها."""
+    import numpy as np
+    t0 = datetime(2026, 12, 4, 9, 30, tzinfo=ml.ms.NY)
+    xs, ys = zip(*points)
+    mins = np.arange(0, xs[-1] + 1)
+    c = np.interp(mins, xs, ys)
+    idx = pd.DatetimeIndex([t0 + pd.Timedelta(minutes=int(m)) for m in mins])
+    return pd.DataFrame({"o": c, "h": c + 0.5, "l": c - 0.5, "c": c, "v": 1.0}, index=idx)
+
+
+def test_market_regime_states():
+    t = lambda m: datetime(2026, 12, 4, 9, 30, tzinfo=ml.ms.NY) + pd.Timedelta(minutes=m)
+    # يوم 4/12: قمة 7374 ثم قاع 7300 (جدار) يصمد ثلاث مرات ثم ارتداد إلى 7326
+    day = [(0, 7354), (5, 7374), (40, 7300.5), (50, 7312), (60, 7301), (70, 7310), (80, 7301.5), (95, 7322), (100, 7330)]
+    m1 = _m1(day)
+    r = ml.market_regime(m1, t(101), 7330.0, (1.25, 3.5), ([7300.0], [7400.0]))
+    assert r["state"] == "انقلاب صاعد" and r["close"] == "PUT" and r["allow"] == {"CALL": True, "PUT": False}
+    r = ml.market_regime(m1, t(101), 7335.0, (1.0, 9.0), ([7300.0], [7400.0]))       # الميل هابط بقوة والسعر ابتعد عن الجدار
+    assert r["state"] == "اتجاه هابط" and not r["allow"]["CALL"]
+    m1b = _m1(day[:7])                                                                  # عند الجدار قبل الارتداد
+    r = ml.market_regime(m1b, t(81), 7330.0, (1.0, 9.0), ([7300.0], []))
+    assert r["state"].startswith("صمود") and r["allow"]["CALL"]
+    r = ml.market_regime(_m1(day[:3]), t(41), 7340.0, (1.0, 9.0), ([], []))          # اتجاه هابط واندفاع
+    assert r["state"] == "اتجاه هابط" and r["allow"] == {"CALL": False, "PUT": False}
+    r = ml.market_regime(_m1(day[:3] + [(55, 7312)]), t(56), 7340.0, (1.0, 9.0), ([], []))   # ارتداد داخل الاتجاه
+    assert r["state"] == "اتجاه هابط" and r["allow"] == {"CALL": False, "PUT": True}
+    r = ml.market_regime(_m1([(0, 7354), (10, 7358)]), t(11), 7356.0, (1.0, 2.0), ([], []))
+    assert r["state"] == "نطاق ضيق" and not any(r["allow"].values())
+    r = ml.market_regime(_m1([(0, 7354), (20, 7380), (40, 7350), (60, 7356)]), t(61), 7360.0, (2.0, 2.0), ([], []))
+    assert r["state"] == "تذبذب" and r["allow"] == {"CALL": True, "PUT": False}
+
+
+def test_regime_close_and_skip_s0(tmp_path, monkeypatch):
+    monkeypatch.setattr(ml, "DIR", str(tmp_path))
+    monkeypatch.setattr(ml, "TRADES", str(tmp_path / "t.csv"))
+    now = datetime(2026, 12, 4, 11, 10, tzinfo=ml.ms.NY)
+    e = {"t": "2026-12-04T10:20", "tdate": "2026-12-04", "side": "PUT", "strike": 7260.0, "symbol": "P1", "entry": 4.0, "S": 7305.0, "peak": 4.0}
+    v = [x for x in ml.strat_variants("2026-12-04") if x["vid"] == "s0d"][0]
+    s0 = [x for x in ml.strat_variants("2026-12-04") if x["vid"] == "s0"][0]
+    v["open"], s0["open"] = [dict(e), dict(e, side="CALL", symbol="C1")], [dict(e)]
+    qs = {"P1": {"bid": 2.5}, "C1": {"bid": 3.0}}
+    assert ml.regime_close(v, "PUT", qs, now) == 1 and [x["side"] for x in v["open"]] == ["CALL"]
+    assert v["closed"][-1]["usd"] == -150.0
+    assert ml.regime_close(s0, "PUT", qs, now) == 0 and s0["open"]
+
+
+def test_flow_walls(tmp_path):
+    f = tmp_path / "fl.csv"
+    f.write_text("date,time,spot,call_wall,put_wall,vol_call_wall,vol_put_wall\n"
+                 "2026-12-04,10:27,7313,7400,7300,7400,7300\n2026-12-04,10:32,7320,7400,7300,7350,7290\n", encoding="utf-8")
+    assert ml.flow_walls("2026-12-04", str(f)) == ([7300.0, 7290.0], [7400.0, 7350.0])
+    assert ml.flow_walls("2026-12-05", str(f)) == ([], [])
