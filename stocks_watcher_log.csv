@@ -7693,3 +7693,21 @@ time,pos_id,ticker,side,event,detail,entry,val,pnl,spot,need,tdays,advice,reason
 2026-12-04T10:02-05:00,GOOGL:CALL:2026-12-11:300,GOOGL,CALL,macro,against/weak/high: Trump Says Fed Chair Kevin Warsh Called Him Days Before an Expected Rate Hike - 24/7 Wall St.,2.99,2.09,-0.301,288.8,0.0491,6,فكّر بالخروج,العقد خسر 30% (الوقف عند −40%)
 2026-12-04T10:02-05:00,GOOGL:CALL:2026-12-11:302.5,GOOGL,CALL,macro,against/weak/high: Trump Says Fed Chair Kevin Warsh Called Him Days Before an Expected Rate Hike - 24/7 Wall St.,2.53,1.58,-0.3755,288.8,0.0562,6,فكّر بالخروج,العقد خسر 38% (الوقف عند −40%)
 2026-12-04T10:02-05:00,BAC:PUT:2026-12-18:48,BAC,PUT,macro,with/weak/high: Trump Says Fed Chair Kevin Warsh Called Him Days Before an Expected Rate Hike - 24/7 Wall St.,1.42,1.52,0.0704,46.975,0.0084,11,أبقِ,الخبر في صالح العقد
+2026-12-04T10:03-05:00,INTC:CALL:2026-12-18:62,INTC,CALL,sharp,-0.95% في 15د,3.02,,,58.56,0.1103,11,فكّر بالخروج,السهم يتحرك ضدك
+2026-12-04T10:06-05:00,INTC:CALL:2026-12-18:60,INTC,CALL,sharp,-1.75% في 15د,3.6,,,58.045,0.0957,11,فكّر بالخروج,السهم يتحرك ضدك
+2026-12-04T10:06-05:00,INTC:CALL:2026-12-18:61,INTC,CALL,sharp,-1.75% في 15د,3.27,,,58.045,0.1072,11,فكّر بالخروج,السهم يتحرك ضدك
+2026-12-04T10:06-05:00,INTC:CALL:2026-12-18:61,INTC,CALL,stock,-1.17% منذ الدخول,3.27,,,58.045,0.1072,11,فكّر بالخروج,السهم يتحرك ضدك
+2026-12-04T10:06-05:00,INTC:CALL:2026-12-18:62,INTC,CALL,sharp,-1.75% في 15د,3.02,,,58.045,0.1202,11,فكّر بالخروج,السهم يتحرك ضدك
+2026-12-04T10:06-05:00,INTC:CALL:2026-12-18:62,INTC,CALL,stock,-2.18% منذ الدخول,3.02,,,58.045,0.1202,11,فكّر بالخروج,السهم يتحرك ضدك
+2026-12-04T10:10-05:00,INTC:CALL:2026-12-18:62,INTC,CALL,contract,-33%,3.02,2.029,-0.3281,58.165,0.1179,11,الأفضل الخروج,السهم يتحرك ضدك
+2026-12-04T10:20-05:00,F:PUT:2026-12-18:11.82,F,PUT,sharp,-0.77% في 15د,3.4,2.62,-0.2294,11.715,0.2813,11,فكّر بالخروج,السهم يتحرك ضدك
+2026-12-04T10:23-05:00,WMT:CALL:2026-12-11:128,WMT,CALL,macro,"against/weak/high: US loses 6,000 jobs in November as unemployment rate slips to 4% - The Financial Express",3.05,1.98,-0.3508,128.52,0.0197,6,فكّر بالخروج,العقد خسر 35% (الوقف عند −40%)
+2026-12-04T10:23-05:00,DIS:CALL:2026-12-18:129,DIS,CALL,macro,"against/weak/high: US loses 6,000 jobs in November as unemployment rate slips to 4% - The Financial Express",2.07,2.84,0.372,131.47,-0.003,11,أبقِ,خبر ضد العقد لكن تأثيره محدود، راقب
+2026-12-04T10:23-05:00,DIS:CALL:2026-12-18:130,DIS,CALL,macro,"against/weak/high: US loses 6,000 jobs in November as unemployment rate slips to 4% - The Financial Express",2.08,3.05,0.4663,131.47,0.0046,11,أبقِ,خبر ضد العقد لكن تأثيره محدود، راقب
+2026-12-04T10:23-05:00,DIS:CALL:2026-12-18:131,DIS,CALL,macro,"against/weak/high: US loses 6,000 jobs in November as unemployment rate slips to 4% - The Financial Express",1.94,2.47,0.2732,131.47,0.0112,11,أبقِ,خبر ضد العقد لكن تأثيره محدود، راقب
+2026-12-04T10:23-05:00,V:CALL:2026-12-11:440,V,CALL,macro,"against/weak/high: US loses 6,000 jobs in November as unemployment rate slips to 4% - The Financial Express",1.82,3.19,0.7527,434.89,0.0159,6,أبقِ,خبر ضد العقد لكن تأثيره محدود، راقب
+2026-12-04T10:23-05:00,NFLX:PUT:2026-12-18:60,NFLX,PUT,macro,"with/weak/high: US loses 6,000 jobs in November as unemployment rate slips to 4% - The Financial Express",1.76,1.81,0.0284,59.6,0.0228,11,أبقِ,الخبر في صالح العقد
+2026-12-04T10:23-05:00,NFLX:PUT:2026-12-24:59,NFLX,PUT,macro,"with/weak/high: US loses 6,000 jobs in November as unemployment rate slips to 4% - The Financial Express",1.94,1.59,-0.1804,59.6,0.0426,15,أبقِ,الخبر في صالح العقد | الفكرة قائمة لكن العقد -18%؛ التزم بالوقف عند −40%
+2026-12-04T10:23-05:00,BAC:PUT:2026-12-18:48,BAC,PUT,macro,"with/weak/high: US loses 6,000 jobs in November as unemployment rate slips to 4% - The Financial Express",1.42,1.54,0.0845,47.055,0.0101,11,أبقِ,الخبر في صالح العقد
+2026-12-04T10:23-05:00,BAC:PUT:2026-12-18:47,BAC,PUT,macro,"with/weak/high: US loses 6,000 jobs in November as unemployment rate slips to 4% - The Financial Express",1.07,0.96,-0.1028,47.055,0.0239,11,أبقِ,الخبر في صالح العقد
+2026-12-04T10:26-05:00,V:CALL:2026-12-11:440,V,CALL,news,against/medium: S&P 500 Drops Nearly 1% as Tech Sells Off at the Open - 24/7 Wall St.,1.82,3.05,0.6758,434.4,0.0171,6,فكّر بالخروج,احمِ ربحك الحالي | خبر ضد العقد
