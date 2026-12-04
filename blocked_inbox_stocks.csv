@@ -2581,3 +2581,7 @@ id,time,project,tag,sym,root,side,strike,exp,entry,spot,edge,strength
 20261204T1057|stocks|chase_em|BAC|PUT|47|2026-12-18,2026-12-04T10:57-05:00,stocks,chase_em,BAC,BAC,PUT,47.0,2026-12-18,1.16,46.81,7.0,8.9
 20261204T1057|stocks|open_same_dir|NFLX|PUT|59|2026-12-18,2026-12-04T10:57-05:00,stocks,open_same_dir,NFLX,NFLX,PUT,59.0,2026-12-18,1.49,59.56,5.5,8.0
 20261204T1057|stocks|open_same_dir|DIS|CALL|132|2026-12-18,2026-12-04T10:57-05:00,stocks,open_same_dir,DIS,DIS,CALL,132.0,2026-12-18,1.77,130.78,4.5,7.0
+20261204T1112|stocks|chase_em|BAC|PUT|47|2026-12-18,2026-12-04T11:12-05:00,stocks,chase_em,BAC,BAC,PUT,47.0,2026-12-18,1.23,46.78,7.0,8.6
+20261204T1112|stocks|open_same_dir|NFLX|PUT|59|2026-12-18,2026-12-04T11:12-05:00,stocks,open_same_dir,NFLX,NFLX,PUT,59.0,2026-12-18,1.59,59.33,5.5,8.0
+20261204T1112|stocks|same_contract_open|RIVN|CALL|12.5|2026-12-18,2026-12-04T11:12-05:00,stocks,same_contract_open,RIVN,RIVN,CALL,12.5,2026-12-18,0.85,12.62,5.5,8.0
+20261204T1112|stocks|open_same_dir|DIS|CALL|132|2026-12-18,2026-12-04T11:12-05:00,stocks,open_same_dir,DIS,DIS,CALL,132.0,2026-12-18,1.69,130.63,4.5,7.0
