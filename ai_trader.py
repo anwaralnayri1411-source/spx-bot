@@ -96,12 +96,21 @@ V9 خسرت في الجلسات المتذبذبة الأخيرة لأنها ت�
 SCHEMA_B = copy.deepcopy(SCHEMA)
 SCHEMA_B["required"].append("lessons_used")
 SCHEMA_B["properties"]["lessons_used"] = {"type": "array", "items": {"type": "string"}}
+SCHEMA_B["required"].append("trigger")
+SCHEMA_B["properties"]["trigger"] = {       # H-COMMIT (4/12/2026): الشرط الملتزم
+    "type": "object", "additionalProperties": False, "required": ["side", "low", "high", "stop", "until", "note"],
+    "properties": {"side": {"type": "string", "enum": ["CALL", "PUT", ""]}, "low": {"type": "number"}, "high": {"type": "number"},
+                   "stop": {"type": "number"}, "until": {"type": "string"}, "note": {"type": "string"}}}
 RULES_B = RULES + """
 لديك دروس من جلساتك السابقة في قسم «دروسك». «قاعدة» تأكدت في أيام مختلفة، و«فرضية» لم تتأكد بعد. طبّق ما ينطبق شرطه الآن،
 واذكر في lessons_used أرقام الدروس التي أثرت في قرارك (مثل L1)، واتركها فارغة إن لم يؤثر درس. الدروس لا تتجاوز القواعد الثابتة.
 تحديث H-BLEARN: الدروس إرشاد مبني على أيام قليلة، لا أوامر. بجانب كل درس عدد أيامه المؤيدة والمعارضة والفرص التي فوّتها.
 للانتظار تكلفة: كل مرة يجعلك درس تنتظر ثم يتحرك السعر ≥0.5% خلال ساعة تُحسب ضده. ذاكرة صفقاتنا الحية أوسع دليلاً من درس صفقة أو صفقتين؛
-إن تعارضا فاتبع الذاكرة والقراءة الحالية. لا تجعل درساً واحداً سبباً للانتظار طوال الجلسة."""
+إن تعارضا فاتبع الذاكرة والقراءة الحالية. لا تجعل درساً واحداً سبباً للانتظار طوال الجلسة.
+تحديث H-COMMIT (4/12/2026): عند «انتظار» حدّد في trigger شرط دخولك القادم بمستوى SPX: الجهة، والمنطقة low–high التي إن لمسها السعر دخلت،
+ووقف SPX الذي يلغي الفكرة، وحتى أي ساعة (HH:MM نيويورك)، وملاحظة قصيرة. بلا شرط: side فارغ وأصفار.
+الشرط التزام: إن ظهر لك «⚡ شرطك الملتزم تحقق» فاشترِ الآن في جهته، بلا تأكيد ثانٍ ولا إعادة تعريف للمنطقة ولا وصفه بالمطاردة؛
+لا تتركه إلا لسبب جديد ملموس لم يكن موجوداً عند وضعه، واكتبه في wait_reason. وإن غيّرت شرطاً قائماً لم يتحقق فاذكر السبب في trigger.note."""
 
 try:
     from trader_context import PLAYBOOK as B_PLAYBOOK  # دفتر اللعب لـB (3/12/2026)
@@ -782,6 +791,63 @@ def price_path(now, spot):
         return f"## مسار السعر اليوم: تعذر ({type(e).__name__})"
 
 
+def date_context(now):
+    """H-DATECTX (4/12/2026): اليوم بالاسم والتاريخ، ويوم التداول التالي، وأحداث اليوم والأسبوع القادم."""
+    from datetime import timedelta as _td
+    import macro_events as me
+    d = now.date()
+    try:
+        import calendar_watch as cw
+        nxt = cw.next_trading(d)
+    except Exception:  # noqa: BLE001
+        nxt = d + _td(days=1)
+        while nxt.weekday() >= 5:
+            nxt += _td(days=1)
+    L = ["## التاريخ والتقويم",
+         f"اليوم {me.AR_DAYS[d.weekday()]} {d.isoformat()}، والساعة {now:%H:%M} بتوقيت نيويورك. "
+         f"يوم التداول التالي: {me.AR_DAYS[nxt.weekday()]} {nxt.isoformat()}."]
+    today = me.between(d, d)
+    for _, n in today:
+        t = me.time_of(n)
+        L.append(f"حدث اليوم: {n} الساعة {t} — {'صدر بالفعل' if now.strftime('%H:%M') >= t else 'لم يصدر بعد'}.")
+    if not today:
+        L.append("لا حدث اقتصادي كبير مسجّل اليوم.")
+    up = me.between(d + _td(days=1), d + _td(days=7))
+    if up:
+        L.append("القادم خلال 7 أيام: " + "، ".join(f"{n} {me.AR_DAYS[x.weekday()]} {x.isoformat()}" for x, n in up))
+    L.append("تنبيه: بعض الأخبار كُتبت قبل يوم أو أكثر؛ «غداً» أو «قبل البيانات» فيها نسبةً إلى تاريخ نشرها لا إلى اليوم.")
+    return "\n".join(L)
+
+
+def trigger_check(trig, bars, spx_now, ratio, now):
+    """H-COMMIT: (الحالة، وقت اللمس). الحالة: hit تحقق، wait لم يتحقق، void ألغي (وقف أو انتهاء وقت)."""
+    if not trig or trig.get("side") not in ("CALL", "PUT"):
+        return "void", None
+    lo, hi = sorted((float(trig.get("low") or 0), float(trig.get("high") or 0)))
+    stop, until = float(trig.get("stop") or 0), min(trig.get("until") or "15:15", "15:15")
+    if stop and spx_now is not None and ((trig["side"] == "PUT" and spx_now > stop) or (trig["side"] == "CALL" and spx_now < stop)):
+        return "void", None
+    if now.strftime("%H:%M") > until or lo <= 0:
+        return "void", None
+    if bars is not None and len(bars):
+        b = bars[bars.index >= datetime.fromisoformat(trig["set"])].astype(float) * ratio   # شموع بدأت بعد وضع الشرط
+        for t, r in b.iterrows():
+            if r["Low"] <= hi and r["High"] >= lo:
+                return "hit", t.strftime("%H:%M")
+    if spx_now is not None and lo <= spx_now <= hi:
+        return "hit", now.strftime("%H:%M")
+    return "wait", None
+
+
+def trigger_text(trig, status, at):
+    z = f"{trig['side']} عند لمس SPX {trig['low']:,.1f}–{trig['high']:,.1f}، وقف {trig['stop']:,.1f}، حتى {trig.get('until', '')}"
+    if status == "hit":
+        return (f"## ⚡ شرطك الملتزم تحقق\nوضعته الساعة {trig['set'][11:16]}: {z} ({trig.get('note', '')}).\n"
+                f"لمس السعر المنطقة الساعة {at} والوقف لم يُكسر. الالتزام: اشترِ الآن في جهة {trig['side']} "
+                "بلا تأكيد ثانٍ؛ لا تتركه إلا لسبب جديد ملموس لم يكن موجوداً عند وضعه، واكتبه في wait_reason.")
+    return f"## شرطك الملتزم القائم (لم يتحقق بعد)\nوضعته الساعة {trig['set'][11:16]}: {z} ({trig.get('note', '')}). إن غيّرته فاذكر السبب في trigger.note."
+
+
 def own_record(st, now):
     """آخر 12 صفقة مغلقة ومجموع آخر 5 جلسات، وصفقات V9 (s0) اليوم."""
     cl = st.get("closed") or []
@@ -804,6 +870,23 @@ def own_record(st, now):
     except Exception:  # noqa: BLE001
         pass
     return "\n".join(L)
+
+
+def commit_update(st, d, ok, now, trig, status, at, note):
+    """H-COMMIT: يسجّل الوفاء بالشرط المتحقق ويحفظ الشرط الجديد عند الانتظار."""
+    if trig and status == "hit":
+        note = f"{note} | شرط ملتزم تحقق {at} ← {'نُفّذ' if ok else 'لم يُنفّذ'}".strip(" |")
+        st.pop("trigger", None)
+    if ok:
+        st.pop("trigger", None)
+        return note
+    t = d.get("trigger") or {}
+    if d.get("action") == "انتظار" and t.get("side") in ("CALL", "PUT") and float(t.get("low") or 0) > 0:
+        if st.get("trigger") and status == "wait":
+            note = f"{note} | غيّر الشرط: {short(t.get('note', ''), 60)}".strip(" |")
+        st["trigger"] = dict(t, set=now.isoformat(timespec="minutes"))
+        note = f"{note} | شرط: {t['side']} {t['low']:g}–{t['high']:g} وقف {t['stop']:g}".strip(" |")
+    return note
 
 
 def run_book(now, force, no_send, no_ai, cache, learner=False):
@@ -832,6 +915,26 @@ def run_book(now, force, no_send, no_ai, cache, learner=False):
                 head += "\n\n" + tc.build(now, menu, spot)
             except Exception as e:  # noqa: BLE001
                 head += f"\n\n## سياق المتداول: تعذر ({type(e).__name__})"
+        try:
+            head += "\n\n" + date_context(now)          # H-DATECTX: لـA وB
+        except Exception as e:  # noqa: BLE001
+            head += f"\n\n## التاريخ: تعذر ({type(e).__name__})"
+        trig, t_status, t_at = (st.get("trigger") if learner else None), None, None
+        if trig:
+            try:
+                import live_bars
+                tb = live_bars.spy_bars(now)
+                tb = tb[tb.index.date == now.date()]
+            except Exception:  # noqa: BLE001
+                tb = None
+            ratio = (float(spot["SPX"]) / float(spot["SPY"])) if isinstance(spot, dict) and spot.get("SPX") and spot.get("SPY") else 1.0
+            spx_now = float(spot["SPX"]) if isinstance(spot, dict) and spot.get("SPX") else None
+            t_status, t_at = trigger_check(trig, tb, spx_now, ratio, now)
+            if t_status == "void":
+                st.pop("trigger", None)
+                trig = None
+            else:
+                head += "\n\n" + trigger_text(trig, t_status, t_at)
         prompt = (head + "\n\n" + own_record(st, now) + "\n\n" + portfolio_text(st, marks, now)
                   + f"\n\nالوقت الآن {now:%H:%M} نيويورك. قرّر.")
         d = ask_claude(prompt, now, SCHEMA_B, RULES_B + RULES_FREE + B_PLAYBOOK) if learner else ask_claude(prompt, now, None, RULES + RULES_FREE)
@@ -843,6 +946,8 @@ def run_book(now, force, no_send, no_ai, cache, learner=False):
                 mark_used(mem, d["lessons_used"])
                 save_memory(mem)
                 note = f"{note} | دروس: {', '.join(d['lessons_used'])}".strip(" |")
+            if learner:
+                note = commit_update(st, d, ok, now, trig, t_status, t_at, note)
             log_row(now, spot, d, row, qty, ok, note)
             journal(now, spot, d, "نُفّذ" if ok else "لم يُنفَّذ", note)
     if now.time() >= REPORT_AT and st.get("report_day") != day:

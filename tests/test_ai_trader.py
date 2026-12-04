@@ -1,6 +1,7 @@
 """اختبارات المتداول الذكي الورقي (H-AITRADER). لا شبكة ولا Claude."""
 import json
 from datetime import datetime
+import pandas as pd
 
 import ai_trader as at
 
@@ -269,3 +270,46 @@ def test_blearn_missed_moves_and_waits_from_log():
     mv = at.missed_moves(b, w)
     assert mv["L2"] > 0.5 and mv["L2"] == mv["L4"]
     assert "فرصة فائتة" in at.wait_cost_text(mv)
+
+
+def test_date_context_names_day_next_session_and_released_event():
+    t = datetime(2026, 12, 4, 10, 11, tzinfo=at.NY)
+    s = at.date_context(t)
+    assert "الجمعة 2026-12-04" in s and "الاثنين 2026-12-07" in s
+    assert "تقرير الوظائف NFP" in s and "صدر بالفعل" in s
+    assert "قرار الفيدرالي (FOMC) الأربعاء 2026-12-09" in s
+    assert "لم يصدر بعد" in at.date_context(t.replace(hour=8, minute=0))
+
+
+def _bars(rows):
+    idx = pd.DatetimeIndex([datetime(2026, 12, 4, h, m, tzinfo=at.NY) for h, m, *_ in rows])
+    return pd.DataFrame([dict(Open=o, High=hi, Low=lo, Close=c) for _, _, o, hi, lo, c in rows], index=idx)
+
+
+def test_trigger_check_hit_wait_void():
+    trig = dict(side="PUT", low=7342, high=7350, stop=7362, until="14:30", note="رفض", set="2026-12-04T09:51-05:00")
+    bars = _bars([(9, 50, 732.0, 735.2, 731.0, 733.0),      # قبل وضع الشرط: لا يُحسب
+                  (9, 55, 733.0, 733.4, 732.5, 733.1),      # 733.4×10.017 ≈ 7346.6 داخل المنطقة
+                  (10, 0, 732.5, 732.6, 731.5, 731.9)])
+    now = datetime(2026, 12, 4, 10, 1, tzinfo=at.NY)
+    assert at.trigger_check(trig, bars, 7332.0, 10.017, now) == ("hit", "09:55")
+    assert at.trigger_check(trig, bars.iloc[[0, 2]], 7332.0, 10.017, now) == ("wait", None)
+    assert at.trigger_check(trig, bars, 7365.0, 10.017, now)[0] == "void"                  # كُسر الوقف
+    assert at.trigger_check(dict(trig, until="09:59"), bars, 7332.0, 10.017, now)[0] == "void"
+    assert at.trigger_check(dict(trig, side=""), bars, 7332.0, 10.017, now)[0] == "void"
+    assert at.trigger_check(trig, None, 7345.0, 10.017, now) == ("hit", "10:01")             # السعر الآن داخلها
+
+
+def test_commit_update_saves_logs_and_clears():
+    now = datetime(2026, 12, 4, 9, 51, tzinfo=at.NY)
+    st = {}
+    d = dict(action="انتظار", trigger=dict(side="PUT", low=7342.0, high=7350.0, stop=7362.0, until="14:30", note="رفض"))
+    note = at.commit_update(st, d, False, now, None, None, None, "")
+    assert st["trigger"]["set"] == "2026-12-04T09:51-05:00" and "شرط: PUT 7342–7350" in note
+    trig = st["trigger"]
+    note = at.commit_update(st, dict(action="انتظار", trigger=dict(d["trigger"], side="")), False, now, trig, "hit", "09:55", "")
+    assert "شرط ملتزم تحقق 09:55 ← لم يُنفّذ" in note and "trigger" not in st
+    st["trigger"] = trig
+    note = at.commit_update(st, dict(action="شراء"), True, now, trig, "hit", "09:55", "")
+    assert "← نُفّذ" in note and "trigger" not in st
+    assert "⚡" in at.trigger_text(trig, "hit", "09:55") and "القائم" in at.trigger_text(trig, "wait", None)
