@@ -2178,7 +2178,6 @@
    "banco santander sa stock san opened up by 4 63 on nov 27 a full analysis"
   ],
   "COIN:PUT": [
-   "elon musk s 40t debt warning reignites bitcoin s debasement hedge debate",
    "bitcoin etf holdings rise amid 16 billion in fund outflows",
    "bitcoin etfs drive 1 5 billion exit as btc price falls toward 73k hot cpi geopolitics and ai uncertainty hit crypto",
    "bitcoin price today why is btc down to lowest in 2 months ethereum price crashes too",
@@ -2577,7 +2576,8 @@
    "bitcoin sinks below 49k faces worst 2 day slide in 4 years",
    "weekly wrap bitcoin plunges as security concerns intensify",
    "bitcoin falls below 50 000 and is near a death cross amid ai security fears",
-   "bitcoin crashes below 48 000 for the first time since february 2024"
+   "bitcoin crashes below 48 000 for the first time since february 2024",
+   "bitcoin price drops to 48k as ai stocks fall in parallel"
   ],
   "HOOD:PUT": [
    "bitcoin btc drops under 64k pi network pi falls to new atl market watch",
@@ -5513,7 +5513,8 @@
    "will ford stock break 12 37 resistance amid weak momentum signals",
    "most active s p 500 stocks in dec 4 2026 session",
    "morgan stanley s andrew percoco just upgraded rivian on r2 demand here s what it means for a 62 year old with 100 000 in",
-   "andrew percoco upgrades ford ford stock nyse f surges"
+   "andrew percoco upgrades ford ford stock nyse f surges",
+   "ford motor upgraded by morgan stanley with a new price target"
   ],
   "T:CALL": [
    "form 8k at t for 24 november by investing com",
@@ -5708,41 +5709,6 @@
   ]
  },
  "fired": {
-  "WMT:CALL:2026-12-11:128": [
-   "news:wmt maintained by guggenheim price target raised to 140",
-   "news:guggenheim raises walmart stock price target on scale and digital strength",
-   "news:walmart stock wmt climbs as it receives a raft of post q3 broker upgrades",
-   "up0.25",
-   "sharp@2026-11-25T09:49-05:00",
-   "news:flipkart s longtime ceo is stepping down as walmart delays its ipo",
-   "sharp@2026-11-30T09:46-05:00",
-   "news:walmart nears its best quarter ever with strong holiday sales and 23 e commerce growth in q3 2026",
-   "down-0.15",
-   "down-0.3",
-   "sharp@2026-12-01T10:10-05:00",
-   "stock1",
-   "news:walmart nasdaq wmt lifts annual targets after strong performance",
-   "news:walmart wmt offers flipkart employees a share buyback amid delayed ipo",
-   "news:walmart stock wmt climbs on flipkart share buyback plan"
-  ],
-  "T:CALL:2026-12-11:20.5": [
-   "down-0.15",
-   "down-0.3",
-   "news:arete cuts at t to sell verizon to neutral on spacex threat",
-   "news:at t nyse t stock rating cut to sell at arete research",
-   "news:telecom stocks face spacex threat arete sees new entrant taking 8 of us postpaid phone gross adds by 2030",
-   "news:at t downgraded by arete with a new price target",
-   "sharp@2026-11-30T09:46-05:00",
-   "news:arete downgrades at t and verizon on spacex wireless threat",
-   "news:wells fargo raises at t stock rating to equalweight",
-   "news:at t upgraded by wells fargo with a new price target",
-   "news:at t stock rating upgraded by wells fargo to equal weight on fiber outlook",
-   "news:at t nyse t upgraded to equal weight at wells fargo company",
-   "news:spacex stock premarket today spcx slips as at t challenges spectrum deal",
-   "news:wells fargo upgrades at t t to a hold",
-   "news:at t plans to return over 45 billion to shareholders through 2028 here s how its rivals compare",
-   "news:t mobile stock faces a new starlink threat wells fargo is getting cautious"
-  ],
   "DIS:CALL:2026-12-18:129": [
    "down-0.15",
    "down-0.3",
@@ -5777,23 +5743,6 @@
   "DIS:CALL:2026-12-18:130": [
    "up0.25"
   ],
-  "V:CALL:2026-12-11:440": [
-   "down-0.15",
-   "down-0.3",
-   "news:mastercard visa face new uk financial reporting rules on card operations",
-   "news:visa is extending a decade plus debit relationship with arvest into credit processing",
-   "news:visa credit processing platform selected by arvest bank",
-   "news:visa v wins arvest bank as first client for new visa dps credit processing system",
-   "news:visa completes 2 4bn acquisition of fraud intelligence firm biocatch",
-   "up0.25",
-   "news:visa closes biocatch acquisition",
-   "news:seaport global adjusts price target on visa to 462 from 411",
-   "news:v reiterated buy by seaport global price target raised to 462",
-   "news:v price target raised to 500 by keefe bruyette woods",
-   "news:visa expands payment reach with ai and commercial partnerships",
-   "news:visa stock keefe bruyette lifts target to 500 us dollars",
-   "news:s p 500 drops nearly 1 as tech sells off at the open"
-  ],
   "DIS:CALL:2026-12-18:131": [
    "up0.25",
    "down-0.15"
@@ -5825,7 +5774,8 @@
    "news:morgan stanley s andrew percoco sees underappreciated valuation upside in ford energy ford is climbing 5 after his upgra",
    "news:ford stock is gaining 4 today why morgan stanley upgraded the stock",
    "news:andrew percoco upgrades ford ford stock nyse f surges",
-   "sharp@2026-12-04T15:35-05:00"
+   "sharp@2026-12-04T15:35-05:00",
+   "news:ford motor upgraded by morgan stanley with a new price target"
   ],
   "BA:CALL:2026-12-18:177.5": [
    "down-0.15",
@@ -5907,7 +5857,6 @@
   "UBER:PUT:2026-12-18:64": []
  },
  "stock_level": {
-  "WMT:CALL:2026-12-11:128": 1,
   "BA:CALL:2026-12-18:177.5": 2,
   "NFLX:PUT:2026-12-24:59": 1
  },
@@ -6514,8 +6463,6 @@
   "trump s new tariff proposal reignites debate over affordability"
  ],
  "sharp": {
-  "WMT:CALL:2026-12-11:128": 127.52,
-  "T:CALL:2026-12-11:20.5": 22.83,
   "INTC:CALL:2026-12-18:60": 58.045,
   "F:PUT:2026-12-18:11.82": 11.915,
   "COIN:PUT:2026-12-18:85": 93.74,
