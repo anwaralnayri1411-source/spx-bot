@@ -2601,3 +2601,7 @@ id,time,project,tag,sym,root,side,strike,exp,entry,spot,edge,strength
 20261204T1212|stocks|same_contract_open|UBER|PUT|65|2026-12-24,2026-12-04T12:12-05:00,stocks,same_contract_open,UBER,UBER,PUT,65.0,2026-12-24,1.91,65.41,4.5,7.5
 20261204T1212|stocks|open_same_dir|NFLX|PUT|59|2026-12-18,2026-12-04T12:12-05:00,stocks,open_same_dir,NFLX,NFLX,PUT,59.0,2026-12-18,1.61,59.24,4.0,6.2
 20261204T1212|stocks|open_same_dir|DIS|CALL|132|2026-12-18,2026-12-04T12:12-05:00,stocks,open_same_dir,DIS,DIS,CALL,132.0,2026-12-18,1.61,130.67,3.5,6.2
+20261204T1227|stocks|chase_em|BAC|PUT|46|2026-12-24,2026-12-04T12:27-05:00,stocks,chase_em,BAC,BAC,PUT,46.0,2026-12-24,0.85,46.69,7.0,8.4
+20261204T1227|stocks|same_contract_open|UBER|PUT|65|2026-12-24,2026-12-04T12:27-05:00,stocks,same_contract_open,UBER,UBER,PUT,65.0,2026-12-24,1.9,65.32,4.5,7.5
+20261204T1227|stocks|open_same_dir|NFLX|PUT|59|2026-12-18,2026-12-04T12:27-05:00,stocks,open_same_dir,NFLX,NFLX,PUT,59.0,2026-12-18,1.54,59.36,3.5,6.7
+20261204T1227|stocks|open_same_dir|DIS|CALL|132|2026-12-18,2026-12-04T12:27-05:00,stocks,open_same_dir,DIS,DIS,CALL,132.0,2026-12-18,1.56,130.65,4.0,6.7
