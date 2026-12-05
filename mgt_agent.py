@@ -129,6 +129,11 @@ def usd_rule100(e):
     return round((e.get("last_bid", e["entry"]) - e["entry"]) * 100, 2)
 
 
+def mgt_win(e):
+    """تقفيلة MGT اليومية (تصحيح المستخدم 5/12): رابحة فقط إن بلغت +100$؛ وغير ذلك خاسرة ولو أُغلقت بربح أقل."""
+    return e.get("t_win100") is not None
+
+
 # ====================== الذاكرة والطلب ======================
 def load_memory():
     try:
@@ -274,7 +279,7 @@ def review(day, mine, decisions, match_txt, now):
     L = [f"## مراجعة يوم {day}", "### صفقاتك"]
     L += [f"- {e['t'][5:16]} {e['side']} {e['strike']:g} دخول {e['entry']:.2f} → "
           f"{'خرج ' + format(e['exit'], '.2f') + ' (' + e.get('exit_why', '') + ')' if e.get('exit') is not None else 'آخر ' + format(e.get('last_bid', 0), '.2f')}"
-          f" | قاعدة ±100: {usd_rule100(e):+.0f}$ | سبب الدخول: {e.get('reason', '')}" for e in mine] or ["- لا صفقات"]
+          f" | بحساب MGT: {'رابحة' if mgt_win(e) else 'خاسرة'} | حقيقي: {usd_agent(e):+.0f}$ | سبب الدخول: {e.get('reason', '')}" for e in mine] or ["- لا صفقات"]
     L.append("### قراراتك (مرتقبة/تخطٍّ) مختصرة")
     L += [f"- {d['time'][11:16]} {d['action']} {d.get('side', '')} {d.get('reason', '')[:120]}" for d in decisions[-25:]] or ["- لا قرارات"]
     L += ["### مقارنة بـMGT", match_txt or "لا تقرير لهم بعد", "### دروسك الحالية"]

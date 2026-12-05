@@ -68,7 +68,7 @@ def test_match_and_review(tmp_path, monkeypatch):
                         {"lessons": ["كسر القاع بعد زخم 30د نجح"], "drop": [], "summary": "يوم هابط"})
     ag.review("2026-12-07", mine, [], m["text"], datetime(2026, 12, 7, 16, 6, tzinfo=ms.NY))
     mem = ag.load_memory()
-    assert mem["lessons"] == ["[2026-12-07] كسر القاع بعد زخم 30د نجح"] and "قاعدة ±100: +100$" in seen["p"]
+    assert mem["lessons"] == ["[2026-12-07] كسر القاع بعد زخم 30د نجح"] and "بحساب MGT: رابحة" in seen["p"]
     assert "كسر القاع" in ag.system_prompt()
 
 
@@ -77,4 +77,7 @@ def test_report_agent_section(tmp_path, monkeypatch):
     e = {"t": "2026-12-07T10:05", "sess": "rth", "tdate": "2026-12-07", "side": "PUT", "strike": 6980.0, "entry": 4.0,
          "S": 7000.0, "version": 3, "reason": "كسر قاع الجلسة", "last_bid": 5.2, "t_win100": "10:30", "peak": 5.2}
     txt = ms.report({"open": [], "closed": [e]}, "2026-12-07")
-    assert "وكيل ظل MGT" in txt and "قاعدتهم (أول ±100$): +100$" in txt and "لا تقرير MGT" in txt
+    assert "وكيل ظل MGT" in txt and "بحساب MGT: 1 رابحة · 0 خاسرة" in txt and "لا تقرير MGT" in txt
+    half = dict(e, t_win100=None, exit=4.5, exit_t="15:55", exit_why="إغلاق 15:55")   # +50$ دون بلوغ +100$
+    txt = ms.report({"open": [], "closed": [half]}, "2026-12-07")
+    assert not ag.mgt_win(half) and "بحساب MGT: 0 رابحة · 1 خاسرة" in txt and "بحسابنا الحقيقي: +50$** · 1 رابحة" in txt

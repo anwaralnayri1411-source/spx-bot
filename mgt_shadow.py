@@ -418,18 +418,19 @@ def block_line(b):
 
 
 def agent_report(v3, day):
-    """قسم الوكيل (الإصدار 3): كل دخول بنتيجته بقاعدتهم ±100$ وبإدارته هو، ثم المطابقة مع MGT."""
+    """قسم الوكيل (الإصدار 3): حسابان لكل دخول: تقفيلة MGT (رابحة فقط إن بلغت +100$) والحقيقي، ثم المطابقة."""
     L = [f"🤖 **وكيل ظل MGT (ورقي)** · عقود {day}", ""]
     if v3:
-        r100, own = sum(ag.usd_rule100(e) for e in v3), sum(ag.usd_agent(e) for e in v3)
-        w = sum(ag.usd_rule100(e) > 0 for e in v3)
-        L += [f"**قاعدتهم (أول ±100$): {r100:+,.0f}$** · {w} من {len(v3)} بلغت +100$ أولاً",
-              f"**إدارته هو بعد +100$: {own:+,.0f}$**", "", "**دخولاته (نيويورك):**"]
+        own = sum(ag.usd_agent(e) for e in v3)
+        w = sum(ag.mgt_win(e) for e in v3)
+        rw = sum(ag.usd_agent(e) > 0 for e in v3)
+        L += [f"**بحساب MGT: {w} رابحة · {len(v3) - w} خاسرة** (رابحة فقط إن بلغت +100$، وغيرها خاسرة ولو أُغلقت بربح)",
+              f"**بحسابنا الحقيقي: {own:+,.0f}$** · {rw} رابحة · {len(v3) - rw} خاسرة أو صفر", "", "**دخولاته (نيويورك):**"]
         for e in sorted(v3, key=lambda x: x["t"]):
             ex = (f"خرج {e['exit']:.2f} {e.get('exit_t', '')} ({e.get('exit_why', '')})" if e.get("exit") is not None
                   else f"الآن {e.get('last_bid', e['entry']):.2f}")
             L.append(f"• {e['t'][11:16]} {'🌙' if e['sess'] == 'gth' else '☀️'} {e['side']} {e['strike']:g} بـ{e['entry']:.2f}$ "
-                     f"| SPX {e['S']:,.0f} | {ex} | ±100: {ag.usd_rule100(e):+.0f}$\n   لماذا: {e.get('reason', '')[:160]}")
+                     f"| SPX {e['S']:,.0f} | {ex}\n   MGT: {'رابحة ✅' if ag.mgt_win(e) else 'خاسرة ❌'} | حقيقي: {ag.usd_agent(e):+.0f}$\n   لماذا: {e.get('reason', '')[:160]}")
     else:
         L.append("لم يدخل اليوم.")
     L += ["", "**مطابقة مع MGT:**", ag.match(day, v3)["text"]]
