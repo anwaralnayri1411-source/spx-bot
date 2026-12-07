@@ -75,10 +75,38 @@ def test_night_window_and_readings():
     assert "أوروبا" not in late and late["آسيا"] == 1
 
 
+def test_preopen_live_acc_and_backfill(tmp_path):
+    p = str(tmp_path / "pre.csv")
+    sc.record_preopen("2026-11-09", {"آسيا": 1, "الذهب": -1, "VIX": 0}, 0.004, 0.001, p)
+    sc.record_preopen("2026-11-10", {"آسيا": 1, "الذهب": 1}, -0.003, 0.0, p)
+    sc.record_preopen("2026-11-10", {"آسيا": -1, "الذهب": 1}, -0.003, 0.0, p)       # اليوم نفسه يُستبدل
+    assert sc.live_acc(p) == {"آسيا": (2, 2), "الذهب": (0, 2)}
+    log = pd.DataFrame({"time": ["2026-11-11T08:30-05:00", "2026-11-11T09:05-05:00", "2026-11-11T09:05-05:00"],
+                        "S": 1, "screen": ["آسيا", "آسيا", "الين"], "dir": [-1, 1, -1]})
+    idx = pd.date_range("2026-11-11 09:30", periods=78, freq="5min", tz=NY)
+    bars = pd.DataFrame({"Open": 100.0, "Close": np.linspace(100, 101, 78)}, index=idx)
+    assert sc.backfill_preopen(log, bars, p) == 1
+    assert sc.live_acc(p)["آسيا"] == (3, 3) and sc.live_acc(p)["الين"] == (0, 1)
+
+
 def test_card_and_night_line():
     rd = {"ES منذ التسوية": -1, "أوروبا": -1, "آسيا": 1, "الدولار": -1, "VIX": 0}
     assert sc.consensus(rd) == (-1, 1, 3)
-    t = sc.card_text(rd, -0.006, "2026-11-09")
-    assert "**هبوط**" in t and "1 صعود · 3 هبوط من 5" in t and "-0.60%" in t and "أوروبا ↓" in t and "الدولار ↑" in t and t.count("\n") <= 3
+    t = sc.card_text(rd, -0.006, "2026-11-09", {"أوروبا": (8, 10)})
+    assert "**هبوط**" in t and "1 صعود · 3 هبوط من 5" in t and "-0.60%" in t
+    assert "• أوروبا: نزل (8/10)" in t and "• الدولار: ارتفع (لا سجل)" in t and "• ES منذ التسوية: -0.60%" in t
+    assert t.index("هابطة") < t.index("• أوروبا") < t.index("صاعدة") < t.index("• آسيا") < t.index("محايدة") < t.index("• VIX: شبه ثابت")
+    assert "من 10 يوم؛ عينة صغيرة" in t
+    html = sc.card_html(rd, -0.006, "2026-11-09", datetime(2026, 11, 9, 9, 5, tzinfo=NY), {"أوروبا": (8, 10)})
+    assert "8/10" in html and "width:80%" in html and "17:05" in html and "VIX" in html
     pre = {"day": "2026-11-09", "dir": -1, "up": 1, "dn": 3, "es_ch": -0.006}
     assert sc.night_line(pre, "2026-11-09").startswith("## قراءة الليل (09:00): هبوط") and sc.night_line(pre, "2026-11-10") == ""
+
+
+def test_send_photo_falls_back_to_text(monkeypatch):
+    import analyst as an
+    sent = []
+    monkeypatch.setattr(an, "send", lambda text, src="analyst": sent.append((text, src)) or True)
+    monkeypatch.setenv("TELEGRAM_TOKEN", "")
+    assert an.send_photo(b"png", "نص", "screens") and sent == [("نص", "screens")]
+    assert an.send_photo(None, "x" * 2000, "screens") and len(sent) == 2

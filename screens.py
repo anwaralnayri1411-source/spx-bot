@@ -20,6 +20,7 @@ DATA = os.getenv("SPXBOT_DATA", "/opt/spxbot/data")
 DIR = os.path.join(DATA, "screens")
 LOG, SCORES, STATE = (os.path.join(DIR, f) for f in ("log.csv", "scorecard.csv", "state.json"))
 NLOG, NSCORES, NSTATE, PREOPEN = (os.path.join(DIR, f) for f in ("night_log.csv", "night_scorecard.csv", "night_state.json", "preopen.csv"))
+PRE_SCREENS = os.path.join(DIR, "preopen_screens.csv")      # H-NIGHTCARD: قراءة كل شاشة 09:00 مقابل اتجاه الجلسة
 NIGHT_FROM, NIGHT_TO, CARD_FROM, CARD_TO = dtime(18, 0), dtime(9, 30), dtime(9, 0), dtime(9, 15)
 EUROPE_FROM, EUROPE_TO = dtime(3, 0), dtime(11, 30)
 NIGHT_MARKETS = {"أوروبا": (["^GDAXI", "^FTSE", "^STOXX50E"], 1), "آسيا": (["^N225", "^HSI"], 1), "الدولار": (["DX-Y.NYB"], -1),
@@ -104,14 +105,107 @@ def consensus(rd):
     return sgn(up - dn), up, dn
 
 
-def card_text(rd, es_ch, day):
+SMALL_N = 30            # H-NIGHTCARD: دقة حية بعينة أقل من هذا تُوسم «عينة صغيرة»
+
+
+def move_text(name, v, es_ch=None):
+    """ما حدث فعلاً في سوق الشاشة (لا رأيها): «نزل»، «ارتفع»، «−0.44%»…"""
+    if name == "ES منذ التسوية" and es_ch is not None:
+        return f"{es_ch * 100:+.2f}%"
+    if name in NIGHT_MARKETS:
+        if not v:
+            return "شبه ثابت"
+        if name == "الين":         # الشاشة تقرأ USDJPY: صعوده = ضعف الين
+            return "ضعف" if v > 0 else "قوي (خوف)"
+        return "ارتفع" if v * NIGHT_MARKETS[name][1] > 0 else "نزل"
+    return {1: "صاعد", -1: "هابط", 0: "محايد"}[v]
+
+
+def acc_text(a):
+    """(إصابات، أيام) → «9/12» أو «لا سجل»."""
+    return f"{a[0]}/{a[1]}" if a and a[1] else "لا سجل"
+
+
+def card_text(rd, es_ch, day, acc=None):
+    """نص البطاقة (وتعليق الصورة): قائمتان صاعدة وهابطة، ولكل شاشة ما حدث ودقتها الحية (إصابات/أيام)."""
+    acc = acc or {}
     d, up, dn = consensus(rd)
     word = {1: "صعود", -1: "هبوط", 0: "غير واضحة"}[d]
-    key = [k for k in ("أوروبا", "آسيا", "الدولار", "VIX") if k in rd]
-    ctx = " · ".join(f"{k} {'↑' if rd[k] * NIGHT_MARKETS[k][1] > 0 else '↓' if rd[k] else '–'}" for k in key)
-    return (f"🌙 **قبل الافتتاح** · {day}\n"
-            f"القراءة: **{word}** ({up} صعود · {dn} هبوط من {len(rd)} شاشة) | ES {es_ch * 100:+.2f}% منذ التسوية\n"
-            + (f"{ctx}\n" if ctx else "") + "⚠️ قراءة الليل للدراسة، وليست توصية.")
+    line = lambda k: f"• {k}: {move_text(k, rd[k], es_ch)} ({acc_text(acc.get(k))})"  # noqa: E731
+    L = [f"🌙 **قبل الافتتاح** · {day}",
+         f"القراءة: **{word}** ({up} صعود · {dn} هبوط من {len(rd)} شاشة) | ES {es_ch * 100:+.2f}% منذ التسوية"]
+    for v, head in ((-1, "🔴 **هابطة**"), (1, "🟢 **صاعدة**"), (0, "⚪ **محايدة**")):
+        ks = [k for k in rd if rd[k] == v]
+        if ks:
+            L += ["", f"{head} ({len(ks)})"] + [line(k) for k in ks]
+    n = max((a[1] for a in acc.values() if a), default=0)
+    L += ["", f"(الرقم = كم مرة أصابت قراءة الشاشة في 09:00 اتجاه الجلسة، من {n} يوم"
+          + ("؛ عينة صغيرة لا يُعتمد عليها" if n < SMALL_N else "") + ")",
+          "⚠️ قراءة الليل للدراسة، وليست توصية."]
+    return "\n".join(L)
+
+
+def card_html(rd, es_ch, day, now, acc=None):
+    """صورة البطاقة: الخلاصة ثم عمودا الهابطة والصاعدة، ولكل شاشة ما حدث وشريط دقتها الحية."""
+    import html as h
+    acc = acc or {}
+    d, up, dn = consensus(rd)
+    w, wc = {1: ("صعود", "#2ecc8f"), -1: ("هبوط", "#ff5d6c"), 0: ("غير واضحة", "#c9cfdc")}[d]
+    n = max((a[1] for a in acc.values() if a), default=0)
+
+    def rows(v, col):
+        out = ""
+        for k in sorted((k for k in rd if rd[k] == v), key=lambda k: -(acc[k][0] / acc[k][1] if acc.get(k) and acc[k][1] else 0)):
+            a = acc.get(k)
+            pct = round(100 * a[0] / a[1]) if a and a[1] else None
+            bar = (f'<div class=bar><i style="width:{pct}%;background:{col}"></i></div><span dir=ltr>{a[0]}/{a[1]}</span>'
+                   if pct is not None else "<span class=na>لا سجل</span>")
+            out += (f'<div class=r><div><b>{h.escape(k.replace("60د", "60 دقيقة"))}</b><span class=m dir=auto>{h.escape(move_text(k, v, es_ch))}</span></div>'
+                    f'<div class=h>{bar}</div></div>')
+        return out
+
+    cols = "".join(f'<div class=c><h2 style="color:{col}">{icon} {lab} ({sum(1 for x in rd.values() if x == v)})</h2>{rows(v, col)}</div>'
+                   for v, lab, icon, col in ((-1, "هابطة", "🔴", "#ff5d6c"), (1, "صاعدة", "🟢", "#2ecc8f"))
+                   if any(x == v for x in rd.values()))
+    neu = [k for k in rd if rd[k] == 0]
+    neu_txt = f"<div class=neu>⚪ محايدة: {h.escape('، '.join(neu))}</div>" if neu else ""
+    ksa = now.astimezone(__import__("zoneinfo").ZoneInfo("Asia/Riyadh"))
+    return f"""<html dir=rtl><head><meta charset=utf-8><style>
+body{{width:980px;margin:0;background:#0b0e16;color:#eef1f8;font-family:'Noto Sans Arabic','DejaVu Sans',Tahoma,sans-serif}}
+.w{{padding:28px}} h1{{margin:0;font-size:30px}} .s{{color:#9aa3b8;font-size:17px;margin-top:4px}}
+.sum{{margin:18px 0;padding:14px 18px;border-radius:12px;background:#161b28;font-size:21px;line-height:1.7}}
+.cols{{display:flex;gap:16px}} .c{{flex:1;background:#121725;border-radius:14px;padding:14px}}
+.c h2{{margin:0 0 10px;font-size:21px}} .r{{display:flex;justify-content:space-between;align-items:center;padding:9px 4px;border-top:1px solid #1f2637}}
+.r b{{font-size:17px}} .m{{display:block;color:#9aa3b8;font-size:14px}} .na{{color:#5d667a;font-size:13px}}
+.h{{display:flex;align-items:center;gap:8px;font-size:14px}} .bar{{width:80px;height:7px;background:#232a3b;border-radius:4px;overflow:hidden}}
+.bar i{{display:block;height:100%}} .neu{{margin-top:12px;color:#c9cfdc;font-size:16px}}
+.f{{color:#7d869b;font-size:13px;margin-top:14px;line-height:1.6}}
+</style></head><body><div class=w>
+<h1>🌙 قبل الافتتاح · <span dir=ltr>{day}</span></h1><div class=s><span dir=ltr>{now:%H:%M}</span> نيويورك · <span dir=ltr>{ksa:%H:%M}</span> الرياض · <span dir=ltr>ES {es_ch * 100:+.2f}%</span> منذ التسوية</div>
+<div class=sum>القراءة: <b style="color:{wc}">{w}</b> — <b style="color:#ff5d6c">{dn} هبوط</b> مقابل <b style="color:#2ecc8f">{up} صعود</b> من {len(rd)} شاشة</div>
+<div class=cols>{cols}</div>{neu_txt}
+<div class=f>الشريط والرقم = كم مرة أصابت قراءة الشاشة في 09:00 اتجاه الجلسة (الافتتاح→الإغلاق)، من {n} يوم{"؛ عينة صغيرة لا يُعتمد عليها" if n < SMALL_N else ""}.<br>
+⚠️ للدراسة، وليست توصية · 👁 عين السوق | Market Eye</div></div></body></html>"""
+
+
+def live_acc(path=None):
+    """{شاشة: (إصابات، أيام)} من preopen_screens.csv: قراءة 09:00 مقابل اتجاه الجلسة."""
+    try:
+        p = pd.read_csv(path or PRE_SCREENS)
+    except Exception:  # noqa: BLE001
+        return {}
+    p = p[(p["dir"] != 0) & (p["ret"].abs() >= FLAT)]
+    hit = (np.sign(p["ret"]) == p["dir"])
+    return {k: (int(g.sum()), int(len(g))) for k, g in hit.groupby(p["screen"])}
+
+
+def record_preopen(day, rd, ret, h1, path=None):
+    """يحفظ قراءات 09:00 لليوم مع عائد الجلسة وأول ساعة (يستبدل اليوم إن سُجّل)."""
+    path = path or PRE_SCREENS
+    new = pd.DataFrame([{"day": day, "screen": k, "dir": int(v), "ret": round(ret, 6), "h1": round(h1, 6)} for k, v in rd.items()])
+    old = pd.read_csv(path) if os.path.exists(path) else None
+    out = pd.concat([old[old["day"] != day], new]) if old is not None else new
+    out.to_csv(path, index=False)
 
 
 def recent_side(df, now, minutes, time_col="time", side_col="side", ok=None):
@@ -291,12 +385,20 @@ def night_snapshot(now, no_send):
     day = now.date().isoformat()
     if CARD_FROM <= now.time() <= CARD_TO and st.get("card_day") != day and now.weekday() < 5:
         d, up, dn = consensus(rd)
-        st["preopen"] = {"day": day, "dir": d, "up": up, "dn": dn, "es_ch": round(es / settle - 1, 5) if settle else 0.0}
-        txt = card_text(rd, st["preopen"]["es_ch"], day)
+        es_ch = round(es / settle - 1, 5) if settle else 0.0
+        st["preopen"] = {"day": day, "dir": d, "up": up, "dn": dn, "es_ch": es_ch, "rd": rd}
+        acc = live_acc()
+        txt = card_text(rd, es_ch, day, acc)
         print(txt)
+        png = None
+        try:
+            import cards
+            png = cards.render_png(card_html(rd, es_ch, day, now, acc))
+        except Exception as e:  # noqa: BLE001
+            print("صورة البطاقة:", type(e).__name__, e)
         if not no_send:
             import analyst as an
-            an.send(txt, "screens")
+            an.send_photo(png, txt, "screens")
         st["card_day"] = day
         json.dump(st, open(NSTATE, "w", encoding="utf-8"))
 
@@ -333,6 +435,11 @@ def night_report(now, bars):
         L.append(f"🌙 قراءة 09:00: {w} ← أول ساعة {fh * 100:+.2f}% {ok}")
         pd.DataFrame([{"day": day, "dir": pre["dir"], "first_hour": round(fh, 5)}]).to_csv(
             PREOPEN, mode="a", header=not os.path.exists(PREOPEN), index=False)
+        if pre.get("rd"):        # H-NIGHTCARD: دقة كل شاشة على اتجاه الجلسة
+            try:
+                record_preopen(day, pre["rd"], float(bars["Close"].iloc[-1]) / o - 1, fh)
+            except Exception as e:  # noqa: BLE001
+                print("سجل قراءات 09:00:", type(e).__name__)
     return "\n".join(L)
 
 
@@ -410,10 +517,36 @@ def report(now, no_send):
     return txt
 
 
+def backfill_preopen(log, bars, path=None):
+    """H-NIGHTCARD (مرة واحدة): قراءات 09:00–09:15 من سجل الليل مقابل جلسات ^GSPC 5د. يرجع عدد الأيام."""
+    t = pd.to_datetime(log["time"], errors="coerce", utc=True).dt.tz_convert("America/New_York")
+    x = log.assign(t=t)[(t.dt.strftime("%H:%M") >= "09:00") & (t.dt.strftime("%H:%M") <= "09:15")]
+    x = x.assign(day=x["t"].dt.date.astype(str)).sort_values("t")
+    days = 0
+    for day, g in x.groupby("day"):
+        b = bars[bars.index.strftime("%Y-%m-%d") == day]
+        b = b[(b.index.strftime("%H:%M") >= "09:30") & (b.index.strftime("%H:%M") < "16:00")]
+        if len(b) < 70:
+            continue
+        snap = g[g["t"] == g["t"].max()]
+        o = float(b["Open"].iloc[0])
+        h = b[b.index.strftime("%H:%M") <= "10:25"]
+        record_preopen(day, dict(zip(snap["screen"], snap["dir"].astype(int))), float(b["Close"].iloc[-1]) / o - 1,
+                       float(h["Close"].iloc[-1]) / o - 1, path)
+        days += 1
+    return days
+
+
 def main(argv):
     from zoneinfo import ZoneInfo
     now = datetime.now(ZoneInfo("America/New_York"))
     force, no_send = "--force" in argv, "--no-send" in argv
+    if "--backfill-preopen" in argv:
+        import yfinance as yf
+        bars = yf.Ticker("^GSPC").history(period="60d", interval="5m")
+        bars.index = bars.index.tz_convert("America/New_York")
+        print("أيام مُلئت:", backfill_preopen(pd.read_csv(NLOG), bars))
+        return
     if "--night" in argv:
         if in_night(now) or force:
             night_snapshot(now, no_send)

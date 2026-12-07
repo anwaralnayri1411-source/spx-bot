@@ -868,6 +868,27 @@ def send(text, src="analyst"):
     return ok
 
 
+def send_photo(png, caption, src="analyst"):
+    """صورة PNG وتعليقها إلى TELEGRAM_CHAT_ID نفسه (H-NIGHTCARD). أي فشل في الصورة → النص وحده بـsend."""
+    import requests
+    tok, chat = os.getenv("TELEGRAM_TOKEN", "").strip(), os.getenv("TELEGRAM_CHAT_ID", "").strip()
+    cap = to_html(caption)
+    if png and tok and chat and len(cap) <= 1024:
+        try:
+            r = requests.post(f"https://api.telegram.org/bot{tok}/sendPhoto",
+                              data={"chat_id": chat, "caption": cap, "parse_mode": "HTML"},
+                              files={"photo": ("card.png", png, "image/png")}, timeout=40)
+            if r.ok:
+                with open(os.path.join(ROOT, f"messages_{src}.jsonl"), "a", encoding="utf-8") as f:
+                    f.write(json.dumps({"t": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S"), "text": "[صورة] " + caption},
+                                       ensure_ascii=False) + "\n")
+                return True
+            print("خطأ من تيليجرام في الصورة:", r.text[:200])
+        except Exception as e:  # noqa: BLE001
+            print("تعذر إرسال الصورة:", type(e).__name__)
+    return send(caption, src)
+
+
 # ====================== تنبيه فشل طلبات Claude (11/11/2026 بطلب المستخدم بعد نفاد الرصيد يوم CPI) ======================
 API_ALERT = os.path.join(os.getenv("SPXBOT_DATA", "/opt/spxbot/data"), "api_alert.json")
 API_ALERT_MIN = 3          # الأخطاء العابرة (ضغط، اتصال): تنبيه بعد 3 إخفاقات في اليوم
