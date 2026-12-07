@@ -5801,7 +5801,8 @@
   ],
   "NFLX:PUT:2026-12-18:58": [
    "sharp@2026-12-07T09:45-05:00",
-   "down-0.15"
+   "down-0.15",
+   "stock1"
   ],
   "UBER:PUT:2026-12-18:64": [
    "down-0.15",
@@ -5810,7 +5811,9 @@
    "sharp@2026-12-07T09:45-05:00",
    "up0.25"
   ],
-  "SOFI:PUT:2026-12-24:13": [],
+  "SOFI:PUT:2026-12-24:13": [
+   "sharp@2026-12-07T13:27-05:00"
+  ],
   "BAC:PUT:2026-12-24:46": [
    "down-0.15"
   ],
@@ -5823,7 +5826,8 @@
  },
  "stock_level": {
   "NFLX:PUT:2026-12-24:59": 1,
-  "UBER:PUT:2026-12-18:64": 1
+  "UBER:PUT:2026-12-18:64": 1,
+  "NFLX:PUT:2026-12-18:58": 1
  },
  "seen_macro": [
   "wall street week ahead sliding stock market confronts jobs data rate view as next tests",
@@ -6432,6 +6436,7 @@
   "NFLX:PUT:2026-12-24:59": 59.735,
   "UBER:PUT:2026-12-24:65": 65.49,
   "NFLX:PUT:2026-12-18:58": 58.78,
-  "UBER:PUT:2026-12-18:64": 65.49
+  "UBER:PUT:2026-12-18:64": 65.49,
+  "SOFI:PUT:2026-12-24:13": 12.765
  }
 }
