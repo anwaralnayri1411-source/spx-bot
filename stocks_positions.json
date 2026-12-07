@@ -1,309 +1,6 @@
 {
  "positions": [
   {
-   "id": "RIVN:PUT:2026-12-04:13",
-   "ticker": "RIVN",
-   "side": "PUT",
-   "exp": "2026-12-04",
-   "strike": 13.0,
-   "entry": 0.97,
-   "time": "2026-11-13T10:12-05:00",
-   "entry_spot": 12.57,
-   "entry_spy": 750.32,
-   "strength": 6.7,
-   "earn": null,
-   "status": "tp",
-   "peak": 1.0,
-   "alerts": {
-    "warn": "2026-11-13T15:57-05:00",
-    "tp": "2026-11-20T09:57-05:00"
-   },
-   "entry_src": "alpaca",
-   "entry_yahoo": 0.97,
-   "stop_frac": 0.0125,
-   "entry_spr": 0.156,
-   "ctx": {
-    "news_b": 1.0,
-    "news_e": 0.0,
-    "flow_b": 1.0,
-    "flow_e": 0.0,
-    "bull": 2.0,
-    "bear": 5.5,
-    "dte": 21,
-    "delta": 0.57,
-    "z": 0.32,
-    "score": 9.5,
-    "earn_in_life": false,
-    "exdiv_in_life": false,
-    "m_lead_val": -0.0122,
-    "m_lead": 1,
-    "m_breadth": 5
-   },
-   "entry_live": 0.97,
-   "last_pnl": -0.588,
-   "last_at": "2026-12-04T15:57-05:00",
-   "trough": -0.2577,
-   "adv_max": 0.00517,
-   "runner": {
-    "open": false,
-    "half_pnl": 1.0,
-    "lock": 0.5,
-    "peak": 1.6289,
-    "stage": 1,
-    "t": "2026-11-20T09:57-05:00",
-    "exit_pnl": 0.0206,
-    "exit_t": "2026-11-23T15:57-05:00",
-    "why": "lock"
-   },
-   "closed": {
-    "kind": "tp",
-    "time": "2026-11-20T09:57-05:00",
-    "pnl": 0.5103
-   },
-   "peak_after": 1.629,
-   "peak_after_at": "2026-11-20T15:27-05:00"
-  },
-  {
-   "id": "SOFI:PUT:2026-12-04:15.5",
-   "ticker": "SOFI",
-   "side": "PUT",
-   "exp": "2026-12-04",
-   "strike": 15.5,
-   "entry": 0.86,
-   "time": "2026-11-13T10:42-05:00",
-   "entry_spot": 15.25,
-   "entry_spy": 750.07,
-   "strength": 6.9,
-   "earn": "2027-01-29",
-   "status": "tp",
-   "peak": 1.0,
-   "alerts": {
-    "broken": "2026-11-13T12:12-05:00",
-    "tp": "2026-11-19T11:57-05:00"
-   },
-   "entry_src": "alpaca",
-   "entry_yahoo": 0.9,
-   "stop_frac": 0.027,
-   "entry_spr": 0.048,
-   "ctx": {
-    "news_b": 1.0,
-    "news_e": 0.0,
-    "flow_b": 1.0,
-    "flow_e": 0.0,
-    "bull": 2.0,
-    "bear": 5.5,
-    "dte": 21,
-    "delta": 0.52,
-    "z": 0.34,
-    "score": 10.0,
-    "earn_in_life": false,
-    "exdiv_in_life": false,
-    "m_lead_val": -0.0162,
-    "m_lead": 1,
-    "m_breadth": 4,
-    "m_driver": "IBIT",
-    "m_driver_move": -0.0445,
-    "m_driver_al": 1
-   },
-   "entry_live": 0.9,
-   "last_pnl": 1.651,
-   "last_at": "2026-12-04T15:57-05:00",
-   "trough": -0.1977,
-   "adv_max": 0.01934,
-   "runner": {
-    "open": false,
-    "half_pnl": 1.0,
-    "lock": 1.0,
-    "peak": 2.814,
-    "stage": 2,
-    "t": "2026-11-19T11:57-05:00",
-    "exit_pnl": 1.4651,
-    "exit_t": "2026-11-27T15:57-05:00",
-    "why": "time"
-   },
-   "closed": {
-    "kind": "tp",
-    "time": "2026-11-19T11:57-05:00",
-    "pnl": 1.2326
-   },
-   "peak_after": 2.814,
-   "peak_after_at": "2026-11-25T10:27-05:00"
-  },
-  {
-   "id": "BAC:PUT:2026-12-04:50",
-   "ticker": "BAC",
-   "side": "PUT",
-   "exp": "2026-12-04",
-   "strike": 50.0,
-   "entry": 1.09,
-   "time": "2026-11-16T10:42-05:00",
-   "entry_spot": 50.34,
-   "entry_spy": 744.72,
-   "strength": 6.7,
-   "earn": "2027-01-15",
-   "status": "tp",
-   "peak": 1.128,
-   "alerts": {
-    "tp": "2026-11-20T10:42-05:00"
-   },
-   "entry_src": "alpaca",
-   "entry_yahoo": 1.09,
-   "stop_frac": 0.008,
-   "entry_spr": 0.009,
-   "ctx": {
-    "news_b": 0.0,
-    "news_e": 0.0,
-    "flow_b": 0.0,
-    "flow_e": 1.0,
-    "bull": 0.0,
-    "bear": 3.5,
-    "dte": 18,
-    "delta": 0.43,
-    "z": 0.45,
-    "score": 9.5,
-    "earn_in_life": false,
-    "exdiv": "2026-12-04",
-    "exdiv_in_life": true,
-    "m_lead_val": -0.0215,
-    "m_lead": 1,
-    "m_breadth": 7
-   },
-   "entry_live": 1.13,
-   "last_pnl": 1.725,
-   "last_at": "2026-12-04T15:57-05:00",
-   "trough": -0.1284,
-   "adv_max": 0.00209,
-   "runner": {
-    "open": false,
-    "half_pnl": 1.1284,
-    "lock": 0.5,
-    "peak": 1.8624,
-    "stage": 1,
-    "t": "2026-11-20T10:42-05:00",
-    "exit_pnl": 0.3028,
-    "exit_t": "2026-11-27T09:57-05:00",
-    "why": "lock"
-   },
-   "closed": {
-    "kind": "tp",
-    "time": "2026-11-20T10:42-05:00",
-    "pnl": 0.7156
-   },
-   "peak_after": 2.183,
-   "peak_after_at": "2026-12-04T15:12-05:00"
-  },
-  {
-   "id": "NFLX:PUT:2026-12-04:60",
-   "ticker": "NFLX",
-   "side": "PUT",
-   "exp": "2026-12-04",
-   "strike": 60.0,
-   "entry": 1.43,
-   "time": "2026-11-17T10:12-05:00",
-   "entry_spot": 60.88,
-   "entry_spy": 737.46,
-   "strength": 8.0,
-   "earn": "2027-01-19",
-   "status": "tp",
-   "peak": 1.063,
-   "alerts": {
-    "tp": "2026-11-20T11:57-05:00"
-   },
-   "entry_src": "alpaca",
-   "entry_yahoo": 1.43,
-   "stop_frac": 0.0377,
-   "entry_spr": 0.043,
-   "ctx": {
-    "news_b": 0.0,
-    "news_e": 2.0,
-    "flow_b": 1.0,
-    "flow_e": 0.0,
-    "bull": 1.0,
-    "bear": 6.5,
-    "dte": 17,
-    "delta": 0.4,
-    "z": 0.48,
-    "score": 10.0,
-    "earn_in_life": false,
-    "exdiv_in_life": false,
-    "m_lead_val": 0.005,
-    "m_lead": -1,
-    "m_breadth": 6
-   },
-   "entry_live": 1.47,
-   "last_pnl": 0.315,
-   "last_at": "2026-12-04T15:57-05:00",
-   "trough": -0.0629,
-   "runner": {
-    "open": false,
-    "half_pnl": 1.0629,
-    "lock": 0.5,
-    "peak": 1.4755,
-    "stage": 1,
-    "t": "2026-11-20T11:57-05:00",
-    "exit_pnl": 0.2797,
-    "exit_t": "2026-11-24T09:57-05:00",
-    "why": "lock"
-   },
-   "closed": {
-    "kind": "tp",
-    "time": "2026-11-20T11:57-05:00",
-    "pnl": 0.6713
-   },
-   "peak_after": 1.476,
-   "peak_after_at": "2026-11-20T15:42-05:00"
-  },
-  {
-   "id": "F:PUT:2026-12-04:12",
-   "ticker": "F",
-   "side": "PUT",
-   "exp": "2026-12-04",
-   "strike": 12.0,
-   "entry": 0.84,
-   "time": "2026-11-18T10:12-05:00",
-   "entry_spot": 11.29,
-   "entry_spy": 732.02,
-   "strength": 7.5,
-   "earn": null,
-   "status": "stopped",
-   "peak": 0.083,
-   "alerts": {
-    "stop": "2026-11-20T09:57-05:00",
-    "broken": "2026-11-20T09:57-05:00"
-   },
-   "entry_src": "alpaca",
-   "entry_yahoo": 0.84,
-   "stop_frac": 0.015,
-   "entry_spr": 0.074,
-   "ctx": {
-    "news_b": 0.0,
-    "news_e": 1.0,
-    "flow_b": 1.0,
-    "flow_e": 0.0,
-    "bull": 1.0,
-    "bear": 5.5,
-    "dte": 16,
-    "delta": 0.86,
-    "z": 0.21,
-    "score": 10.0,
-    "earn_in_life": false,
-    "exdiv_in_life": false,
-    "m_lead_val": 0.0114,
-    "m_lead": -1,
-    "m_breadth": 7
-   },
-   "entry_live": 0.84,
-   "last_pnl": -0.94,
-   "last_at": "2026-12-04T15:57-05:00",
-   "trough": -0.4167,
-   "adv_max": 0.02879,
-   "closed": {
-    "kind": "stop",
-    "time": "2026-11-20T09:57-05:00",
-    "pnl": -0.4167
-   }
-  },
-  {
    "id": "SOFI:PUT:2026-12-11:14",
    "ticker": "SOFI",
    "side": "PUT",
@@ -346,8 +43,8 @@
     "m_driver_al": 1
    },
    "entry_live": 1.04,
-   "last_pnl": -0.056,
-   "last_at": "2026-12-04T15:57-05:00",
+   "last_pnl": 0.176,
+   "last_at": "2026-12-07T09:57-05:00",
    "trough": -0.2037,
    "adv_max": 0.01449,
    "closed": {
@@ -357,169 +54,6 @@
    },
    "peak_after": 0.731,
    "peak_after_at": "2026-11-25T09:57-05:00"
-  },
-  {
-   "id": "HOOD:PUT:2026-12-04:60",
-   "ticker": "HOOD",
-   "side": "PUT",
-   "exp": "2026-12-04",
-   "strike": 60.0,
-   "entry": 2.02,
-   "time": "2026-11-20T11:12-05:00",
-   "entry_spot": 65.96,
-   "entry_spy": 708.28,
-   "strength": 6.5,
-   "earn": null,
-   "status": "stopped",
-   "peak": 0.525,
-   "alerts": {
-    "stop": "2026-11-23T09:57-05:00",
-    "broken": "2026-11-23T09:57-05:00",
-    "market": "2026-11-23T09:57-05:00"
-   },
-   "entry_src": "alpaca",
-   "entry_yahoo": 2.03,
-   "stop_frac": 0.0226,
-   "entry_spr": 0.149,
-   "ctx": {
-    "news_b": 0.5,
-    "news_e": 0.0,
-    "flow_b": 1.0,
-    "flow_e": 0.0,
-    "bull": 1.5,
-    "bear": 7.0,
-    "dte": 14,
-    "delta": 0.25,
-    "z": 0.75,
-    "score": 7.0,
-    "earn_in_life": false,
-    "exdiv_in_life": false,
-    "m_lead_val": -0.0258,
-    "m_lead": 1,
-    "m_breadth": 5,
-    "m_driver": "IBIT",
-    "m_driver_move": -0.0406,
-    "m_driver_al": 1
-   },
-   "entry_live": 1.97,
-   "last_pnl": -0.995,
-   "last_at": "2026-12-04T14:27-05:00",
-   "trough": -0.4455,
-   "adv_max": 0.03805,
-   "closed": {
-    "kind": "stop",
-    "time": "2026-11-23T09:57-05:00",
-    "pnl": -0.4455
-   },
-   "peak_after": 0.332,
-   "peak_after_at": "2026-11-25T11:42-05:00"
-  },
-  {
-   "id": "UBER:PUT:2026-12-04:65",
-   "ticker": "UBER",
-   "side": "PUT",
-   "exp": "2026-12-04",
-   "strike": 65.0,
-   "entry": 1.81,
-   "time": "2026-11-20T12:12-05:00",
-   "entry_spot": 65.46,
-   "entry_spy": 701.71,
-   "strength": 7.0,
-   "earn": "2027-02-03",
-   "status": "time",
-   "peak": 0.508,
-   "alerts": {
-    "market": "2026-11-23T09:57-05:00",
-    "warn": "2026-11-25T12:12-05:00",
-    "broken": "2026-11-25T12:57-05:00",
-    "time": "2026-11-27T15:57-05:00"
-   },
-   "entry_src": "alpaca",
-   "entry_yahoo": 1.81,
-   "stop_frac": 0.04,
-   "entry_spr": 0.08,
-   "ctx": {
-    "news_b": 0.0,
-    "news_e": 0.5,
-    "flow_b": 1.0,
-    "flow_e": 0.0,
-    "bull": 1.0,
-    "bear": 5.0,
-    "dte": 14,
-    "delta": 0.44,
-    "z": 0.47,
-    "score": 9.5,
-    "earn_in_life": false,
-    "exdiv_in_life": false,
-    "m_lead_val": -0.0348,
-    "m_lead": 1,
-    "m_breadth": 6
-   },
-   "entry_live": 1.85,
-   "last_pnl": -0.735,
-   "last_at": "2026-12-04T15:57-05:00",
-   "trough": -0.7238,
-   "adv_max": 0.03009,
-   "closed": {
-    "kind": "time",
-    "time": "2026-11-27T15:57-05:00",
-    "pnl": -0.6851
-   }
-  },
-  {
-   "id": "GOOGL:PUT:2026-12-04:250",
-   "ticker": "GOOGL",
-   "side": "PUT",
-   "exp": "2026-12-04",
-   "strike": 250.0,
-   "entry": 2.75,
-   "time": "2026-11-20T13:12-05:00",
-   "entry_spot": 272.4,
-   "entry_spy": 699.83,
-   "strength": 6.0,
-   "earn": null,
-   "status": "stopped",
-   "peak": 0.753,
-   "alerts": {
-    "warn": "2026-11-23T09:57-05:00",
-    "broken": "2026-11-23T09:57-05:00",
-    "market": "2026-11-23T09:57-05:00",
-    "stop": "2026-11-23T12:12-05:00"
-   },
-   "entry_src": "alpaca",
-   "entry_yahoo": 2.86,
-   "stop_frac": 0.04,
-   "entry_spr": 0.087,
-   "ctx": {
-    "news_b": 0.0,
-    "news_e": 1.0,
-    "flow_b": 1.0,
-    "flow_e": 0.0,
-    "bull": 1.0,
-    "bear": 6.0,
-    "dte": 14,
-    "delta": 0.17,
-    "z": 0.97,
-    "score": 6.5,
-    "earn_in_life": false,
-    "exdiv": "2026-12-07",
-    "exdiv_in_life": false,
-    "m_lead_val": -0.0392,
-    "m_lead": 1,
-    "m_breadth": 6
-   },
-   "entry_live": 2.78,
-   "last_pnl": -0.993,
-   "last_at": "2026-12-04T11:42-05:00",
-   "trough": -0.7055,
-   "adv_max": 0.04132,
-   "closed": {
-    "kind": "stop",
-    "time": "2026-11-23T12:12-05:00",
-    "pnl": -0.7055
-   },
-   "peak_after": 0.131,
-   "peak_after_at": "2026-11-25T11:12-05:00"
   },
   {
    "id": "WMT:CALL:2026-12-11:128",
@@ -563,8 +97,8 @@
     "m_breadth": 10
    },
    "entry_live": 3.05,
-   "last_pnl": -0.62,
-   "last_at": "2026-12-04T15:57-05:00",
+   "last_pnl": -0.649,
+   "last_at": "2026-12-07T09:57-05:00",
    "trough": -0.7508,
    "adv_max": 0.01457,
    "closed": {
@@ -572,280 +106,6 @@
     "time": "2026-12-04T15:57-05:00",
     "pnl": -0.6197
    }
-  },
-  {
-   "id": "WMT:CALL:2026-12-04:130",
-   "ticker": "WMT",
-   "side": "CALL",
-   "exp": "2026-12-04",
-   "strike": 130.0,
-   "entry": 1.9,
-   "time": "2026-11-23T11:27-05:00",
-   "entry_spot": 128.76,
-   "entry_spy": 723.91,
-   "strength": 8.0,
-   "earn": "2027-02-18",
-   "status": "time",
-   "peak": 0.995,
-   "alerts": {
-    "market": "2026-11-24T10:27-05:00",
-    "time": "2026-11-27T15:57-05:00"
-   },
-   "entry_src": "alpaca",
-   "entry_yahoo": 1.92,
-   "stop_frac": 0.0152,
-   "entry_spr": 0.027,
-   "ctx": {
-    "news_b": 2.0,
-    "news_e": 0.0,
-    "flow_b": 0.0,
-    "flow_e": 0.0,
-    "bull": 6.0,
-    "bear": 0.5,
-    "dte": 11,
-    "delta": 0.44,
-    "z": 0.53,
-    "score": 10.0,
-    "earn_in_life": false,
-    "exdiv": "2026-12-11",
-    "exdiv_in_life": false,
-    "m_lead_val": 0.0472,
-    "m_lead": 1,
-    "m_breadth": 9
-   },
-   "entry_live": 1.9,
-   "last_pnl": -0.989,
-   "last_at": "2026-12-04T15:57-05:00",
-   "trough": -0.1421,
-   "adv_max": 0.00256,
-   "closed": {
-    "kind": "time",
-    "time": "2026-11-27T15:57-05:00",
-    "pnl": 0.8684
-   }
-  },
-  {
-   "id": "WMT:CALL:2026-12-04:131",
-   "ticker": "WMT",
-   "side": "CALL",
-   "exp": "2026-12-04",
-   "strike": 131.0,
-   "entry": 1.59,
-   "time": "2026-11-23T13:42-05:00",
-   "entry_spot": 129.16,
-   "entry_spy": 722.47,
-   "strength": 8.0,
-   "earn": "2027-02-18",
-   "status": "time",
-   "peak": 0.931,
-   "alerts": {
-    "market": "2026-11-24T10:27-05:00",
-    "time": "2026-11-27T15:57-05:00"
-   },
-   "entry_src": "alpaca",
-   "entry_yahoo": 1.58,
-   "stop_frac": 0.0183,
-   "entry_spr": 0.045,
-   "ctx": {
-    "news_b": 2.0,
-    "news_e": 0.0,
-    "flow_b": 0.0,
-    "flow_e": 0.0,
-    "bull": 6.0,
-    "bear": 0.5,
-    "dte": 11,
-    "delta": 0.39,
-    "z": 0.59,
-    "score": 10.0,
-    "earn_in_life": false,
-    "exdiv": "2026-12-11",
-    "exdiv_in_life": false,
-    "m_lead_val": 0.0463,
-    "m_lead": 1,
-    "m_breadth": 9
-   },
-   "entry_live": 1.57,
-   "last_pnl": -0.994,
-   "last_at": "2026-12-04T10:42-05:00",
-   "trough": -0.0881,
-   "adv_max": 0.00031,
-   "closed": {
-    "kind": "time",
-    "time": "2026-11-27T15:57-05:00",
-    "pnl": 0.8805
-   }
-  },
-  {
-   "id": "HOOD:PUT:2026-12-04:63",
-   "ticker": "HOOD",
-   "side": "PUT",
-   "exp": "2026-12-04",
-   "strike": 63.0,
-   "entry": 2.58,
-   "time": "2026-11-24T10:12-05:00",
-   "entry_spot": 65.12,
-   "entry_spy": 718.96,
-   "strength": 7.5,
-   "earn": "2027-02-10",
-   "status": "stopped",
-   "peak": 0.612,
-   "alerts": {
-    "warn": "2026-11-25T15:57-05:00",
-    "stop": "2026-11-27T10:12-05:00",
-    "broken": "2026-11-27T10:12-05:00"
-   },
-   "entry_src": "alpaca",
-   "entry_yahoo": 2.6,
-   "stop_frac": 0.0219,
-   "entry_spr": 0.056,
-   "ctx": {
-    "news_b": 0.0,
-    "news_e": 1.0,
-    "flow_b": 1.0,
-    "flow_e": 0.0,
-    "bull": 1.0,
-    "bear": 5.5,
-    "dte": 10,
-    "delta": 0.37,
-    "z": 0.6,
-    "score": 10.0,
-    "earn_in_life": false,
-    "exdiv_in_life": false,
-    "m_lead_val": -0.0195,
-    "m_lead": 1,
-    "m_breadth": 2,
-    "m_driver": "IBIT",
-    "m_driver_move": -0.0194,
-    "m_driver_al": 1
-   },
-   "entry_live": 2.5,
-   "last_pnl": -0.996,
-   "last_at": "2026-12-04T14:12-05:00",
-   "trough": -0.4419,
-   "adv_max": 0.0248,
-   "closed": {
-    "kind": "stop",
-    "time": "2026-11-27T10:12-05:00",
-    "pnl": -0.4419
-   }
-  },
-  {
-   "id": "XOM:PUT:2026-12-04:155",
-   "ticker": "XOM",
-   "side": "PUT",
-   "exp": "2026-12-04",
-   "strike": 155.0,
-   "entry": 1.88,
-   "time": "2026-11-24T10:12-05:00",
-   "entry_spot": 158.91,
-   "entry_spy": 718.96,
-   "strength": 6.0,
-   "earn": "2027-01-29",
-   "status": "stopped",
-   "peak": 0.0,
-   "alerts": {
-    "warn": "2026-11-25T10:12-05:00",
-    "stop": "2026-11-27T09:57-05:00"
-   },
-   "entry_src": "alpaca",
-   "entry_yahoo": 1.92,
-   "stop_frac": 0.008,
-   "entry_spr": 0.13,
-   "ctx": {
-    "news_b": 0.5,
-    "news_e": 0.0,
-    "flow_b": 0.0,
-    "flow_e": 0.0,
-    "bull": 0.5,
-    "bear": 4.5,
-    "dte": 10,
-    "delta": 0.29,
-    "z": 0.73,
-    "score": 7.5,
-    "earn_in_life": false,
-    "exdiv_in_life": false,
-    "m_lead_val": -0.0195,
-    "m_lead": 1,
-    "m_breadth": 2,
-    "m_driver": "USO",
-    "m_driver_move": 0.0126,
-    "m_driver_al": -1
-   },
-   "entry_live": 1.88,
-   "last_pnl": -0.995,
-   "last_at": "2026-12-04T13:57-05:00",
-   "trough": -0.5585,
-   "adv_max": 0.01174,
-   "closed": {
-    "kind": "stop",
-    "time": "2026-11-27T09:57-05:00",
-    "pnl": -0.5585
-   }
-  },
-  {
-   "id": "DIS:CALL:2026-12-04:124",
-   "ticker": "DIS",
-   "side": "CALL",
-   "exp": "2026-12-04",
-   "strike": 124.0,
-   "entry": 1.14,
-   "time": "2026-11-24T10:27-05:00",
-   "entry_spot": 121.57,
-   "entry_spy": 714.5,
-   "strength": 7.0,
-   "earn": "2027-02-01",
-   "status": "tp",
-   "peak": 1.061,
-   "alerts": {
-    "warn": "2026-11-24T11:12-05:00",
-    "market": "2026-11-25T09:57-05:00",
-    "tp": "2026-11-25T13:27-05:00"
-   },
-   "entry_src": "alpaca",
-   "entry_yahoo": 1.14,
-   "stop_frac": 0.0119,
-   "entry_spr": 0.203,
-   "ctx": {
-    "news_b": 2.0,
-    "news_e": 0.0,
-    "flow_b": 0.0,
-    "flow_e": 0.0,
-    "bull": 6.0,
-    "bear": 0.5,
-    "dte": 10,
-    "delta": 0.34,
-    "z": 0.68,
-    "score": 8.0,
-    "earn_in_life": false,
-    "exdiv": "2026-12-16",
-    "exdiv_in_life": false,
-    "m_lead_val": -0.0243,
-    "m_lead": -1,
-    "m_breadth": 7
-   },
-   "entry_live": 1.1,
-   "last_pnl": 4.035,
-   "last_at": "2026-12-04T15:57-05:00",
-   "trough": -0.3596,
-   "adv_max": 0.0009,
-   "runner": {
-    "open": false,
-    "half_pnl": 1.0614,
-    "lock": 1.0,
-    "peak": 2.0789,
-    "stage": 2,
-    "t": "2026-11-25T13:27-05:00",
-    "exit_pnl": 1.9825,
-    "exit_t": "2026-11-27T15:57-05:00",
-    "why": "time"
-   },
-   "closed": {
-    "kind": "tp",
-    "time": "2026-11-25T13:27-05:00",
-    "pnl": 1.5219
-   },
-   "peak_after": 5.333,
-   "peak_after_at": "2026-12-01T15:42-05:00"
   },
   {
    "id": "SOFI:PUT:2026-12-11:13.5",
@@ -890,8 +150,8 @@
     "m_driver_al": 1
    },
    "entry_live": 1.05,
-   "last_pnl": -0.291,
-   "last_at": "2026-12-04T15:57-05:00",
+   "last_pnl": -0.233,
+   "last_at": "2026-12-07T09:57-05:00",
    "trough": -0.2039,
    "adv_max": 0.0222,
    "closed": {
@@ -941,8 +201,8 @@
     "m_breadth": 8
    },
    "entry_live": 2.88,
-   "last_pnl": -0.26,
-   "last_at": "2026-12-04T15:57-05:00",
+   "last_pnl": -0.062,
+   "last_at": "2026-12-07T09:57-05:00",
    "trough": -0.3194,
    "adv_max": 0.00724,
    "closed": {
@@ -994,64 +254,14 @@
     "m_driver_al": 1
    },
    "entry_live": 0.85,
-   "last_pnl": -0.518,
-   "last_at": "2026-12-04T15:57-05:00",
+   "last_pnl": -0.422,
+   "last_at": "2026-12-07T09:57-05:00",
    "trough": -0.241,
    "adv_max": 0.02941,
    "closed": {
     "kind": "stop",
     "time": "2026-11-25T14:12-05:00",
     "pnl": -0.241
-   }
-  },
-  {
-   "id": "JPM:PUT:2026-12-04:310",
-   "ticker": "JPM",
-   "side": "PUT",
-   "exp": "2026-12-04",
-   "strike": 310.0,
-   "entry": 3.25,
-   "time": "2026-11-24T12:12-05:00",
-   "entry_spot": 317.3,
-   "entry_spy": 718.21,
-   "strength": 5.7,
-   "earn": "2027-01-14",
-   "status": "stopped",
-   "peak": 0.695,
-   "alerts": {
-    "stop": "2026-11-27T09:57-05:00",
-    "broken": "2026-11-27T09:57-05:00"
-   },
-   "entry_src": "alpaca",
-   "entry_yahoo": 3.34,
-   "stop_frac": 0.0084,
-   "entry_spr": 0.093,
-   "ctx": {
-    "news_b": 0.0,
-    "news_e": 0.0,
-    "flow_b": 0.0,
-    "flow_e": 0.0,
-    "bull": 0.0,
-    "bear": 3.5,
-    "dte": 10,
-    "delta": 0.32,
-    "z": 0.62,
-    "score": 7.5,
-    "earn_in_life": false,
-    "exdiv_in_life": false,
-    "m_lead_val": -0.0236,
-    "m_lead": 1,
-    "m_breadth": 2
-   },
-   "entry_live": 3.28,
-   "last_pnl": -0.997,
-   "last_at": "2026-12-04T15:57-05:00",
-   "trough": -0.5969,
-   "adv_max": 0.01508,
-   "closed": {
-    "kind": "stop",
-    "time": "2026-11-27T09:57-05:00",
-    "pnl": -0.5969
    }
   },
   {
@@ -1093,8 +303,8 @@
     "m_breadth": 8
    },
    "entry_live": 0.99,
-   "last_pnl": -0.8,
-   "last_at": "2026-12-04T15:57-05:00",
+   "last_pnl": -0.7,
+   "last_at": "2026-12-07T09:57-05:00",
    "trough": -0.14,
    "adv_max": 0.00864,
    "closed": {
@@ -1143,68 +353,14 @@
     "m_breadth": 8
    },
    "entry_live": 1.42,
-   "last_pnl": -0.703,
-   "last_at": "2026-12-04T15:57-05:00",
+   "last_pnl": -0.862,
+   "last_at": "2026-12-07T09:57-05:00",
    "trough": -0.3551,
    "adv_max": 0.02731,
    "closed": {
     "kind": "stop",
     "time": "2026-11-25T12:12-05:00",
     "pnl": -0.3551
-   }
-  },
-  {
-   "id": "HOOD:PUT:2026-12-04:58",
-   "ticker": "HOOD",
-   "side": "PUT",
-   "exp": "2026-12-04",
-   "strike": 58.0,
-   "entry": 1.84,
-   "time": "2026-11-25T10:42-05:00",
-   "entry_spot": 62.72,
-   "entry_spy": 699.74,
-   "strength": 7.3,
-   "earn": "2027-02-10",
-   "status": "stopped",
-   "peak": 0.13,
-   "alerts": {
-    "market": "2026-11-25T12:12-05:00",
-    "stop": "2026-11-25T12:42-05:00",
-    "broken": "2026-11-25T12:42-05:00"
-   },
-   "entry_src": "alpaca",
-   "entry_yahoo": 1.84,
-   "stop_frac": 0.0156,
-   "entry_spr": 0.079,
-   "ctx": {
-    "news_b": 0.0,
-    "news_e": 2.0,
-    "flow_b": 1.0,
-    "flow_e": 0.0,
-    "bull": 1.0,
-    "bear": 6.5,
-    "dte": 9,
-    "delta": 0.27,
-    "z": 0.71,
-    "score": 8.5,
-    "earn_in_life": false,
-    "exdiv_in_life": false,
-    "m_lead_val": -0.0298,
-    "m_lead": 1,
-    "m_breadth": 7,
-    "m_driver": "IBIT",
-    "m_driver_move": -0.0241,
-    "m_driver_al": 1
-   },
-   "entry_live": 1.84,
-   "last_pnl": -0.995,
-   "last_at": "2026-12-04T12:42-05:00",
-   "trough": -0.2663,
-   "adv_max": 0.01818,
-   "closed": {
-    "kind": "stop",
-    "time": "2026-11-25T12:42-05:00",
-    "pnl": -0.2663
    }
   },
   {
@@ -1250,8 +406,8 @@
     "m_breadth": 6
    },
    "entry_live": 1.62,
-   "last_pnl": -0.172,
-   "last_at": "2026-12-04T15:57-05:00",
+   "last_pnl": -0.057,
+   "last_at": "2026-12-07T09:57-05:00",
    "trough": -0.5287,
    "adv_max": 0.02899,
    "closed": {
@@ -1260,61 +416,6 @@
     "pnl": -0.5287
    },
    "peak_after": 0.057,
-   "peak_after_at": "2026-12-04T15:27-05:00"
-  },
-  {
-   "id": "MSTR:PUT:2026-12-04:67",
-   "ticker": "MSTR",
-   "side": "PUT",
-   "exp": "2026-12-04",
-   "strike": 67.0,
-   "entry": 3.17,
-   "time": "2026-11-25T12:12-05:00",
-   "entry_spot": 73.69,
-   "entry_spy": 706.52,
-   "strength": 7.9,
-   "earn": "2027-02-04",
-   "status": "stopped",
-   "peak": 0.0,
-   "alerts": {
-    "stop": "2026-11-25T12:42-05:00",
-    "broken": "2026-11-25T12:42-05:00"
-   },
-   "entry_src": "alpaca",
-   "entry_yahoo": 3.18,
-   "stop_frac": 0.0201,
-   "entry_spr": 0.048,
-   "ctx": {
-    "news_b": 0.0,
-    "news_e": 2.0,
-    "flow_b": 0.0,
-    "flow_e": 1.0,
-    "bull": 0.0,
-    "bear": 8.0,
-    "dte": 9,
-    "delta": 0.29,
-    "z": 0.59,
-    "score": 7.0,
-    "earn_in_life": false,
-    "exdiv_in_life": false,
-    "m_lead_val": -0.018,
-    "m_lead": 1,
-    "m_breadth": 6,
-    "m_driver": "IBIT",
-    "m_driver_move": -0.0089,
-    "m_driver_al": 1
-   },
-   "entry_live": 3.18,
-   "last_pnl": -0.192,
-   "last_at": "2026-12-04T15:57-05:00",
-   "trough": -0.2681,
-   "adv_max": 0.03087,
-   "closed": {
-    "kind": "stop",
-    "time": "2026-11-25T12:42-05:00",
-    "pnl": -0.2681
-   },
-   "peak_after": 0.006,
    "peak_after_at": "2026-12-04T15:27-05:00"
   },
   {
@@ -1356,8 +457,8 @@
     "m_breadth": 3
    },
    "entry_live": 3.28,
-   "last_pnl": -0.892,
-   "last_at": "2026-12-04T15:57-05:00",
+   "last_pnl": -0.799,
+   "last_at": "2026-12-07T09:57-05:00",
    "trough": -0.192,
    "adv_max": 0.01281,
    "closed": {
@@ -1411,8 +512,8 @@
     "m_driver_al": 0
    },
    "entry_live": 2.78,
-   "last_pnl": -0.828,
-   "last_at": "2026-12-04T15:57-05:00",
+   "last_pnl": -0.835,
+   "last_at": "2026-12-07T09:57-05:00",
    "trough": -0.448,
    "adv_max": 0.03916,
    "closed": {
@@ -1461,8 +562,8 @@
     "m_breadth": 10
    },
    "entry_live": 0.85,
-   "last_pnl": -0.435,
-   "last_at": "2026-12-04T15:57-05:00",
+   "last_pnl": -0.447,
+   "last_at": "2026-12-07T09:57-05:00",
    "trough": -0.3294,
    "adv_max": 0.01357,
    "closed": {
@@ -1513,8 +614,8 @@
     "m_breadth": 10
    },
    "entry_live": 3.4,
-   "last_pnl": -0.944,
-   "last_at": "2026-12-04T15:57-05:00",
+   "last_pnl": -0.906,
+   "last_at": "2026-12-07T09:57-05:00",
    "trough": -0.9176,
    "adv_max": 0.02923,
    "closed": {
@@ -1536,7 +637,7 @@
    "strength": 8.1,
    "earn": "2027-02-01",
    "status": "open",
-   "peak": 0.899,
+   "peak": 0.903,
    "alerts": {
     "warn": "2026-11-30T10:12-05:00"
    },
@@ -1563,8 +664,8 @@
     "m_breadth": 9
    },
    "entry_live": 2.07,
-   "last_pnl": 0.198,
-   "last_at": "2026-12-04T15:57-05:00",
+   "last_pnl": 0.903,
+   "last_at": "2026-12-07T09:57-05:00",
    "trough": -0.3092,
    "adv_max": 0.00264
   },
@@ -1659,8 +760,8 @@
     "m_driver_al": -1
    },
    "entry_live": 3.14,
-   "last_pnl": -0.498,
-   "last_at": "2026-12-04T15:57-05:00",
+   "last_pnl": -0.24,
+   "last_at": "2026-12-07T09:57-05:00",
    "trough": -0.5847,
    "adv_max": 0.00929,
    "closed": {
@@ -1681,10 +782,13 @@
    "entry_spy": 731.21,
    "strength": 7.2,
    "earn": "2027-01-28",
-   "status": "open",
+   "status": "stopped",
    "peak": 0.592,
    "alerts": {
-    "warn": "2026-12-04T10:27-05:00"
+    "warn": "2026-12-04T10:27-05:00",
+    "stop": "2026-12-07T09:57-05:00",
+    "broken": "2026-12-07T09:57-05:00",
+    "market": "2026-12-07T09:57-05:00"
    },
    "entry_src": "alpaca",
    "entry_yahoo": 3.48,
@@ -1708,10 +812,15 @@
     "m_breadth": 5
    },
    "entry_live": 3.63,
-   "last_pnl": -0.172,
-   "last_at": "2026-12-04T15:57-05:00",
-   "trough": -0.2639,
-   "adv_max": 0.00779
+   "last_pnl": -0.564,
+   "last_at": "2026-12-07T09:57-05:00",
+   "trough": -0.5639,
+   "adv_max": 0.05601,
+   "closed": {
+    "kind": "stop",
+    "time": "2026-12-07T09:57-05:00",
+    "pnl": -0.5639
+   }
   },
   {
    "id": "INTC:CALL:2026-12-18:61",
@@ -1752,8 +861,8 @@
     "m_breadth": 6
    },
    "entry_live": 3.2,
-   "last_pnl": -0.199,
-   "last_at": "2026-12-04T15:57-05:00",
+   "last_pnl": -0.612,
+   "last_at": "2026-12-07T09:57-05:00",
    "trough": -0.2936,
    "adv_max": 0.00911,
    "closed": {
@@ -1802,8 +911,8 @@
     "m_breadth": 6
    },
    "entry_live": 2.96,
-   "last_pnl": -0.275,
-   "last_at": "2026-12-04T15:42-05:00",
+   "last_pnl": -0.639,
+   "last_at": "2026-12-07T09:57-05:00",
    "trough": -0.3348,
    "adv_max": 0.0193,
    "closed": {
@@ -1852,8 +961,8 @@
     "m_breadth": 6
    },
    "entry_live": 2.08,
-   "last_pnl": 0.01,
-   "last_at": "2026-12-04T15:57-05:00",
+   "last_pnl": 0.582,
+   "last_at": "2026-12-07T09:57-05:00",
    "trough": -0.0865,
    "adv_max": 0.00101
   },
@@ -1898,15 +1007,17 @@
     "m_breadth": 5
    },
    "entry_live": 1.92,
-   "last_pnl": 0.115,
-   "last_at": "2026-12-04T15:57-05:00",
+   "last_pnl": 0.94,
+   "last_at": "2026-12-07T09:57-05:00",
    "trough": -0.5604,
    "adv_max": 0.00541,
    "closed": {
     "kind": "time",
     "time": "2026-12-04T15:57-05:00",
     "pnl": 0.1148
-   }
+   },
+   "peak_after": 0.94,
+   "peak_after_at": "2026-12-07T09:57-05:00"
   },
   {
    "id": "RIVN:CALL:2026-12-18:12",
@@ -1947,8 +1058,8 @@
     "m_breadth": 7
    },
    "entry_live": 1.03,
-   "last_pnl": -0.179,
-   "last_at": "2026-12-04T15:57-05:00",
+   "last_pnl": -0.274,
+   "last_at": "2026-12-07T09:57-05:00",
    "trough": -0.1226,
    "adv_max": 0.0084,
    "closed": {
@@ -2000,8 +1111,8 @@
     "m_breadth": 7
    },
    "entry_live": 2.92,
-   "last_pnl": -0.62,
-   "last_at": "2026-12-04T15:57-05:00",
+   "last_pnl": -0.875,
+   "last_at": "2026-12-07T09:57-05:00",
    "trough": -0.4878,
    "adv_max": 0.01016,
    "closed": {
@@ -2053,8 +1164,8 @@
     "m_driver_al": 1
    },
    "entry_live": 3.38,
-   "last_pnl": -0.263,
-   "last_at": "2026-12-04T15:57-05:00",
+   "last_pnl": -0.035,
+   "last_at": "2026-12-07T09:57-05:00",
    "trough": -0.3497,
    "adv_max": 0.01092,
    "closed": {
@@ -2103,8 +1214,8 @@
     "m_breadth": 7
    },
    "entry_live": 1.95,
-   "last_pnl": -0.113,
-   "last_at": "2026-12-04T15:57-05:00",
+   "last_pnl": 0.376,
+   "last_at": "2026-12-07T09:57-05:00",
    "trough": -0.1907,
    "adv_max": 0.00193
   },
@@ -2148,8 +1259,8 @@
     "m_breadth": 7
    },
    "entry_live": 1.79,
-   "last_pnl": -0.742,
-   "last_at": "2026-12-04T15:57-05:00",
+   "last_pnl": -0.725,
+   "last_at": "2026-12-07T09:57-05:00",
    "trough": -0.3315,
    "adv_max": 0.01948,
    "closed": {
@@ -2199,8 +1310,8 @@
     "m_breadth": 8
    },
    "entry_live": 2.37,
-   "last_pnl": -0.562,
-   "last_at": "2026-12-04T15:57-05:00",
+   "last_pnl": -0.785,
+   "last_at": "2026-12-07T09:57-05:00",
    "trough": -0.4592,
    "adv_max": 0.01427,
    "closed": {
@@ -2249,8 +1360,8 @@
     "m_breadth": 9
    },
    "entry_live": 2.7,
-   "last_pnl": -0.79,
-   "last_at": "2026-12-04T15:57-05:00",
+   "last_pnl": -0.844,
+   "last_at": "2026-12-07T09:57-05:00",
    "trough": -0.5496,
    "adv_max": 0.02111,
    "closed": {
@@ -2298,8 +1409,8 @@
     "m_breadth": 9
    },
    "entry_live": 3.42,
-   "last_pnl": -0.602,
-   "last_at": "2026-12-04T15:57-05:00",
+   "last_pnl": -0.599,
+   "last_at": "2026-12-07T09:57-05:00",
    "trough": -0.2485,
    "adv_max": 0.00852,
    "closed": {
@@ -2350,8 +1461,8 @@
     "m_breadth": 9
    },
    "entry_live": 3.47,
-   "last_pnl": -0.763,
-   "last_at": "2026-12-04T15:57-05:00",
+   "last_pnl": -0.803,
+   "last_at": "2026-12-07T09:57-05:00",
    "trough": -0.5231,
    "adv_max": 0.0182,
    "closed": {
@@ -2444,8 +1555,8 @@
     "m_driver_al": 1
    },
    "entry_live": 2.59,
-   "last_pnl": -0.35,
-   "last_at": "2026-12-04T15:57-05:00",
+   "last_pnl": -0.292,
+   "last_at": "2026-12-07T09:57-05:00",
    "trough": -0.45,
    "adv_max": 0.01435,
    "closed": {
@@ -2466,12 +1577,13 @@
    "entry_spy": 738.58,
    "strength": 7.8,
    "earn": "2027-01-26",
-   "status": "open",
+   "status": "stopped",
    "peak": 0.0,
    "alerts": {
     "warn": "2026-12-02T15:42-05:00",
     "market": "2026-12-04T10:27-05:00",
-    "broken": "2026-12-04T11:42-05:00"
+    "broken": "2026-12-04T11:42-05:00",
+    "stop": "2026-12-07T09:57-05:00"
    },
    "entry_src": "alpaca",
    "entry_yahoo": 3.43,
@@ -2495,10 +1607,15 @@
     "m_breadth": 8
    },
    "entry_live": 3.41,
-   "last_pnl": -0.565,
-   "last_at": "2026-12-04T15:42-05:00",
-   "trough": -0.585,
-   "adv_max": 0.02686
+   "last_pnl": -0.801,
+   "last_at": "2026-12-07T09:57-05:00",
+   "trough": -0.8012,
+   "adv_max": 0.05345,
+   "closed": {
+    "kind": "stop",
+    "time": "2026-12-07T09:57-05:00",
+    "pnl": -0.8012
+   }
   },
   {
    "id": "MSFT:PUT:2026-12-11:450",
@@ -2540,8 +1657,8 @@
     "m_breadth": 3
    },
    "entry_live": 3.17,
-   "last_pnl": 1.837,
-   "last_at": "2026-12-04T15:57-05:00",
+   "last_pnl": 0.764,
+   "last_at": "2026-12-07T09:57-05:00",
    "trough": -0.3323,
    "adv_max": 0.01243,
    "closed": {
@@ -2591,8 +1708,8 @@
     "m_breadth": 7
    },
    "entry_live": 1.2,
-   "last_pnl": -0.017,
-   "last_at": "2026-12-04T15:57-05:00",
+   "last_pnl": -0.042,
+   "last_at": "2026-12-07T09:57-05:00",
    "trough": -0.2833,
    "adv_max": 0.01375,
    "closed": {
@@ -2643,8 +1760,8 @@
     "m_breadth": 7
    },
    "entry_live": 0.91,
-   "last_pnl": -0.527,
-   "last_at": "2026-12-04T15:42-05:00",
+   "last_pnl": -0.418,
+   "last_at": "2026-12-07T09:57-05:00",
    "trough": -0.2308,
    "adv_max": 0.03833,
    "closed": {
@@ -2690,8 +1807,8 @@
     "m_breadth": 4
    },
    "entry_live": 1.76,
-   "last_pnl": 0.5,
-   "last_at": "2026-12-04T15:57-05:00",
+   "last_pnl": 0.261,
+   "last_at": "2026-12-07T09:57-05:00",
    "trough": -0.125,
    "adv_max": 0.00624
   },
@@ -2735,8 +1852,8 @@
     "m_breadth": 5
    },
    "entry_live": 2.98,
-   "last_pnl": -0.492,
-   "last_at": "2026-12-04T15:57-05:00",
+   "last_pnl": -0.301,
+   "last_at": "2026-12-07T09:57-05:00",
    "trough": -0.4147,
    "adv_max": 0.01121,
    "closed": {
@@ -2784,8 +1901,8 @@
     "m_breadth": 5
    },
    "entry_live": 3.09,
-   "last_pnl": -0.584,
-   "last_at": "2026-12-04T15:57-05:00",
+   "last_pnl": -0.568,
+   "last_at": "2026-12-07T09:57-05:00",
    "trough": -0.3533,
    "adv_max": 0.01089,
    "closed": {
@@ -2834,8 +1951,8 @@
     "m_breadth": 6
    },
    "entry_live": 3.47,
-   "last_pnl": 1.122,
-   "last_at": "2026-12-04T15:57-05:00",
+   "last_pnl": 3.029,
+   "last_at": "2026-12-07T09:57-05:00",
    "trough": -0.2653,
    "adv_max": 0.01975,
    "closed": {
@@ -2843,8 +1960,8 @@
     "time": "2026-12-03T10:57-05:00",
     "pnl": -0.2653
    },
-   "peak_after": 1.481,
-   "peak_after_at": "2026-12-04T10:27-05:00"
+   "peak_after": 3.029,
+   "peak_after_at": "2026-12-07T09:57-05:00"
   },
   {
    "id": "GOOGL:CALL:2026-12-11:302.5",
@@ -2887,8 +2004,8 @@
     "m_breadth": 3
    },
    "entry_live": 2.59,
-   "last_pnl": -0.565,
-   "last_at": "2026-12-04T15:57-05:00",
+   "last_pnl": -0.466,
+   "last_at": "2026-12-07T09:57-05:00",
    "trough": -0.4822,
    "adv_max": 0.01335,
    "closed": {
@@ -2986,8 +2103,8 @@
     "m_breadth": 8
    },
    "entry_live": 1.38,
-   "last_pnl": 0.176,
-   "last_at": "2026-12-04T15:57-05:00",
+   "last_pnl": 0.141,
+   "last_at": "2026-12-07T09:57-05:00",
    "trough": -0.1197,
    "adv_max": 0.00094
   },
@@ -3030,8 +2147,8 @@
     "m_breadth": 7
    },
    "entry_live": 1.93,
-   "last_pnl": 0.129,
-   "last_at": "2026-12-04T15:57-05:00",
+   "last_pnl": -0.026,
+   "last_at": "2026-12-07T09:57-05:00",
    "trough": -0.3093,
    "adv_max": 0.00835
   },
@@ -3073,8 +2190,8 @@
     "m_breadth": 4
    },
    "entry_live": 1.07,
-   "last_pnl": 0.075,
-   "last_at": "2026-12-04T15:57-05:00",
+   "last_pnl": 0.028,
+   "last_at": "2026-12-07T09:57-05:00",
    "trough": -0.0467,
    "adv_max": 0.00032
   },
@@ -3118,8 +2235,8 @@
     "m_breadth": 7
    },
    "entry_live": 0.91,
-   "last_pnl": -0.198,
-   "last_at": "2026-12-04T15:57-05:00",
+   "last_pnl": -0.385,
+   "last_at": "2026-12-07T09:57-05:00",
    "trough": -0.2308,
    "adv_max": 0.02184,
    "closed": {
@@ -3168,10 +2285,10 @@
     "m_driver_al": 1
    },
    "entry_live": 3.45,
-   "last_pnl": 0.237,
-   "last_at": "2026-12-04T15:57-05:00",
-   "trough": -0.1404,
-   "adv_max": 0.00134
+   "last_pnl": -0.19,
+   "last_at": "2026-12-07T09:57-05:00",
+   "trough": -0.1901,
+   "adv_max": 0.01299
   },
   {
    "id": "UBER:PUT:2026-12-24:65",
@@ -3210,8 +2327,8 @@
     "m_breadth": 4
    },
    "entry_live": 1.69,
-   "last_pnl": 0.26,
-   "last_at": "2026-12-04T15:57-05:00",
+   "last_pnl": 0.012,
+   "last_at": "2026-12-07T09:57-05:00",
    "trough": -0.0694,
    "adv_max": 0.00068
   },
@@ -3252,10 +2369,10 @@
     "m_breadth": 7
    },
    "entry_live": 1.35,
-   "last_pnl": 0.129,
-   "last_at": "2026-12-04T15:57-05:00",
+   "last_pnl": -0.151,
+   "last_at": "2026-12-07T09:57-05:00",
    "trough": -0.1583,
-   "adv_max": 0.00111
+   "adv_max": 0.00409
   },
   {
    "id": "UBER:PUT:2026-12-18:64",
@@ -3271,7 +2388,9 @@
    "earn": "2027-02-03",
    "status": "open",
    "peak": 0.0,
-   "alerts": {},
+   "alerts": {
+    "warn": "2026-12-07T09:57-05:00"
+   },
    "entry_src": "alpaca",
    "entry_yahoo": 1.5,
    "stop_frac": 0.0156,
@@ -3294,10 +2413,10 @@
     "m_breadth": 7
    },
    "entry_live": 1.54,
-   "last_pnl": -0.175,
-   "last_at": "2026-12-04T15:57-05:00",
-   "trough": -0.1753,
-   "adv_max": 0.00147
+   "last_pnl": -0.279,
+   "last_at": "2026-12-07T09:57-05:00",
+   "trough": -0.2792,
+   "adv_max": 0.00905
   }
  ],
  "summary_date": "2026-12-04"
