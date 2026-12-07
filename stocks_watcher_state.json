@@ -5763,13 +5763,6 @@
   ]
  },
  "fired": {
-  "DIS:CALL:2026-12-18:129": [
-   "down-0.15",
-   "down-0.3",
-   "up0.25",
-   "news:s p 500 falls 1 97 to close at 7 412 91 down 148 76 points",
-   "news:walt disney stock daiwa lifts price target to 145 dollars"
-  ],
   "DIS:CALL:2026-12-18:130": [
    "up0.25"
   ],
@@ -5822,7 +5815,8 @@
   ],
   "V:CALL:2026-12-18:450": [
    "down-0.15"
-  ]
+  ],
+  "JPM:PUT:2026-12-18:305": []
  },
  "stock_level": {
   "NFLX:PUT:2026-12-24:59": 1,
