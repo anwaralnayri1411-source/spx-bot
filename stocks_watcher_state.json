@@ -5777,37 +5777,6 @@
    "up0.25",
    "down-0.15"
   ],
-  "F:PUT:2026-12-18:11.82": [
-   "down-0.15",
-   "news:ford f november u s sales fall 8 9 as ev deliveries plunge 72 5",
-   "news:ford falls 4 as it recalls over 704 000 vehicles for carbon monoxide risk lucid slides 5 as uber backed motional goes dr",
-   "news:f stock heads to 10 on ford faces recall fallout over carbon monoxide leak risk as us car buyers feel the affordability ",
-   "news:ford stock drops after 700k cars recalled for possible carbon monoxide leaks",
-   "news:ford recalls more than 700 000 vehicles after 2 reported deaths",
-   "news:ford recalls 704 000 escape and bronco sport suvs over deadly carbon monoxide risk",
-   "news:f stock heads to 10 on ford facing recall fallout over carbon monoxide leak risk as us car buyers feel the affordability",
-   "news:ford nyse f falls 5 as a fresh regulatory filing reveals charges of up to 2 2 billion tied to closing the cologne factor",
-   "news:ford motor november us sales fall 8 9",
-   "news:latest recall sends ford stock nyse f careening over 5",
-   "news:ford sinks 5 on deadly carbon monoxide recall of 704 000 suvs weaker november sales",
-   "sharp@2026-12-03T09:57-05:00",
-   "news:ford shares fall 7 as exhaust defect prompts recall of nearly 800 000 suvs",
-   "news:morgan stanley upgrades ford stock rating raises price target to 15",
-   "news:ford motor nyse f upgraded to overweight at morgan stanley",
-   "news:morgan stanley upgrades ford f visteon vc and rivian rivn for 2027",
-   "news:morgan stanley upgrades ford to overweight",
-   "news:morgan stanley upgrades ford to overweight sees 2 a share in energy storage",
-   "news:ford motor company rises 3 after morgan stanley upgrade",
-   "sharp@2026-12-04T10:20-05:00",
-   "news:ford stock in focus as automaker unveils next gen hands free driving system",
-   "news:morgan stanley upgrades ford to overweight cites underappreciated ford energy upside",
-   "news:morgan stanley s andrew percoco sees underappreciated valuation upside in ford energy ford is climbing 5 after his upgra",
-   "news:ford stock is gaining 4 today why morgan stanley upgraded the stock",
-   "news:andrew percoco upgrades ford ford stock nyse f surges",
-   "sharp@2026-12-04T15:35-05:00",
-   "news:ford motor upgraded by morgan stanley with a new price target",
-   "stock1"
-  ],
   "NFLX:PUT:2026-12-18:60": [
    "up0.25",
    "news:netflix spent a record 4 8 billion on its own stock its ad forecast just shrank by 300 million",
@@ -5850,8 +5819,7 @@
  },
  "stock_level": {
   "NFLX:PUT:2026-12-24:59": 1,
-  "UBER:PUT:2026-12-18:64": 1,
-  "F:PUT:2026-12-18:11.82": 1
+  "UBER:PUT:2026-12-18:64": 1
  },
  "seen_macro": [
   "wall street week ahead sliding stock market confronts jobs data rate view as next tests",
@@ -6456,7 +6424,6 @@
   "us stocks today nasdaq falls 1 at open as ai jitters linger tesla drops"
  ],
  "sharp": {
-  "F:PUT:2026-12-18:11.82": 11.915,
   "NFLX:PUT:2026-12-18:60": 59.735,
   "NFLX:PUT:2026-12-24:59": 59.735,
   "UBER:PUT:2026-12-24:65": 65.49,
