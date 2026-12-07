@@ -213,19 +213,19 @@
    "after_last": 1.55
   }
  ],
- "decisions": 587,
+ "decisions": 588,
  "report_day": "2026-12-04",
  "start_cash": 3195.0,
  "day": "2026-12-07",
- "decisions_today": 1,
+ "decisions_today": 2,
  "trigger": {
   "side": "PUT",
   "kind": "break",
-  "low": 7234,
-  "high": 7240,
-  "stop": 7258,
+  "low": 7234.0,
+  "high": 7240.0,
+  "stop": 7258.0,
   "until": "11:30",
-  "note": "إغلاق شمعة 5د تحت قاع اليوم 7234 مع البقاء تحت VWAP ثم PUT؛ البديل CALL عند استعادة 7256",
+  "note": "إبقاء الشرط السابق: إغلاق 5د تحت قاع اليوم 7234؛ البديل CALL فوق 7267 بإغلاق",
   "set": "2026-12-07T09:51-05:00"
  }
 }
