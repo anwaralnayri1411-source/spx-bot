@@ -217,15 +217,5 @@
  "report_day": "2026-12-04",
  "start_cash": 3195.0,
  "day": "2026-12-07",
- "decisions_today": 4,
- "trigger": {
-  "side": "PUT",
-  "kind": "break",
-  "low": 7232,
-  "high": 7236,
-  "stop": 7252,
-  "until": "11:30",
-  "note": "إبقاء الشرط السابق: إغلاق 5د تحت قاع اليوم؛ البديل CALL فوق 7267 بإغلاق",
-  "set": "2026-12-07T10:21-05:00"
- }
+ "decisions_today": 4
 }
