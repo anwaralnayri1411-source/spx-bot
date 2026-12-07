@@ -110,3 +110,19 @@ def test_send_photo_falls_back_to_text(monkeypatch):
     monkeypatch.setenv("TELEGRAM_TOKEN", "")
     assert an.send_photo(b"png", "نص", "screens") and sent == [("نص", "screens")]
     assert an.send_photo(None, "x" * 2000, "screens") and len(sent) == 2
+
+
+def test_night_report_records_preopen_without_rd(tmp_path, monkeypatch):
+    """بطاقة أُرسلت قبل H-NIGHTCARD (بلا rd): تُؤخذ قراءات 09:00–09:15 من سجل الليل."""
+    import json
+    import mgt_shadow as ms
+    for name, f in (("NLOG", "n.csv"), ("NSTATE", "s.json"), ("PREOPEN", "p.csv"), ("PRE_SCREENS", "ps.csv"), ("NSCORES", "sc.csv")):
+        monkeypatch.setattr(sc, name, str(tmp_path / f))
+    monkeypatch.setattr(ms, "load_ticks", lambda days=4: None)
+    pd.DataFrame({"time": ["2026-12-07T08:00-05:00", "2026-12-07T09:07-05:00", "2026-12-07T09:07-05:00"], "S": 1,
+                  "screen": ["آسيا", "آسيا", "الذهب"], "dir": [1, -1, 1]}).to_csv(sc.NLOG, index=False)
+    json.dump({"preopen": {"day": "2026-12-07", "dir": -1, "up": 1, "dn": 1, "es_ch": -0.004}}, open(sc.NSTATE, "w"))
+    idx = pd.date_range("2026-12-07 09:30", periods=78, freq="5min", tz=NY)
+    bars = pd.DataFrame({"Open": 100.0, "Close": np.linspace(100, 99, 78)}, index=idx)
+    sc.night_report(datetime(2026, 12, 7, 16, 10, tzinfo=NY), bars)
+    assert sc.live_acc() == {"آسيا": (1, 1), "الذهب": (0, 1)}

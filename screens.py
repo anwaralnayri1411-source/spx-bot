@@ -435,9 +435,15 @@ def night_report(now, bars):
         L.append(f"🌙 قراءة 09:00: {w} ← أول ساعة {fh * 100:+.2f}% {ok}")
         pd.DataFrame([{"day": day, "dir": pre["dir"], "first_hour": round(fh, 5)}]).to_csv(
             PREOPEN, mode="a", header=not os.path.exists(PREOPEN), index=False)
-        if pre.get("rd"):        # H-NIGHTCARD: دقة كل شاشة على اتجاه الجلسة
+        rd = pre.get("rd")
+        if not rd and len(log):  # بطاقة قبل H-NIGHTCARD: آخر لقطة 09:00–09:15 من سجل الليل
+            tt = log["time"].str[11:16]
+            snap = log[(tt >= "09:00") & (tt <= "09:15")]
+            snap = snap[snap["time"] == snap["time"].max()] if len(snap) else snap
+            rd = dict(zip(snap["screen"], snap["dir"].astype(int)))
+        if rd:                   # H-NIGHTCARD: دقة كل شاشة على اتجاه الجلسة
             try:
-                record_preopen(day, pre["rd"], float(bars["Close"].iloc[-1]) / o - 1, fh)
+                record_preopen(day, rd, float(bars["Close"].iloc[-1]) / o - 1, fh)
             except Exception as e:  # noqa: BLE001
                 print("سجل قراءات 09:00:", type(e).__name__)
     return "\n".join(L)
