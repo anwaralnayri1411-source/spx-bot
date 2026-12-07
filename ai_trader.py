@@ -149,7 +149,8 @@ RULES_TOOLS = """
 - backtest: اختبر أي فكرة على تاريخ SPY 5د منذ 2019 قبل أن تعتمد عليها، وقارنها بالدخول الساذج. هذا تعلّمك الحقيقي.
 - playbook: دفترك. لا تسجّل استراتيجية إلا برقم اختبار (backtest_id)، وأوقف ما يفشل حياً. عند الشراء اكتب في playbook_used اسم الاستراتيجية
   التي بنيت عليها الصفقة (أو "" إن كانت قراءة حرة) حتى تُقاس نتيجتها الحية.
-- عدد استدعاءاتك محدود (حتى 5 جولات)، وفي الجولة الأخيرة تُلزم بأداة decide. أنهِ دائماً باستدعاء decide بقرارك الكامل.
+- في كل دورة اقرأ بأداة واحدة على الأقل قبل decide (ما تغيّر منذ دورتك السابقة: شمعة، مؤشر، عقود، أو اختبار فكرة).
+- عدد جولاتك محدود (حتى 5)، فاطلب في الجولة الواحدة عدة أدوات معاً. أنهِ دائماً باستدعاء decide بقرارك الكامل.
 - لا قيود عليك سوى: الشرط الشرعي، لا شراء بعد 15:15، إغلاق عقد اليوم 15:50، وسعر الطلب ≤ 5$. الحجم والوقف والهدف والإدارة قرارك."""
 RULES_TRUE = """
 تحديث H-TRUETRADER (5/12/2026) بقرار المستخدم: أنت متداول حقيقي لا منفّذ قواعد. في scenarios اكتب كل مرة: نوع اليوم (أو «غير محسوم»)،
@@ -692,11 +693,42 @@ def b_pace_ok(spent, now):
     return spent <= (B_DAILY_USD - B_RESERVE) * frac + 0.5
 
 
+def _agent_log(now, kind, r, model):
+    import analyst as an
+    us = r.usage
+    u = {"input": getattr(us, "input_tokens", 0) or 0, "output": getattr(us, "output_tokens", 0) or 0,
+         "cache_write": getattr(us, "cache_creation_input_tokens", 0) or 0, "cache_read": getattr(us, "cache_read_input_tokens", 0) or 0}
+    usd = agent_usd(u, model)
+    new = not os.path.exists(USAGE)
+    with open(USAGE, "a", encoding="utf-8", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=an.USAGE_COLS)
+        if new:
+            w.writeheader()
+        w.writerow({"time": now.isoformat(timespec="seconds"), "kind": kind, "model": model,
+                    "input": u["input"] + u["cache_write"] + u["cache_read"], "output": u["output"],
+                    "usd": round(usd, 5), "status": r.stop_reason})
+    return usd
+
+
+def _agent_decision(d):
+    d = dict(d)
+    for k, v in (("lessons_used", []), ("playbook_used", ""), ("sell_ids", []), ("sell_reason", ""), ("wait_reason", ""),
+                 ("factors", []), ("confidence", 0), ("market_read", "")):
+        d.setdefault(k, v)
+    if not isinstance(d.get("buy"), dict):
+        d["buy"] = {"symbol": "", "qty": 0}
+    if d.get("action") not in ("شراء", "بيع", "انتظار"):
+        d["action"] = "انتظار"
+    return d
+
+
 def ask_agent(prompt, now, system, ctx, schema=None, client=None):
-    """H-BTOOLS: حلقة أدوات تنتهي بأداة decide (مخططها مخطط قرار B). يرجع (القرار أو None، [سجل الأدوات])."""
+    """H-BTOOLS: حلقة أدوات تنتهي بأداة decide (مخططها مخطط قرار B). يرجع (القرار أو None، [سجل الأدوات]).
+    النموذج يختار أدواته بنفسه (Sonnet 5.5 لا يقبل إلزام الأداة)؛ إن لم يستدعِ decide حتى آخر جولة
+    يُطلب القرار مرة أخيرة بمخرج منظم ومعه ما جمعه بأدواته نصاً."""
     import analyst as an
     import b_tools as bt
-    schema, trail = schema or SCHEMA_B, []
+    schema, trail, notes = schema or SCHEMA_B, [], []
     spent = spent_today(now)
     if not b_pace_ok(spent, now):
         print(f"B: الإنفاق {spent:.2f}$ يسبق وتيرة السقف؛ تخطي هذه الدورة.")
@@ -708,55 +740,87 @@ def ask_agent(prompt, now, system, ctx, schema=None, client=None):
             return None, trail
         import anthropic
         client = anthropic.Anthropic(api_key=key, timeout=180.0)
-    tools = bt.TOOLS + [{"name": "decide", "description": "قرارك النهائي في هذه الدورة (شراء/بيع/انتظار) بكل تفاصيله.",
+    tools = bt.TOOLS + [{"name": "decide", "description": "قرارك النهائي في هذه الدورة (شراء/بيع/انتظار) بكل تفاصيله. استدعها دائماً لإنهاء الدورة.",
                          "input_schema": schema, "cache_control": {"type": "ephemeral"}}]
     msgs = [{"role": "user", "content": [{"type": "text", "text": prompt, "cache_control": {"type": "ephemeral"}}]}]
     sysb = [{"type": "text", "text": system, "cache_control": {"type": "ephemeral"}}]
-    for turn in range(B_TOOL_TURNS + 1):
-        last = turn == B_TOOL_TURNS or spent >= B_DAILY_USD - B_RESERVE / 2
+    for turn in range(B_TOOL_TURNS):
         try:
             r = client.messages.create(model=B_MODEL, max_tokens=8000, system=sysb, tools=tools, messages=msgs,
-                                       tool_choice={"type": "tool", "name": "decide"} if last else {"type": "any"},
                                        output_config={"effort": "medium"})
         except Exception as e:  # noqa: BLE001
             print("فشل الطلب:", type(e).__name__, e)
             an.api_failed(e, "agent")
             return None, trail
-        us = r.usage
-        u = {"input": getattr(us, "input_tokens", 0) or 0, "output": getattr(us, "output_tokens", 0) or 0,
-             "cache_write": getattr(us, "cache_creation_input_tokens", 0) or 0, "cache_read": getattr(us, "cache_read_input_tokens", 0) or 0}
-        usd = agent_usd(u, B_MODEL)
-        spent += usd
-        new = not os.path.exists(USAGE)
-        with open(USAGE, "a", encoding="utf-8", newline="") as f:
-            w = csv.DictWriter(f, fieldnames=an.USAGE_COLS)
-            if new:
-                w.writeheader()
-            w.writerow({"time": now.isoformat(timespec="seconds"), "kind": f"agent{turn}", "model": B_MODEL,
-                        "input": u["input"] + u["cache_write"] + u["cache_read"], "output": u["output"],
-                        "usd": round(usd, 5), "status": r.stop_reason})
+        spent += _agent_log(now, f"agent{turn}", r, B_MODEL)
         calls = [b for b in r.content if getattr(b, "type", "") == "tool_use"]
         dec = next((b for b in calls if b.name == "decide"), None)
-        if dec is not None:
-            d = dict(dec.input)
-            for k, v in (("lessons_used", []), ("playbook_used", ""), ("sell_ids", []), ("sell_reason", ""), ("wait_reason", ""),
-                         ("factors", []), ("confidence", 0), ("market_read", "")):
-                d.setdefault(k, v)
-            d.setdefault("buy", {"symbol": "", "qty": 0})
-            if d.get("action") not in ("شراء", "بيع", "انتظار"):
-                d["action"] = "انتظار"
-            return d, trail
+        if dec is not None and (trail or len(calls) > 1 or turn > 0):
+            return _agent_decision(dec.input), trail
+        if dec is not None:          # decide وحدها في الجولة الأولى: يُطلب منه القراءة بأداة أولاً
+            msgs += [{"role": "assistant", "content": r.content}, {"role": "user", "content": [
+                {"type": "tool_result", "tool_use_id": dec.id, "is_error": True,
+                 "content": "لم تقرأ شيئاً في هذه الدورة. استدعِ أداة واحدة على الأقل (chart أو indicator أو contracts أو levels أو news أو backtest) ثم decide."}]}]
+            continue
+        last = turn == B_TOOL_TURNS - 2 or spent >= B_DAILY_USD - B_RESERVE / 2
+        nudge = "هذه جولتك الأخيرة: استدعِ decide الآن بقرارك الكامل." if last else ""
         if not calls:
-            msgs += [{"role": "assistant", "content": r.content}, {"role": "user", "content": "استدعِ decide بقرارك."}]
+            msgs += [{"role": "assistant", "content": r.content}, {"role": "user", "content": nudge or "استدعِ decide بقرارك."}]
             continue
         res = []
         for b in calls:
             out = bt.run(b.name, b.input, ctx)
             trail.append(f"{b.name}({','.join(f'{v}' for v in (b.input or {}).values() if not isinstance(v, (list, dict)))[:40]})"
                          + (f"→{out[1:out.index(']')]}" if b.name == "backtest" and out.startswith("[") else ""))
+            notes.append(f"### {b.name} {json.dumps(b.input, ensure_ascii=False)[:200]}\n{out[:2500]}")
             res.append({"type": "tool_result", "tool_use_id": b.id, "content": out[:6000]})
+        if nudge:
+            res.append({"type": "text", "text": nudge})
         msgs += [{"role": "assistant", "content": r.content}, {"role": "user", "content": res}]
-    return None, trail
+        if spent >= B_DAILY_USD - B_RESERVE / 2:
+            break
+    # احتياط: قرار بمخرج منظم من المدخلات وما جمعه بأدواته
+    try:
+        r = client.messages.create(model=B_MODEL, max_tokens=8000, system=system,
+                                   messages=[{"role": "user", "content": prompt + "\n\n## ما جمعته بأدواتك في هذه الدورة\n"
+                                              + ("\n\n".join(notes) or "لا شيء") + "\n\nقرّر الآن."}],
+                                   output_config={"effort": "medium", "format": {"type": "json_schema", "schema": schema}})
+        _agent_log(now, "agent_final", r, B_MODEL)
+        if r.stop_reason != "end_turn":
+            return None, trail
+        return _agent_decision(json.loads(next(b.text for b in r.content if getattr(b, "type", "") == "text"))), trail + ["قرار-احتياطي"]
+    except Exception as e:  # noqa: BLE001
+        print("فشل القرار الاحتياطي:", type(e).__name__, e)
+        return None, trail
+
+
+LAB_SCHEMA = {"type": "object", "additionalProperties": False, "required": ["tested", "summary"],
+              "properties": {"tested": {"type": "array", "items": {"type": "string"}}, "summary": {"type": "string"}}}
+LAB_RULES = """أنت المتداول B بعد إغلاق الجلسة، في مختبرك. لا تداول الآن. مهمتك أن تتعلّم بالدليل لا بالانطباع:
+1) من جلسة اليوم (صفقاتك وانتظارك ودروسك والفرص الفائتة) استخرج حتى 3 أفكار دخول قابلة للقياس.
+2) اختبر كل فكرة بأداة backtest (اكتب شروطها بالخصائص المتاحة) وقارنها بالدخول الساذج.
+3) سجّل في دفترك بأداة playbook (write) ما صمد فقط: عينة ≥ 30 صفقة وتفوّق واضح على الساذج في أغلب السنوات. وأوقف (retire) ما فشل حياً.
+4) أنهِ باستدعاء decide: في tested اكتب كل فكرة ونتيجتها في سطر، وفي summary خلاصتك بجملتين. كل النصوص بالعربية."""
+
+
+def run_lab(st, now, mem, ctx, client=None):
+    """H-BTOOLS: مختبر ما بعد الإغلاق: B يختبر أفكار يومه ويبني دفتره. يرجع نص التقرير أو ""."""
+    import b_tools as bt
+    day = now.date().isoformat()
+    closed = [f"{c['side']} {c['strike']:g} دخول {c['time'][11:16]} خروج {c['exit_time'][11:16]} = {c['pnl']:+.0f}$ ({c['why']})"
+              for c in st["closed"] if c["exit_time"][:10] == day]
+    prompt = (f"## جلسة {day}\nصفقاتك اليوم:\n" + ("\n".join(closed) or "لا صفقات") + "\n\n" + memory_text(mem)
+              + "\n\n" + bt.playbook_brief(st["closed"], ctx.get("pb_path")) + "\n\nابدأ مختبرك.")
+    d, trail = ask_agent(prompt, now, LAB_RULES, ctx, schema=LAB_SCHEMA, client=client)
+    if not d:
+        return ""
+    L = ["", "🧪 **مختبر B بعد الإغلاق**"] + [f"• {x}" for x in d.get("tested") or []]
+    if d.get("summary"):
+        L.append(d["summary"])
+    wrote = [t for t in trail if t.startswith("playbook(write")]
+    if wrote:
+        L.append(f"سجّل في دفتره {len(wrote)} استراتيجية.")
+    return "\n".join(L)
 
 
 def b_menu_text(text, menu):
@@ -1282,7 +1346,13 @@ def run_book(now, force, no_send, no_ai, cache, learner=False):
         if learner:
             mem = load_memory()
             summary, added = run_review(st, now, LOG, mem)
-            send(learner_report(st, now, recs, summary, added, mem), no_send)
+            pb_path, bt_path = (os.path.join(os.path.dirname(STATE), f) for f in ("ai_trader_b_playbook.json", "ai_trader_b_backtests.jsonl"))
+            try:
+                lab = run_lab(st, now, load_memory(), {"now": now, "menu": [], "spot": {}, "closed": st["closed"],
+                                                       "pb_path": pb_path, "bt_path": bt_path}) if not no_ai else ""
+            except Exception as e:  # noqa: BLE001
+                lab = f"\n🧪 المختبر: تعذر ({type(e).__name__})"
+            send(learner_report(st, now, recs, summary, added, mem) + ("\n" + lab if lab else ""), no_send)
         else:
             send(day_report(st, now, recs), no_send)
         st["report_day"] = day

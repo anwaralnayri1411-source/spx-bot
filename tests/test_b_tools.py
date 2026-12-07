@@ -110,26 +110,61 @@ def test_ask_agent_tool_loop(tmp_path, monkeypatch):
     ctx = {"now": datetime(2026, 12, 7, 10, 0, tzinfo=at.NY), "menu": [], "spot": {"SPY": 700}}
     d, trail = at.ask_agent("مدخلات", ctx["now"], "قواعد", ctx, client=C)
     assert d["action"] == "انتظار" and d["playbook_used"] == "" and trail and trail[0].startswith("contracts(")
-    assert seen[0]["tool_choice"] == {"type": "any"} and seen[1]["messages"][-1]["content"][0]["type"] == "tool_result"
+    assert "tool_choice" not in seen[0] and seen[1]["messages"][-1]["content"][0]["type"] == "tool_result"
     assert "لا عقود SPY PUT" in seen[1]["messages"][-1]["content"][0]["content"]
     u = pd.read_csv(tmp_path / "ai_trader_b_usage.csv")
     assert list(u["kind"]) == ["agent0", "agent1"] and u["usd"].sum() > 0
     assert at.daily_cap() == at.B_DAILY_USD
 
 
-def test_ask_agent_forces_decide_on_last_turn(tmp_path, monkeypatch):
+def test_ask_agent_fallback_structured(tmp_path, monkeypatch):
     monkeypatch.setattr(at, "USAGE", str(tmp_path / "ai_trader_b_usage.csv"))
-    monkeypatch.setattr(at, "B_TOOL_TURNS", 1)
+    monkeypatch.setattr(at, "B_TOOL_TURNS", 2)
     seen = []
 
     class C:
         class messages:  # noqa: N801
             @staticmethod
             def create(**kw):
-                seen.append(kw["tool_choice"])
-                if kw["tool_choice"].get("name") == "decide":
-                    return _resp([NS(type="tool_use", name="decide", id="d", input={"action": "شراء", "buy": {"symbol": "X", "qty": 1}})])
-                return _resp([NS(type="tool_use", name="news", id="n", input={"scope": "week"})])
+                seen.append(kw)
+                if "format" in (kw.get("output_config") or {}):
+                    return _resp([NS(type="text", text='{"action": "شراء", "buy": {"symbol": "X", "qty": 1}}')], "end_turn")
+                return _resp([NS(type="tool_use", name="news", id=f"n{len(seen)}", input={"scope": "week"})])
     now = datetime(2026, 12, 7, 10, 0, tzinfo=at.NY)
     d, trail = at.ask_agent("p", now, "s", {"now": now, "menu": []}, client=C)
-    assert seen == [{"type": "any"}, {"type": "tool", "name": "decide"}] and d["action"] == "شراء" and d["lessons_used"] == []
+    assert len(seen) == 3 and "tools" not in seen[2] and "ما جمعته بأدواتك" in seen[2]["messages"][0]["content"]
+    assert seen[1]["messages"][2]["content"][-1]["type"] == "text" and "الأخيرة" in seen[1]["messages"][2]["content"][-1]["text"]
+    assert d["action"] == "شراء" and d["lessons_used"] == [] and trail[-1] == "قرار-احتياطي"
+
+
+def test_ask_agent_rejects_blind_decide(tmp_path, monkeypatch):
+    monkeypatch.setattr(at, "USAGE", str(tmp_path / "ai_trader_b_usage.csv"))
+    seen = []
+
+    class C:
+        class messages:  # noqa: N801
+            @staticmethod
+            def create(**kw):
+                seen.append(len(kw["messages"]))
+                if len(seen) == 2:
+                    return _resp([NS(type="tool_use", name="chart", id="c", input={"tf": "5m"})])
+                return _resp([NS(type="tool_use", name="decide", id=f"d{len(seen)}", input={"action": "انتظار"})])
+    now = datetime(2026, 12, 7, 10, 0, tzinfo=at.NY)
+    monkeypatch.setattr(bt, "run", lambda n, a, c: "شموع")
+    d, trail = at.ask_agent("p", now, "s", {"now": now, "menu": []}, client=C)
+    assert seen == [1, 3, 5] and trail == ["chart(5m)"] and d["action"] == "انتظار"
+
+
+def test_run_lab_report(monkeypatch):
+    seen = {}
+
+    def fake(prompt, now, system, ctx, schema=None, client=None):
+        seen.update(p=prompt, s=system, schema=schema)
+        return {"tested": ["ارتداد بعد 3 هبوط: 57 صفقة، 65%"], "summary": "فكرة واحدة صمدت."}, ["backtest(up)→BT-1", "playbook(write,ارتداد)"]
+    monkeypatch.setattr(at, "ask_agent", fake)
+    now = datetime(2026, 12, 7, 16, 5, tzinfo=at.NY)
+    st = dict(at.new_state(), closed=[{"side": "PUT", "strike": 7300.0, "time": "2026-12-07T10:05", "exit_time": "2026-12-07T11:00",
+                                         "pnl": -40.0, "why": "وقف"}])
+    txt = at.run_lab(st, now, at.new_memory(), {"pb_path": None})
+    assert "مختبر B" in txt and "65%" in txt and "سجّل في دفتره 1" in txt
+    assert "PUT 7300" in seen["p"] and seen["schema"] is at.LAB_SCHEMA and "backtest" in seen["s"]
