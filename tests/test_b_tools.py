@@ -1,0 +1,135 @@
+"""اختبارات أدوات B (H-BTOOLS). لا شبكة ولا طلبات Claude."""
+from datetime import datetime
+from types import SimpleNamespace as NS
+
+import numpy as np
+import pandas as pd
+
+import ai_trader as at
+import b_tools as bt
+
+
+def _hist(days=60, drift=0.02):
+    """أيام صناعية: كل شمعة 5د ترتفع drift% (أو تنخفض إن كان سالباً)."""
+    out, pc = [], 100.0
+    for i in range(days):
+        o = pc
+        c = o * (1 + drift / 100) ** np.arange(1, 79)
+        op = np.concatenate([[o], c[:-1]])
+        a = np.stack([op, np.maximum(op, c) + 0.01, np.minimum(op, c) - 0.01, c, np.full(78, 1000.0)], 1)
+        out.append((f"2026-{1 + i // 28:02d}-{1 + i % 28:02d}", a, pc))
+        pc = float(c[-1])
+    return out
+
+
+def test_backtest_direction_and_naive():
+    h = _hist()
+    txt, s = bt.backtest({"direction": "up", "conditions": [], "from": "10:00", "to": "10:00", "exit": "15:00"}, h)
+    assert s["idea"]["n"] == 60 and s["idea"]["win"] == 100.0 and s["idea"]["avg"] > 0
+    _, d = bt.backtest({"direction": "down", "conditions": [], "from": "10:00", "to": "10:00", "exit": "15:00"}, h)
+    assert d["idea"]["win"] == 0.0
+    _, t = bt.backtest({"direction": "up", "conditions": [], "from": "10:00", "to": "10:00", "exit": "15:50", "target_pct": 0.1}, h)
+    assert t["idea"]["avg"] == 0.1                      # الهدف يُضرب
+    _, n = bt.backtest({"direction": "up", "conditions": [{"feature": "move_pct", "op": ">", "value": 50}],
+                        "from": "10:00", "to": "15:00", "exit": "15:50"}, h)
+    assert n["idea"]["n"] == 0 and "فكرتك" not in bt.backtest({"direction": "up", "conditions": [{"feature": "move_pct", "op": ">", "value": 50}],
+                                                              "from": "10:00", "to": "15:00", "exit": "15:50"}, h)[0]
+
+
+def test_backtest_condition_first_bar_and_bad_feature():
+    h = _hist(drift=0.02)
+    f = bt.features(h)
+    assert f["orb"][0, 5] == 0 and f["orb"][0, 10] == 1 and f["ema_trend"][0, 40] == 1
+    _, s = bt.backtest({"direction": "up", "conditions": [{"feature": "move_pct", "op": ">=", "value": 0.5}],
+                        "from": "09:30", "to": "15:00", "exit": "15:50"}, h)
+    assert s["idea"]["n"] == 60
+    txt, none = bt.backtest({"direction": "up", "conditions": [{"feature": "magic", "op": ">", "value": 1}], "from": "10:00",
+                             "to": "11:00", "exit": "15:00"}, h)
+    assert none is None and "غير مفهوم" in txt
+
+
+def test_playbook_requires_backtest(tmp_path):
+    pb, bl = str(tmp_path / "pb.json"), str(tmp_path / "bt.jsonl")
+    now = datetime(2026, 12, 7, 10, 15, tzinfo=at.NY)
+    assert "مرفوض" in bt.playbook({"action": "write", "name": "x", "backtest_id": "BT-0"}, now, [], pb, bl)
+    _, s = bt.backtest({"direction": "up", "conditions": [], "from": "10:00", "to": "10:00", "exit": "15:00"}, _hist())
+    bid = bt.bt_save({"direction": "up"}, s, now, bl)
+    assert bid == "BT-1207-1015-1"
+    assert "سُجّلت" in bt.playbook({"action": "write", "name": "ارتداد", "idea": "شراء", "when": "نطاق", "backtest_id": bid}, now, [], pb, bl)
+    closed = [{"playbook": "ارتداد", "pnl": 50.0}, {"playbook": "ارتداد", "pnl": -20.0}, {"pnl": 9.0}]
+    r = bt.playbook({"action": "read"}, now, closed, pb, bl)
+    assert "ارتداد" in r and "حياً: 2 صفقة، رابحة 50%، صافي +30$" in r
+    assert "ارتداد" in bt.playbook_brief(closed, pb)
+    bt.playbook({"action": "retire", "name": "ارتداد", "reason": "فشل"}, now, closed, pb, bl)
+    assert "فارغ" in bt.playbook({"action": "read"}, now, closed, pb, bl)
+
+
+def test_indicators_and_contracts():
+    idx = pd.date_range("2026-12-07 09:30", periods=60, freq="5min", tz=at.NY)
+    c = 700 + np.arange(60) * 0.1
+    b = pd.DataFrame({"Open": c - .05, "High": c + .1, "Low": c - .1, "Close": c, "Volume": 1000.0}, index=idx)
+    assert "فوقه" in bt.indicator_text(b, "ema", 9)
+    assert float(bt.indicator_text(b, "rsi").split("= ")[1].split(" (")[0].split(",")[-1]) > 70
+    assert "ADX14" in bt.indicator_text(b, "adx") and "VWAP" in bt.indicator_text(b, "vwap")
+    assert "POC" in bt.indicator_text(b, "profile") and "نطاق أول 30د" in bt.indicator_text(b, "orb")
+    menu = [{"symbol": f"S{k}", "under": "SPY", "side": "CALL", "strike": k, "expiry": "2026-12-07", "bid": 1, "ask": 1.1,
+             "delta": .4, "iv": .2, "volume": 10, "oi": 5} for k in (700, 705, 710)]
+    t = bt.contracts_text(menu, {"SPY": 704}, {"under": "SPY", "side": "CALL", "n": 2})
+    assert "S705" in t and "S700" in t and "S710" not in t
+    assert "لا عقود" in bt.contracts_text(menu, {"SPY": 704}, {"under": "SPX", "side": "PUT"})
+
+
+def test_b_menu_text_and_pace():
+    menu = [{"symbol": "A", "ask": 4.9}, {"symbol": "B", "ask": 5.1}, {"symbol": "C", "ask": 0}]
+    txt, keep = at.b_menu_text("## الأسعار\nx\n## قائمة العقود (symbol...)\nA|...\nB|...", menu)
+    assert [m["symbol"] for m in keep] == ["A"] and "B|" not in txt and "1 عقداً" in txt
+    t = lambda h, m: datetime(2026, 12, 7, h, m, tzinfo=at.NY)  # noqa: E731
+    assert at.b_pace_ok(0.3, t(9, 50)) and not at.b_pace_ok(1.5, t(10, 30)) and at.b_pace_ok(2.5, t(15, 40))
+    assert not at.b_pace_ok(2.9, t(15, 40))
+
+
+def _resp(blocks, stop="tool_use"):
+    return NS(content=blocks, stop_reason=stop,
+              usage=NS(input_tokens=1000, output_tokens=200, cache_creation_input_tokens=5000, cache_read_input_tokens=0))
+
+
+def test_ask_agent_tool_loop(tmp_path, monkeypatch):
+    monkeypatch.setattr(at, "USAGE", str(tmp_path / "ai_trader_b_usage.csv"))
+    dec = {"market_read": "نطاق", "factors": [], "action": "انتظار", "sell_ids": [], "sell_reason": "", "confidence": 0.4,
+           "buy": {"symbol": "", "qty": 0}, "wait_reason": "لا إشارة"}
+    seen = []
+
+    class C:
+        class messages:  # noqa: N801
+            @staticmethod
+            def create(**kw):
+                seen.append(kw)
+                if len(seen) == 1:
+                    return _resp([NS(type="tool_use", name="contracts", id="t1", input={"under": "SPY", "side": "PUT"})])
+                return _resp([NS(type="tool_use", name="decide", id="t2", input=dec)])
+    ctx = {"now": datetime(2026, 12, 7, 10, 0, tzinfo=at.NY), "menu": [], "spot": {"SPY": 700}}
+    d, trail = at.ask_agent("مدخلات", ctx["now"], "قواعد", ctx, client=C)
+    assert d["action"] == "انتظار" and d["playbook_used"] == "" and trail and trail[0].startswith("contracts(")
+    assert seen[0]["tool_choice"] == {"type": "any"} and seen[1]["messages"][-1]["content"][0]["type"] == "tool_result"
+    assert "لا عقود SPY PUT" in seen[1]["messages"][-1]["content"][0]["content"]
+    u = pd.read_csv(tmp_path / "ai_trader_b_usage.csv")
+    assert list(u["kind"]) == ["agent0", "agent1"] and u["usd"].sum() > 0
+    assert at.daily_cap() == at.B_DAILY_USD
+
+
+def test_ask_agent_forces_decide_on_last_turn(tmp_path, monkeypatch):
+    monkeypatch.setattr(at, "USAGE", str(tmp_path / "ai_trader_b_usage.csv"))
+    monkeypatch.setattr(at, "B_TOOL_TURNS", 1)
+    seen = []
+
+    class C:
+        class messages:  # noqa: N801
+            @staticmethod
+            def create(**kw):
+                seen.append(kw["tool_choice"])
+                if kw["tool_choice"].get("name") == "decide":
+                    return _resp([NS(type="tool_use", name="decide", id="d", input={"action": "شراء", "buy": {"symbol": "X", "qty": 1}})])
+                return _resp([NS(type="tool_use", name="news", id="n", input={"scope": "week"})])
+    now = datetime(2026, 12, 7, 10, 0, tzinfo=at.NY)
+    d, trail = at.ask_agent("p", now, "s", {"now": now, "menu": []}, client=C)
+    assert seen == [{"type": "any"}, {"type": "tool", "name": "decide"}] and d["action"] == "شراء" and d["lessons_used"] == []

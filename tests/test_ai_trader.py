@@ -169,6 +169,8 @@ def test_learner_runs_beside_a_with_shared_inputs(tmp_path, monkeypatch):
         prompts.append((prompt, schema))
         return dict(_dec(), lessons_used=["L1"]) if schema is at.SCHEMA_B else _dec()
     monkeypatch.setattr(at, "ask_claude", fake)
+    monkeypatch.setattr(at, "ask_agent", lambda prompt, now, system, ctx, schema=None, client=None:   # H-BTOOLS: B وكيل بأدوات
+                        (dict(fake(prompt, now, at.SCHEMA_B), playbook_used="ارتداد"), ["chart(5m)"]))
     m = at.new_memory()
     at.apply_review(m, _rv([L1]), "2026-11-04")
     at.save_memory(m)
@@ -187,6 +189,8 @@ def test_learner_runs_beside_a_with_shared_inputs(tmp_path, monkeypatch):
     assert at.load_memory()["lessons"][0]["used"] == 1
     assert [q for _, q in sent] == [False, True]                     # A يرسل الشراء، والمتعلّم صامت
     assert "دروس: L1" in (tmp_path / "ai_trader_b_log.csv").read_text(encoding="utf-8")
+    blog = (tmp_path / "ai_trader_b_log.csv").read_text(encoding="utf-8")
+    assert "أدوات: chart(5m)" in blog and "دفتر: ارتداد" in blog and b["positions"][0]["playbook"] == "ارتداد"
     assert at.STATE.endswith("ai_trader_state.json")
 
 

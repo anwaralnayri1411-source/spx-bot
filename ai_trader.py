@@ -33,6 +33,10 @@ MEMORY = os.path.join(ROOT, "ai_trader_b_memory.json")
 MAX_LESSONS, MAX_NEW, RULE_DAYS = 15, 3, 3
 MISS_PCT, MISS_MIN = 0.5, 60   # H-BLEARN: حركة SPY ≥0.5% خلال 60د بعد انتظار بسبب درس = فرصة فائتة
 DAILY_USD = 1.0
+# H-BTOOLS (7/12/2026، قرار المستخدم: سقف 3$ يومياً): B وكيل بأدوات بنموذج أقوى، وعقوده بسعر طلب ≤ 5$
+B_MODEL = os.getenv("AI_TRADER_B_MODEL", "claude-sonnet-5-5")
+B_DAILY_USD, B_RESERVE = 3.0, 0.15        # الاحتياط لمراجعة نهاية الجلسة
+B_EVERY_MIN, B_MAX_ASK, B_TOOL_TURNS = 10, 5.0, 5
 START_CASH = 2000.0
 MAX_POS_PCT, MAX_OPEN = 0.30, 3                  # الصقر (falcon) يستعمل هذه
 FREE_POS_PCT, FREE_OPEN = 1.0, 99               # A وB بلا سقف حجم ولا عدد مراكز؛ النقد المتاح هو الحد (H-AIFREE 2/12/2026، قرار المستخدم)
@@ -135,6 +139,18 @@ SCHEMA_B["properties"]["scenarios"] = {
     "type": "object", "additionalProperties": False, "required": ["day_type", "likely", "alt", "cancel"],
     "properties": {"day_type": {"type": "string", "enum": ["اتجاه صاعد", "اتجاه هابط", "نطاق", "غير محسوم"]},
                    "likely": {"type": "string"}, "alt": {"type": "string"}, "cancel": {"type": "string"}}}
+SCHEMA_B["required"].append("playbook_used")
+SCHEMA_B["properties"]["playbook_used"] = {"type": "string"}     # H-BTOOLS: اسم استراتيجية الدفتر التي بنيت عليها الصفقة أو ""
+RULES_TOOLS = """
+تحديث H-BTOOLS (7/12/2026) بقرار المستخدم: أنت الآن متداول يملك أدواته، لا قارئ صورة جاهزة. المدخلات ملخص؛ اطلب ما تحتاجه:
+- chart وindicator: اختر الفريم والمؤشر الذي يخدم قراءتك (لا تطلب كل شيء كل مرة؛ اطلب ما يجيب سؤالك الآن).
+- levels: خريطة المستويات والجدران. news: أخبار اليوم (today) والأحداث القادمة بأثرها التاريخي (week).
+- contracts: العقود المتاحة لك. **حدّك المعقول:** سعر الطلب ≤ 5$ (≤ 500$ للعقد) حتى يمكن شراؤه حقيقياً إن نجحت. اختر الرمز منها كما هو.
+- backtest: اختبر أي فكرة على تاريخ SPY 5د منذ 2019 قبل أن تعتمد عليها، وقارنها بالدخول الساذج. هذا تعلّمك الحقيقي.
+- playbook: دفترك. لا تسجّل استراتيجية إلا برقم اختبار (backtest_id)، وأوقف ما يفشل حياً. عند الشراء اكتب في playbook_used اسم الاستراتيجية
+  التي بنيت عليها الصفقة (أو "" إن كانت قراءة حرة) حتى تُقاس نتيجتها الحية.
+- عدد استدعاءاتك محدود (حتى 5 جولات)، وفي الجولة الأخيرة تُلزم بأداة decide. أنهِ دائماً باستدعاء decide بقرارك الكامل.
+- لا قيود عليك سوى: الشرط الشرعي، لا شراء بعد 15:15، إغلاق عقد اليوم 15:50، وسعر الطلب ≤ 5$. الحجم والوقف والهدف والإدارة قرارك."""
 RULES_TRUE = """
 تحديث H-TRUETRADER (5/12/2026) بقرار المستخدم: أنت متداول حقيقي لا منفّذ قواعد. في scenarios اكتب كل مرة: نوع اليوم (أو «غير محسوم»)،
 والسيناريو الأرجح بجهته ومستواه، والبديل في الجهة الأخرى بشرطه، وما الذي يلغي الأرجح. **اقرأ الجهتين دائماً**: لا تحسم الاتجاه مسبقاً،
@@ -608,16 +624,25 @@ def portfolio_text(st, marks, now):
     return "\n".join(L)
 
 
+def daily_cap():
+    """B (سجل ai_trader_b_*) سقفه 3$، وA سقفه 1$."""
+    return B_DAILY_USD if "ai_trader_b_" in os.path.basename(USAGE) else DAILY_USD
+
+
+def spent_today(now):
+    try:
+        df = pd.read_csv(USAGE, dtype=str)
+        return float(pd.to_numeric(df.loc[df["time"].str[:10] == now.date().isoformat(), "usd"], errors="coerce").sum())
+    except Exception:  # noqa: BLE001
+        return 0.0
+
+
 def ask_claude(prompt, now, schema=None, system=None, model=None, kind="decide"):
     schema, system, model = schema or SCHEMA, system or RULES, model or MODEL
     sys.path.insert(0, ROOT)
     import analyst as an
-    try:
-        df = pd.read_csv(USAGE, dtype=str)
-        spent = float(pd.to_numeric(df.loc[df["time"].str[:10] == now.date().isoformat(), "usd"], errors="coerce").sum())
-    except Exception:  # noqa: BLE001
-        spent = 0.0
-    if spent >= DAILY_USD:
+    spent = spent_today(now)
+    if spent >= daily_cap():
         print("بلغ السقف اليومي للتكلفة.")
         return None
     key = (os.getenv("ANTHROPIC_API_KEY") or "").strip()
@@ -649,6 +674,96 @@ def ask_claude(prompt, now, schema=None, system=None, model=None, kind="decide")
     except Exception as e:  # noqa: BLE001
         print("رد غير مفهوم:", type(e).__name__)
         return None
+
+
+def agent_usd(u, model):
+    """التكلفة مع التخزين المؤقت: كتابة ×1.25 وقراءة ×0.1 من سعر الإدخال."""
+    import analyst as an
+    pin, pout = an.PRICES.get(model, an.PRICES["claude-opus-5-5"])
+    return (u["input"] * pin + u["cache_write"] * pin * 1.25 + u["cache_read"] * pin * 0.1 + u["output"] * pout) / 1e6
+
+
+def b_pace_ok(spent, now):
+    """H-BTOOLS: لا يسبق الإنفاق وقت الجلسة: السقف × نسبة ما مضى من 09:45–15:45 + 0.5$، ويبقى احتياط المراجعة."""
+    if spent >= B_DAILY_USD - B_RESERVE:
+        return False
+    t0 = datetime.combine(now.date(), DECIDE_FROM, now.tzinfo)
+    frac = min(max((now - t0).total_seconds() / (6 * 3600), 0.0), 1.0)
+    return spent <= (B_DAILY_USD - B_RESERVE) * frac + 0.5
+
+
+def ask_agent(prompt, now, system, ctx, schema=None, client=None):
+    """H-BTOOLS: حلقة أدوات تنتهي بأداة decide (مخططها مخطط قرار B). يرجع (القرار أو None، [سجل الأدوات])."""
+    import analyst as an
+    import b_tools as bt
+    schema, trail = schema or SCHEMA_B, []
+    spent = spent_today(now)
+    if not b_pace_ok(spent, now):
+        print(f"B: الإنفاق {spent:.2f}$ يسبق وتيرة السقف؛ تخطي هذه الدورة.")
+        return None, trail
+    if client is None:
+        key = (os.getenv("ANTHROPIC_API_KEY") or "").strip()
+        if not key:
+            print("لا ANTHROPIC_API_KEY.")
+            return None, trail
+        import anthropic
+        client = anthropic.Anthropic(api_key=key, timeout=180.0)
+    tools = bt.TOOLS + [{"name": "decide", "description": "قرارك النهائي في هذه الدورة (شراء/بيع/انتظار) بكل تفاصيله.",
+                         "input_schema": schema, "cache_control": {"type": "ephemeral"}}]
+    msgs = [{"role": "user", "content": [{"type": "text", "text": prompt, "cache_control": {"type": "ephemeral"}}]}]
+    sysb = [{"type": "text", "text": system, "cache_control": {"type": "ephemeral"}}]
+    for turn in range(B_TOOL_TURNS + 1):
+        last = turn == B_TOOL_TURNS or spent >= B_DAILY_USD - B_RESERVE / 2
+        try:
+            r = client.messages.create(model=B_MODEL, max_tokens=8000, system=sysb, tools=tools, messages=msgs,
+                                       tool_choice={"type": "tool", "name": "decide"} if last else {"type": "any"},
+                                       output_config={"effort": "medium"})
+        except Exception as e:  # noqa: BLE001
+            print("فشل الطلب:", type(e).__name__, e)
+            an.api_failed(e, "agent")
+            return None, trail
+        us = r.usage
+        u = {"input": getattr(us, "input_tokens", 0) or 0, "output": getattr(us, "output_tokens", 0) or 0,
+             "cache_write": getattr(us, "cache_creation_input_tokens", 0) or 0, "cache_read": getattr(us, "cache_read_input_tokens", 0) or 0}
+        usd = agent_usd(u, B_MODEL)
+        spent += usd
+        new = not os.path.exists(USAGE)
+        with open(USAGE, "a", encoding="utf-8", newline="") as f:
+            w = csv.DictWriter(f, fieldnames=an.USAGE_COLS)
+            if new:
+                w.writeheader()
+            w.writerow({"time": now.isoformat(timespec="seconds"), "kind": f"agent{turn}", "model": B_MODEL,
+                        "input": u["input"] + u["cache_write"] + u["cache_read"], "output": u["output"],
+                        "usd": round(usd, 5), "status": r.stop_reason})
+        calls = [b for b in r.content if getattr(b, "type", "") == "tool_use"]
+        dec = next((b for b in calls if b.name == "decide"), None)
+        if dec is not None:
+            d = dict(dec.input)
+            for k, v in (("lessons_used", []), ("playbook_used", ""), ("sell_ids", []), ("sell_reason", ""), ("wait_reason", ""),
+                         ("factors", []), ("confidence", 0), ("market_read", "")):
+                d.setdefault(k, v)
+            d.setdefault("buy", {"symbol": "", "qty": 0})
+            if d.get("action") not in ("شراء", "بيع", "انتظار"):
+                d["action"] = "انتظار"
+            return d, trail
+        if not calls:
+            msgs += [{"role": "assistant", "content": r.content}, {"role": "user", "content": "استدعِ decide بقرارك."}]
+            continue
+        res = []
+        for b in calls:
+            out = bt.run(b.name, b.input, ctx)
+            trail.append(f"{b.name}({','.join(f'{v}' for v in (b.input or {}).values() if not isinstance(v, (list, dict)))[:40]})"
+                         + (f"→{out[1:out.index(']')]}" if b.name == "backtest" and out.startswith("[") else ""))
+            res.append({"type": "tool_result", "tool_use_id": b.id, "content": out[:6000]})
+        msgs += [{"role": "assistant", "content": r.content}, {"role": "user", "content": res}]
+    return None, trail
+
+
+def b_menu_text(text, menu):
+    """H-BTOOLS: قائمة العقود تُحذف من مدخلات B (يطلبها بـcontracts)، والعقود ≤ 5$ فقط."""
+    head = text.split("## قائمة العقود")[0].rstrip()
+    keep = [m for m in menu if 0 < float(m.get("ask") or 0) <= B_MAX_ASK]
+    return head + f"\n## العقود: {len(keep)} عقداً بسعر طلب ≤ {B_MAX_ASK:g}$ متاحة لك؛ اطلبها بأداة contracts.", keep
 
 
 # ====================== التشغيل ======================
@@ -1085,6 +1200,8 @@ def run_book(now, force, no_send, no_ai, cache, learner=False):
             cache["path"] = price_path(now, spot)
         marks.update({m["symbol"]: m for m in menu})
         mem = load_memory() if learner else None
+        if learner:      # H-BTOOLS: B يرى العقود ≤ 5$ فقط ويطلبها بأداته (تضخم العقود يُحسب من القائمة كاملة)
+            text, bmenu = b_menu_text(text, menu)
         head = text + "\n\n" + cache["path"] + ("\n\n" + memory_text(mem) if learner else "")
         if learner:  # عقل المتداول (3/12/2026): الفريمات والبروفايل وتضخم العقود ونوافذ التقويم لـB وحده؛ A يبقى ضابطاً
             try:
@@ -1092,6 +1209,7 @@ def run_book(now, force, no_send, no_ai, cache, learner=False):
                 head += "\n\n" + tc.build(now, menu, spot)
             except Exception as e:  # noqa: BLE001
                 head += f"\n\n## سياق المتداول: تعذر ({type(e).__name__})"
+            menu = bmenu
         try:
             head += "\n\n" + date_context(now)          # H-DATECTX: لـA وB
         except Exception as e:  # noqa: BLE001
@@ -1117,10 +1235,20 @@ def run_book(now, force, no_send, no_ai, cache, learner=False):
         if not learner:
             st.setdefault("aown_since", now.isoformat(timespec="minutes"))
             head += "\n\n" + own_text(st, day)
+        else:
+            import b_tools as bt
+            pb_path, bt_path = (os.path.join(os.path.dirname(STATE), f) for f in ("ai_trader_b_playbook.json", "ai_trader_b_backtests.jsonl"))
+            head += "\n\n" + bt.playbook_brief(st["closed"], pb_path)
         prompt = (head + "\n\n" + own_record(st, now) + "\n\n" + portfolio_text(st, marks, now)
                   + f"\n\nالوقت الآن {now:%H:%M} نيويورك. قرّر.")
-        d = (ask_claude(prompt, now, SCHEMA_B, RULES_B + RULES_FREE_B + B_PLAYBOOK + B_KNOWLEDGE + RULES_TRUE) if learner
-             else ask_claude(prompt, now, SCHEMA_A, RULES + RULES_FREE_A + RULES_A_OWN))
+        trail = []
+        if learner:
+            b_slot = now.minute % B_EVERY_MIN < 5 or force or t_status == "hit"      # H-BTOOLS: كل 10د أو عند تحقق شرطه
+            ctx = {"now": now, "menu": menu, "spot": spot, "closed": st["closed"], "pb_path": pb_path, "bt_path": bt_path}
+            d, trail = (ask_agent(prompt, now, RULES_B + RULES_FREE_B + B_PLAYBOOK + B_KNOWLEDGE + RULES_TRUE + RULES_TOOLS, ctx)
+                        if b_slot else (None, []))
+        else:
+            d = ask_claude(prompt, now, SCHEMA_A, RULES + RULES_FREE_A + RULES_A_OWN)
         if d:
             st["decisions"] = st.get("decisions", 0) + 1
             st["decisions_today"] = st.get("decisions_today", 0) + 1
@@ -1137,6 +1265,11 @@ def run_book(now, force, no_send, no_ai, cache, learner=False):
                 save_memory(mem)
                 note = f"{note} | دروس: {', '.join(d['lessons_used'])}".strip(" |")
             if learner:
+                if ok and d.get("action") == "شراء" and d.get("playbook_used") and st["positions"]:
+                    st["positions"][-1]["playbook"] = d["playbook_used"]
+                    note = f"{note} | دفتر: {d['playbook_used']}".strip(" |")
+                if trail:
+                    note = f"{note} | أدوات: {' '.join(trail)}".strip(" |")
                 note = commit_update(st, d, ok, now, trig, t_status, t_at, note)
                 sn = scenario_note(d)
                 if sn:
