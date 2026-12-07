@@ -155,6 +155,24 @@ def test_ask_agent_rejects_blind_decide(tmp_path, monkeypatch):
     assert seen == [1, 3, 5] and trail == ["chart(5m)"] and d["action"] == "انتظار"
 
 
+def test_lab_uses_reserve(tmp_path, monkeypatch):
+    """المختبر يعمل حتى لو استهلك B وتيرة الجلسة كاملة (2.9$)؛ القرار العادي يتوقف."""
+    monkeypatch.setattr(at, "USAGE", str(tmp_path / "ai_trader_b_usage.csv"))
+    monkeypatch.setattr(at, "spent_today", lambda now: 2.9)
+    calls = []
+
+    class C:
+        class messages:  # noqa: N801
+            @staticmethod
+            def create(**kw):
+                calls.append(1)
+                return _resp([NS(type="tool_use", name="decide", id="d", input={"tested": [], "summary": "x"})])
+    now = datetime(2026, 12, 7, 16, 5, tzinfo=at.NY)
+    assert at.ask_agent("p", now, "s", {"now": now, "menu": []}, client=C) == (None, []) and not calls
+    at.ask_agent("p", now, "s", {"now": now, "menu": []}, schema=at.LAB_SCHEMA, client=C)
+    assert calls
+
+
 def test_run_lab_report(monkeypatch):
     seen = {}
 

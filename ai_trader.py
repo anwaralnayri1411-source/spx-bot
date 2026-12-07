@@ -728,9 +728,10 @@ def ask_agent(prompt, now, system, ctx, schema=None, client=None):
     يُطلب القرار مرة أخيرة بمخرج منظم ومعه ما جمعه بأدواته نصاً."""
     import analyst as an
     import b_tools as bt
+    lab = schema is LAB_SCHEMA       # المختبر بعد الإغلاق يستعمل الاحتياط المحجوز له، لا وتيرة الجلسة
     schema, trail, notes = schema or SCHEMA_B, [], []
     spent = spent_today(now)
-    if not b_pace_ok(spent, now):
+    if (spent >= B_DAILY_USD - 0.05) if lab else not b_pace_ok(spent, now):
         print(f"B: الإنفاق {spent:.2f}$ يسبق وتيرة السقف؛ تخطي هذه الدورة.")
         return None, trail
     if client is None:
