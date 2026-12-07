@@ -583,7 +583,8 @@
    "uber technologies uber stock chart",
    "uber eats expands on demand retail with leap partnership",
    "uber uber partners with leap to bring curated retail brands to rides and uber eats",
-   "doordash soars 5 on expanded wing drone deal autonomous delivery is here"
+   "doordash soars 5 on expanded wing drone deal autonomous delivery is here",
+   "uber eats leap partner to offer 20 premium fashion accessories lifestyle brands to on demand delivery"
   ],
   "DIS:CALL": [
    "skydance rises 5 as steep post merger slide pauses disney gains 2 netflix slips",
@@ -5804,7 +5805,8 @@
    "news:ford stock is gaining 4 today why morgan stanley upgraded the stock",
    "news:andrew percoco upgrades ford ford stock nyse f surges",
    "sharp@2026-12-04T15:35-05:00",
-   "news:ford motor upgraded by morgan stanley with a new price target"
+   "news:ford motor upgraded by morgan stanley with a new price target",
+   "stock1"
   ],
   "NFLX:PUT:2026-12-18:60": [
    "up0.25",
@@ -5842,22 +5844,16 @@
   "BAC:PUT:2026-12-24:46": [
    "down-0.15"
   ],
-  "HOOD:PUT:2026-12-24:65": [],
   "JPM:PUT:2026-12-18:307.5": [
    "down-0.15"
   ]
  },
  "stock_level": {
   "NFLX:PUT:2026-12-24:59": 1,
-  "UBER:PUT:2026-12-18:64": 1
+  "UBER:PUT:2026-12-18:64": 1,
+  "F:PUT:2026-12-18:11.82": 1
  },
  "seen_macro": [
-  "liberty justice center weighs lawsuit over trump tariff plans",
-  "trump administration issues new warning to us companies about risks in china",
-  "us warns on rising china risks as new rules target supply chains",
-  "sk hynix jumped 11 in seoul roughly one fifth of this south korea etf is riding on the stock",
-  "gold price gives up gains ahead of us jobs report",
-  "fed rate hike expected december 9 as inflation stays high",
   "wall street week ahead sliding stock market confronts jobs data rate view as next tests",
   "wall street is bouncing back from its worst november since 2008 but ai bubble and fed fears aren t going anywhere",
   "bond buyers are pulling the 10 year treasury yield lower even as the fed gets ready to hike",
@@ -6451,7 +6447,13 @@
   "federal reserve three consecutive rate hikes expected td securities fxstreet",
   "fed expected to raise rates adding to credit card debt costs",
   "major bank cds at chase bank of america draw focus dec 7",
-  "falling global food prices may not ease nigeria s inflation in 2027"
+  "falling global food prices may not ease nigeria s inflation in 2027",
+  "wall street s 2027 stock market forecasts are in here s why i m ignoring them",
+  "bond traders guessing fed s path in 2027 are casting a wide net",
+  "stock market news for dec 7 2026",
+  "gold silver retreat as u s payrolls unexpectedly decline kitco am report",
+  "goldman sachs flags major risk for stock market investors",
+  "us stocks today nasdaq falls 1 at open as ai jitters linger tesla drops"
  ],
  "sharp": {
   "F:PUT:2026-12-18:11.82": 11.915,
