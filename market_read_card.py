@@ -39,7 +39,7 @@ def hero(d):
   <div class="dec"><div class="lb">القرار</div><div class="wd">{word}</div></div>
   <div class="mid"><div class="sb">{esc(sub)}</div>
     <span class="tag">{ltr(tag)} · إشارة {lab} <bdi dir="ltr">({edge:.1f})</bdi></span></div>
-  <div class="px"><div class="lb">SPX الآن</div><div class="pv">{ltr(n(d['spot']))}</div></div>
+  <div class="px"><div class="lb">SPX {'تقديري' if (d.get('pre') or {}).get('es_ch') is not None else 'الآن'}</div><div class="pv">{ltr(n(d['spot']))}</div></div>
   <div class="gauge"><div class="gb"></div><div class="gm" style="left:{pos:.1f}%"></div>
     <div class="gl"><span style="color:{RED}">هبوط قوي</span><span style="color:{GOLD}">انتظار</span><span style="color:{GRN}">صعود قوي</span></div></div>
 </div>"""
@@ -192,7 +192,14 @@ def tiles(d):
 
 def card_html(d):
     age = d.get("age")
-    live = (f'<span class="dot"></span>بيانات متأخرة ~{age:.0f} د' if age and age < 120 else "السوق مغلق: آخر جلسة")
+    pre = d.get("pre")
+    if pre and pre.get("es_ch") is not None:      # H-CARDPRE
+        live = (f'قبل الافتتاح: SPX تقديري من العقود الآجلة ({pre["es_ch"] * 100:+.2f}% عن إغلاق {pre["last"]:,.2f})'
+                '<br>المؤشرات وأسعار العقود من آخر جلسة')
+    elif pre:
+        live = f'قبل الافتتاح: إغلاق آخر جلسة {pre["last"]:,.2f} (تعذر سعر العقود الآجلة)'
+    else:
+        live = (f'<span class="dot"></span>بيانات متأخرة ~{age:.0f} د' if age and age < 120 else "السوق مغلق: آخر جلسة")
     return f"""<!doctype html><html dir="rtl" lang="ar"><meta charset="utf-8"><style>
 *{{box-sizing:border-box;margin:0;padding:0}}
 body{{width:{W}px;background:radial-gradient(1200px 500px at 85% -5%,#3a2c07 0,{BG} 55%);color:{TXT};font-family:'Noto Sans Arabic','DejaVu Sans',Tahoma,sans-serif;padding:26px 30px 18px}}

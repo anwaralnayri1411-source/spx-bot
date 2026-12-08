@@ -146,6 +146,29 @@ def build_read(S, dir_, plan, frames, rsi_v, adx_v, gex, has_orb):
     return {"now": now, "next": nxt, "dest": dest, "invalid": inv, "confirm": " ".join(conf)}
 
 
+# ====================== قبل الافتتاح (H-CARDPRE 8/12/2026) ======================
+def premarket(c, n, es_mark=None):
+    """قبل 09:30 في يوم تداول: آخر جلسة تصير «أمس»، وتُحذف مستويات «اليوم» ونطاق أول 30د وVWAP الجلسة،
+    والسعر = إغلاق آخر جلسة × (ES الآن ÷ تسوية ES). يرجع (c معدّل، معلومات) أو (c كما هو، None)."""
+    from datetime import time as dtime
+    if n.weekday() >= 5 or n.time() >= dtime(9, 30) or float(c.get("age") or 0) < 60:
+        return c, None
+    last = float(c["S"])
+    c2 = dict(c, pd_hl=c.get("day_hl"), day_hl=None, orb=None, vwap_spx=None, prev_close=last, gap=None)
+    info = {"last": last, "es_ch": None}
+    try:
+        if es_mark is None:
+            import mgt_shadow as ms
+            es_mark = ms.es_mark
+        es, settle = es_mark()
+        if es > 0 and settle > 0 and abs(es / settle - 1) < 0.05:
+            info["es_ch"] = es / settle - 1
+            c2.update(S=round(last * es / settle, 2), gap=es / settle - 1)
+    except Exception as e:  # noqa: BLE001
+        print("تعذر سعر العقود الآجلة:", e)
+    return c2, info
+
+
 # ====================== التجميع ======================
 def gather():
     from datetime import date
@@ -154,7 +177,7 @@ def gather():
 
     n = ob.now_ny()
     a = ob.analyze(False)                       # نفس تحليل البوت (قراءة فقط)
-    c = a["c"]
+    c, pre = premarket(a["c"], n)                # H-CARDPRE: قبل الافتتاح سعر تقديري ومسمّيات أيام صحيحة
     S = c["S"]
     plan = ob.build_plan(c, a["bull"], a["bear"])
     dir_ = ("up" if a["side"] == "CALL" else "down") if a["edge"] >= ob.MIN_EDGE else "flat"
@@ -163,7 +186,7 @@ def gather():
     ix = t.history(period="5d", interval="5m").dropna(subset=["Close"])
     cl = ix["Close"]
     frames = {"M5": trend(cl), "M15": trend(cl.resample("15min").last().dropna()),
-              "M30": trend(cl.resample("30min").last().dropna()), "H1": trend(cl.resample("60min").last().dropna())}
+              "M30": trend(cl.resample("30min").last().dropna()), "H1": trend(cl.resample("60min", offset="30min").last().dropna())}   # H-CARDPRE: الساعة تبدأ 09:30 كـTradingView
     rsi_v = rsi(cl)
     adx_v = adx(ix["High"], ix["Low"], cl)
 
@@ -244,7 +267,7 @@ def gather():
             "spot": S, "age": c.get("age"), "exp": a["exp"], "dir": dir_, "bull": a["bull"], "bear": a["bear"],
             "res": plan["res"][0], "sup": plan["sup"][0], "rsi": rsi_v, "adx": adx_v, "frames": frames,
             "ladder": rows, "read": build_read(S, dir_, plan, frames, rsi_v, adx_v, m.get("gex"), plan["has_orb"]),
-            "range": rng, "refs": refs, "contracts": contracts, "pc": c.get("pc")}
+            "range": rng, "refs": refs, "contracts": contracts, "pc": c.get("pc"), "pre": pre}
 
 
 def demo():
