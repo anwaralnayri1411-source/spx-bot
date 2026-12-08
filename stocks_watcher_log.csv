@@ -8319,3 +8319,11 @@ time,pos_id,ticker,side,event,detail,entry,val,pnl,spot,need,tdays,advice,reason
 2026-12-08T12:29-05:00,COIN:PUT:2026-12-18:90,COIN,PUT,sharp,-0.87% في 15د,3.11,,,96.63,0.1008,9,فكّر بالخروج,السهم يتحرك ضدك
 2026-12-08T12:30-05:00,INTC:PUT:2026-12-18:53,INTC,PUT,news,"with/medium: INTC Financials: Revenue $59.89B, Net Income -$12.03B - Quantisnow",2.47,2.49,0.0081,54.38,0.0708,9,أبقِ,الخبر في صالح العقد
 2026-12-08T12:34-05:00,HOOD:PUT:2026-12-24:65@2026-12-08,HOOD,PUT,sharp,-0.78% في 15د,2.85,,,68.46,0.0922,13,فكّر بالخروج,السهم يتحرك ضدك
+2026-12-08T12:35-05:00,COIN:PUT:2026-12-18:90,COIN,PUT,news,against/medium: Bitcoin Price Rebounds 17% as Traders Brace for Fed Decision and Inflation Data - Bitcoin News,3.11,2.87,-0.0772,96.65,0.101,9,فكّر بالخروج,خبر ضد العقد
+2026-12-08T12:35-05:00,HOOD:PUT:2026-12-24:65@2026-12-08,HOOD,PUT,news,against/medium: Bitcoin Price Rebounds 17% as Traders Brace for Fed Decision and Inflation Data - Bitcoin News,2.85,2.82,-0.0105,68.44,0.0919,13,أبقِ,الخبر في صالح العقد
+2026-12-08T12:35-05:00,HOOD:PUT:2026-12-24:65@2026-12-08,HOOD,PUT,news,"with/medium: Why Is Robinhood Stock Moving Down Today During Crypto Dip, Longer Market Hours? - Benzinga",2.85,2.82,-0.0105,68.44,0.0919,13,أبقِ,الخبر في صالح العقد
+2026-12-08T12:35-05:00,MSTR:PUT:2026-12-18:56,MSTR,PUT,sharp,-1.28% في 15د,3.13,2.49,-0.2045,62.41,0.1529,9,فكّر بالخروج,السهم يتحرك ضدك
+2026-12-08T12:40-05:00,MSTR:PUT:2026-12-18:56,MSTR,PUT,stock,-2.10% منذ الدخول,3.13,,,62.76,0.1576,9,فكّر بالخروج,السهم يتحرك ضدك
+2026-12-08T12:42-05:00,RIVN:PUT:2026-12-24:12,RIVN,PUT,stock,-1.04% منذ الدخول,1.11,,,11.71,0.07,13,أبقِ,لا جديد يغيّر فكرة الصفقة
+2026-12-08T12:42-05:00,NVDA:PUT:2026-12-16:120,NVDA,PUT,stock,-1.09% منذ الدخول,2.98,,,130.715,0.1048,7,أبقِ,لا جديد يغيّر فكرة الصفقة
+2026-12-08T12:43-05:00,MSTR:PUT:2026-12-18:56,MSTR,PUT,sharp,-1.47% في 15د,3.13,,,62.93,0.1599,9,فكّر بالخروج,السهم يتحرك ضدك
