@@ -117,7 +117,9 @@
    "bac shares weekly forecast resistance around the 20 day moving average caps recovery chances",
    "bank of america secures xrp ledger patent is a blockchain push ahead",
    "major bank cds at chase bank of america draw focus dec 7",
-   "bank of america corporation nyse bac shareholder alert"
+   "bank of america corporation nyse bac shareholder alert",
+   "bank of america 20261207 irish residential 38 5 a ie mli",
+   "wells fargo adjusts price target on bank of america to 58 from 64"
   ],
   "AMZN:CALL": [
    "starting jan 1 2027 amazon seasonal workers get day one health coverage if they work at least 30 hours a week",
@@ -612,7 +614,11 @@
    "uber trades at 16 times forward earnings amid robotaxi risks",
    "uber faces valuation pressure from debt and robotaxi costs",
    "uber trades at 16 times forward earnings as robotaxi costs loom",
-   "uber s past selloffs produced gains for most buyers"
+   "uber s past selloffs produced gains for most buyers",
+   "uber dec 2026 74 000 put uber261211p00074000 interactive stock chart",
+   "uber faces valuation debate amid retail delivery expansion",
+   "uber stock analysis trades at 62 44 down 2 23",
+   "uber technologies stock is falling tuesday what s going on"
   ],
   "DIS:CALL": [
    "skydance rises 5 as steep post merger slide pauses disney gains 2 netflix slips",
@@ -701,7 +707,9 @@
    "walt disney dis a learning case study in technical analysis for nyse dis by rk chaarts",
    "is disney dis a buy as wall street analysts look optimistic",
    "netflix stock nflx gets a hold rating from stifel as better u s content execution will take time",
-   "stifel initiated coverage on netflix with a new price target"
+   "stifel initiated coverage on netflix with a new price target",
+   "new disney price target as stock soars to 4 year high",
+   "the walt disney company dis hit a 52 week high can the run continue"
   ],
   "NFLX:PUT": [
    "djt stock plummets to new lows trump appeal fades as 2026 midterms draw closer",
@@ -998,7 +1006,16 @@
    "ibd stock of the day toast crisps up toward breakout",
    "ibd stock of the day toast tests breakout as payments sector heats up",
    "syria owes marie colvin s family 302 5m for her 2012 killing now their lawyer has chevron visa mastercard on notice",
-   "sezzle vs toast which stock is a better buy for 2027"
+   "sezzle vs toast which stock is a better buy for 2027",
+   "cjmb sec form effect filed by callan jmb inc",
+   "mastercard incorporated ma stock price news quote history",
+   "anthropic just pulled off the largest ipo in history here s what happened to investors who bought the previous 3",
+   "visa data show under 2 of ai users account for over a quarter of observed ai tool spending",
+   "latin america and the caribbean concentrate six of the 15 fastest growing ai builders markets in the world according to ",
+   "lawmakers dumped ai stocks during the sell off here s what they bought",
+   "visa v stock could still be a bargain after its 113 run",
+   "why 1 billionaire investor has nearly 50 of his portfolio in these 4 stocks",
+   "visa shares weekly forecast uptrend tests strength as price nears 438 resistance"
   ],
   "PLTR:CALL": [
    "palantir sees ark invest reduce position and uk fund review pltr remains under pressure",
@@ -2243,7 +2260,8 @@
    "banco santander sa stock san opened up by 4 63 on nov 27 a full analysis",
    "jpmorgan chase raised its dividend 10 in september should you buy the stock 13 below its high",
    "jpmorgan stock before the fed hike can jpm hold 309 48 support",
-   "jpmorgan s stock needs its returns to last for good here s what happens if they slip back to 2022 s level"
+   "jpmorgan s stock needs its returns to last for good here s what happens if they slip back to 2022 s level",
+   "jpmorgan chase nyse jpm gains rating upgrades as business activity grows"
   ],
   "COIN:PUT": [
    "about csx corp stove tokenized stock",
@@ -5151,7 +5169,8 @@
    "coinbase has 22b in usdc while strategy bleeds leverage balance sheet durability wins the cycle",
    "coinbase plummeted 55 in 2026 180 gains await those who buy today according to one pro analyst",
    "robinhood markets upgraded by rothschild co redburn with a new price target",
-   "qqq vs spy which etf could turn 10 000 into more by 2030"
+   "qqq vs spy which etf could turn 10 000 into more by 2030",
+   "fld fold extends 25m sats note prepays 3 25m"
   ],
   "SNAP:PUT": [
    "snap earnings analysis questions answered and next catalysts",
@@ -5804,7 +5823,8 @@
  },
  "fired": {
   "DIS:CALL:2026-12-18:130": [
-   "up0.25"
+   "up0.25",
+   "news:new disney price target as stock soars to 4 year high"
   ],
   "DIS:CALL:2026-12-18:131": [
    "up0.25",
@@ -5813,7 +5833,9 @@
   "NFLX:PUT:2026-12-18:60": [
    "up0.25",
    "news:netflix spent a record 4 8 billion on its own stock its ad forecast just shrank by 300 million",
-   "sharp@2026-12-04T11:57-05:00"
+   "sharp@2026-12-04T11:57-05:00",
+   "down-0.15",
+   "sharp@2026-12-08T09:47-05:00"
   ],
   "BAC:PUT:2026-12-18:48": [
    "news:bank of america nyse bac cut to equal weight at morgan stanley",
@@ -5826,7 +5848,9 @@
    "stock1",
    "down-0.3",
    "sharp@2026-12-04T11:57-05:00",
-   "news:netflix stock nflx gets a hold rating from stifel as better u s content execution will take time"
+   "news:netflix stock nflx gets a hold rating from stifel as better u s content execution will take time",
+   "sharp@2026-12-08T09:47-05:00",
+   "stock2"
   ],
   "BAC:PUT:2026-12-18:47": [],
   "UBER:PUT:2026-12-24:65": [
@@ -5848,7 +5872,12 @@
    "sharp@2026-12-07T09:45-05:00",
    "down-0.15",
    "stock1",
-   "sharp@2026-12-07T15:10-05:00"
+   "sharp@2026-12-07T15:10-05:00",
+   "down-0.3",
+   "stock2",
+   "sharp@2026-12-08T09:46-05:00",
+   "stock3",
+   "sharp@2026-12-08T09:58-05:00"
   ],
   "UBER:PUT:2026-12-18:64": [
    "down-0.15",
@@ -5861,7 +5890,8 @@
   "SOFI:PUT:2026-12-24:13": [
    "sharp@2026-12-07T13:27-05:00",
    "down-0.15",
-   "down-0.3"
+   "down-0.3",
+   "stock1"
   ],
   "BAC:PUT:2026-12-24:46": [
    "down-0.15"
@@ -5878,25 +5908,12 @@
   ]
  },
  "stock_level": {
-  "NFLX:PUT:2026-12-24:59": 1,
+  "NFLX:PUT:2026-12-24:59": 2,
   "UBER:PUT:2026-12-18:64": 1,
-  "NFLX:PUT:2026-12-18:58": 1
+  "NFLX:PUT:2026-12-18:58": 3,
+  "SOFI:PUT:2026-12-24:13": 1
  },
  "seen_macro": [
-  "usd eur exchange rate predictions what drives the world s most traded currency pair",
-  "strong gdp growth rising inflation expectations strengthen case for 50 bps rbi rate hike report",
-  "effective us federal funds rate edges up to 3 89 on november 30 signalling stable overnight borrowing costs",
-  "stock market today s p 500 looks to put worst november since 2008 behind it as nvidia surges",
-  "federal reserve ai risks complicate rate hike outlook bny",
-  "can trump save the stock market while the fed keeps raising interest rates",
-  "s p 500 spx looks to snap 3 month losing streak but a 95 chance of a fed rate hike threatens the rally",
-  "cboe volatility index vix drops 34 in a week but 4 major catalysts could reignite wall street s fear gauge",
-  "reconnaissance energy africa stock slips as exploration uncertainty and energy market volatility weigh on sentiment",
-  "icc chief sees limited risk of wider trade war",
-  "wall st futures gain as ai shares extend recovery",
-  "icc s john denton says trump tariff round unlikely to trigger trade war news and statistics",
-  "top cd rates today dec 1 2026 lock in up to up to 5 10",
-  "what is happening wall street s smart money took a stand on the extreme scenario where did 2 9 trillion go",
   "rupee stages strong comeback biggest monthly gain in eight years",
   "nvidia and other ai stocks rise and help wall street recover more of its sell off",
   "cash management matters make it rewarding with cshi",
@@ -6482,13 +6499,27 @@
   "fed interest rate hike anticipated with inflation remaining stubbornly persistent",
   "the federal reserve is expected to raise interest rates again this week leading wall street to recall the sharp market d",
   "china s trade surplus hits us 1 16 trillion ahead of xi trump talks",
-  "the market is pretty extreme today says michael burry his model values nvidia near 52 after a 29 one month plunge here s"
+  "the market is pretty extreme today says michael burry his model values nvidia near 52 after a 29 one month plunge here s",
+  "world stocks advance after nvidia and other ai stocks drag wall st lower",
+  "share market today nifty 50 bank nifty dec 08 2026",
+  "pakistan s foreign portfolio outflows hit 10 year high at 701 6 million",
+  "gold silver rally over 5 in december nilesh shah explains what is driving prices should you invest",
+  "gold steadies as focus turns to federal reserve s rate hike path",
+  "in an uncertain world economic resilience matters as much as growth",
+  "oil prices fall for fourth session as supply concerns ease",
+  "why is poland scrapping a qatari lng deal",
+  "jet fuel stocks stay near historic lows",
+  "aviation sector faces race to rebuild jet fuel stocks rethink hedging",
+  "five lessons for managing international transactions in 2027",
+  "goldman warns ai becoming major disinflationary force amid fed policy talks",
+  "dow jones index",
+  "the biggest market event of the week is routine"
  ],
  "sharp": {
-  "NFLX:PUT:2026-12-18:60": 59.735,
-  "NFLX:PUT:2026-12-24:59": 59.735,
+  "NFLX:PUT:2026-12-18:60": 60.38,
+  "NFLX:PUT:2026-12-24:59": 60.38,
   "UBER:PUT:2026-12-24:65": 65.49,
-  "NFLX:PUT:2026-12-18:58": 59.485,
+  "NFLX:PUT:2026-12-18:58": 60.67,
   "UBER:PUT:2026-12-18:64": 65.49,
   "SOFI:PUT:2026-12-24:13": 12.765
  }
