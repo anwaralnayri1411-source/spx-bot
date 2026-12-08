@@ -125,7 +125,8 @@
    "jpmorgan explores ai shopping can it fuel growth in card revenues",
    "77 of small businesses faced unexpected shipping fees",
    "bank of america says 37 of consumers reported experiencing at least one holiday scam tactic in recent years",
-   "what s next for bank of america corporation shareholders after 4 76 stock drop glancy prongay wolke rotter llp explains "
+   "what s next for bank of america corporation shareholders after 4 76 stock drop glancy prongay wolke rotter llp explains ",
+   "most active s p 500 stocks on dec 8 nvda t and sndk top volume"
   ],
   "AMZN:CALL": [
    "starting jan 1 2027 amazon seasonal workers get day one health coverage if they work at least 30 hours a week",
@@ -1064,7 +1065,10 @@
    "best financial stocks to add to your watchlist december 8th",
    "transcript visa inc presents at 10th annual wells fargo tmt summit dec 08 2026 08 00 am",
    "latin america and the caribbean home to six of the world s 15",
-   "lithic enters into agreement with visa for intelligent commerce tokenization services"
+   "lithic enters into agreement with visa for intelligent commerce tokenization services",
+   "visa vs mastercard pairs trade spread valuation quality and momentum compared",
+   "fintech stock picks intuit visa and mastercard compared on fundamentals by investing com",
+   "fintech stock picks intuit visa and mastercard compared on fundamentals"
   ],
   "PLTR:CALL": [
    "palantir sees ark invest reduce position and uk fund review pltr remains under pressure",
@@ -1399,7 +1403,8 @@
    "what s going on with intel stock tuesday",
    "intel stocks fall 4 90 in chip rout with no company news behind it",
    "intc investor alert intel corporation investors with substantial losses encouraged to contact hagens berman before jan 1",
-   "intel shares slip as nvidia probe casts a shadow over chip sector"
+   "intel shares slip as nvidia probe casts a shadow over chip sector",
+   "intel stock nasdaq intc slips as new ai strategy takes shape inference over training"
   ],
   "CVX:CALL": [
    "maine gas prices fall below 3 75 per gallon aaa says",
@@ -2332,10 +2337,6 @@
    "jpmorgan rejects dark web data leak claims after shares drop 2"
   ],
   "COIN:PUT": [
-   "bitcoin dips below 70k will 455m in liquidations derail btc s price recovery",
-   "btc price on nov 13 2026 at 1pm est prediction market",
-   "bitcoin s price cycle shifts as volatility drops and institutional use grows says hashdex s samir kerbage",
-   "bitcoin demand dries up as miners prepare to dump 2 077 btc is more selling pressure coming for btc",
    "btc price range on nov 13 2026 at 11am est prediction market",
    "bitcoin hits 12 week low as fed rate fears undo most of summer rally",
    "bitcoin coinbase premium stays negative for 51 days as us demand lags",
@@ -2731,13 +2732,13 @@
    "bitcoin s price has been dropping here s how many americans actually own crypto",
    "zcash holders back quantum resistant upgrade can zec price rally further",
    "is bitcoin dead for real this time",
-   "sam price points out bitcoin etf sees net inflow of 214 million"
+   "sam price points out bitcoin etf sees net inflow of 214 million",
+   "morgan stanley sees bitcoin upside but the firm that called its 2022 crash disagrees",
+   "spot bitcoin etfs shed 1 8 billion as the 401 k crypto rule lands",
+   "robinhood bets on 10x crypto futures after trading volume plunges 51",
+   "december 8 2026 btc price at 3 pm cst on dec 8 2026 crypto prediction market"
   ],
   "HOOD:PUT": [
-   "btc price gains 12 from 55k three things to know in bitcoin this week",
-   "why did robinhood markets stock fall again",
-   "bitcoin price news top 4 reasons why btc price could rally soon",
-   "kraken won t reverse trades from a 71 bitcoin drop on its canadian dollar book",
    "bitcoin btc price rebounds from 2 year low as wall street futures recover crypto markets today",
    "ethereum price rises slightly above 1 700 but can eth sustain the rebound",
    "fibonacci day how crypto traders use retracement levels to spot potential bitcoin reversals",
@@ -3133,7 +3134,11 @@
    "zcash holders back quantum resistant upgrade can zec price rally further",
    "is bitcoin dead for real this time",
    "bitcoin s price has been dropping here s how many americans actually own crypto",
-   "sam price points out bitcoin etf sees net inflow of 214 million"
+   "sam price points out bitcoin etf sees net inflow of 214 million",
+   "morgan stanley sees bitcoin upside but the firm that called its 2022 crash disagrees",
+   "spot bitcoin etfs shed 1 8 billion as the 401 k crypto rule lands",
+   "robinhood bets on 10x crypto futures after trading volume plunges 51",
+   "december 8 2026 btc price at 3 pm cst on dec 8 2026 crypto prediction market"
   ],
   "AAPL:CALL": [
    "loop capital lowers apple stock price target on iphone shipment concerns",
@@ -3420,7 +3425,9 @@
    "boeing jetliner deliveries declined in november as company struggles to boost production ba nyse",
    "boeing stock nyse ba slips with november delivery numbers",
    "boeing ba delivers 45 jets in november as 500 jet 2026 target looks out of reach",
-   "boeing ba slips as november deliveries fall to 45 well short of 2026 targets"
+   "boeing ba slips as november deliveries fall to 45 well short of 2026 targets",
+   "boeing vs ge aerospace which stock is a better buy for 2027",
+   "boeing nyse ba lands a big fedex order that boosts its freighter lineup"
   ],
   "NVDA:PUT": [
    "nvidia stock is set for its worst month in a year time to buy the dip",
@@ -3505,7 +3512,9 @@
    "china chip smuggling indictments weigh on nvidia stock",
    "nvidia stock wavers after 4 day losing streak as trump defends company chip sector attempts rebound",
    "nvidia corporation nvda stock price news quote and history",
-   "prediction this is what nvidia stock will do over the next 5 years based on its 390 billion in supply commitments"
+   "prediction this is what nvidia stock will do over the next 5 years based on its 390 billion in supply commitments",
+   "nvidia nvda trades at 8 times earnings is it the best 2027 hold",
+   "don t know what to do about nvidia buy this high upside low risk ai stock instead"
   ],
   "AMZN:PUT": [
    "amazon com price target lowered to 300 from 325 at scotiabank",
@@ -5989,7 +5998,9 @@
    "stock1",
    "sharp@2026-12-08T13:12-05:00",
    "stock2",
-   "driver"
+   "driver",
+   "news:spot bitcoin etfs shed 1 8 billion as the 401 k crypto rule lands",
+   "sharp@2026-12-08T15:07-05:00"
   ],
   "HOOD:PUT:2026-12-24:65@2026-12-08": [
    "news:sec proposes rules for broker dealers to hold crypto assets",
@@ -6007,16 +6018,14 @@
    "down-0.15",
    "news:robinhood launches crypto perpetual futures for us customers",
    "news:hood stock rises as robinhood rolls out 24 7 crypto perpetual futures",
-   "driver"
-  ],
-  "RIVN:PUT:2026-12-24:12": [
-   "down-0.15",
-   "stock1"
+   "driver",
+   "news:spot bitcoin etfs shed 1 8 billion as the 401 k crypto rule lands"
   ],
   "BA:PUT:2026-12-18:160": [
    "down-0.15",
    "news:boeing jetliner deliveries declined in november as company struggles to boost production ba nyse",
-   "news:boeing ba slips as november deliveries fall to 45 well short of 2026 targets"
+   "news:boeing ba slips as november deliveries fall to 45 well short of 2026 targets",
+   "news:boeing nyse ba lands a big fedex order that boosts its freighter lineup"
   ],
   "DIS:CALL:2026-12-24:135": [
    "down-0.15",
@@ -6027,36 +6036,30 @@
    "down-0.15",
    "stock2"
   ],
-  "NFLX:PUT:2026-12-24:60": [],
-  "BA:PUT:2026-12-18:155": [
-   "down-0.15",
-   "down-0.3",
-   "stock1"
+  "NFLX:PUT:2026-12-24:60": [
+   "down-0.15"
   ],
   "NVDA:PUT:2026-12-16:120": [
    "stock1",
    "down-0.15",
-   "news:us department of justice reportedly alleges megaspeed did smuggle nvidia chips to china"
+   "news:us department of justice reportedly alleges megaspeed did smuggle nvidia chips to china",
+   "sharp@2026-12-08T14:49-05:00"
   ],
   "NFLX:PUT:2026-12-24:58": [
-   "down-0.15"
+   "down-0.15",
+   "stock1"
   ]
  },
  "stock_level": {
   "UBER:PUT:2026-12-18:64": 1,
-  "RIVN:PUT:2026-12-24:12": 1,
   "NVDA:PUT:2026-12-16:120": 1,
   "INTC:PUT:2026-12-18:52.5": 2,
   "COIN:PUT:2026-12-18:90": 2,
   "HOOD:PUT:2026-12-24:65@2026-12-08": 1,
   "INTC:PUT:2026-12-18:53": 1,
-  "BA:PUT:2026-12-18:155": 1
+  "NFLX:PUT:2026-12-24:58": 1
  },
  "seen_macro": [
-  "sofr slips to 4 02 as markets price 59 5 chance of fed hike",
-  "us mortgage rates today 30 year fixed rate rises to 7 16 ahead of december 9 federal reserve meeting hindustan times",
-  "futures mixed as tech stocks fall and oil prices rise wall street mourns warren buffett s passing",
-  "us iran news sanctions hormuz tensions and us gas prices",
   "us private employers add 76 000 jobs in november as adp hiring misses expectations",
   "jamie dimon urges more caution on risk amid very complex environment of wars oil deficits",
   "fed to raise interest rates this month and again early next year",
@@ -6652,12 +6655,17 @@
   "us crude oil output set to reach record 13 9m barrels per day",
   "oregon average price for regular gas falls below 4 for first time since march",
   "fed expected to raise interest rates again",
-  "all eyes on next cpi release as test of rba s resolve"
+  "all eyes on next cpi release as test of rba s resolve",
+  "gold and inflation put the fed s interest rate dot plot in focus",
+  "pimco suggests inflation may have peaked influencing fed rate expectations",
+  "fed likely to forge ahead with rate hikes despite warnings from wall street",
+  "falling gas prices seen driving november cpi down but core inflation remains elevated"
  ],
  "sharp": {
   "NFLX:PUT:2026-12-18:60": 60.38,
   "UBER:PUT:2026-12-18:64": 65.49,
-  "COIN:PUT:2026-12-18:90": 98.72,
-  "HOOD:PUT:2026-12-24:65@2026-12-08": 69.38
+  "COIN:PUT:2026-12-18:90": 99.51,
+  "HOOD:PUT:2026-12-24:65@2026-12-08": 69.38,
+  "NVDA:PUT:2026-12-16:120": 130.64
  }
 }

@@ -8393,3 +8393,11 @@ time,pos_id,ticker,side,event,detail,entry,val,pnl,spot,need,tdays,advice,reason
 2026-12-08T14:27-05:00,BA:PUT:2026-12-18:155,BA,PUT,stock,-1.00% منذ الدخول,1.63,0.99,-0.3926,164.13,0.0656,9,فكّر بالخروج,العقد خسر 39% (الوقف عند −40%)
 2026-12-08T14:33-05:00,V:CALL:2026-12-18:450,V,CALL,news,with/medium: Lithic Enters into Agreement with Visa for Intelligent Commerce Tokenization Services - marketscreener.com,2.57,2.07,-0.1946,436.54,0.0367,9,أبقِ,الخبر في صالح العقد | الفكرة قائمة لكن العقد -19%؛ التزم بالوقف عند −40%
 2026-12-08T14:38-05:00,UBER:PUT:2026-12-18:64,UBER,PUT,news,with/medium: Uber (UBER) Stock Is Down 3.0% Today: MoffettNathanson Downgrade - GuruFocus,1.54,2.52,0.6364,61.99,-0.0076,9,أبقِ,الخبر في صالح العقد
+2026-12-08T14:49-05:00,COIN:PUT:2026-12-18:90,COIN,PUT,news,with/medium: Spot Bitcoin ETFs Shed $1.8 Billion as the 401(k) Crypto Rule Lands - PrimeXBT,3.11,2.36,-0.2412,98.84,0.1209,9,فكّر بالخروج,السهم يتحرك ضدك
+2026-12-08T14:49-05:00,HOOD:PUT:2026-12-24:65@2026-12-08,HOOD,PUT,news,with/medium: Spot Bitcoin ETFs Shed $1.8 Billion as the 401(k) Crypto Rule Lands - PrimeXBT,2.85,2.34,-0.1789,69.42,0.1047,13,أبقِ,الخبر في صالح العقد | الفكرة قائمة لكن العقد -18%؛ التزم بالوقف عند −40%
+2026-12-08T14:49-05:00,NVDA:PUT:2026-12-16:120,NVDA,PUT,sharp,-0.93% في 15د,2.98,2.87,-0.0369,130.64,0.1043,7,فكّر بالخروج,السهم يتحرك ضدك
+2026-12-08T14:50-05:00,NFLX:PUT:2026-12-24:58,NFLX,PUT,stock,-1.04% منذ الدخول,1.51,,,59.645,0.0529,13,أبقِ,لا جديد يغيّر فكرة الصفقة
+2026-12-08T14:52-05:00,RIVN:PUT:2026-12-24:12,RIVN,PUT,stock,-2.11% منذ الدخول,1.11,,,11.835,0.0798,13,فكّر بالخروج,السهم يتحرك ضدك
+2026-12-08T15:05-05:00,BA:PUT:2026-12-18:160,BA,PUT,news,against/medium: Boeing (NYSE:BA) Lands A Big FedEx Order That Boosts Its Freighter Lineup - Kalkine Media,2.92,2.12,-0.274,164.175,0.0432,9,فكّر بالخروج,خبر ضد العقد
+2026-12-08T15:05-05:00,NFLX:PUT:2026-12-24:60,NFLX,PUT,contract,-15%,2.34,1.98,-0.1538,59.65,0.0334,13,أبقِ,الفكرة قائمة لكن العقد -15%؛ التزم بالوقف عند −40%
+2026-12-08T15:07-05:00,COIN:PUT:2026-12-18:90,COIN,PUT,sharp,-0.77% في 15د,3.11,,,99.51,0.1268,9,فكّر بالخروج,السهم يتحرك ضدك
