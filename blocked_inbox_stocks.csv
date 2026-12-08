@@ -2776,3 +2776,5 @@ id,time,project,tag,sym,root,side,strike,exp,entry,spot,edge,strength
 20261208T1257|stocks|chase_em|JPM|PUT|300|2026-12-18,2026-12-08T12:57-05:00,stocks,chase_em,JPM,JPM,PUT,300.0,2026-12-18,3.04,308.73,10.0,9.0
 20261208T1257|stocks|open_same_dir|BAC|PUT|46|2026-12-24,2026-12-08T12:57-05:00,stocks,open_same_dir,BAC,BAC,PUT,46.0,2026-12-24,1.09,46.17,6.0,8.1
 20261208T1257|stocks|open_same_dir|SOFI|PUT|13.5|2026-12-24,2026-12-08T12:57-05:00,stocks,open_same_dir,SOFI,SOFI,PUT,13.5,2026-12-24,0.97,12.88,4.5,7.2
+20261208T1312|stocks|chase_em|UBER|PUT|60|2026-12-24,2026-12-08T13:12-05:00,stocks,chase_em,UBER,UBER,PUT,60.0,2026-12-24,1.19,62.0,8.0,8.4
+20261208T1312|stocks|open_same_dir|BAC|PUT|46|2026-12-24,2026-12-08T13:12-05:00,stocks,open_same_dir,BAC,BAC,PUT,46.0,2026-12-24,0.98,46.34,6.0,7.6
