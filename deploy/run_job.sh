@@ -116,9 +116,10 @@ main() {
       files="blocked_shadow_state.json blocked_shadow_log.csv research/blocked_shadow_results.md data_gaps_blocked_shadow_log.csv"
       msg="blocked shadow log" ;;
     structure_shadow)
-      group=structure-shadow; envs="ALPACA TASTY"
+      # H-BOXSHADOW 8/12/2026: الظل نفسه أُعيد تشغيله بإشارة الصندوق الصغير (ملفات smallbox_*؛ ملفات structure_* القديمة محفوظة كما هي)
+      group=structure-shadow; envs="ALPACA TASTY"; extra_env="STRUCT_SIGNAL=smallbox"
       cmds=("$py structure_shadow.py" "$py structure_shadow.py --report")
-      files="structure_shadow_state.json structure_shadow_log.csv research/structure_shadow_results.md data_gaps_structure_shadow_log.csv"
+      files="smallbox_shadow_state.json smallbox_shadow_log.csv research/smallbox_shadow_results.md data_gaps_structure_shadow_log.csv"
       msg="structure shadow log" ;;
     candidates_shadow)
       group=candidates-shadow; envs="ALPACA TASTY"

@@ -22,9 +22,15 @@ import data_gaps
 import live_quotes as lq
 import options_bot as ob   # قراءة فقط: الإعدادات والتوقيت
 
-STATE = "structure_shadow_state.json"
-LOG = "structure_shadow_log.csv"
-REPORT = os.path.join("research", "structure_shadow_results.md")
+# H-BOXSHADOW (8/12/2026): الإعداد STRUCT_SIGNAL يختار مصدر الإشارة. bot = توصيات البوت (الأصل)؛
+# smallbox = أحداث الصندوق الصغير المتحرك (research/small_box.py) بملفات مستقلة كي لا تختلط بالنتائج القديمة.
+SIGNAL = os.environ.get("STRUCT_SIGNAL", "bot")
+_PFX = "smallbox_shadow" if SIGNAL == "smallbox" else "structure_shadow"
+STATE = f"{_PFX}_state.json"
+LOG = f"{_PFX}_log.csv"
+REPORT = os.path.join("research", f"{_PFX}_results.md")
+BOX_T, BOX_TF = 0.5, 3                # عتبة الارتداد 0.5$ SPY (~5 نقاط SPX)، والكسر بإغلاق 15د (الأقوى في الاختبار)
+BOX_KINDS = {"كسر": "brk", "ارتداد": "bnc", "إعادة اختبار": "rtst"}
 EXIT_SHADOW_LOG = "exit_shadow_log.csv"
 UNDERLYING = "SPY"
 WIDTH = 3.0
@@ -179,6 +185,38 @@ def new_item(kind, pos_id, n, side, exp, spot, legs, cash):
             "managed_pnl": "", "managed_out": "", "managed_time": ""}
 
 
+# ============================ إشارة الصندوق الصغير ============================
+def box_events(bars, n):
+    """أحداث الصندوق الصغير لليوم من شموع SPY 5د (فهرس نيويورك، أعمدة Open/High/Low/Close) المكتملة فقط.
+    المستويات من نقاط ارتداد آخر جلسة قبل اليوم. يرجع [(مفتاح، نوع مختصر، جهة CALL/PUT، وقت الشمعة)]."""
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "research"))
+    import small_box as sb
+    if bars is None or bars.empty:
+        return []
+    b = bars[bars.index + timedelta(minutes=5) <= n]                     # الشموع المكتملة فقط
+    b = b[(b.index.time >= datetime.strptime("09:30", "%H:%M").time()) & (b.index.time < datetime.strptime("16:00", "%H:%M").time())]
+    days = sorted({d for d in b.index.date})
+    if not days or days[-1] != n.date() or len(days) < 2:
+        return []
+    cols = ["Open", "High", "Low", "Close"]
+    a = b[b.index.date == days[-1]][cols].to_numpy(float)
+    prev = b[b.index.date == days[-2]][cols].to_numpy(float)
+    if len(a) < 2 or len(prev) < 10:
+        return []
+    ev, _ = sb.simulate(a, sb.pivots(prev, BOX_T), BOX_TF)
+    times = b[b.index.date == days[-1]].index
+    out = []
+    for kind, _ok, i, lvl, d, _j, _px in ev:
+        k = BOX_KINDS[kind]
+        out.append((f"{n.date().isoformat()}|{k}|{i}|{lvl:.2f}", k, "CALL" if d == 1 else "PUT", times[i] + timedelta(minutes=5)))
+    return out
+
+
+def _box_bars(n):
+    import live_bars
+    return live_bars.spy_bars(n, days=5)
+
+
 # ============================ التشغيل ============================
 def load_state():
     try:
@@ -225,8 +263,9 @@ def in_session(n):
     return n.weekday() < 5 and (9, 30) <= (n.hour, n.minute) < (16, 0)
 
 
-def run(n=None, fetch=None, get_spot=None, get_vix=None):
+def run(n=None, fetch=None, get_spot=None, get_vix=None, get_bars=None):
     n = n or ob.now_ny()
+    get_bars = get_bars or _box_bars
     fetch = fetch or _fetch
     get_spot = get_spot or (lambda: lq.spot(UNDERLYING)[0])
     get_vix = get_vix or (lambda: lq.spot("VIX")[0])
@@ -245,7 +284,22 @@ def run(n=None, fetch=None, get_spot=None, get_vix=None):
         # (1) توصيات SPX/SPY جديدة اليوم
         today = n.date().isoformat()
         exp = next_trading_day(n.date())
-        for p in ob.load_positions()["positions"]:
+        if SIGNAL == "smallbox" and (n.hour, n.minute) < (15, 30):
+            try:
+                evs = box_events(get_bars(n), n)
+            except Exception as e:  # noqa: BLE001
+                data_gaps.note("structure_shadow", "box_bars", e)
+                evs = []
+            for key, k, side, t_end in evs:
+                if key in state["done_recs"]:
+                    continue
+                state["done_recs"].append(key)
+                if (n - t_end).total_seconds() / 60 > MAX_LATE_MIN:
+                    continue
+                pid = f"box:{key}"
+                new.append(("vert", pid, side, vert_legs(side, spot, exp.isoformat())))
+                new.append(("em05", pid, side, em_legs(side, spot, vix, exp.isoformat())))
+        for p in ([] if SIGNAL == "smallbox" else ob.load_positions()["positions"]):
             if p.get("sym") not in ("SPX", "SPY") or p.get("exp") != today or p["id"] in state["done_recs"]:
                 continue
             try:

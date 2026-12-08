@@ -205,3 +205,50 @@ def test_finished_items_go_to_log_and_report_is_written(tmp_path, monkeypatch):
     assert json.loads(rows[0]["legs"])[0]["occ"].startswith("SPY")
     ss.report()
     assert "كوندور حديدي" in open(ss.REPORT, encoding="utf-8").read()
+
+
+# ============================ H-BOXSHADOW ============================
+def _bars(prev_rows, today_rows, d_prev=(2026, 12, 7), d_today=(2026, 12, 8)):
+    import pandas as pd
+    idx, rows = [], []
+    for d, rs in ((d_prev, prev_rows), (d_today, today_rows)):
+        for k, r in enumerate(rs):
+            m = 9 * 60 + 30 + 5 * k
+            idx.append(datetime(*d, m // 60, m % 60, tzinfo=NY))
+            rows.append(r)
+    return pd.DataFrame(rows, columns=["Open", "High", "Low", "Close"], index=pd.DatetimeIndex(idx))
+
+
+def _prev_day():
+    # قاع ارتداد عند 700 وقمة ارتداد عند 702 (ابتعاد ≥ 0.5$ خلال 3 شموع)
+    r = [(701, 701.2, 700.8, 701)] * 3 + [(701, 701.1, 700.0, 700.5), (700.5, 701.0, 700.4, 700.9), (700.9, 701.6, 700.8, 701.5)]
+    r += [(701.5, 701.8, 701.4, 701.7), (701.7, 702.0, 701.6, 701.8), (701.8, 701.7, 701.2, 701.3), (701.3, 701.4, 700.9, 701.0)]
+    return r + [(701, 701.2, 700.8, 701)] * 4
+
+
+def test_box_events_break_up_on_15m_close_only_completed_bars():
+    today = [(701, 701.3, 700.9, 701.2), (701.2, 701.6, 701.1, 701.5), (701.5, 702.4, 701.4, 702.3), (702.3, 702.5, 702.1, 702.4)]
+    b = _bars(_prev_day(), today)
+    ev = ss.box_events(b, datetime(2026, 12, 8, 9, 45, tzinfo=NY))          # الشمعة الثالثة (09:40) مكتملة عند 09:45
+    brk = [e for e in ev if e[1] == "brk"]
+    assert len(brk) == 1 and brk[0][2] == "CALL" and brk[0][3] == datetime(2026, 12, 8, 9, 45, tzinfo=NY)
+    assert not [e for e in ss.box_events(b, datetime(2026, 12, 8, 9, 44, tzinfo=NY)) if e[1] == "brk"]   # الشمعة الجارية لا تُحتسب
+
+
+def test_box_events_none_without_yesterday_or_today():
+    assert ss.box_events(_bars(_prev_day(), []), datetime(2026, 12, 8, 10, 0, tzinfo=NY)) == []
+    assert ss.box_events(None, datetime(2026, 12, 8, 10, 0, tzinfo=NY)) == []
+
+
+def test_run_smallbox_enters_vert_and_em05_once(monkeypatch, tmp_path):
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setattr(ss, "SIGNAL", "smallbox")
+    today = [(701, 701.3, 700.9, 701.2), (701.2, 701.6, 701.1, 701.5), (701.5, 702.4, 701.4, 702.3)]
+    b = _bars(_prev_day(), today)
+    fake_q = lambda occs: {o: [{"bid": 1.0, "ask": 1.1}] for o in occs}
+    n = datetime(2026, 12, 8, 9, 46, tzinfo=NY)
+    st = ss.run(n, fetch=fake_q, get_spot=lambda: 702.3, get_vix=lambda: 16.0, get_bars=lambda _n: b)
+    kinds = sorted(it["kind"] for it in st["items"] if it["pos_id"].startswith("box:") and "|brk|" in it["pos_id"])
+    assert kinds == ["em05", "vert"] and all(it["side"] == "CALL" for it in st["items"] if "|brk|" in it["pos_id"])
+    st2 = ss.run(datetime(2026, 12, 8, 9, 51, tzinfo=NY), fetch=fake_q, get_spot=lambda: 702.3, get_vix=lambda: 16.0, get_bars=lambda _n: b)
+    assert sum("|brk|" in it["pos_id"] for it in st2["items"]) == 2

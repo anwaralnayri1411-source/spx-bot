@@ -15,7 +15,8 @@ preopen|Mon..Fri *-*-* 12,13:41:00;Mon..Fri *-*-* 13,14:03,23:00
 # متوقف (H-PAPER 4/11/2026، تقليل الضجيج): exit_shadow|Mon..Fri *-*-* 13..21:03/5:00
 blocked_shadow|Mon..Fri *-*-* 13..21:07/5:00
 # متوقف (H-PAPER 4/11/2026، تقليل الضجيج): pro_rules_shadow|Mon..Fri *-*-* 13..21:08/5:00
-# متوقف (H-PAPER 4/11/2026، تقليل الضجيج): structure_shadow|Mon..Fri *-*-* 13..21:09/5:00
+# أُعيد 8/12/2026 بإشارة الصندوق الصغير (H-BOXSHADOW):
+structure_shadow|Mon..Fri *-*-* 13..21:09/5:00
 # متوقف (H-PAPER 4/11/2026، تقليل الضجيج): candidates_shadow|Mon..Fri *-*-* 13..21:01/5:00
 flow_shadow|Mon..Fri *-*-* 19,20:45:00
 # متوقف (H-PAPER 4/11/2026، تقليل الضجيج): best_shadow|Mon..Fri *-*-* 13..21:00/5:20
