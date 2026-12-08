@@ -2731,3 +2731,7 @@ id,time,project,tag,sym,root,side,strike,exp,entry,spot,edge,strength
 20261208T1027|stocks|open_same_dir|SOFI|PUT|13.5|2026-12-24,2026-12-08T10:27-05:00,stocks,open_same_dir,SOFI,SOFI,PUT,13.5,2026-12-24,1.09,12.77,4.0,7.0
 20261208T1027|stocks|open_same_dir|BAC|PUT|46|2026-12-24,2026-12-08T10:27-05:00,stocks,open_same_dir,BAC,BAC,PUT,46.0,2026-12-24,0.93,46.53,3.5,6.7
 20261208T1027|stocks|open_same_dir|V|CALL|450|2026-12-18,2026-12-08T10:27-05:00,stocks,open_same_dir,V,V,CALL,450.0,2026-12-18,2.2,436.06,3.5,5.2
+20261208T1042|stocks|chase_em|UBER|PUT|61|2026-12-18,2026-12-08T10:42-05:00,stocks,chase_em,UBER,UBER,PUT,61.0,2026-12-18,1.08,62.34,8.0,8.9
+20261208T1042|stocks|chase_em|T|PUT|23.5|2026-12-24,2026-12-08T10:42-05:00,stocks,chase_em,T,T,PUT,23.5,2026-12-24,1.68,22.14,3.5,5.7
+20261208T1042|stocks|open_same_dir|NFLX|PUT|60|2026-12-24,2026-12-08T10:42-05:00,stocks,open_same_dir,NFLX,NFLX,PUT,60.0,2026-12-24,2.25,59.34,4.5,7.5
+20261208T1042|stocks|open_same_dir|BAC|PUT|46|2026-12-24,2026-12-08T10:42-05:00,stocks,open_same_dir,BAC,BAC,PUT,46.0,2026-12-24,1.27,46.09,5.0,6.8
