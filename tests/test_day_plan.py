@@ -104,4 +104,4 @@ def test_run_plan_prep_open_and_decision_text(tmp_path, monkeypatch):
     t = dp.plan_text(at.day_plan_of(st, "2026-12-08"))
     assert "مراجعة الافتتاح" in t and "تحضيرك قبل الافتتاح كان: هابط" in t
     card = at.plan_card("open", o, None, datetime(2026, 12, 8, 9, 36, tzinfo=ny))
-    assert "A: غير محسوم" in card and "B: تعذر" in card
+    assert "A: غير محسوم" in card and "B:" not in card

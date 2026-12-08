@@ -38,7 +38,9 @@ DAILY_USD = 1.0
 # H-BTOOLS (7/12/2026، قرار المستخدم: سقف 3$ يومياً): B وكيل بأدوات بنموذج أقوى، وعقوده بسعر طلب ≤ 5$
 B_MODEL = os.getenv("AI_TRADER_B_MODEL", "claude-sonnet-5-5")
 B_DAILY_USD, B_RESERVE = 3.0, 0.15        # الاحتياط لمراجعة نهاية الجلسة
-B_EVERY_MIN, B_MAX_ASK, B_TOOL_TURNS = 10, 5.0, 5
+B_EVERY_MIN, B_MAX_ASK, B_TOOL_TURNS = 10, 5.0, 8          # H-BSELF: 8 جولات؛ B_EVERY_MIN لم يعد يُستعمل لـB
+B_WAKE_DEFAULT, B_LAST_BUY = 60, dtime(15, 59)               # H-BSELF: يوقَظ بعد 60د إن لم يحدد؛ يشتري حتى إغلاق السوق
+RATIO_FILE = os.path.join(ROOT, "spx_ratio.json")
 START_CASH = 2000.0
 MAX_POS_PCT, MAX_OPEN = 0.30, 3                  # الصقر (falcon) يستعمل هذه
 FREE_POS_PCT, FREE_OPEN = 1.0, 99               # A وB بلا سقف حجم ولا عدد مراكز؛ النقد المتاح هو الحد (H-AIFREE 2/12/2026، قرار المستخدم)
@@ -142,6 +144,12 @@ SCHEMA_B["properties"]["scenarios"] = {
     "type": "object", "additionalProperties": False, "required": ["day_type", "likely", "alt", "cancel"],
     "properties": {"day_type": {"type": "string", "enum": ["اتجاه صاعد", "اتجاه هابط", "نطاق", "غير محسوم"]},
                    "likely": {"type": "string"}, "alt": {"type": "string"}, "cancel": {"type": "string"}}}
+SCHEMA_B["required"] += ["wake", "plan", "requests"]          # H-BSELF
+SCHEMA_B["properties"]["wake"] = {"type": "object", "additionalProperties": False, "required": ["minutes", "above", "below", "note"],
+                                  "properties": {"minutes": {"type": "integer"}, "above": {"type": "number"},
+                                                 "below": {"type": "number"}, "note": {"type": "string"}}}
+SCHEMA_B["properties"]["plan"] = {"type": "array", "items": dp.PLAN_SCHEMA}
+SCHEMA_B["properties"]["requests"] = {"type": "array", "items": {"type": "string"}}
 SCHEMA_B["required"].append("playbook_used")
 SCHEMA_B["properties"]["playbook_used"] = {"type": "string"}     # H-BTOOLS: اسم استراتيجية الدفتر التي بنيت عليها الصفقة أو ""
 RULES_TOOLS = """
@@ -152,9 +160,27 @@ RULES_TOOLS = """
 - backtest: اختبر أي فكرة على تاريخ SPY 5د منذ 2019 قبل أن تعتمد عليها، وقارنها بالدخول الساذج. هذا تعلّمك الحقيقي.
 - playbook: دفترك. لا تسجّل استراتيجية إلا برقم اختبار (backtest_id)، وأوقف ما يفشل حياً. عند الشراء اكتب في playbook_used اسم الاستراتيجية
   التي بنيت عليها الصفقة (أو "" إن كانت قراءة حرة) حتى تُقاس نتيجتها الحية.
-- في كل دورة اقرأ بأداة واحدة على الأقل قبل decide (ما تغيّر منذ دورتك السابقة: شمعة، مؤشر، عقود، أو اختبار فكرة).
-- عدد جولاتك محدود (حتى 5)، فاطلب في الجولة الواحدة عدة أدوات معاً. أنهِ دائماً باستدعاء decide بقرارك الكامل.
-- لا قيود عليك سوى: الشرط الشرعي، لا شراء بعد 15:15، إغلاق عقد اليوم 15:50، وسعر الطلب ≤ 5$. الحجم والوقف والهدف والإدارة قرارك."""
+- library: مكتبتك (الدروس والدراسات كاملة). world: الوضع العالمي (آسيا، أوروبا، الدولار، بطاقة 09:00).
+- جولاتك في الاستيقاظ الواحد حتى 8، فاطلب في الجولة الواحدة عدة أدوات معاً. أنهِ دائماً باستدعاء decide بقرارك الكامل."""
+# H-BSELF (8/12/2026، قرار المستخدم بعد نقاش): B متداول مستقل يدير وقته وخطته وطلباته
+RULES_SELF = """
+تحديث H-BSELF (8/12/2026) بقرار المستخدم — من أنت: أنت متداول ومحلل مستقل، لا برنامج يُستدعى بجدول. معك حساب تجريبي،
+ونحن إدارتك: نتابعك ونقيّمك آخر كل يوم. أنت تقرر كل شيء: متى تنظر للسوق، كيف تحضّر، ماذا تدرس، متى تدخل وتخرج، وما استراتيجيتك.
+ما يفعله المتداولون المحترفون (معلومة لا أمر): يحضّرون شغلهم قبل الجلسة: يدرسون الوضع العام (نيويورك أمس، آسيا وأوروبا، العقود الآجلة،
+الأخبار والأحداث، الشركات الثقيلة)، ويرتبون أوراقهم: الاتجاه المتوقع، المستويات، الأهداف، والعقود التي سيشترونها إن صعد أو هبط.
+عند الافتتاح يختبرون تحليلهم ويعدّلونه. يبنون استراتيجيات لكل نوع يوم (اتجاه، تذبذب، أخبار)، ومنها صفقات سريعة بدخول وخروج ضيق
+تأخذ فرصاً صغيرة. ويراجعون أنفسهم بعد الجلسة.
+- **وقتك بيدك (wake):** اكتب متى توقظك الإدارة: minutes بعد كم دقيقة، above إذا تجاوز SPX هذا المستوى، below إذا نزل تحته (0 = لا).
+  الإدارة تراقب السعر مجاناً كل 5 دقائق وتوقظك عند طلبك، أو عند تحقق شرطك الملتزم، أو إذا أُغلق مركزك آلياً؛ وإن لم تحدد شيئاً
+  أيقظتك بعد 60 دقيقة. تعمل من 09:00 حتى 16:00 نيويورك. كل استيقاظ يكلّف من ميزانيتك اليومية (نحو 0.03–0.08$)، فأدِرها كما يدير المتداول رأس ماله.
+- **خطتك (plan):** اكتب خطتك لليوم عنصراً واحداً متى كتبتها أو عدّلتها، واتركها [] إن لم تتغير. الإدارة تختبر أهداف سيناريوهاتك
+  من الشموع وتعرض لك ما تحقق منها، وتقيّمها آخر اليوم.
+- **مواردك:** الدروس والدراسات (library)، الوضع العالمي (world)، وأدواتك الأخرى. اختبر الدروس بـbacktest قبل أن تعتمد عليها،
+  وقرر بنفسك ماذا تأخذ منها وماذا تترك. ملاحظات الإدارة الجديدة في ملف management_notes_ar.md في مكتبتك.
+- **طلباتك (requests):** إن احتجت شيئاً غير متاح (مؤشر، شاشة، بيانات، أداة) فاكتبه مع سببه؛ الإدارة تقرؤه آخر اليوم. وإلا [].
+- **القيود الوحيدة:** الشرط الشرعي، سعر طلب العقد ≤ 5$، ميزانيتك اليومية، وأوقات السوق الفعلية (العقود تُتداول 09:30–16:00،
+  وعقد اليوم يُغلق آلياً 15:50 قبل انتهائه). هذا يلغي ما يخالفه أعلاه (لا شراء بعد 15:15 وغيره).
+- آخر اليوم تسألك الإدارة: هل حضّرت ولماذا، هل عرفت اتجاه السوق، لماذا دخلت أو لم تدخل، وما الاستراتيجية التي بنيتها."""
 RULES_TRUE = """
 تحديث H-TRUETRADER (5/12/2026) بقرار المستخدم: أنت متداول حقيقي لا منفّذ قواعد. في scenarios اكتب كل مرة: نوع اليوم (أو «غير محسوم»)،
 والسيناريو الأرجح بجهته ومستواه، والبديل في الجهة الأخرى بشرطه، وما الذي يلغي الأرجح. **اقرأ الجهتين دائماً**: لا تحسم الاتجاه مسبقاً،
@@ -162,10 +188,13 @@ RULES_TRUE = """
 
 
 def _load_brief():
-    try:
-        return "\n" + open(os.path.join(ROOT, "knowledge", "agent_brief_ar.md"), encoding="utf-8").read()
-    except Exception:  # noqa: BLE001
-        return ""
+    out = ""
+    for f in ("agent_brief_ar.md", "management_notes_ar.md"):          # H-BSELF: ملاحظات الإدارة
+        try:
+            out += "\n" + open(os.path.join(ROOT, "knowledge", f), encoding="utf-8").read()
+        except Exception:  # noqa: BLE001
+            pass
+    return out
 
 
 B_KNOWLEDGE = _load_brief()
@@ -327,7 +356,7 @@ def find_row(menu, sym):
     return next((r for r in menu if r["symbol"].replace(" ", "").upper() == k), None) if k else None
 
 
-def validate_buy(st, menu, buy, now, marks, pct=None, max_open=None):
+def validate_buy(st, menu, buy, now, marks, pct=None, max_open=None, last_buy=None):
     """(None، كمية) إن صح الشراء، أو (سبب الرفض، 0)."""
     pct = MAX_POS_PCT if pct is None else pct
     max_open = MAX_OPEN if max_open is None else max_open
@@ -335,8 +364,11 @@ def validate_buy(st, menu, buy, now, marks, pct=None, max_open=None):
     row = find_row(menu, buy.get("symbol"))
     if row is None:
         return "العقد ليس في القائمة", 0
-    if now.time() > LAST_BUY:
-        return "لا شراء بعد 15:15", 0
+    last_buy = last_buy or LAST_BUY
+    if now.time() < OPEN_T:
+        return "السوق لم يفتح بعد (العقود تُتداول من 09:30)", 0
+    if now.time() > last_buy:
+        return f"لا شراء بعد {last_buy:%H:%M}", 0
     if len(st["positions"]) >= max_open:
         return f"بلغ حد {max_open} مراكز", 0
     if any(p["side"] != row["side"] and p.get("under", "SPY") == row.get("under", "SPY") for p in st["positions"]):
@@ -406,8 +438,37 @@ def fmt_factors(fs, used_only=True):
 def spot_text(spot):
     """spot: رقم (SPY) أو {أداة: سعر}."""
     if isinstance(spot, dict):
-        return " · ".join(f"{k} {v:,.2f}" for k, v in spot.items() if v)
+        return " · ".join(f"{k} {v:,.2f}" + (" (تقديري من SPY قبل الافتتاح)" if k == "SPX" and spot.get("_est") else "")
+                          for k, v in spot.items() if v and not str(k).startswith("_"))
     return f"SPY {spot:,.2f}"
+
+
+def fix_spot(spot, now):
+    """H-BSELF: قبل الافتتاح لا سعر SPX من Tastytrade فتُعرض المستويات بمقياس SPY. يُقدَّر SPX = SPY × آخر نسبة حقيقية
+    محفوظة من الجلسة (أو من إغلاق ياهو)، ويُعلَّم _est. أثناء الجلسة تُحفظ النسبة الحقيقية."""
+    if not isinstance(spot, dict) or not spot.get("SPY"):
+        return spot
+    if spot.get("SPX"):
+        if OPEN_T <= now.time() <= REPORT_AT:
+            try:
+                json.dump({"ratio": float(spot["SPX"]) / float(spot["SPY"]), "at": now.isoformat(timespec="minutes")},
+                          open(RATIO_FILE, "w", encoding="utf-8"))
+            except Exception:  # noqa: BLE001
+                pass
+        return spot
+    r = None
+    try:
+        r = float(json.load(open(RATIO_FILE, encoding="utf-8"))["ratio"])
+    except Exception:  # noqa: BLE001
+        try:
+            import yfinance as yf
+            d = yf.download(["^GSPC", "SPY"], period="5d", interval="1d", progress=False)["Close"].dropna()
+            r = float(d["^GSPC"].iloc[-1] / d["SPY"].iloc[-1])
+        except Exception:  # noqa: BLE001
+            r = None
+    if r and 9.0 < r < 11.0:
+        return dict(spot, SPX=round(float(spot["SPY"]) * r, 2), _est=True)
+    return spot
 
 
 def spot_num(spot):
@@ -604,6 +665,7 @@ def gather(now, max_ask=None):
     except Exception:  # noqa: BLE001
         pass
     S, menu = tasty_menu(now)
+    S = fix_spot(S, now)
     menu = [m for m in menu if float(m.get("ask") or 0) > 0 and (max_ask is None or float(m["ask"]) <= max_ask)]
     parts.append(f"## الأسعار الآن: {spot_text(S)} (عقد SPX ≈ 10 أضعاف SPY)\n"
                  "## قائمة العقود (symbol, under, side, strike, expiry, bid, ask, delta, iv, volume, oi)\n"
@@ -716,7 +778,7 @@ def _agent_log(now, kind, r, model):
 def _agent_decision(d):
     d = dict(d)
     for k, v in (("lessons_used", []), ("playbook_used", ""), ("sell_ids", []), ("sell_reason", ""), ("wait_reason", ""),
-                 ("factors", []), ("confidence", 0), ("market_read", "")):
+                 ("factors", []), ("confidence", 0), ("market_read", ""), ("plan", []), ("requests", []), ("wake", {})):
         d.setdefault(k, v)
     if not isinstance(d.get("buy"), dict):
         d["buy"] = {"symbol": "", "qty": 0}
@@ -734,8 +796,8 @@ def ask_agent(prompt, now, system, ctx, schema=None, client=None):
     lab = schema is LAB_SCHEMA       # المختبر بعد الإغلاق يستعمل الاحتياط المحجوز له، لا وتيرة الجلسة
     schema, trail, notes = schema or SCHEMA_B, [], []
     spent = spent_today(now)
-    if (spent >= B_DAILY_USD - 0.05) if lab else not b_pace_ok(spent, now):
-        print(f"B: الإنفاق {spent:.2f}$ يسبق وتيرة السقف؛ تخطي هذه الدورة.")
+    if spent >= B_DAILY_USD - (0.05 if lab else B_RESERVE):       # H-BSELF: الميزانية وحدها، بلا وتيرة
+        print(f"B: صرف {spent:.2f}$ وبلغ ميزانية اليوم؛ تخطي.")
         return None, trail
     if client is None:
         key = (os.getenv("ANTHROPIC_API_KEY") or "").strip()
@@ -759,13 +821,8 @@ def ask_agent(prompt, now, system, ctx, schema=None, client=None):
         spent += _agent_log(now, f"agent{turn}", r, B_MODEL)
         calls = [b for b in r.content if getattr(b, "type", "") == "tool_use"]
         dec = next((b for b in calls if b.name == "decide"), None)
-        if dec is not None and (trail or len(calls) > 1 or turn > 0):
+        if dec is not None:          # H-BSELF: لا إلزام بقراءة أداة قبل القرار
             return _agent_decision(dec.input), trail
-        if dec is not None:          # decide وحدها في الجولة الأولى: يُطلب منه القراءة بأداة أولاً
-            msgs += [{"role": "assistant", "content": r.content}, {"role": "user", "content": [
-                {"type": "tool_result", "tool_use_id": dec.id, "is_error": True,
-                 "content": "لم تقرأ شيئاً في هذه الدورة. استدعِ أداة واحدة على الأقل (chart أو indicator أو contracts أو levels أو news أو backtest) ثم decide."}]}]
-            continue
         last = turn == B_TOOL_TURNS - 2 or spent >= B_DAILY_USD - B_RESERVE / 2
         nudge = "هذه جولتك الأخيرة: استدعِ decide الآن بقرارك الكامل." if last else ""
         if not calls:
@@ -798,13 +855,16 @@ def ask_agent(prompt, now, system, ctx, schema=None, client=None):
         return None, trail
 
 
-LAB_SCHEMA = {"type": "object", "additionalProperties": False, "required": ["tested", "summary"],
-              "properties": {"tested": {"type": "array", "items": {"type": "string"}}, "summary": {"type": "string"}}}
+LAB_SCHEMA = {"type": "object", "additionalProperties": False, "required": ["tested", "summary", "report"],
+              "properties": {"tested": {"type": "array", "items": {"type": "string"}}, "summary": {"type": "string"},
+                             "report": {"type": "string"}}}
 LAB_RULES = """أنت المتداول B بعد إغلاق الجلسة، في مختبرك. لا تداول الآن. مهمتك أن تتعلّم بالدليل لا بالانطباع:
 1) من جلسة اليوم (صفقاتك وانتظارك ودروسك والفرص الفائتة) استخرج حتى 3 أفكار دخول قابلة للقياس.
 2) اختبر كل فكرة بأداة backtest (اكتب شروطها بالخصائص المتاحة) وقارنها بالدخول الساذج.
 3) سجّل في دفترك بأداة playbook (write) ما صمد فقط: عينة ≥ 30 صفقة وتفوّق واضح على الساذج في أغلب السنوات. وأوقف (retire) ما فشل حياً.
-4) أنهِ باستدعاء decide: في tested اكتب كل فكرة ونتيجتها في سطر، وفي summary خلاصتك بجملتين. كل النصوص بالعربية."""
+4) أنهِ باستدعاء decide: في tested اكتب كل فكرة ونتيجتها في سطر، وفي summary خلاصتك بجملتين. كل النصوص بالعربية.
+5) H-BSELF: في report اكتب تقريرك للإدارة بصراحة وباختصار: هل حضّرت لليوم ولماذا، هل عرفت اتجاه السوق، لماذا دخلت أو لم تدخل،
+   لماذا قرأت السوق هكذا، وما الاستراتيجية التي بنيتها أو تنوي بناءها (تذبذب، سريعة، اتجاه)، وما تحتاجه من الإدارة."""
 
 
 def run_lab(st, now, mem, ctx, client=None):
@@ -813,7 +873,11 @@ def run_lab(st, now, mem, ctx, client=None):
     day = now.date().isoformat()
     closed = [f"{c['side']} {c['strike']:g} دخول {c['time'][11:16]} خروج {c['exit_time'][11:16]} = {c['pnl']:+.0f}$ ({c['why']})"
               for c in st["closed"] if c["exit_time"][:10] == day]
-    prompt = (f"## جلسة {day}\nصفقاتك اليوم:\n" + ("\n".join(closed) or "لا صفقات") + "\n\n" + memory_text(mem)
+    pl = day_plan_of(st, day)
+    plan_hist = "\n".join(f"- {t}: {x}" for t, x in st.get("b_journal_day", {}).get("items", [])) if st.get("b_journal_day", {}).get("day") == day else ""
+    prompt = (f"## جلسة {day}\nصفقاتك اليوم:\n" + ("\n".join(closed) or "لا صفقات") + "\n\n"
+              + dp.plan_text(pl, note=False) + "\n\n" + ((st.get("plan_score") or {}).get("text", "") if (st.get("plan_score") or {}).get("day") == day else "")
+              + ("\n\n## استيقاظاتك اليوم\n" + plan_hist if plan_hist else "") + "\n\n" + memory_text(mem)
               + "\n\n" + bt.playbook_brief(st["closed"], ctx.get("pb_path")) + "\n\nابدأ مختبرك.")
     d, trail = ask_agent(prompt, now, LAB_RULES, ctx, schema=LAB_SCHEMA, client=client)
     if not d:
@@ -821,6 +885,8 @@ def run_lab(st, now, mem, ctx, client=None):
     L = ["", "🧪 **مختبر B بعد الإغلاق**"] + [f"• {x}" for x in d.get("tested") or []]
     if d.get("summary"):
         L.append(d["summary"])
+    if d.get("report"):
+        L += ["", "🗣️ **تقرير B للإدارة**", d["report"]]
     wrote = [t for t in trail if t.startswith("playbook(write")]
     if wrote:
         L.append(f"سجّل في دفتره {len(wrote)} استراتيجية.")
@@ -849,7 +915,7 @@ def send(text, no_send):
         an.send(text, "ai_trader")
 
 
-def execute(st, d, menu, marks, now, spot, no_send, pct=None, max_open=None):
+def execute(st, d, menu, marks, now, spot, no_send, pct=None, max_open=None, last_buy=None):
     """ينفّذ قرار Claude ضمن القيود. يرجع (الصف، الكمية، منفَّذ؟، ملاحظة)."""
     row, qty, note = None, 0, ""
     if d["action"] == "بيع":
@@ -863,7 +929,7 @@ def execute(st, d, menu, marks, now, spot, no_send, pct=None, max_open=None):
         return None, 0, bool(done), ("باع " + ", ".join(done)) if done else "لا مركز مطابق للبيع"
     if d["action"] == "شراء":
         row = find_row(menu, d["buy"].get("symbol"))
-        why, qty = validate_buy(st, menu, d["buy"], now, marks, pct, max_open)
+        why, qty = validate_buy(st, menu, d["buy"], now, marks, pct, max_open, last_buy)
         if why:
             send(f"🤖 المتداول الذكي أراد الشراء ({d['buy'].get('symbol')}) لكن الكود رفض: {why}", no_send)
             return row, 0, False, f"رُفض: {why}"
@@ -1032,6 +1098,10 @@ def learner_report(st, now, recs, summary, added, mem):
         L.append(f"📝 {summary}")
     if added:
         L += ["", "**دروس جديدة:**"] + [f"• إذا {x['condition']} ← {x['action']}" for x in added]
+    day = now.date().isoformat()
+    reqs = [r for r in st.get("requests") or [] if str(r[0])[:10] == day]
+    if reqs:                                   # H-BSELF
+        L += ["", "📮 **طلبات B من الإدارة:**"] + [f"• {r[1]}" for r in reqs]
     rules = sum(lesson_status(x) == "قاعدة" for x in mem["lessons"])
     L += ["", f"الذاكرة: {len(mem['lessons'])} درساً، منها {rules} قاعدة."]
     return "\n".join(L)
@@ -1119,7 +1189,7 @@ def trigger_check(trig, bars, spx_now, ratio, now):
     if not trig or trig.get("side") not in ("CALL", "PUT"):
         return "void", None
     lo, hi = sorted((float(trig.get("low") or 0), float(trig.get("high") or 0)))
-    stop, until = float(trig.get("stop") or 0), min(trig.get("until") or "15:15", "15:15")
+    stop, until = float(trig.get("stop") or 0), min(trig.get("until") or "15:59", "15:59")     # H-BSELF: حتى إغلاق السوق
     if stop and spx_now is not None and ((trig["side"] == "PUT" and spx_now > stop) or (trig["side"] == "CALL" and spx_now < stop)):
         return "void", None
     if now.strftime("%H:%M") > until or lo <= 0:
@@ -1272,9 +1342,84 @@ def day_plan_of(st, day):
 
 
 def plan_card(phase, a, b, now):
-    """H-PREOPEN: بطاقة تيليجرام قصيرة (سطر لكل وكيل)."""
-    head = ("🧭 **تحضير الوكيلين قبل الافتتاح**" if phase == "prep" else "🔔 **مراجعة الافتتاح**") + f" · {now:%H:%M} نيويورك"
-    return "\n".join([head, dp.card_line("A", a, phase), dp.card_line("B", b, phase)])
+    """H-PREOPEN: بطاقة تيليجرام قصيرة (سطر لكل وكيل). H-BSELF: B يكتب خطته متى شاء فلا يظهر هنا إن لم تُعطَ."""
+    head = ("🧭 **تحضير A قبل الافتتاح**" if phase == "prep" else "🔔 **مراجعة A للافتتاح**") + f" · {now:%H:%M} نيويورك"
+    return "\n".join([head, dp.card_line("A", a, phase)] + ([dp.card_line("B", b, phase)] if b else []))
+
+
+def wake_desc(w):
+    if not w:
+        return "لا موعد"
+    parts = []
+    if float(w.get("above") or 0):
+        parts.append(f"إذا تجاوز SPX {float(w['above']):,.0f}")
+    if float(w.get("below") or 0):
+        parts.append(f"إذا نزل تحت {float(w['below']):,.0f}")
+    if int(w.get("minutes") or 0):
+        parts.append(f"بعد {int(w['minutes'])}د")
+    return (" أو ".join(parts) or f"بعد {B_WAKE_DEFAULT}د (لم يحدد)") + (f" — {short(w.get('note', ''), 60)}" if w.get("note") else "")
+
+
+def b_wake_due(st, now, spx_now, bars, ratio, t_status, exits, day):
+    """H-BSELF: هل يوقَظ B الآن؟ (نعم/لا، السبب). موعده بيده: دقائق أو مستوى SPX؛ وإلا 60د."""
+    if st.get("wake_day") != day:
+        return True, "أول استيقاظ لك اليوم"
+    if exits:
+        return True, "أُغلق مركزك آلياً: " + "، ".join(f"{r.get('side')} {r.get('strike')} ({r.get('why')})" for r in exits)
+    if t_status == "hit":
+        return True, "تحقق شرطك الملتزم"
+    w = st.get("wake") or {}
+    try:
+        set_t = datetime.fromisoformat(w["set"])
+        set_t = set_t if set_t.tzinfo else set_t.replace(tzinfo=now.tzinfo)
+    except Exception:  # noqa: BLE001
+        return True, "لا موعد محفوظ"
+    hi = lo = spx_now
+    if bars is not None and len(bars):
+        b = bars[bars.index + pd.Timedelta(minutes=5) > set_t].astype(float) * ratio
+        if len(b):
+            hi = max(float(b["High"].max()), hi or 0)
+            lo = min(float(b["Low"].min()), lo if lo is not None else 1e9)
+    ab, be = float(w.get("above") or 0), float(w.get("below") or 0)
+    if ab and hi is not None and hi >= ab:
+        return True, f"تجاوز SPX {ab:,.1f} كما طلبت"
+    if be and lo is not None and lo <= be:
+        return True, f"نزل SPX تحت {be:,.1f} كما طلبت"
+    mins = int(w.get("minutes") or 0) or (0 if (ab or be) else B_WAKE_DEFAULT)
+    if mins and now - set_t >= timedelta(minutes=mins) - timedelta(seconds=90):
+        return True, f"مرّت {mins} دقيقة كما طلبت" if int(w.get("minutes") or 0) else f"مرّت {mins} دقيقة ولم تحدد موعداً"
+    return False, ""
+
+
+def b_after(st, d, now, ratio, day, no_send):
+    """H-BSELF: يحفظ موعد B وخطته وطلباته وسجل استيقاظه. يرجع ملاحظة السجل."""
+    w = d.get("wake") or {}
+    st["wake"] = {"minutes": int(w.get("minutes") or 0), "above": float(w.get("above") or 0), "below": float(w.get("below") or 0),
+                  "note": w.get("note", ""), "set": now.isoformat(timespec="minutes")}
+    st["wake_day"] = day
+    note = f"موعده: {wake_desc(st['wake'])}"
+    items = [x for x in d.get("plan") or [] if isinstance(x, dict)]
+    if items:
+        p = dp.clean(items[0], dp.PLAN_SCHEMA)
+        p.update(at=now.isoformat(timespec="minutes"), ratio=round(ratio, 4))
+        plan = day_plan_of(st, day) or {"day": day}
+        old = dp.active(plan)
+        if now.time() < OPEN_T:
+            plan["prep"] = p
+        else:
+            plan["open"] = dict(p, status="معدّلة", verdict=short(p.get("read", ""), 200))
+        st["plan"] = plan
+        note += f" | خطة: {p['bias']}"
+        if old is None or old.get("bias") != p["bias"]:
+            send(f"🧠 B {'كتب خطته' if old is None else 'غيّر اتجاهه'} {now:%H:%M}: " + dp.card_line("B", p)[3:], no_send)
+    reqs = [r for r in d.get("requests") or [] if str(r).strip()]
+    if reqs:
+        st["requests"] = [r for r in st.get("requests") or [] if str(r[0])[:10] == day] + [[now.isoformat(timespec="minutes"), r] for r in reqs]
+        note += f" | طلبات: {len(reqs)}"
+    j = st.get("b_journal_day") if (st.get("b_journal_day") or {}).get("day") == day else {"day": day, "items": []}
+    j["items"].append([f"{now:%H:%M}", f"{d.get('action')} | {short(d.get('market_read', ''), 80)} | {note}"])
+    st["b_journal_day"] = j
+    return note
 
 
 def run_plan(now, phase, no_ai, cache, learner=False):
@@ -1364,10 +1509,12 @@ def run_book(now, force, no_send, no_ai, cache, learner=False):
     if st.get("day") != day:
         st.update(day=day, decisions_today=0)
     marks = {q["symbol"]: q for q in quotes([p["symbol"] for p in st["positions"]])} if st["positions"] else {}
-    for rec in auto_exits(st, marks, now):
+    exits = auto_exits(st, marks, now) if now.time() >= OPEN_T else []     # لا أسعار عقود قبل الافتتاح
+    for rec in exits:
         send(sell_message(rec, rec["why"]), quiet)
     decide_slot = now.minute % FREE_EVERY_MIN < 5 and DECIDE_FROM <= now.time() <= LAST_DECIDE
-    if (decide_slot or force) and not no_ai:
+    b_window = learner and PREP_FROM <= now.time() < REPORT_AT              # H-BSELF: B يدير وقته داخل 09:00–16:00
+    if (b_window if learner else decide_slot or force) and not no_ai:
         if "g" not in cache:
             cache["g"] = gather(now)
         text, menu, spot, recs = cache["g"]
@@ -1378,6 +1525,15 @@ def run_book(now, force, no_send, no_ai, cache, learner=False):
         if learner:      # H-BTOOLS: B يرى العقود ≤ 5$ فقط ويطلبها بأداته (تضخم العقود يُحسب من القائمة كاملة)
             text, bmenu = b_menu_text(text, menu)
         head = text + "\n\n" + cache["path"] + ("\n\n" + memory_text(mem) if learner else "")
+        if learner:                                    # H-BSELF: جلسة أمس دائماً (قبل الافتتاح لا مسار لليوم)
+            try:
+                if "bars5" not in cache:
+                    cache["bars5"] = today_bars(now, 5)
+                b5 = cache["bars5"]
+                past = sorted({x for x in b5.index.date if x < now.date()}) if b5 is not None and len(b5) else []
+                head += "\n\n" + dp.yesterday_text(b5[b5.index.date == past[-1]] if past else None, spx_ratio(spot))
+            except Exception as e:  # noqa: BLE001
+                head += f"\n\n## جلسة أمس: تعذرت ({type(e).__name__})"
         if learner:  # عقل المتداول (3/12/2026): الفريمات والبروفايل وتضخم العقود ونوافذ التقويم لـB وحده؛ A يبقى ضابطاً
             try:
                 import trader_context as tc
@@ -1423,10 +1579,19 @@ def run_book(now, force, no_send, no_ai, cache, learner=False):
         prompt = (head + "\n\n" + own_record(st, now) + "\n\n" + portfolio_text(st, marks, now)
                   + f"\n\nالوقت الآن {now:%H:%M} نيويورك. قرّر.")
         trail = []
-        if learner:
-            b_slot = now.minute % B_EVERY_MIN < 5 or force or t_status == "hit"      # H-BTOOLS: كل 10د أو عند تحقق شرطه
+        if learner:                       # H-BSELF: يوقَظ في موعده هو، لا كل 10د
+            spx_now = float(spot["SPX"]) if isinstance(spot, dict) and spot.get("SPX") else None
+            due, why = b_wake_due(st, now, spx_now, cache.get("today"), spx_ratio(spot), t_status, exits, day)
+            b_slot = force or due
+            if b_slot:
+                spent = spent_today(now)
+                j = (st.get("b_journal_day") or {}).get("items", []) if (st.get("b_journal_day") or {}).get("day") == day else []
+                prompt += (f"\n\n## لماذا استيقظت الآن\n{why or 'تشغيل يدوي'}." + (" السوق لم يفتح بعد (يفتح 09:30)." if now.time() < OPEN_T else "")
+                           + f"\n## ميزانيتك اليوم\nصرفت {spent:.2f}$ من {B_DAILY_USD:g}$؛ يبقى للجلسة {max(B_DAILY_USD - B_RESERVE - spent, 0):.2f}$ "
+                           f"و{B_RESERVE:g}$ محجوزة لمختبر المساء."
+                           + ("\n## استيقاظاتك السابقة اليوم\n" + "\n".join(f"- {t}: {x}" for t, x in j[-8:]) if j else ""))
             ctx = {"now": now, "menu": menu, "spot": spot, "closed": st["closed"], "pb_path": pb_path, "bt_path": bt_path}
-            d, trail = (ask_agent(prompt, now, RULES_B + RULES_FREE_B + B_PLAYBOOK + B_KNOWLEDGE + RULES_TRUE + RULES_TOOLS, ctx)
+            d, trail = (ask_agent(prompt, now, RULES_B + RULES_FREE_B + B_PLAYBOOK + B_KNOWLEDGE + RULES_TRUE + RULES_TOOLS + RULES_SELF, ctx)
                         if b_slot else (None, []))
         else:
             d = ask_claude(prompt, now, SCHEMA_A, RULES + RULES_FREE_A + RULES_A_OWN)
@@ -1438,7 +1603,8 @@ def run_book(now, force, no_send, no_ai, cache, learner=False):
             if blocked:
                 row, qty, ok, note = find_row(menu, (d.get("buy") or {}).get("symbol")), 0, False, f"رُفض بقيده: {blocked}"
             else:
-                row, qty, ok, note = execute(st, d, menu, marks, now, spot, quiet, FREE_POS_PCT, FREE_OPEN)
+                row, qty, ok, note = execute(st, d, menu, marks, now, spot, quiet, FREE_POS_PCT, FREE_OPEN,
+                                             B_LAST_BUY if learner else None)
             if own_note:
                 note = f"{note} | {own_note}".strip(" |")
             if learner and d.get("lessons_used"):
@@ -1452,6 +1618,7 @@ def run_book(now, force, no_send, no_ai, cache, learner=False):
                 if trail:
                     note = f"{note} | أدوات: {' '.join(trail)}".strip(" |")
                 note = commit_update(st, d, ok, now, trig, t_status, t_at, note)
+                note = f"{note} | {b_after(st, d, now, spx_ratio(spot), day, no_send)}".strip(" |")
                 sn = scenario_note(d)
                 if sn:
                     note = f"{note} | {sn}".strip(" |")
@@ -1498,28 +1665,21 @@ def main(argv):
         t = datetime.fromisoformat(day + "T16:20:00").replace(tzinfo=NY)
         print(run_review(load_state(), t, LOG))
         return
-    phase = "prep" if "--prep" in argv else "open" if "--open-review" in argv else None
-    if phase is None and now.weekday() < 5:
-        phase = "prep" if PREP_FROM <= now.time() < OPEN_T else "open" if OPEN_REVIEW_AT <= now.time() < DECIDE_FROM else None
-    if phase:                                    # H-PREOPEN
-        cache = {}
-        start_learner(STATE)
-        a = run_plan(now, phase, no_ai, cache)
-        base = STATE, LOG, JOURNAL, USAGE
-        STATE, LOG, JOURNAL, USAGE = (b_path(x) for x in base)
-        try:
-            b = run_plan(now, phase, no_ai, cache, learner=True)
-        finally:
-            STATE, LOG, JOURNAL, USAGE = base
-        if a or b:
-            send(plan_card(phase, a, b, now), no_send)
-        return
-    if not force and (now.weekday() >= 5 or not DECIDE_FROM <= now.time() <= END_T):
+    t = now.time()
+    if not force and (now.weekday() >= 5 or not PREP_FROM <= t <= END_T):
         print("خارج الجلسة.")
         return
     cache = {}
     start_learner(STATE)
-    run_book(now, force, no_send, no_ai, cache)
+    phase = "prep" if "--prep" in argv else "open" if "--open-review" in argv else None
+    if phase is None:
+        phase = "prep" if t < OPEN_T else "open" if OPEN_REVIEW_AT <= t < DECIDE_FROM else None
+    if phase:                                    # H-PREOPEN: لـA وحده؛ B يدير تحضيره بنفسه (H-BSELF)
+        a = run_plan(now, phase, no_ai, cache)
+        if a:
+            send(plan_card(phase, a, None, now), no_send)
+    if force or t >= DECIDE_FROM:
+        run_book(now, force, no_send, no_ai, cache)
     base = STATE, LOG, JOURNAL, USAGE
     STATE, LOG, JOURNAL, USAGE = (b_path(x) for x in base)
     try:

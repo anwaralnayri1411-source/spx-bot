@@ -43,6 +43,12 @@ FEATURES = {
 _S = lambda d: {"type": "string", "description": d}          # noqa: E731
 _N = lambda d: {"type": "number", "description": d}          # noqa: E731
 TOOLS = [
+    {"name": "library", "description": "مكتبتك: الدروس والدراسات التي أعطتك إياها الإدارة واختباراتنا ونتائجها. بلا name: القائمة. "
+     "بـname: نص الملف (6000 حرف من offset).",
+     "input_schema": {"type": "object", "properties": {"name": {"type": "string", "description": "اسم الملف كما في القائمة"},
+                                                      "offset": {"type": "integer"}}}},
+    {"name": "world", "description": "الوضع العالمي الآن: أوروبا، آسيا، الدولار وغيرها منذ إغلاقها السابق (ياهو، متأخر ~15د)، "
+     "وبطاقة شاشات 09:00 ودقة كل شاشة الحية.", "input_schema": {"type": "object", "properties": {}}},
     {"name": "chart", "description": "شموع SPY (O,H,L,C,V) لفريم تختاره. اضرب في نسبة SPX/SPY للتحويل.",
      "input_schema": {"type": "object", "required": ["tf"], "properties": {
          "tf": {"type": "string", "enum": list(TF)}, "n": {"type": "integer", "description": "عدد الشموع الأخيرة (≤80)"}}}},
@@ -477,6 +483,65 @@ def news_text(now, scope):
     return "\n".join(x for x in L if x)
 
 
+LIB_DIRS = ("knowledge", "research")
+
+
+def library_files():
+    """{اسم: مسار} لملفات المعرفة ونتائج الدراسات."""
+    out = {}
+    for d in LIB_DIRS:
+        try:
+            for f in sorted(os.listdir(os.path.join(ROOT, d))):
+                if f.endswith(".md") and (d == "knowledge" or f.endswith("_results.md")):
+                    out[f] = os.path.join(ROOT, d, f)
+        except Exception:  # noqa: BLE001
+            pass
+    return out
+
+
+def library_text(args):
+    files = library_files()
+    name = os.path.basename(str(args.get("name") or "").strip())
+    if not name:
+        L = ["مكتبتك (knowledge = دروس ومعرفة، والباقي نتائج دراساتنا):"]
+        for f, path in files.items():
+            try:
+                first = open(path, encoding="utf-8").readline().strip("# \n")[:90]
+            except Exception:  # noqa: BLE001
+                first = ""
+            L.append(f"- {f}: {first}")
+        return "\n".join(L)
+    if name not in files:
+        return "لا ملف بهذا الاسم. اطلب القائمة بلا name."
+    txt = open(files[name], encoding="utf-8").read()
+    off = max(0, int(args.get("offset") or 0))
+    part = txt[off:off + 6000]
+    return part + (f"\n[{off + len(part)}/{len(txt)} حرفاً؛ للمتابعة offset={off + len(part)}]" if off + len(part) < len(txt) else "")
+
+
+def world_text(now):
+    import screens as sc
+    L = ["## الوضع العالمي (تغير كل سوق منذ إغلاقه السابق، ياهو متأخر ~15د)"]
+    try:
+        ch = sc.market_changes()
+        L += [f"- {k}: {v * 100:+.2f}%" for k, v in ch.items() if v is not None] or ["- لا بيانات"]
+    except Exception as e:  # noqa: BLE001
+        L.append(f"- تعذر ({type(e).__name__})")
+    try:
+        pre = sc.load_state(sc.NSTATE).get("preopen") or {}
+        if pre.get("day") == now.date().isoformat():
+            rd = pre.get("rd") or {}
+            word = {1: "صعود", -1: "هبوط", 0: "محايد"}
+            L.append(f"## بطاقة 09:00: الإجماع {word.get(pre.get('dir'), pre.get('dir'))} (صعود {pre.get('up')}، هبوط {pre.get('dn')})، "
+                     f"العقود الآجلة {float(pre.get('es_ch') or 0) * 100:+.2f}%")
+            acc = sc.live_acc()
+            L += [f"- {k}: {word.get(v, v)}" + (f" (أصابت حياً {acc[k][0]}/{acc[k][1]})" if k in acc else "") for k, v in rd.items()]
+    except Exception as e:  # noqa: BLE001
+        L.append(f"بطاقة 09:00: تعذرت ({type(e).__name__})")
+    L.append("من اختباراتنا (H-ASIAEU): اتجاه آسيا وأوروبا وحدهما أصاب اتجاه الجلسة نحو 50% على 7 سنوات؛ الفجوة نفسها أقوى.")
+    return "\n".join(L)
+
+
 def run(name, args, ctx):
     """ينفذ أداة ويرجع نصاً. ctx: now، menu (≤5$)، spot، closed، hist (اختياري)، paths."""
     args = args or {}
@@ -495,6 +560,10 @@ def run(name, args, ctx):
             return indicator_text(_bars(ctx, args.get("tf", "5m")), args.get("name"), args.get("period"), ctx["now"])
         if name == "levels":
             return levels_text(ctx)
+        if name == "library":
+            return library_text(args)
+        if name == "world":
+            return world_text(ctx["now"])
         if name == "news":
             return news_text(ctx["now"], args.get("scope", "today"))
         if name == "contracts":

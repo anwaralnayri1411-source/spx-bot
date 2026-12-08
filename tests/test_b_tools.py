@@ -137,7 +137,7 @@ def test_ask_agent_fallback_structured(tmp_path, monkeypatch):
     assert d["action"] == "شراء" and d["lessons_used"] == [] and trail[-1] == "قرار-احتياطي"
 
 
-def test_ask_agent_rejects_blind_decide(tmp_path, monkeypatch):
+def test_ask_agent_accepts_decide_without_tools(tmp_path, monkeypatch):   # H-BSELF: لا إلزام بقراءة أداة
     monkeypatch.setattr(at, "USAGE", str(tmp_path / "ai_trader_b_usage.csv"))
     seen = []
 
@@ -152,7 +152,7 @@ def test_ask_agent_rejects_blind_decide(tmp_path, monkeypatch):
     now = datetime(2026, 12, 7, 10, 0, tzinfo=at.NY)
     monkeypatch.setattr(bt, "run", lambda n, a, c: "شموع")
     d, trail = at.ask_agent("p", now, "s", {"now": now, "menu": []}, client=C)
-    assert seen == [1, 3, 5] and trail == ["chart(5m)"] and d["action"] == "انتظار"
+    assert seen == [1] and trail == [] and d["action"] == "انتظار"
 
 
 def test_lab_uses_reserve(tmp_path, monkeypatch):
