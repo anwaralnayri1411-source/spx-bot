@@ -2794,3 +2794,6 @@ id,time,project,tag,sym,root,side,strike,exp,entry,spot,edge,strength
 20261208T1442|stocks|chase_em|UBER|PUT|60|2026-12-24,2026-12-08T14:42-05:00,stocks,chase_em,UBER,UBER,PUT,60.0,2026-12-24,1.17,62.12,8.0,8.2
 20261208T1442|stocks|open_same_dir|BAC|PUT|46|2026-12-24,2026-12-08T14:42-05:00,stocks,open_same_dir,BAC,BAC,PUT,46.0,2026-12-24,0.99,46.34,6.0,8.3
 20261208T1442|stocks|open_same_dir|V|CALL|450|2026-12-18,2026-12-08T14:42-05:00,stocks,open_same_dir,V,V,CALL,450.0,2026-12-18,2.14,436.86,4.0,5.7
+20261208T1457|stocks|chase_em|UBER|PUT|60|2026-12-24,2026-12-08T14:57-05:00,stocks,chase_em,UBER,UBER,PUT,60.0,2026-12-24,1.1,62.14,8.0,8.4
+20261208T1457|stocks|open_same_dir|BAC|PUT|46|2026-12-24,2026-12-08T14:57-05:00,stocks,open_same_dir,BAC,BAC,PUT,46.0,2026-12-24,0.95,46.41,4.5,7.5
+20261208T1457|stocks|open_same_dir|V|CALL|450|2026-12-18,2026-12-08T14:57-05:00,stocks,open_same_dir,V,V,CALL,450.0,2026-12-18,2.16,437.15,3.5,5.2
