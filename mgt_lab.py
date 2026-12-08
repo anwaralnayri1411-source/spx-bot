@@ -242,12 +242,13 @@ def left_text(v, day):
 # ====================== استراتيجية «استمرار الترند بعد التصحيح» (H-TRENDPB) ======================
 # نسخ ثابتة لا تدخل التطور: كل نسخة تضيف شيئاً واحداً على سابقتها (التسجيل في CLAUDE.md 13/11/2026).
 V9 = {"score": 4, "adx": 15, "price": 5.0, "stop": 0.6, "exit": "tp100", "ladder": 10, "cap": 12, "sess": "rth", "trig": "any"}
-STRAT = [("s0", 0), ("s1", 1), ("s2", 2), ("s3", 3), ("s0b", 0), ("s0f", 0), ("s0v", 0), ("s0q", 0), ("s0j", 0), ("s0x", 0), ("s0h", 0), ("s0d", 0), ("s0r", 0), ("s0k", 0)]   # المستوى: 1 خروج الهيكل، 2 فلتر اليوم، 3 دخول الهيكل
+STRAT = [("s0", 0), ("s1", 1), ("s2", 2), ("s3", 3), ("s0b", 0), ("s0f", 0), ("s0v", 0), ("s0q", 0), ("s0j", 0), ("s0x", 0), ("s0h", 0), ("s0d", 0), ("s0r", 0), ("s0k", 0), ("s0p", 0)]   # المستوى: 1 خروج الهيكل، 2 فلتر اليوم، 3 دخول الهيكل
 STRAT_NAMES = {"s0": "v9 مجمّدة", "s1": "+ خروج يتبع الهيكل", "s2": "+ فلتر نوع اليوم", "s3": "+ دخول الهيكل (MSS ثم FVG)",
                "s0b": "v7g7 مجمّدة (سلّم 5ن×6)", "s0f": "v9 + الانقلاب (إغلاق ثم عكس)",
                "s0v": "v9 + VWAP مُصلَح + الارتداد السريع", "s0q": "v9 على فريمي الدقيقة و5د",
                "s0j": "v9 + ADX صاعد + 3 وقوف لليوم",
-               "s0x": "v9 + حماية J + خروج نصفي متحرك", "s0h": "v9 + خروج نصفي متحرك", "s0d": "v9 + ميل اليوم + لا دخول قبل 09:45", "s0r": "داخل النطاق (أطراف الصندوق)", "s0k": "كسر النطاق ثم إعادة الاختبار"}
+               "s0x": "v9 + حماية J + خروج نصفي متحرك", "s0h": "v9 + خروج نصفي متحرك", "s0d": "v9 + ميل اليوم + لا دخول قبل 09:45", "s0r": "داخل النطاق (أطراف الصندوق)", "s0k": "كسر النطاق ثم إعادة الاختبار",
+               "s0p": "v9 + دخول الارتداد ولا إضافات في أيام الضيق"}
 STRAT_PARAMS = {"s0b": {"ladder": 5, "cap": 6},                    # s0b (24/11/2026): v7g7 بالقيد الشرعي، CLAUDE.md
                 "s0f": {"flip": True},                             # s0f (25/11/2026): H-FLIP، CLAUDE.md
                 "s0v": {"vwap": True, "fastrev": True},            # s0v (30/11/2026): H-FASTREV، CLAUDE.md
@@ -257,7 +258,8 @@ STRAT_PARAMS = {"s0b": {"ladder": 5, "cap": 6},                    # s0b (24/11/
                 "s0h": {"exit": "half"},                           # s0h (1/12/2026): خروج v4g14 وحده، CLAUDE.md
                 "s0d": {"daybias": 3, "not_before": "09:45"},      # s0d (4/12/2026): H-DAYBIAS9، CLAUDE.md
                 "s0r": {"box": "inside"},                          # s0r (4/12/2026): H-RANGEBOX، CLAUDE.md
-                "s0k": {"box": "break"}}                           # s0k (4/12/2026): H-RANGEBOX، CLAUDE.md
+                "s0k": {"box": "break"},                           # s0k (4/12/2026): H-RANGEBOX، CLAUDE.md
+                "s0p": {"pull": True}}                             # s0p (8/12/2026): H-V9PULL، CLAUDE.md
 RETIRED = {"s0c"}   # H-CHOP أُلغي قبل أن يتداول (1/12/2026)
 S_FIRST, S_LAST, S_FORCE = ms.dtime(10, 0), ms.dtime(14, 30), ms.dtime(15, 45)
 S3_CAP, SMC_N = 3, 3
@@ -512,7 +514,7 @@ def fast_agree(det, side):
     return det.get("M1") == d and det.get("M5") == d
 
 
-NOCHASE_VIDS, NOCHASE_PTS, NOCHASE_MIN = {"s0"}, 25.0, 20   # H-NOCHASE9 (2/12/2026، قرار المستخدم): على V9 الحية
+NOCHASE_VIDS, NOCHASE_PTS, NOCHASE_MIN = {"s0", "s0p"}, 25.0, 20   # H-NOCHASE9 (2/12/2026، قرار المستخدم): على V9 الحية
 
 
 def chase_block(v, m1, now, side):
@@ -533,6 +535,70 @@ def fastrev_block(v, det, side):
         return False
     d = 1 if side == "CALL" else -1
     return any(e["side"] == side for e in v["open"]) and det.get("M1") == -d and det.get("M5") == -d
+
+
+# ====================== H-V9PULL (s0p) ======================
+PULL_LATE, PULL_PTS, PULL_WAIT = 0.8, 10.0, 30
+
+
+def narrow_day(st, tdate, ranges=None):
+    """«وضع تذبذب» لليوم: متوسط مدى آخر 3 جلسات < وسيط آخر 20 (يومي ^GSPC). يُحسب مرة لليوم ويُحفظ؛ عند التعذر False (s0 كما هي)."""
+    cache = st.setdefault("narrow", {})
+    if tdate in cache:
+        return cache[tdate]
+    try:
+        if ranges is None:
+            import yfinance as yf
+            d = yf.Ticker("^GSPC").history(period="3mo", interval="1d")
+            d.index = [x.date().isoformat() for x in d.index]
+            ranges = (d.High - d.Low)
+        r = ranges[ranges.index < tdate]
+        val = bool(len(r) >= 20 and r.iloc[-3:].mean() < r.iloc[-20:].median())
+    except Exception as e:  # noqa: BLE001
+        print("علامة الضيق:", e)
+        return False
+    st["narrow"] = {k: v for k, v in cache.items() if k >= tdate[:7]} | {tdate: val}
+    return val
+
+
+def late_pos(m1, now, S, side):
+    """موقع السعر من مدى آخر 60 دقيقة في جهة الإشارة (1 = عند الطرف). None بلا بيانات."""
+    if m1 is None or not len(m1):
+        return None
+    b = m1[(m1.index <= now) & (m1.index > now - pd.Timedelta(minutes=60))]
+    if b.empty:
+        return None
+    lo, hi = float(b["l"].min()), float(b["h"].max())
+    p = (S - lo) / (hi - lo) if hi > lo else 0.5
+    return p if side == "CALL" else 1 - p
+
+
+def pull_step(v, now, S, side, wants, pos, tdate):
+    """s0p في يوم الضيق. يرجع (ادخل الآن؟، سبب). wants: هل تريد v9 الدخول الآن.
+    أول دخول للجهة: إن كان متأخراً تُسجَّل إشارة منتظرة (سعر الإشارة ∓ 10) 30 دقيقة، ويُدخل عند بلوغها. لا إضافات."""
+    pend = v.setdefault("pend", {})
+    pe = pend.get(side)
+    if pe and (pe["tdate"] != tdate or now > datetime.fromisoformat(pe["t"]) + timedelta(minutes=PULL_WAIT)):
+        pend.pop(side, None)
+        pe = None
+    if any(e["side"] == side and e["tdate"] == tdate for e in v["open"] + v["closed"]):
+        pend.pop(side, None)
+        return False, "إضافة ممنوعة"
+    if any(e["side"] != side for e in v["open"]):                       # اتجاه واحد (الشرط الشرعي)
+        return False, None
+    if pe:
+        hit = S <= pe["lim"] if side == "CALL" else S >= pe["lim"]
+        if hit:
+            pend.pop(side, None)
+            return True, "ارتداد"
+        return False, None
+    if not wants:
+        return False, None
+    if pos is not None and pos >= PULL_LATE:
+        d = 1 if side == "CALL" else -1
+        pend[side] = {"t": now.isoformat(timespec="minutes"), "tdate": tdate, "S": round(S, 2), "lim": round(S - d * PULL_PTS, 2)}
+        return False, "انتظار ارتداد"
+    return True, "any"
 
 
 def note_adx(st, now, adx_v):
@@ -599,7 +665,7 @@ def bias_block(v, now, side, tdate, bias=None):
     return (bear - bull >= p["daybias"]) if side == "CALL" else (bull - bear >= p["daybias"])
 
 
-REGIME_SKIP = {"s0", "s0r", "s0k"}   # H-REGIME (4/12/2026): v9 الحية مرجع؛ s0r/s0k بمنطق الصندوق (H-RANGEBOX)
+REGIME_SKIP = {"s0", "s0r", "s0k", "s0p"}   # H-REGIME (4/12/2026): v9 الحية مرجع؛ s0r/s0k بمنطق الصندوق (H-RANGEBOX)
 BOX_MAX_W, BOX_MIN_W, BOX_MIN_N, BOX_TOUCH, BOX_LOOK, BOX_DAY_CAP = 40.0, 20.0, 8, 4.0, 6, 4
 
 
@@ -1137,14 +1203,25 @@ def main(argv):
                     continue
                 if v["vid"] not in REGIME_SKIP and not (reg and reg["allow"][sd]):
                     continue
-                mv = chase_block(v, eng.get("m1"), now, sd)
+                if v["params"].get("pull") and narrow_day(st, tdate):
+                    wants = strat_wants(v, sctx, now, sd, tv, det["adx"], S, tdate, new_bar)[0]
+                    go, why = pull_step(v, now, S, sd, wants, late_pos(eng.get("m1"), now, S, sd), tdate)
+                    if why and why != "any":
+                        print("s0p", sd, why)
+                    if not go:
+                        continue
+                    ok, trig, su = True, ("pull" if why == "ارتداد" else "any"), None
+                else:
+                    ok = None
+                mv = None if ok else chase_block(v, eng.get("m1"), now, sd)
                 if mv is not None:
                     if strat_wants(v, sctx, now, sd, tv, det["adx"], S, tdate, new_bar)[0]:
                         print("منع المطاردة", v["vid"], sd, f"تحرك {mv:+.1f} نقطة في {NOCHASE_MIN}د")
                     continue
                 if v["params"].get("fast") and not fast_agree(det, sd):
                     continue
-                ok, trig, su = strat_wants(v, sctx, now, sd, tv, det["adx"], S, tdate, new_bar)
+                if not ok:
+                    ok, trig, su = strat_wants(v, sctx, now, sd, tv, det["adx"], S, tdate, new_bar)
                 if not ok:
                     continue
                 if chain is None:

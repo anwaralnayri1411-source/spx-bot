@@ -136,7 +136,7 @@ def _ctx(st5=None, h1="up", m5=None, orng=None):
 
 def test_strat_variants_fixed_and_outside_evolution():
     sv = ml.strat_variants(D)
-    names = ["s0", "s1", "s2", "s3", "s0b", "s0f", "s0v", "s0q", "s0j", "s0x", "s0h", "s0d", "s0r", "s0k"]
+    names = ["s0", "s1", "s2", "s3", "s0b", "s0f", "s0v", "s0q", "s0j", "s0x", "s0h", "s0d", "s0r", "s0k", "s0p"]
     assert [v["vid"] for v in sv] == names and all(v["pinned"] for v in sv)
     assert sv[0]["params"] == ml.V9 and all(v["params"] == dict(ml.V9, exit="struct") for v in sv[1:4])
     assert sv[4]["params"] == dict(ml.V9, ladder=5, cap=6) and sv[4]["level"] == 0       # v7g7 مجمّدة
@@ -152,7 +152,7 @@ def test_strat_variants_fixed_and_outside_evolution():
         v["closed"] = [{"tdate": D, "usd": -500.0}] * 3
     ml.evolve(st, D, random.Random(1))
     assert [v["vid"] for v in st["strat"]] == names   # التطور لا يمس النسخ الثابتة
-    assert len(ml.all_variants(st)) == 26
+    assert len(ml.all_variants(st)) == 27
     old = {"strat": [dict(v, closed=[{"tdate": D, "usd": 1.0}]) for v in sv[:4]]}
     ml.ensure_strat(old, D)
     assert [v["vid"] for v in old["strat"]] == names and old["strat"][0]["closed"]

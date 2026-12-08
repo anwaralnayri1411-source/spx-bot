@@ -1,0 +1,67 @@
+"""H-V9PULL (s0p): دخول الارتداد ولا إضافات في أيام الضيق. بلا شبكة."""
+import os
+import sys
+from datetime import datetime
+
+import pandas as pd
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+import mgt_lab as ml  # noqa: E402
+
+NY = ml.NY
+
+
+def t(h, m):
+    return datetime(2026, 12, 8, h, m, tzinfo=NY)
+
+
+def v0():
+    return {"vid": "s0p", "open": [], "closed": [], "params": {**ml.V9, "pull": True}}
+
+
+def test_s0p_registered():
+    assert ("s0p", 0) in ml.STRAT and ml.STRAT_PARAMS["s0p"] == {"pull": True}
+    assert "s0p" in ml.NOCHASE_VIDS and "s0p" in ml.REGIME_SKIP
+
+
+def test_narrow_day_flag_and_cache():
+    idx = [f"2026-11-{d:02d}" for d in range(1, 26)]
+    r = pd.Series([40.0] * 22 + [20.0, 20.0, 20.0], index=idx)
+    st = {}
+    assert ml.narrow_day(st, "2026-11-30", r) is True and st["narrow"]["2026-11-30"] is True
+    assert ml.narrow_day(st, "2026-11-30", pd.Series(dtype=float)) is True        # من الحفظ
+    assert ml.narrow_day({}, "2026-11-30", pd.Series([30.0] * 25, index=idx)) is False
+    assert ml.narrow_day({}, "2026-11-30", r.iloc[:10]) is False                    # أقل من 20 جلسة
+
+
+def test_late_pos():
+    idx = pd.date_range(t(9, 30), periods=60, freq="1min")
+    m1 = pd.DataFrame({"h": [7210.0 + i for i in range(60)], "l": [7200.0 + i for i in range(60)]}, index=idx)
+    assert ml.late_pos(m1, t(10, 29), 7269.0, "CALL") > 0.95
+    assert ml.late_pos(m1, t(10, 29), 7269.0, "PUT") < 0.05
+
+
+def test_pull_waits_then_enters_on_pullback():
+    v = v0()
+    assert ml.pull_step(v, t(9, 52), 7268.0, "CALL", True, 0.95, "2026-12-08") == (False, "انتظار ارتداد")
+    assert v["pend"]["CALL"]["lim"] == 7258.0
+    assert ml.pull_step(v, t(9, 55), 7262.0, "CALL", False, 0.5, "2026-12-08") == (False, None)
+    assert ml.pull_step(v, t(9, 58), 7257.5, "CALL", False, 0.1, "2026-12-08") == (True, "ارتداد")
+    assert "CALL" not in v["pend"]
+
+
+def test_pull_expires_after_30_min_and_not_late_enters_now():
+    v = v0()
+    ml.pull_step(v, t(10, 0), 7268.0, "CALL", True, 0.9, "2026-12-08")
+    assert ml.pull_step(v, t(10, 31), 7250.0, "CALL", False, 0.2, "2026-12-08") == (False, None)
+    assert "CALL" not in v["pend"]
+    assert ml.pull_step(v0(), t(10, 0), 7240.0, "PUT", True, 0.5, "2026-12-08") == (True, "any")
+
+
+def test_no_adds_and_one_direction():
+    v = v0()
+    v["closed"].append({"side": "PUT", "tdate": "2026-12-08"})
+    assert ml.pull_step(v, t(10, 40), 7225.0, "PUT", True, 0.2, "2026-12-08") == (False, "إضافة ممنوعة")
+    v2 = v0()
+    v2["open"].append({"side": "PUT", "tdate": "2026-12-08"})
+    assert ml.pull_step(v2, t(10, 40), 7225.0, "CALL", True, 0.2, "2026-12-08") == (False, None)
