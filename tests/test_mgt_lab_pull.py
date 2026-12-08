@@ -65,3 +65,35 @@ def test_no_adds_and_one_direction():
     v2 = v0()
     v2["open"].append({"side": "PUT", "tdate": "2026-12-08"})
     assert ml.pull_step(v2, t(10, 40), 7225.0, "CALL", True, 0.2, "2026-12-08") == (False, None)
+
+
+# ============================ H-BOXDIR (s0w) ============================
+def w0():
+    return {"vid": "s0w", "open": [], "closed": [], "params": {**ml.V9, "box": "inside_dir", "box_min_w": 12.0}}
+
+
+def test_s0w_registered():
+    assert ("s0w", 0) in ml.STRAT and ml.STRAT_PARAMS["s0w"] == {"box": "inside_dir", "box_min_w": 12.0}
+
+
+def test_s0w_trades_only_in_direction_of_last_break():
+    v = w0()
+    new = {"lo": 7205.0, "hi": 7222.0, "w": 17.0, "status": "inside", "end": "2026-12-08T11:25:00-05:00"}
+    assert not ml.box_wants(v, new, 7220.0, "PUT", "2026-12-08")                     # قبل أي كسر: لا دخول
+    ml.note_box_break(v, {"lo": 7232.0, "hi": 7245.0, "w": 13.0, "status": "break_down", "end": "2026-12-08T10:10:00-05:00"}, "2026-12-08")
+    assert v["last_break"]["dir"] == "down" and v["last_break"]["edge"] == 7232.0
+    assert ml.box_wants(v, new, 7219.0, "PUT", "2026-12-08")                          # قمة الصندوق الجديد بعد كسر هابط
+    assert not ml.box_wants(v, new, 7206.0, "CALL", "2026-12-08")                     # لا شراء عند القاع ضد الكسر
+    assert not ml.box_wants(v, new, 7212.0, "PUT", "2026-12-08")                      # منتصف الصندوق
+    assert not ml.box_wants(v, new, 7219.0, "PUT", "2026-12-09")                      # كسر يوم سابق لا يُحتسب
+
+
+def test_s0w_closes_like_inside_and_min_width():
+    v = w0()
+    assert ml.box_close_side(v, {"lo": 1, "hi": 2, "w": 1, "status": "break_up"}, None) == "PUT"
+    idx = pd.date_range(t(9, 30), periods=12, freq="5min")
+    rows = [(7206.0, 7221.0), (7205.0, 7222.0)] * 6                                  # صندوق 17 نقطة، 12 شمعة
+    m1 = pd.DataFrame({"o": [7213.0] * 12, "h": [r[1] for r in rows], "l": [r[0] for r in rows], "c": [7213.0] * 12, "v": [1.0] * 12}, index=idx)
+    assert ml.range_box(m1, t(10, 30)) is None                                       # الحد الأدنى 20 لا يراه
+    b = ml.range_box(m1, t(10, 30), 12.0)
+    assert b and b["lo"] == 7205.0 and b["hi"] == 7222.0 and b["status"] == "inside"
