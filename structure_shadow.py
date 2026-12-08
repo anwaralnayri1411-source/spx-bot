@@ -205,9 +205,12 @@ def box_events(bars, n):
         return []
     ev, _ = sb.simulate(a, sb.pivots(prev, BOX_T), BOX_TF)
     times = b[b.index.date == days[-1]].index
-    out = []
+    out, seen = [], set()
     for kind, _ok, i, lvl, d, _j, _px in ev:
         k = BOX_KINDS[kind]
+        if (i, round(lvl, 2), d) in seen:                                # ارتداد وإعادة اختبار على المستوى نفسه في الشمعة نفسها = دخول واحد
+            continue
+        seen.add((i, round(lvl, 2), d))
         out.append((f"{n.date().isoformat()}|{k}|{i}|{lvl:.2f}", k, "CALL" if d == 1 else "PUT", times[i] + timedelta(minutes=5)))
     return out
 
@@ -424,8 +427,24 @@ def verdicts(rows):
     return v, w
 
 
+def _dedup_box(rows):
+    """يحذف تكرار دخول الصندوق: نفس اليوم والشمعة والمستوى والجهة والهيكل يُحسب مرة واحدة (سجلات قبل إصلاح 8/12)."""
+    out, seen = [], set()
+    for r in rows:
+        pid = r.get("pos_id", "")
+        if pid.startswith("box:"):
+            p = pid.split("|")
+            key = (p[0], p[2], p[3], r.get("side"), r.get("kind"))
+            if key in seen:
+                continue
+            seen.add(key)
+        out.append(r)
+    return out
+
+
 def report():
     rows = list(csv.DictReader(open(LOG, encoding="utf-8"))) if os.path.exists(LOG) else []
+    rows = _dedup_box(rows)
     st = load_state()
     L = [("# ظل الصندوق الصغير على SPY (نتائج آلية، ورقي)" if SIGNAL == "smallbox" else "# ظل هيكل الصفقة على SPY (نتائج آلية، ورقي)"), "",
          "- كلها 1DTE على SPY بأسعار حية (شراء بالطلب وبيع بالبيع). لا تغيّر أي توصية. العينة صغيرة في البداية والحكم بالأيام.",

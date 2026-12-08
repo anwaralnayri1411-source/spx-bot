@@ -252,3 +252,14 @@ def test_run_smallbox_enters_vert_and_em05_once(monkeypatch, tmp_path):
     assert kinds == ["em05", "vert"] and all(it["side"] == "CALL" for it in st["items"] if "|brk|" in it["pos_id"])
     st2 = ss.run(datetime(2026, 12, 8, 9, 51, tzinfo=NY), fetch=fake_q, get_spot=lambda: 702.3, get_vix=lambda: 16.0, get_bars=lambda _n: b)
     assert sum("|brk|" in it["pos_id"] for it in st2["items"]) == 2
+
+
+def test_dedup_box_counts_same_bar_level_side_once():
+    rows = [{"pos_id": "box:2026-12-08|bnc|9|722.50", "side": "PUT", "kind": "vert"},
+            {"pos_id": "box:2026-12-08|rtst|9|722.50", "side": "PUT", "kind": "vert"},
+            {"pos_id": "box:2026-12-08|rtst|9|722.50", "side": "PUT", "kind": "em05"},
+            {"pos_id": "box:2026-12-08|bnc|9|721.77", "side": "CALL", "kind": "vert"},
+            {"pos_id": "SPX|x", "side": "PUT", "kind": "vert"}]
+    out = ss._dedup_box(rows)
+    assert len(out) == 4
+    assert [r["pos_id"] for r in out].count("box:2026-12-08|rtst|9|722.50") == 1
