@@ -2338,11 +2338,10 @@
    "jpmorgan chase nyse jpm maps real assets and ai themes for alternatives",
    "jpmorgan jpm stock drops as bank denies dark web data leak claim",
    "jpmorgan jpm denies dark web data breach claims as shares slip 2",
-   "jpmorgan rejects dark web data leak claims after shares drop 2"
+   "jpmorgan rejects dark web data leak claims after shares drop 2",
+   "news by cnbc tv18 on tradingview 2026 12 08 cnbctv 0323786c1094b 0"
   ],
   "COIN:PUT": [
-   "bitcoin flashes historic buy signal analyst urges investors not to panic",
-   "bitcoin trades below binance price on coinbase for 51 days amid cautious us etf withdrawals",
    "bitcoin slides under 70 000 as etf outflows and binance hack shake confidence",
    "bitcoin crashes to 68 000 but real test still lies ahead analyst says",
    "bitcoin s 30k crash warning moves closer as first breakdown level falls",
@@ -2740,11 +2739,11 @@
    "bitcoin btc survives biggest longs wipeout in history",
    "bitcoin ethereum altcoins face fresh volatility ahead of the fed rate decision is another downfall ahead",
    "department of labor clears regulatory path for crypto in 401 k s despite volatility concerns",
-   "bitcoin s crash cost one treasury firm 5 3 million and the next market test is hours away"
+   "bitcoin s crash cost one treasury firm 5 3 million and the next market test is hours away",
+   "bitcoin falls 22 in a week as etf outflows and liquidations hit crypto market",
+   "jordi visser banks face a bigger quantum risk than bitcoin"
   ],
   "HOOD:PUT": [
-   "bitcoin price forecast key macro events that could move btc this week",
-   "markets rule out 0 5 fed rate hike in december quarter point hike expected bitcoin dips amid etf outflows",
    "bitcoin s losing streak is second longest ever some observers see more downside crypto daily",
    "bitcoin price prediction is the worst over or will btc crash again",
    "trump issues serious china warning as crypto nightmare comes true",
@@ -3142,7 +3141,9 @@
    "bitcoin btc survives biggest longs wipeout in history",
    "bitcoin ethereum altcoins face fresh volatility ahead of the fed rate decision is another downfall ahead",
    "department of labor clears regulatory path for crypto in 401 k s despite volatility concerns",
-   "bitcoin s crash cost one treasury firm 5 3 million and the next market test is hours away"
+   "bitcoin s crash cost one treasury firm 5 3 million and the next market test is hours away",
+   "bitcoin falls 22 in a week as etf outflows and liquidations hit crypto market",
+   "jordi visser banks face a bigger quantum risk than bitcoin"
   ],
   "AAPL:CALL": [
    "loop capital lowers apple stock price target on iphone shipment concerns",
@@ -6010,7 +6011,9 @@
    "news:spot bitcoin etfs shed 1 8 billion as the 401 k crypto rule lands",
    "sharp@2026-12-08T15:07-05:00",
    "news:bitcoin ethereum altcoins face fresh volatility ahead of the fed rate decision is another downfall ahead",
-   "news:department of labor clears regulatory path for crypto in 401 k s despite volatility concerns"
+   "news:department of labor clears regulatory path for crypto in 401 k s despite volatility concerns",
+   "down-0.3",
+   "news:bitcoin falls 22 in a week as etf outflows and liquidations hit crypto market"
   ],
   "HOOD:PUT:2026-12-24:65@2026-12-08": [
    "news:sec proposes rules for broker dealers to hold crypto assets",
@@ -6030,7 +6033,8 @@
    "news:hood stock rises as robinhood rolls out 24 7 crypto perpetual futures",
    "driver",
    "news:spot bitcoin etfs shed 1 8 billion as the 401 k crypto rule lands",
-   "news:department of labor clears regulatory path for crypto in 401 k s despite volatility concerns"
+   "news:department of labor clears regulatory path for crypto in 401 k s despite volatility concerns",
+   "news:bitcoin falls 22 in a week as etf outflows and liquidations hit crypto market"
   ],
   "BA:PUT:2026-12-18:160": [
    "down-0.15",
@@ -6059,7 +6063,8 @@
   ],
   "NFLX:PUT:2026-12-24:58": [
    "down-0.15",
-   "stock1"
+   "stock1",
+   "down-0.3"
   ]
  },
  "stock_level": {
@@ -6072,11 +6077,6 @@
   "NFLX:PUT:2026-12-24:58": 1
  },
  "seen_macro": [
-  "citigroup adds january fed hike after run of hawkish data",
-  "oil prices rise following strait of hormuz attacks while increased supply moderates rally",
-  "us publishes proposed tariff text in section 301 probe targeting china s manufacturing overcapacity",
-  "democrats weigh tariff rollbacks while trying to keep the pressure on china",
-  "u s stock market today can insider buying give wall street s rebound staying power",
   "why active growth etf bkcg can beat rate hike volatility",
   "commentary as fed tightens real rates are still zero",
   "oil price forecast can brent reach 100 as strait of hormuz tensions escalate",
@@ -6671,7 +6671,12 @@
   "falling gas prices seen driving november cpi down but core inflation remains elevated",
   "wall street gains ground as big technology companies shake off a two day sell off",
   "bitcoin ethereum altcoins face fresh volatility ahead of the fed rate decision is another downfall ahead",
-  "fed expected to raise interest rates amid persistent inflation cooling labor market"
+  "fed expected to raise interest rates amid persistent inflation cooling labor market",
+  "gold edges down as traders brace for fed s final rate decision of the year",
+  "kevin warsh is about to raise rates but the fed s own models can t agree whether hikes will even fix inflation",
+  "dollar holds near 21 month peak as markets brace for fed hike",
+  "trump tariffs on canada face repeal push as democrats prepare to take congress",
+  "oil snaps losing streak amid gulf tensions"
  ],
  "sharp": {
   "NFLX:PUT:2026-12-18:60": 60.38,
