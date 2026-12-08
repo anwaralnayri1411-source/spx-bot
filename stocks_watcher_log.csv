@@ -8388,3 +8388,8 @@ time,pos_id,ticker,side,event,detail,entry,val,pnl,spot,need,tdays,advice,reason
 2026-12-08T14:16-05:00,HOOD:PUT:2026-12-24:65@2026-12-08,HOOD,PUT,driver,البتكوين +2.1%,2.85,2.42,-0.1509,69.56,0.1065,13,فكّر بالخروج,البتكوين انقلب ضدك
 2026-12-08T14:17-05:00,INTC:PUT:2026-12-18:53,INTC,PUT,stock,-1.01% منذ الدخول,2.47,,,55.325,0.0867,9,أبقِ,لا جديد يغيّر فكرة الصفقة
 2026-12-08T14:17-05:00,INTC:PUT:2026-12-18:52.5,INTC,PUT,stock,-2.02% منذ الدخول,2.44,,,55.325,0.0952,9,فكّر بالخروج,السهم يتحرك ضدك
+2026-12-08T14:27-05:00,NFLX:PUT:2026-12-18:60,NFLX,PUT,news,with/medium: Netflix’s Ad Revenue Missed Its Own Forecast. Sarandos Says 80% Growth Is “Not Too Bad” - 24/7 Wall St.,1.76,1.73,-0.017,59.485,0.0209,9,أبقِ,الخبر في صالح العقد
+2026-12-08T14:27-05:00,INTC:PUT:2026-12-18:53,INTC,PUT,contract,-17%,2.47,2.04,-0.1741,55.16,0.0839,9,أبقِ,الفكرة قائمة لكن العقد -17%؛ التزم بالوقف عند −40%
+2026-12-08T14:27-05:00,BA:PUT:2026-12-18:155,BA,PUT,stock,-1.00% منذ الدخول,1.63,0.99,-0.3926,164.13,0.0656,9,فكّر بالخروج,العقد خسر 39% (الوقف عند −40%)
+2026-12-08T14:33-05:00,V:CALL:2026-12-18:450,V,CALL,news,with/medium: Lithic Enters into Agreement with Visa for Intelligent Commerce Tokenization Services - marketscreener.com,2.57,2.07,-0.1946,436.54,0.0367,9,أبقِ,الخبر في صالح العقد | الفكرة قائمة لكن العقد -19%؛ التزم بالوقف عند −40%
+2026-12-08T14:38-05:00,UBER:PUT:2026-12-18:64,UBER,PUT,news,with/medium: Uber (UBER) Stock Is Down 3.0% Today: MoffettNathanson Downgrade - GuruFocus,1.54,2.52,0.6364,61.99,-0.0076,9,أبقِ,الخبر في صالح العقد
