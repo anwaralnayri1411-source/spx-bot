@@ -119,7 +119,8 @@
    "major bank cds at chase bank of america draw focus dec 7",
    "bank of america corporation nyse bac shareholder alert",
    "bank of america 20261207 irish residential 38 5 a ie mli",
-   "wells fargo adjusts price target on bank of america to 58 from 64"
+   "wells fargo adjusts price target on bank of america to 58 from 64",
+   "bank of america nyse bac sets new 52 week high still a buy"
   ],
   "AMZN:CALL": [
    "starting jan 1 2027 amazon seasonal workers get day one health coverage if they work at least 30 hours a week",
@@ -618,7 +619,11 @@
    "uber dec 2026 74 000 put uber261211p00074000 interactive stock chart",
    "uber faces valuation debate amid retail delivery expansion",
    "uber stock analysis trades at 62 44 down 2 23",
-   "uber technologies stock is falling tuesday what s going on"
+   "uber technologies stock is falling tuesday what s going on",
+   "is uber s deal with leap on retail delivery a gamechanger",
+   "uber downgraded to neutral by moffettnathanson",
+   "emerging robotaxi industry likely to cannibalize rideshare space moffitt nathanson lyft nasdaq",
+   "emerging robotaxi industry likely to cannibalize rideshare space moffettnathanson lyft nasdaq"
   ],
   "DIS:CALL": [
    "skydance rises 5 as steep post merger slide pauses disney gains 2 netflix slips",
@@ -709,7 +714,8 @@
    "netflix stock nflx gets a hold rating from stifel as better u s content execution will take time",
    "stifel initiated coverage on netflix with a new price target",
    "new disney price target as stock soars to 4 year high",
-   "the walt disney company dis hit a 52 week high can the run continue"
+   "the walt disney company dis hit a 52 week high can the run continue",
+   "are consumer discretionary stocks lagging covista inc cvsa this year"
   ],
   "NFLX:PUT": [
    "djt stock plummets to new lows trump appeal fades as 2026 midterms draw closer",
@@ -1015,7 +1021,12 @@
    "lawmakers dumped ai stocks during the sell off here s what they bought",
    "visa v stock could still be a bargain after its 113 run",
    "why 1 billionaire investor has nearly 50 of his portfolio in these 4 stocks",
-   "visa shares weekly forecast uptrend tests strength as price nears 438 resistance"
+   "visa shares weekly forecast uptrend tests strength as price nears 438 resistance",
+   "hang seng closes up 1 16 as buyers lift chinese equities",
+   "5 big funds bought o reilly automotive last quarter while 7 sold who s right",
+   "investors heavily search visa inc v here is what you need to know",
+   "mastercard stock just hit a record while the market fell time to take profits",
+   "s p 500 opens higher but nasdaq s lead is the real story"
   ],
   "PLTR:CALL": [
    "palantir sees ark invest reduce position and uk fund review pltr remains under pressure",
@@ -2264,8 +2275,6 @@
    "jpmorgan chase nyse jpm gains rating upgrades as business activity grows"
   ],
   "COIN:PUT": [
-   "about csx corp stove tokenized stock",
-   "bitcoin climbs above 70k and gold rises after cooler ppi report",
    "btc price on nov 13 2026 at 10am est prediction market",
    "bitcoin treasury firm posts 1 087b q3 profit d",
    "bitcoin price briefly crashes to 67 500 lowest since august as dollar holds 19 month high",
@@ -2663,11 +2672,11 @@
    "bitcoin slips below 47 000 as quantum computing risk lingers",
    "bitcoin crash below 41 000 what triggered record capitulation and where analysts see the bottom",
    "strategy sells 320m of common stock buys 293m of preferred and buys 24m of bitcoin mstr nasdaq",
-   "why is coinbase stock rallying today by investing com"
+   "why is coinbase stock rallying today by investing com",
+   "empery digital empd sells its last bitcoin to fund ai data center ending 17 month treasury run",
+   "bitcoin price prediction options traders eye 38k downside"
   ],
   "HOOD:PUT": [
-   "what s next bitcoin ethereum and xrp rise",
-   "gold and oil prices cool down how will bitcoin prices fluctuate",
    "hood adds live ipo pricing tools will anthropic drive engagement",
    "current price of ethereum for november 19 2026",
    "current price of bitcoin for nov 19 2026",
@@ -3065,7 +3074,9 @@
    "strategy buys bitcoin four weeks running but most share proceeds now defend its preferred stock",
    "bitcoin price prediction btc finds its strongest buying support since august",
    "btc price at 10 am cst on nov 27 2026",
-   "h100 loses 92 8 bitcoin in deribit liquidations days after launching active trading pool"
+   "h100 loses 92 8 bitcoin in deribit liquidations days after launching active trading pool",
+   "empery digital empd sells its last bitcoin to fund ai data center ending 17 month treasury run",
+   "bitcoin price prediction options traders eye 38k downside"
   ],
   "AAPL:CALL": [
    "loop capital lowers apple stock price target on iphone shipment concerns",
@@ -5843,15 +5854,6 @@
    "up0.25",
    "news:morgan stanley downgrades bank of america on capital markets growth expense flexibility bac nyse"
   ],
-  "NFLX:PUT:2026-12-24:59": [
-   "down-0.15",
-   "stock1",
-   "down-0.3",
-   "sharp@2026-12-04T11:57-05:00",
-   "news:netflix stock nflx gets a hold rating from stifel as better u s content execution will take time",
-   "sharp@2026-12-08T09:47-05:00",
-   "stock2"
-  ],
   "BAC:PUT:2026-12-18:47": [],
   "UBER:PUT:2026-12-24:65": [
    "up0.25",
@@ -5866,18 +5868,8 @@
    "news:uber shares slide 30 percent as revenue growth slows",
    "news:uber shares face volatility as growth slows and robotaxis expand",
    "news:uber faces valuation pressure as robotaxi plans slip",
-   "news:uber shares drop 30 percent as revenue growth slows"
-  ],
-  "NFLX:PUT:2026-12-18:58": [
-   "sharp@2026-12-07T09:45-05:00",
-   "down-0.15",
-   "stock1",
-   "sharp@2026-12-07T15:10-05:00",
-   "down-0.3",
-   "stock2",
-   "sharp@2026-12-08T09:46-05:00",
-   "stock3",
-   "sharp@2026-12-08T09:58-05:00"
+   "news:uber shares drop 30 percent as revenue growth slows",
+   "news:uber downgraded to neutral by moffettnathanson"
   ],
   "UBER:PUT:2026-12-18:64": [
    "down-0.15",
@@ -5897,7 +5889,8 @@
    "down-0.15"
   ],
   "JPM:PUT:2026-12-18:307.5": [
-   "down-0.15"
+   "down-0.15",
+   "up0.25"
   ],
   "V:CALL:2026-12-18:450": [
    "down-0.15",
@@ -5905,40 +5898,25 @@
   ],
   "JPM:PUT:2026-12-18:305": [
    "down-0.15"
+  ],
+  "INTC:PUT:2026-12-18:53": [],
+  "COIN:PUT:2026-12-18:90": [],
+  "HOOD:PUT:2026-12-24:65@2026-12-08": [],
+  "RIVN:PUT:2026-12-24:12": [
+   "down-0.15"
+  ],
+  "BA:PUT:2026-12-18:160": [
+   "down-0.15"
+  ],
+  "DIS:CALL:2026-12-24:135": [
+   "down-0.15"
   ]
  },
  "stock_level": {
-  "NFLX:PUT:2026-12-24:59": 2,
   "UBER:PUT:2026-12-18:64": 1,
-  "NFLX:PUT:2026-12-18:58": 3,
   "SOFI:PUT:2026-12-24:13": 1
  },
  "seen_macro": [
-  "rupee stages strong comeback biggest monthly gain in eight years",
-  "nvidia and other ai stocks rise and help wall street recover more of its sell off",
-  "cash management matters make it rewarding with cshi",
-  "economic calendar us manufacturing ism and jolts data in focus",
-  "us stock market today s p 500 dow in green nasdaq rises as nvidia other chip stocks surge up to 4",
-  "5 stocks to buy now according to wall street experts",
-  "gold edges higher as us dollar retreats from 20 month high fxstreet",
-  "how soaring diesel prices have raised costs across the us oil patch",
-  "pound sterling price news and forecast gbp usd strengthens to near 1 3050",
-  "gold futures close marginally higher despite us interest rate hike concerns",
-  "frank giustra u s federal debt interest costs could reach 2 trillion annually",
-  "us bond yields jump on fed rate hike bets",
-  "the fed isn t done raising rates these 3 dividend stocks actually win when they do",
-  "gold rises silver rallies as dollar eases ahead of key u s jobs data kitco am report",
-  "us dollar retreats from 20 month high as markets await us jobs data",
-  "bessent celebrates iran s currency slide as war costs mount for the u s",
-  "canadian dollar gains as us dollar rally loses steam jobs data in focus",
-  "gold ticks higher as traders await key us jobs data",
-  "gold rate today prices recover after morning fall rise 140 per 10 grams silver gains 981 per kg on december 1",
-  "us factory activity held near four year highs in november",
-  "resurgent us dollar pushes fx forecasters weakness calls further into 2027",
-  "wall st set for higher open as ai shares extend recovery",
-  "us 10 year yield rises past 5 as risk assets recover oil gains",
-  "resurgent us dollar pushes fx forecasters weakness calls further into 2027 reuters poll",
-  "us federal reserve rate outlook becomes a major global macro focus as investors reassess 2027 risks",
   "us job openings increase to highest level in nearly 2 1 2 years",
   "personal loans in december 2026 latest interest rates eligibility and how to find the best deal",
   "gold silver prices today why crude oil and us interest rates are affecting precious metals",
@@ -6513,13 +6491,36 @@
   "five lessons for managing international transactions in 2027",
   "goldman warns ai becoming major disinflationary force amid fed policy talks",
   "dow jones index",
-  "the biggest market event of the week is routine"
+  "the biggest market event of the week is routine",
+  "gold could hit 5 000 in late 2027 here are the conditions",
+  "gold retreats after hitting two week high ubs sees 5 000 an ounce by end of 2027",
+  "can the ecb and federal reserve tame inflation without hurting economic growth",
+  "wednesday s fed rate hike could be bigger than wall street expects here s why",
+  "wall street goes 23 5 and turns to crypto because banks can t keep up",
+  "fed chair risks trump s wrath ahead of expected rate rise",
+  "canadian stock market today tsx futures edge lower on higher for longer rate fears",
+  "forget nvidia 3 reasons this storage giant could surprise wall street",
+  "rba holds at 4 85 while trump opposes fed hike 8 dec 2026",
+  "trump tariffs fail to stop 15 surge in u s trade deficit",
+  "gold edges up as traders brace for fed s final rate decision of the year",
+  "a week of doubt",
+  "as fed kicks off meeting today trump demands giant rate cut but most expect rate increase and ongoing high mortgage rate",
+  "gold consolidates below 3 800 amid pre fed caution us dollar rebound",
+  "experts agree the fed might halt the us dollar rally",
+  "housing slump persists as mortgage rates top 7",
+  "futures edge up on commodity gains rate hike worries persist",
+  "fed could bring us dollar rally to a halt experts agree",
+  "pakistan fuel pricing update lifts petrol rate for dec 8 diesel held steady",
+  "wall street opens higher as enthusiasm brews before fed s decision",
+  "okta okta new products agentic security and sales momentum drive the rally",
+  "2 tn us federal deficit fuels fiscal stimulus as the economy grows 4 3",
+  "japan s economy contracts as bitcoin faces two potential rate hikes nine days apart",
+  "wall street opens higher ending two day sell off",
+  "it feels like december 2018 in the stock market ahead of the fed decision and investors should be worried"
  ],
  "sharp": {
   "NFLX:PUT:2026-12-18:60": 60.38,
-  "NFLX:PUT:2026-12-24:59": 60.38,
   "UBER:PUT:2026-12-24:65": 65.49,
-  "NFLX:PUT:2026-12-18:58": 60.67,
   "UBER:PUT:2026-12-18:64": 65.49,
   "SOFI:PUT:2026-12-24:13": 12.765
  }
