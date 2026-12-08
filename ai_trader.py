@@ -21,6 +21,8 @@ from zoneinfo import ZoneInfo
 
 import pandas as pd
 
+import day_plan as dp
+
 ROOT = os.path.dirname(os.path.abspath(__file__))
 NY = ZoneInfo("America/New_York")
 STATE = os.path.join(ROOT, "ai_trader_state.json")
@@ -43,6 +45,7 @@ FREE_POS_PCT, FREE_OPEN = 1.0, 99               # A وB بلا سقف حجم و�
 FREE_EVERY_MIN = 5                               # قرار A وB كل 5 دقائق
 OPEN_T, DECIDE_FROM, LAST_DECIDE, LAST_BUY = dtime(9, 30), dtime(9, 45), dtime(15, 45), dtime(15, 15)
 CLOSE_TODAY_AT, REPORT_AT, END_T = dtime(15, 50), dtime(16, 0), dtime(16, 10)
+PREP_FROM, OPEN_REVIEW_AT = dtime(9, 0), dtime(9, 35)       # H-PREOPEN: تحضير قبل الافتتاح ومراجعة الافتتاح
 BAND = 0.03
 UNDERS = (("SPY", "SPY", "SPY"), ("SPX", "SPX", "SPXW"))   # (الأداة، سلسلة Tastytrade، الجذر المطلوب)
 LOG_COLS = ["time", "spot", "action", "side", "expiry", "strike", "qty", "price", "confidence", "market_read", "factors",
@@ -977,6 +980,8 @@ def review_prompt(st, day, mem, log_path, post, missed=None, opps=""):
     except Exception as e:  # noqa: BLE001
         L.append(f"- لا سجل قرارات ({type(e).__name__})")
     extra = wait_cost_text(missed) + ("\n\n" + opps if opps else "")
+    if (st.get("plan_score") or {}).get("day") == day:      # H-PREOPEN
+        extra += "\n\n## خطتك اليومية ونتيجتها\n" + st["plan_score"]["text"]
     try:
         import pickle
         import trade_memory as tm
@@ -1246,6 +1251,111 @@ def commit_update(st, d, ok, now, trig, status, at, note):
     return note
 
 
+def spx_ratio(spot):
+    return (float(spot["SPX"]) / float(spot["SPY"])) if isinstance(spot, dict) and spot.get("SPX") and spot.get("SPY") else 1.0
+
+
+def today_bars(now, days=1):
+    """شموع SPY 5د: اليوم فقط (days=1) أو آخر days أيام تقويمية. None عند التعذر."""
+    try:
+        import live_bars
+        b = live_bars.spy_bars(now, days)
+        return b[b.index.date == now.date()] if days == 1 else b
+    except Exception as e:  # noqa: BLE001
+        print("الشموع:", type(e).__name__, e)
+        return None
+
+
+def day_plan_of(st, day):
+    p = st.get("plan")
+    return p if isinstance(p, dict) and p.get("day") == day else None
+
+
+def plan_card(phase, a, b, now):
+    """H-PREOPEN: بطاقة تيليجرام قصيرة (سطر لكل وكيل)."""
+    head = ("🧭 **تحضير الوكيلين قبل الافتتاح**" if phase == "prep" else "🔔 **مراجعة الافتتاح**") + f" · {now:%H:%M} نيويورك"
+    return "\n".join([head, dp.card_line("A", a, phase), dp.card_line("B", b, phase)])
+
+
+def run_plan(now, phase, no_ai, cache, learner=False):
+    """H-PREOPEN: تحضير قبل الافتتاح (prep) أو مراجعة الافتتاح (open) لوكيل واحد، مرة يومياً. يرجع الخطة أو None."""
+    st = load_state()
+    day = now.date().isoformat()
+    plan = day_plan_of(st, day) or {"day": day}
+    if plan.get(phase) or no_ai:
+        return None
+    if "g" not in cache:
+        cache["g"] = gather(now)
+    text, menu, spot, recs = cache["g"]
+    ratio = spx_ratio(spot)
+    if "bars5" not in cache:
+        cache["bars5"] = today_bars(now, 5)
+    bars = cache["bars5"]
+    today, prev = None, None
+    if bars is not None and len(bars):
+        today = bars[bars.index.date == now.date()]
+        past = sorted({d for d in bars.index.date if d < now.date()})
+        prev = bars[bars.index.date == past[-1]] if past else None
+    if learner:
+        text, menu = b_menu_text(text, menu)
+    head = text + "\n\n" + dp.yesterday_text(prev, ratio)
+    try:
+        head += "\n\n" + date_context(now)
+    except Exception as e:  # noqa: BLE001
+        head += f"\n\n## التاريخ: تعذر ({type(e).__name__})"
+    if phase == "open":
+        head += "\n\n" + path_summary(today, ratio)
+        head += "\n\n" + (dp.plan_text(dict(plan, open=None), today, ratio, note=False).replace("## خطتك اليومية", "## خطتك قبل الافتتاح", 1)
+                           if plan.get("prep") else "## خطتك قبل الافتتاح\nلم تُكتب (تعذر التحضير)؛ اكتب خطتك الآن من الافتتاح.")
+    if learner:
+        head += "\n\n" + memory_text(load_memory())
+    prompt = head + f"\n\nالوقت الآن {now:%H:%M} نيويورك. " + ("اكتب خطة اليوم." if phase == "prep" else "اختبر خطتك وحلّل من جديد.")
+    schema, rules = (dp.PLAN_SCHEMA, dp.PREP_RULES) if phase == "prep" else (dp.OPEN_SCHEMA, dp.OPEN_RULES)
+    if learner:
+        pb_path, bt_path = (os.path.join(os.path.dirname(STATE), f) for f in ("ai_trader_b_playbook.json", "ai_trader_b_backtests.jsonl"))
+        ctx = {"now": now, "menu": menu, "spot": spot, "closed": st["closed"], "pb_path": pb_path, "bt_path": bt_path}
+        d, trail = ask_agent(prompt, now, RULES + B_KNOWLEDGE + RULES_TRUE + RULES_TOOLS + rules
+                             + "\nأنهِ باستدعاء decide وفيه خطتك كاملة.", ctx, schema=schema)
+    else:
+        d, trail = ask_claude(prompt, now, schema, RULES + rules, kind=phase), []
+    if not d:
+        return None
+    p = dp.clean(d, schema)
+    p.update(at=now.isoformat(timespec="minutes"), ratio=round(ratio, 4), tools=trail)
+    try:
+        if prev is not None and len(prev) and isinstance(spot, dict) and spot.get("SPY"):
+            p["pre_pct"] = round((float(spot["SPY"]) / float(prev["Close"].iloc[-1]) - 1) * 100, 2)   # خط الأساس
+    except Exception:  # noqa: BLE001
+        pass
+    plan[phase] = p
+    st["plan"] = plan
+    json.dump(st, open(STATE, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    try:
+        journal(now, spot, {"action": "خطة", "market_read": f"{p['bias']} | {p.get('read', '')}", "factors": [],
+                            "wait_reason": p.get("verdict", "") or p.get("open_expect", ""), "confidence": p.get("confidence", 0)},
+                "خطة", dp.plan_text(plan, today, ratio, note=False))
+    except Exception as e:  # noqa: BLE001
+        print("سجل الخطة:", type(e).__name__, e)
+    return p
+
+
+def plan_score(st, now, day):
+    """H-PREOPEN: تقييم خطة اليوم وحفظه. يرجع سطر التقرير أو ""."""
+    plan = day_plan_of(st, day)
+    if not plan:
+        return ""
+    try:
+        p = dp.active(plan) or plan.get("prep") or plan.get("open") or {}
+        sc = dp.score(plan, today_bars(now), float(p.get("ratio") or 1.0))
+        dp.save_score(sc, dp.plans_path(STATE))
+        txt = dp.score_text(sc)
+        st["plan_score"] = {"day": day, "text": txt}
+        return txt
+    except Exception as e:  # noqa: BLE001
+        print("تقييم الخطة:", type(e).__name__, e)
+        return ""
+
+
 def run_book(now, force, no_send, no_ai, cache, learner=False):
     """دورة محفظة واحدة. cache: مدخلات مشتركة بين المحفظتين في التشغيل نفسه."""
     st = load_state()
@@ -1279,6 +1389,12 @@ def run_book(now, force, no_send, no_ai, cache, learner=False):
             head += "\n\n" + date_context(now)          # H-DATECTX: لـA وB
         except Exception as e:  # noqa: BLE001
             head += f"\n\n## التاريخ: تعذر ({type(e).__name__})"
+        try:                                              # H-PREOPEN: الخطة اليومية وحالة سيناريوهاتها
+            if "today" not in cache:
+                cache["today"] = today_bars(now)
+            head += "\n\n" + dp.plan_text(day_plan_of(st, day), cache["today"], spx_ratio(spot))
+        except Exception as e:  # noqa: BLE001
+            head += f"\n\n## خطتك اليومية: تعذرت ({type(e).__name__})"
         trig, t_status, t_at = (st.get("trigger") if learner else None), None, None
         if trig:
             try:
@@ -1344,6 +1460,7 @@ def run_book(now, force, no_send, no_ai, cache, learner=False):
     if now.time() >= REPORT_AT and st.get("report_day") != day:
         recs = today_recs(day)
         record_after(st, day)
+        plan_line = plan_score(st, now, day)
         if learner:
             mem = load_memory()
             summary, added = run_review(st, now, LOG, mem)
@@ -1353,9 +1470,10 @@ def run_book(now, force, no_send, no_ai, cache, learner=False):
                                                        "pb_path": pb_path, "bt_path": bt_path}) if not no_ai else ""
             except Exception as e:  # noqa: BLE001
                 lab = f"\n🧪 المختبر: تعذر ({type(e).__name__})"
-            send(learner_report(st, now, recs, summary, added, mem) + ("\n" + lab if lab else ""), no_send)
+            send(learner_report(st, now, recs, summary, added, mem) + ("\n\n" + plan_line if plan_line else "")
+                 + ("\n" + lab if lab else ""), no_send)
         else:
-            send(day_report(st, now, recs), no_send)
+            send(day_report(st, now, recs) + ("\n\n" + plan_line if plan_line else ""), no_send)
         st["report_day"] = day
     json.dump(st, open(STATE, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 
@@ -1379,6 +1497,22 @@ def main(argv):
         day = max(c["exit_time"][:10] for c in load_state()["closed"])
         t = datetime.fromisoformat(day + "T16:20:00").replace(tzinfo=NY)
         print(run_review(load_state(), t, LOG))
+        return
+    phase = "prep" if "--prep" in argv else "open" if "--open-review" in argv else None
+    if phase is None and now.weekday() < 5:
+        phase = "prep" if PREP_FROM <= now.time() < OPEN_T else "open" if OPEN_REVIEW_AT <= now.time() < DECIDE_FROM else None
+    if phase:                                    # H-PREOPEN
+        cache = {}
+        start_learner(STATE)
+        a = run_plan(now, phase, no_ai, cache)
+        base = STATE, LOG, JOURNAL, USAGE
+        STATE, LOG, JOURNAL, USAGE = (b_path(x) for x in base)
+        try:
+            b = run_plan(now, phase, no_ai, cache, learner=True)
+        finally:
+            STATE, LOG, JOURNAL, USAGE = base
+        if a or b:
+            send(plan_card(phase, a, b, now), no_send)
         return
     if not force and (now.weekday() >= 5 or not DECIDE_FROM <= now.time() <= END_T):
         print("خارج الجلسة.")
