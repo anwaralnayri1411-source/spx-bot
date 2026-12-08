@@ -275,7 +275,7 @@ main() {
     ai_trader)
       group=ai-trader; envs="TG ANTHROPIC ALPACA LQ TASTY DESKALPACA"; extra_env="LIVE_BARS_SPX=1"   # المتداول الذكي الورقي (H-AITRADER): لـTELEGRAM_CHAT_ID وحده، لا أوامر حقيقية
       cmds=("$py ai_trader.py" "$py b_mirror.py" "$py platform_export.py" "$py stocks_export.py")   # stocks_export: لقطة «الشركات الآن» (H-STOCKSDESK)؛ b_mirror: مرآة B على Alpaca الورقي (H-BMIRROR)؛ platform_export: لقطة «SPX الآن» لمكتب التداول (H-PLATFORM1)، يخرج دائماً بـ0
-      files="ai_trader_state.json ai_trader_log.csv ai_trader_usage.csv research/ai_trader_journal.md messages_ai_trader.jsonl ai_trader_b_state.json ai_trader_b_log.csv ai_trader_b_usage.csv ai_trader_b_memory.json research/ai_trader_b_journal.md ai_trader_b_flow.json ai_trader_b_playbook.json ai_trader_b_backtests.jsonl"
+      files="ai_trader_state.json ai_trader_log.csv ai_trader_usage.csv research/ai_trader_journal.md messages_ai_trader.jsonl ai_trader_b_state.json ai_trader_b_log.csv ai_trader_b_usage.csv ai_trader_b_memory.json research/ai_trader_b_journal.md ai_trader_b_flow.json ai_trader_b_playbook.json ai_trader_b_backtests.jsonl ai_trader_plans.jsonl ai_trader_b_plans.jsonl"
       msg="ai trader" ;;
     trade_memory)
       group=trade-memory; envs="ALPACA LQ"   # ذاكرة الصفقات الحية لـB (H-TRADEMEM، 3/12/2026): بعد الإغلاق، البيانات في SPXBOT_DATA (لا git)
