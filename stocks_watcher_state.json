@@ -674,7 +674,8 @@
    "rivian slips 2 6 despite autonomy day reveal and uber milestone",
    "uber uber stock forecast price prediction for 2026 2027 2028 2030 2040 and beyond",
    "the bancorp tbbk jumps 6 on uber driver credit line partnership",
-   "why the bancorp tbbk stock is jumping today uber driver credit line"
+   "why the bancorp tbbk stock is jumping today uber driver credit line",
+   "rivian just lost nearly 800 million in market value in a day despite unveiling a robotaxi built for uber here s what it "
   ],
   "DIS:CALL": [
    "skydance rises 5 as steep post merger slide pauses disney gains 2 netflix slips",
@@ -6151,29 +6152,15 @@
    "down-0.15",
    "sharp@2026-12-09T13:30-05:00"
   ],
-  "BA:PUT:2026-12-18:157.5": [],
-  "JPM:PUT:2026-12-18:302.5": []
+  "BA:PUT:2026-12-18:157.5": [
+   "down-0.15"
+  ],
+  "JPM:PUT:2026-12-18:302.5": [
+   "down-0.15"
+  ]
  },
  "stock_level": {},
  "seen_macro": [
-  "treasury yields ease with 10 year above 5 ahead of jobs report",
-  "oil loses 2 as us inventory build offsets strait of hormuz tensions",
-  "poilievre talks carbon taxes avoids criticizing carney at conservative forum in d c",
-  "nvidia could be doing the fed s job without raising interest rates",
-  "bitcoin rebounds at the wall street open as crypto ceos calm encryption fears",
-  "senator elizabeth warren probes 1 83 bn united fidelity bank failure",
-  "asx set to edge up wall street swings on nvidia bitcoin falls sharply after warning",
-  "bitcoin falls sharply while u s stocks swing in the wake of nvidia s moves",
-  "taiwan semiconductor is up 24 this year can tsm stock hit wall street s 590 target by 2028",
-  "national ogse blueprint forum 2026 positioning local players for global growth",
-  "asx set to edge up wall street swings on nvidia bitcoin plunges after encryption warning",
-  "trump calls for lower us interest rates after warsh praises economy",
-  "trump says us should lower interest rates spoke with fed chair warsh",
-  "nvidia nasdaq nvda stock price forecast after jensen huang s senate hearing",
-  "trump s proposed tariffs are the same ol same ol for american farmers",
-  "us money market fund inflows hit a 6 1 2 year high on expectations of fed rate hikes",
-  "the new york times president trump said kevin m warsh the chairman of the federal reserve called him to laud the strengt",
-  "wall st set for cautious open before payrolls data as ai fears dominate",
   "trump s expired tariffs face suit for 31 billion in refunds",
   "economists expect two fed rate hikes through march as inflation risks tilt higher",
   "top u s trade official says harvard should sit down and negotiate with striking grad students",
@@ -6755,7 +6742,25 @@
   "trump humiliated as fed ignores plea to drop interest rate",
   "fed raises interest rates by 25 basis points as bitcoin again trades above 50k",
   "instant view fed unanimously raises rates by a quarter point",
-  "us stocks fall after the federal reserve hikes interest rates and indicates more to come"
+  "us stocks fall after the federal reserve hikes interest rates and indicates more to come",
+  "wall street steadies before fed chips offset tech weakness",
+  "fed raises rates what it means for your credit cards mortgages car loans and savings",
+  "watch live warsh speaks after federal reserve hikes interest rates",
+  "live updates federal reserve lifts key interest rate signals more hikes despite trump s pressure",
+  "federal reserve raises interest rates ratcheting up inflation fight",
+  "federal reserve raises interest rates by a quarter point despite pressure from trump for cuts",
+  "fed hikes interest rates predicts more to come in 2027",
+  "federal reserve rate hike increases urgency around loan resolutions",
+  "fed raises interest rates what it could mean for your mortgage or car loan",
+  "fed raises interest rates by quarter percentage point projects at least two more hikes next year",
+  "breaking news the federal reserve raised interest rates for the second time this year defying president trump s calls fo",
+  "fed unanimously raises rates by a quarter point",
+  "how the federal reserve s rate hike will affect your borrowing from credit cards to mortgages",
+  "federal reserve raises rates again with 2 more hikes expected in 2027 abc news",
+  "federal reserve chair warsh holds news conference",
+  "the fed raises rates what consumers can expect to pay after new hike",
+  "federal reserve raises interest rates defying trump s calls for cuts",
+  "fed raises rates by quarter percentage point sees multiple hikes next year"
  ],
  "sharp": {
   "NFLX:PUT:2026-12-18:60": 60.38,
