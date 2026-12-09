@@ -6065,7 +6065,9 @@
   ],
   "MA:CALL": [
    "what mastercard doubters got wrong",
-   "can digital trade help finance the energy transition"
+   "can digital trade help finance the energy transition",
+   "cme vs sofi technologies which stock is a better buy for 2027",
+   "nu vs sofi technologies which stock is a better buy for 2027"
   ]
  },
  "fired": {
@@ -6155,24 +6157,22 @@
   ],
   "BA:PUT:2026-12-18:155@2026-12-09": [
    "down-0.15",
-   "sharp@2026-12-09T13:30-05:00"
+   "sharp@2026-12-09T13:30-05:00",
+   "down-0.3"
   ],
   "BA:PUT:2026-12-18:157.5": [
-   "down-0.15"
+   "down-0.15",
+   "sharp@2026-12-09T15:52-05:00",
+   "down-0.3"
   ],
   "JPM:PUT:2026-12-18:302.5": [
-   "down-0.15"
+   "down-0.15",
+   "down-0.3",
+   "sharp@2026-12-09T15:51-05:00"
   ]
  },
  "stock_level": {},
  "seen_macro": [
-  "nasdaq composite today tech wobbles after openai swings and misses on revenue",
-  "s p 500 today nvidia getting hit by openai miss washington scrutiny",
-  "crude oil prices today what s driving wti and what investors should watch next",
-  "gold rose in four of five fed hiking cycles history shows",
-  "ebola oil shocks and capital flight nuwagaba explains shilling slide",
-  "adobe adbe reports q4 on dec 9 here s why wall street remains split on adbe stock",
-  "the fed could hike interest rates yet again in december here s what that means for bitcoin",
   "november jobs report could decide how hard the fed hikes rates as hiring looks set to cool to 90 000",
   "stocks fall as openai report revives payoff fears markets wrap",
   "the week ahead fed meeting us cpi broadcom earnings",
@@ -6765,7 +6765,14 @@
   "federal reserve ignores trump s demands votes unanimously to raise interest rates",
   "federal reserve hikes interest rates in defiance of donald trump",
   "fed raises interest rates for a second time this year despite trump pressure",
-  "fed hikes rates and signals more to come"
+  "fed hikes rates and signals more to come",
+  "why is coinbase stock up today shares jump 8 to 106 91 as quantum group card perks lift coin",
+  "bank of canada raises its policy rate again to 2 75",
+  "view fed unanimously raises rates by a quarter point",
+  "us federal reserve raises key interest rate by 0 25 points",
+  "federal reserve raises interest rates",
+  "fed unanimously raises rates treasury yields pull back",
+  "fed unanimously raises interest rates with two more hikes forecasted for 2027"
  ],
  "sharp": {
   "NFLX:PUT:2026-12-18:60": 60.38,
@@ -6776,6 +6783,8 @@
   "BA:PUT:2026-12-18:160": 162.2,
   "BA:PUT:2026-12-18:155@2026-12-09": 162.2,
   "UBER:PUT:2026-12-18:62": 61.32,
-  "UBER:PUT:2026-12-24:60": 61.32
+  "UBER:PUT:2026-12-24:60": 61.32,
+  "JPM:PUT:2026-12-18:302.5": 312.29,
+  "BA:PUT:2026-12-18:157.5": 161.69
  }
 }
