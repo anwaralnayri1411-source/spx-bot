@@ -1,7 +1,68 @@
 {
- "open": [],
+ "open": [
+  {
+   "entry_time": "2026-12-09T14:35-05:00",
+   "side": "PUT",
+   "role": "bot",
+   "contract": "SPXW261210P07195000",
+   "strike": 7195,
+   "exp": "2026-12-10",
+   "edge": 9.8,
+   "bot_sent": 0,
+   "reasons": "حدث كبير اليوم: قرار الفيدرالي (FOMC). ننتظر ما بع",
+   "spot": 7193.21,
+   "entry": 47.63,
+   "entry_src": "alpaca",
+   "val30": ""
+  },
+  {
+   "entry_time": "2026-12-09T14:35-05:00",
+   "side": "CALL",
+   "role": "opp",
+   "contract": "SPXW261210C07195000",
+   "strike": 7195,
+   "exp": "2026-12-10",
+   "edge": 9.8,
+   "bot_sent": 0,
+   "reasons": "حدث كبير اليوم: قرار الفيدرالي (FOMC). ننتظر ما بع",
+   "spot": 7193.21,
+   "entry": 46.62,
+   "entry_src": "alpaca",
+   "val30": ""
+  },
+  {
+   "entry_time": "2026-12-09T14:35-05:00",
+   "side": "PUT",
+   "role": "spy_bot",
+   "contract": "SPY261210P00718000",
+   "strike": 718,
+   "exp": "2026-12-10",
+   "edge": 9.8,
+   "bot_sent": 0,
+   "reasons": "حدث كبير اليوم: قرار الفيدرالي (FOMC). ننتظر ما بع",
+   "spot": 718.12,
+   "entry": 4.72,
+   "entry_src": "alpaca",
+   "val30": ""
+  },
+  {
+   "entry_time": "2026-12-09T14:35-05:00",
+   "side": "CALL",
+   "role": "spy_opp",
+   "contract": "SPY261210C00718000",
+   "strike": 718,
+   "exp": "2026-12-10",
+   "edge": 9.8,
+   "bot_sent": 0,
+   "reasons": "حدث كبير اليوم: قرار الفيدرالي (FOMC). ننتظر ما بع",
+   "spot": 718.12,
+   "entry": 4.82,
+   "entry_src": "alpaca",
+   "val30": ""
+  }
+ ],
  "last": {
   "CALL": "2026-12-01T14:35-05:00",
-  "PUT": "2026-12-07T14:35-05:00"
+  "PUT": "2026-12-09T14:35-05:00"
  }
 }
