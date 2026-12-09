@@ -125,7 +125,13 @@ SCHEMA_B["properties"]["trigger"] = {       # H-COMMIT (4/12/2026): الشرط �
     "properties": {"side": {"type": "string", "enum": ["CALL", "PUT", ""]}, "kind": {"type": "string", "enum": ["zone", "break"]},
                    "low": {"type": "number"}, "high": {"type": "number"},
                    "stop": {"type": "number"}, "until": {"type": "string"}, "note": {"type": "string"}}}
-RULES_B = RULES + """
+# H-BUNBOUND (9/12/2026، قرار المستخدم «لم أضع له قيوداً… يتداول بنفسه»): نص B الأساسي بلا بقايا القيود القديمة
+RULES_B_BASE = (RULES
+                .replace("العقد الواحد ≤ 30% من قيمة المحفظة؛ ≤ 3 مراكز مفتوحة.", "الحجم وعدد المراكز قرارك.")
+                .replace("- لا شراء بعد 15:15 نيويورك؛ عقد اليوم يُغلق آلياً 15:50؛", "- عقد اليوم يُغلق آلياً 15:50؛")
+                .replace(" الانتظار قرار مشروع إن لم تتضح الصورة.", ""))
+assert RULES_B_BASE != RULES
+RULES_B = RULES_B_BASE + """
 لديك دروس من جلساتك السابقة في قسم «دروسك». «قاعدة» تأكدت في أيام مختلفة، و«فرضية» لم تتأكد بعد. طبّق ما ينطبق شرطه الآن،
 واذكر في lessons_used أرقام الدروس التي أثرت في قرارك (مثل L1)، واتركها فارغة إن لم يؤثر درس. الدروس لا تتجاوز القواعد الثابتة.
 تحديث H-BLEARN: الدروس إرشاد مبني على أيام قليلة، لا أوامر. بجانب كل درس عدد أيامه المؤيدة والمعارضة والفرص التي فوّتها.
@@ -198,7 +204,9 @@ def _load_brief():
 
 
 B_KNOWLEDGE = _load_brief()
-RULES_FREE_B = RULES_FREE.replace(FEAR_LINE, "الدخول بعد اندفاع كبير خسر في أيام التذبذب وربح في أيام الاتجاه؛ احكم بنوع اليوم لا بخسارة سابقة.")
+RULES_FREE_B = (RULES_FREE.replace(FEAR_LINE, "الدخول بعد اندفاع كبير خسر في أيام التذبذب وربح في أيام الاتجاه؛ احكم بنوع اليوم لا بخسارة سابقة.")
+                .replace("الشرط الشرعي، لا شراء بعد 15:15، إغلاق عقد اليوم 15:50.", "الشرط الشرعي، وسعر العقد، وميزانيتك، وأوقات السوق.")
+                .replace("هذا يلغي سقف 30% وحد 3 مراكز المذكورين أعلاه. ", ""))
 
 
 def scenario_note(d):
@@ -1459,7 +1467,7 @@ def run_plan(now, phase, no_ai, cache, learner=False):
     if learner:
         pb_path, bt_path = (os.path.join(os.path.dirname(STATE), f) for f in ("ai_trader_b_playbook.json", "ai_trader_b_backtests.jsonl"))
         ctx = {"now": now, "menu": menu, "spot": spot, "closed": st["closed"], "pb_path": pb_path, "bt_path": bt_path}
-        d, trail = ask_agent(prompt, now, RULES + B_KNOWLEDGE + RULES_TRUE + RULES_TOOLS + rules
+        d, trail = ask_agent(prompt, now, RULES_B_BASE + B_KNOWLEDGE + RULES_TRUE + RULES_TOOLS + rules
                              + "\nأنهِ باستدعاء decide وفيه خطتك كاملة.", ctx, schema=schema)
     else:
         d, trail = ask_claude(prompt, now, schema, RULES + rules, kind=phase), []

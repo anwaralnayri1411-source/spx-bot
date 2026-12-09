@@ -410,3 +410,10 @@ def test_review_rules_and_prompt_carry_opportunities(tmp_path):
     st = at.new_state()
     txt = at.review_prompt(st, "2026-12-04", at.new_memory(), str(tmp_path / "none.csv"), {}, None, "## فرص اليوم\n- x")
     assert "## فرص اليوم" in txt
+
+
+def test_b_prompt_has_no_leftover_limits():
+    import ai_trader as at
+    for t in ("15:15", "30%", "الانتظار قرار مشروع", "≤ 3 مراكز"):
+        assert t not in at.RULES_B and t not in at.RULES_FREE_B
+    assert "15:15" in at.RULES          # A بلا تغيير
