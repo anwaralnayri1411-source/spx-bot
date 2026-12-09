@@ -1396,6 +1396,34 @@ def b_wake_due(st, now, spx_now, bars, ratio, t_status, exits, day):
     mins = int(w.get("minutes") or 0) or (0 if (ab or be) else B_WAKE_DEFAULT)
     if mins and now - set_t >= timedelta(minutes=mins) - timedelta(seconds=90):
         return True, f"مرّت {mins} دقيقة كما طلبت" if int(w.get("minutes") or 0) else f"مرّت {mins} دقيقة ولم تحدد موعداً"
+    return market_watch(now, set_t, spx_now, bars, ratio)
+
+
+WATCH_PTS, WATCH_GAP = 10.0, timedelta(minutes=10)    # H-BWATCH (9/12/2026)
+
+
+def market_watch(now, set_t, spx_now, bars, ratio):
+    """H-BWATCH: مراقب حركة بلا ذكاء اصطناعي يوقظ B عند حركة لافتة بعد آخر قرار (≥10د): ±10 نقاط في 10د، أو قمة/قاع جديد لليوم."""
+    if bars is None or not len(bars) or now - set_t < WATCH_GAP - timedelta(seconds=90):
+        return False, ""
+    b = bars[bars.index + pd.Timedelta(minutes=5) <= now].astype(float) * ratio      # الشموع المكتملة
+    if not len(b):
+        return False, ""
+    px = spx_now if spx_now else float(b["Close"].iloc[-1])
+    ref = b[b.index + pd.Timedelta(minutes=5) <= now - timedelta(minutes=10)]
+    if len(ref):
+        mv = px - float(ref["Close"].iloc[-1])
+        if abs(mv) >= WATCH_PTS:
+            return True, f"مراقب الحركة: SPX تحرك {mv:+.1f} نقطة في آخر 10 دقائق (الآن {px:,.1f})"
+    before, after = b[b.index + pd.Timedelta(minutes=5) <= set_t], b[b.index + pd.Timedelta(minutes=5) > set_t]
+    if len(before):
+        hi0, lo0 = float(before["High"].max()), float(before["Low"].min())
+        hi1 = max(float(after["High"].max()) if len(after) else px, px)
+        lo1 = min(float(after["Low"].min()) if len(after) else px, px)
+        if hi1 > hi0:
+            return True, f"مراقب الحركة: قمة جديدة لليوم {hi1:,.1f} بعد آخر قرار لك (القمة السابقة {hi0:,.1f})"
+        if lo1 < lo0:
+            return True, f"مراقب الحركة: قاع جديد لليوم {lo1:,.1f} بعد آخر قرار لك (القاع السابق {lo0:,.1f})"
     return False, ""
 
 
@@ -1424,6 +1452,7 @@ def b_after(st, d, now, ratio, day, no_send):
     if reqs:
         st["requests"] = [r for r in st.get("requests") or [] if str(r[0])[:10] == day] + [[now.isoformat(timespec="minutes"), r] for r in reqs]
         note += f" | طلبات: {len(reqs)}"
+        send(f"📮 طلب من B {now:%H:%M}:" + "".join(f"\n• {r}" for r in reqs), no_send)      # H-BWATCH: فوراً
     j = st.get("b_journal_day") if (st.get("b_journal_day") or {}).get("day") == day else {"day": day, "items": []}
     j["items"].append([f"{now:%H:%M}", f"{d.get('action')} | {short(d.get('market_read', ''), 80)} | {note}"])
     st["b_journal_day"] = j

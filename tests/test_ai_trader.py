@@ -417,3 +417,34 @@ def test_b_prompt_has_no_leftover_limits():
     for t in ("15:15", "30%", "الانتظار قرار مشروع", "≤ 3 مراكز"):
         assert t not in at.RULES_B and t not in at.RULES_FREE_B
     assert "15:15" in at.RULES          # A بلا تغيير
+
+
+def _wbars(closes, start="2026-12-09 09:30"):
+    import pandas as pd
+    idx = pd.date_range(start, periods=len(closes), freq="5min", tz="America/New_York")
+    return pd.DataFrame({"High": [c + 0.2 for c in closes], "Low": [c - 0.2 for c in closes], "Close": closes}, index=idx)
+
+
+def test_market_watch_wakes_on_10pt_move_and_new_high():
+    import ai_trader as at
+    from datetime import datetime
+    from zoneinfo import ZoneInfo
+    ny = ZoneInfo("America/New_York")
+    bars = _wbars([720, 721, 722, 723, 724, 725])              # حتى 09:55 (مكتملة 10:00)
+    set_t = datetime(2026, 12, 9, 9, 51, tzinfo=ny)
+    now = datetime(2026, 12, 9, 10, 1, tzinfo=ny)
+    due, why = at.market_watch(now, set_t, 736.0, bars, 1.0)
+    assert due and "تحرك" in why
+    due, why = at.market_watch(now, set_t, 725.3, bars, 1.0)    # حركة صغيرة لكن قمة جديدة بعد القرار
+    assert due and "قمة جديدة" in why
+
+
+def test_market_watch_quiet_and_min_gap():
+    import ai_trader as at
+    from datetime import datetime
+    from zoneinfo import ZoneInfo
+    ny = ZoneInfo("America/New_York")
+    bars = _wbars([720, 724, 721, 723, 722, 722.5])
+    set_t = datetime(2026, 12, 9, 9, 51, tzinfo=ny)
+    assert at.market_watch(datetime(2026, 12, 9, 10, 1, tzinfo=ny), set_t, 722.4, bars, 1.0) == (False, "")
+    assert at.market_watch(datetime(2026, 12, 9, 9, 55, tzinfo=ny), set_t, 760.0, bars, 1.0) == (False, "")   # أقل من 10د
