@@ -659,7 +659,9 @@
    "what s happening with rivian stock today",
    "advance auto parts vs uber technologies which stock is a better buy for 2027",
    "rivian stock slips despite d2 robotaxi unveiling and 250m uber investment",
-   "uber stock is near its cheapest ever on free cash flow one analyst still says wait"
+   "uber stock is near its cheapest ever on free cash flow one analyst still says wait",
+   "rivian unveils d2 robotaxi as part of autonomous vehicle agreement with uber rivn nasdaq",
+   "bancorp ties up with uber for line of credit shares jump over 6 tbbk nasdaq"
   ],
   "DIS:CALL": [
    "skydance rises 5 as steep post merger slide pauses disney gains 2 netflix slips",
@@ -1108,7 +1110,8 @@
    "big name partnerships 101 company stories in 30 days",
    "etfs are net sellers of visa v on monday",
    "ai model picks 1 etf and 3 stocks to hold for the next five years",
-   "6 dow giants quietly turn october breakouts into solid gains"
+   "6 dow giants quietly turn october breakouts into solid gains",
+   "visa v powers new ai agent payments layer"
   ],
   "PLTR:CALL": [
    "palantir sees ark invest reduce position and uk fund review pltr remains under pressure",
@@ -1189,7 +1192,9 @@
    "thiel buys 122m sankar sells 20m mixed signals from palantir insiders",
    "bernstein sees palantir as a potential 100b arr decision making platform here s what it takes",
    "is palantir technologies pltr a buy as wall street analysts look optimistic",
-   "pltr rises as upward price move continues near intraday highs"
+   "pltr rises as upward price move continues near intraday highs",
+   "oracle palantir and dell could ride the next wave of ai growth",
+   "anthropic will join the nasdaq 100 on dec 21 history says this is what happens to stocks before index inclusion"
   ],
   "GOOGL:PUT": [
    "wall street continues to systematically undervalue alphabet so i continue to buy",
@@ -3494,7 +3499,8 @@
    "boeing plans to cut 5 of workforce which could slow struggling 737 production",
    "a 2 500 reason why boeing stock in focus today",
    "shareholder alert bernstein liebhard llp announces a",
-   "ba shareholder alert february 2 2027 lead plaintiff deadline in the boeing company securities class action contact levi "
+   "ba shareholder alert february 2 2027 lead plaintiff deadline in the boeing company securities class action contact levi ",
+   "boeing plans 2 500 job cuts amid 737 max production struggles report"
   ],
   "NVDA:PUT": [
    "nvidia stock is set for its worst month in a year time to buy the dip",
@@ -6068,7 +6074,8 @@
    "news:uber downgraded by arete with a new price target",
    "news:uber technologies stock cut to sell as arete lowers target to 46",
    "news:uber technologies stock sinks to 52 week low here s why",
-   "news:uber technologies shares hit new 52 week low after analyst downgrade"
+   "news:uber technologies shares hit new 52 week low after analyst downgrade",
+   "news:rivian unveils d2 robotaxi as part of autonomous vehicle agreement with uber rivn nasdaq"
   ],
   "BAC:PUT:2026-12-24:46": [
    "down-0.15",
@@ -6078,7 +6085,8 @@
   "V:CALL:2026-12-18:450": [
    "down-0.15",
    "down-0.3",
-   "news:lithic enters into agreement with visa for intelligent commerce tokenization services"
+   "news:lithic enters into agreement with visa for intelligent commerce tokenization services",
+   "news:visa v powers new ai agent payments layer"
   ],
   "JPM:PUT:2026-12-18:305": [
    "down-0.15",
@@ -6099,7 +6107,8 @@
    "news:boeing stock falls on 5 workforce cut plans and 737 max production delays",
    "news:boeing ba plans about 2 500 job cuts amid 737 max production strain",
    "news:boeing ba to cut about 2 500 commercial jobs as 737 output lags targets",
-   "news:boeing plans to cut 5 of workforce which could slow struggling 737 production"
+   "news:boeing plans to cut 5 of workforce which could slow struggling 737 production",
+   "news:boeing plans 2 500 job cuts amid 737 max production struggles report"
   ],
   "DIS:CALL:2026-12-24:135": [
    "down-0.15",
@@ -6115,27 +6124,14 @@
   ],
   "UBER:PUT:2026-12-18:62": [
    "down-0.15"
-  ]
+  ],
+  "UBER:PUT:2026-12-24:60": []
  },
  "stock_level": {
   "UBER:PUT:2026-12-18:64": 1,
   "PLTR:CALL:2026-12-18:200": 1
  },
  "seen_macro": [
-  "china s exports in 2026 customs data key trends for businesses",
-  "compare today s mortgage interest rates",
-  "trump us respected again because of tariffs",
-  "ex acting us solicitor general challenges trump trade measures flags tariff burden on india",
-  "oil glut fears ease as global crude inventories show signs of tightening",
-  "why geopolitical risks could outweigh oil supply glut fears",
-  "bill ackman economists warn fed against december rate hike as us recession fears grow hindustan times",
-  "gold price forecast how will the fed s fomc meeting results impact precious metals prices is now a good time to buy",
-  "poll us fed to raise interest rates this month again early next year",
-  "wall street is missing the bigger picture on marvell technology s ai surge",
-  "australian dollar maintains gains despite divergence in fed and rba rate expectations",
-  "diverging fed and rba rate expectations fail to dent australian dollar gains",
-  "bitcoin falls below 60 000 as fed rate risks pressure crypto markets",
-  "wall street is rethinking its crypto strategy heading into 2027",
   "canadian dollar outlook december 2026 fx monthly update",
   "nasdaq falls as ai recovery pauses healthcare supports broader market",
   "katyal challenges trump tariffs at supreme court",
@@ -6721,7 +6717,21 @@
   "the full statement from the december 2026 bank of canada rate decision",
   "stocks drift before fed decision as nvidia climbs markets wrap",
   "trump wrote directly to fed board urging lower interest rates",
-  "president trump made a big demand of the federal reserve wall street expects the exact opposite"
+  "president trump made a big demand of the federal reserve wall street expects the exact opposite",
+  "trump directly emailed federal reserve board members ahead of rate decision",
+  "fed expected to hike rates 25bps today",
+  "doordash went public 6 years ago today 10 000 in the stock is now worth 9 184 while the s p 500 turned it into about 21 ",
+  "trump demands rate cut in reported email appeal to fed governors",
+  "mortgage applications decline ahead of likely fed rate hike",
+  "goldman sachs says wall street has already done the fed s job kevin warsh is going to raise rates anyway",
+  "given no choice by trump canada embraces asia to save auto heartland squeezed by u s tariffs",
+  "federal reserve expected to raise interest rates again in 2026",
+  "trump reportedly emailed federal reserve board to push lower interest rates",
+  "with a federal reserve rate hike imminent wall street is betting on a tighten first ease later trajectory amid concerns ",
+  "dow jones opens lower as wall street awaits fed decision nvidia crypto stocks rise",
+  "cost of presidential tariffs on texas since march 2025 hits 47 billion",
+  "these inflation numbers will be key to the fed s interest rate hikes in 2027 here s what to know",
+  "bank of canada hikes to 2 75 as core cpi can miss inflation story mortgage costs to rise in 2027"
  ],
  "sharp": {
   "NFLX:PUT:2026-12-18:60": 60.38,
