@@ -39,8 +39,78 @@
    "capital": 2.04,
    "entry_cash": 0.96,
    "peak": 0.26,
-   "last_pnl": 0.25,
-   "quotes": 63,
+   "last_pnl": 0.22,
+   "quotes": 64,
+   "t60_pnl": "",
+   "t60_time": "",
+   "eod_pnl": "",
+   "eod_time": "",
+   "hold_pnl": "",
+   "hold_time": "",
+   "managed_pnl": "",
+   "managed_out": "",
+   "managed_time": ""
+  },
+  {
+   "id": "20261209T0949|vert|box:2026-12-09|brk|2|726.00",
+   "kind": "vert",
+   "pos_id": "box:2026-12-09|brk|2|726.00",
+   "date": "2026-12-09",
+   "side": "CALL",
+   "exp": "2026-12-10",
+   "entry_time": "2026-12-09T09:49-05:00",
+   "entry_spot": 725.6,
+   "legs": [
+    {
+     "occ": "SPY261210C00726000",
+     "strike": 726.0,
+     "side": "CALL",
+     "qty": 1
+    },
+    {
+     "occ": "SPY261210C00729000",
+     "strike": 729.0,
+     "side": "CALL",
+     "qty": -1
+    }
+   ],
+   "capital": 1.53,
+   "entry_cash": -1.53,
+   "peak": 0.0,
+   "last_pnl": "",
+   "quotes": 0,
+   "t60_pnl": "",
+   "t60_time": "",
+   "eod_pnl": "",
+   "eod_time": "",
+   "hold_pnl": "",
+   "hold_time": "",
+   "managed_pnl": "",
+   "managed_out": "",
+   "managed_time": ""
+  },
+  {
+   "id": "20261209T0949|em05|box:2026-12-09|brk|2|726.00",
+   "kind": "em05",
+   "pos_id": "box:2026-12-09|brk|2|726.00",
+   "date": "2026-12-09",
+   "side": "CALL",
+   "exp": "2026-12-10",
+   "entry_time": "2026-12-09T09:49-05:00",
+   "entry_spot": 725.6,
+   "legs": [
+    {
+     "occ": "SPY261210C00731000",
+     "strike": 731.0,
+     "side": "CALL",
+     "qty": 1
+    }
+   ],
+   "capital": 2.39,
+   "entry_cash": -2.39,
+   "peak": 0.0,
+   "last_pnl": "",
+   "quotes": 0,
    "t60_pnl": "",
    "t60_time": "",
    "eod_pnl": "",
@@ -82,7 +152,8 @@
   "2026-12-08|brk|65|724.65",
   "2026-12-08|bnc|66|724.66",
   "2026-12-08|brk|68|725.00",
-  "2026-12-08|bnc|70|724.66"
+  "2026-12-08|bnc|70|724.66",
+  "2026-12-09|brk|2|726.00"
  ],
  "condor_days": [
   "2026-12-08"
