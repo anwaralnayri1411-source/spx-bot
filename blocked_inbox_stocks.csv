@@ -2906,3 +2906,9 @@ id,time,project,tag,sym,root,side,strike,exp,entry,spot,edge,strength
 20261209T1312|stocks|open_same_dir|JPM|PUT|305|2026-12-18,2026-12-09T13:12-05:00,stocks,open_same_dir,JPM,JPM,PUT,305.0,2026-12-18,2.91,312.94,6.5,7.6
 20261209T1312|stocks|open_same_dir|DIS|CALL|135|2026-12-24,2026-12-09T13:12-05:00,stocks,open_same_dir,DIS,DIS,CALL,135.0,2026-12-24,1.33,132.41,4.5,6.7
 20261209T1312|stocks|open_same_dir|BAC|PUT|46|2026-12-24,2026-12-09T13:12-05:00,stocks,open_same_dir,BAC,BAC,PUT,46.0,2026-12-24,0.84,46.58,4.5,6.2
+20261209T1327|stocks|btc_against|SOFI|PUT|14|2026-12-24,2026-12-09T13:27-05:00,stocks,btc_against,SOFI,SOFI,PUT,14.0,2026-12-24,1.1,13.23,4.5,7.2
+20261209T1327|stocks|same_contract_open|UBER|PUT|60|2026-12-24,2026-12-09T13:27-05:00,stocks,same_contract_open,UBER,UBER,PUT,60.0,2026-12-24,1.31,61.61,7.0,8.4
+20261209T1327|stocks|open_same_dir|INTC|PUT|55|2026-12-24,2026-12-09T13:27-05:00,stocks,open_same_dir,INTC,INTC,PUT,55.0,2026-12-24,3.16,56.14,5.5,8.0
+20261209T1327|stocks|open_same_dir|JPM|PUT|305|2026-12-18,2026-12-09T13:27-05:00,stocks,open_same_dir,JPM,JPM,PUT,305.0,2026-12-18,2.74,313.0,6.5,7.6
+20261209T1327|stocks|open_same_dir|BAC|PUT|46|2026-12-24,2026-12-09T13:27-05:00,stocks,open_same_dir,BAC,BAC,PUT,46.0,2026-12-24,0.93,46.42,4.5,7.2
+20261209T1327|stocks|open_same_dir|DIS|CALL|135|2026-12-24,2026-12-09T13:27-05:00,stocks,open_same_dir,DIS,DIS,CALL,135.0,2026-12-24,1.29,132.62,4.5,6.7
