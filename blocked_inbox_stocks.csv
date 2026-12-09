@@ -2951,3 +2951,9 @@ id,time,project,tag,sym,root,side,strike,exp,entry,spot,edge,strength
 20261209T1457|stocks|open_same_dir|INTC|PUT|55|2026-12-24,2026-12-09T14:57-05:00,stocks,open_same_dir,INTC,INTC,PUT,55.0,2026-12-24,3.03,56.27,4.5,7.5
 20261209T1457|stocks|open_same_dir|DIS|CALL|135|2026-12-24,2026-12-09T14:57-05:00,stocks,open_same_dir,DIS,DIS,CALL,135.0,2026-12-24,1.6,133.1,4.5,6.7
 20261209T1457|stocks|open_same_dir|NVDA|PUT|121|2026-12-18,2026-12-09T14:57-05:00,stocks,open_same_dir,NVDA,NVDA,PUT,121.0,2026-12-18,3.19,131.66,4.5,6.2
+20261209T1512|stocks|btc_against|SOFI|PUT|13.5|2026-12-24,2026-12-09T15:12-05:00,stocks,btc_against,SOFI,SOFI,PUT,13.5,2026-12-24,0.81,13.21,4.5,7.0
+20261209T1512|stocks|same_contract_open|UBER|PUT|60|2026-12-24,2026-12-09T15:12-05:00,stocks,same_contract_open,UBER,UBER,PUT,60.0,2026-12-24,1.37,61.34,7.0,8.6
+20261209T1512|stocks|open_same_dir|BAC|PUT|46|2026-12-24,2026-12-09T15:12-05:00,stocks,open_same_dir,BAC,BAC,PUT,46.0,2026-12-24,0.87,46.45,5.5,8.0
+20261209T1512|stocks|open_same_dir|INTC|PUT|55|2026-12-24,2026-12-09T15:12-05:00,stocks,open_same_dir,INTC,INTC,PUT,55.0,2026-12-24,3.15,55.93,5.5,8.0
+20261209T1512|stocks|open_same_dir|NVDA|PUT|119|2026-12-18,2026-12-09T15:12-05:00,stocks,open_same_dir,NVDA,NVDA,PUT,119.0,2026-12-18,2.73,131.41,5.5,6.8
+20261209T1512|stocks|open_same_dir|DIS|CALL|135|2026-12-24,2026-12-09T15:12-05:00,stocks,open_same_dir,DIS,DIS,CALL,135.0,2026-12-24,1.59,133.01,3.5,5.9
