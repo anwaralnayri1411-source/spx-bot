@@ -181,6 +181,9 @@ def manage(e, p, bid, now):
     if bid <= E * (1 - p["stop"]):
         e["usd"] = round((bid - E) * 100, 2)
         return True, "وقف"
+    if p.get("be") and bid <= E and e["peak"] >= E * (1 + p["be"]):      # H-V9BE: الوقف المرفوع إلى الدخول
+        e["usd"] = round((bid - E) * 100, 2)
+        return True, "وقف مرفوع"
     if p["exit"] == "half" and bid >= 2 * E:
         e["half"], e["half_usd"], e["trail"] = True, 0.5 * (bid - E) * 100, bid
         return False, ""
@@ -242,7 +245,7 @@ def left_text(v, day):
 # ====================== استراتيجية «استمرار الترند بعد التصحيح» (H-TRENDPB) ======================
 # نسخ ثابتة لا تدخل التطور: كل نسخة تضيف شيئاً واحداً على سابقتها (التسجيل في CLAUDE.md 13/11/2026).
 V9 = {"score": 4, "adx": 15, "price": 5.0, "stop": 0.6, "exit": "tp100", "ladder": 10, "cap": 12, "sess": "rth", "trig": "any"}
-STRAT = [("s0", 0), ("s1", 1), ("s2", 2), ("s3", 3), ("s0b", 0), ("s0f", 0), ("s0v", 0), ("s0q", 0), ("s0j", 0), ("s0x", 0), ("s0h", 0), ("s0d", 0), ("s0r", 0), ("s0k", 0), ("s0p", 0), ("s0w", 0), ("s0i", 0)]   # المستوى: 1 خروج الهيكل، 2 فلتر اليوم، 3 دخول الهيكل
+STRAT = [("s0", 0), ("s1", 1), ("s2", 2), ("s3", 3), ("s0b", 0), ("s0f", 0), ("s0v", 0), ("s0q", 0), ("s0j", 0), ("s0x", 0), ("s0h", 0), ("s0d", 0), ("s0r", 0), ("s0k", 0), ("s0p", 0), ("s0w", 0), ("s0i", 0), ("s0e", 0)]   # المستوى: 1 خروج الهيكل، 2 فلتر اليوم، 3 دخول الهيكل
 STRAT_NAMES = {"s0": "v9 مجمّدة", "s1": "+ خروج يتبع الهيكل", "s2": "+ فلتر نوع اليوم", "s3": "+ دخول الهيكل (MSS ثم FVG)",
                "s0b": "v7g7 مجمّدة (سلّم 5ن×6)", "s0f": "v9 + الانقلاب (إغلاق ثم عكس)",
                "s0v": "v9 + VWAP مُصلَح + الارتداد السريع", "s0q": "v9 على فريمي الدقيقة و5د",
@@ -250,7 +253,8 @@ STRAT_NAMES = {"s0": "v9 مجمّدة", "s1": "+ خروج يتبع الهيكل"
                "s0x": "v9 + حماية J + خروج نصفي متحرك", "s0h": "v9 + خروج نصفي متحرك", "s0d": "v9 + ميل اليوم + لا دخول قبل 09:45", "s0r": "داخل النطاق (أطراف الصندوق)", "s0k": "كسر النطاق ثم إعادة الاختبار",
                "s0p": "v9 + دخول الارتداد ولا إضافات في أيام الضيق",
                "s0w": "الصندوق الصغير — مع جهة الكسر",
-               "s0i": "عكس v9 في أيام الضيق"}
+               "s0i": "عكس v9 في أيام الضيق",
+               "s0e": "v9 + رفع الوقف إلى الدخول عند +30%"}
 STRAT_PARAMS = {"s0b": {"ladder": 5, "cap": 6},                    # s0b (24/11/2026): v7g7 بالقيد الشرعي، CLAUDE.md
                 "s0f": {"flip": True},                             # s0f (25/11/2026): H-FLIP، CLAUDE.md
                 "s0v": {"vwap": True, "fastrev": True},            # s0v (30/11/2026): H-FASTREV، CLAUDE.md
@@ -263,7 +267,8 @@ STRAT_PARAMS = {"s0b": {"ladder": 5, "cap": 6},                    # s0b (24/11/
                 "s0k": {"box": "break"},                           # s0k (4/12/2026): H-RANGEBOX، CLAUDE.md
                 "s0p": {"pull": True},                             # s0p (8/12/2026): H-V9PULL، CLAUDE.md
                 "s0w": {"box": "inside_dir", "box_min_w": 12.0},   # s0w (8/12/2026): H-BOXDIR، CLAUDE.md
-                "s0i": {"invert": True}}                           # s0i (10/12/2026): H-V9FLIP، CLAUDE.md
+                "s0i": {"invert": True},                           # s0i (10/12/2026): H-V9FLIP، CLAUDE.md
+                "s0e": {"copy": True, "be": 0.3}}                  # s0e (10/12/2026): H-V9BE، CLAUDE.md
 RETIRED = {"s0c"}   # H-CHOP أُلغي قبل أن يتداول (1/12/2026)
 S_FIRST, S_LAST, S_FORCE = ms.dtime(10, 0), ms.dtime(14, 30), ms.dtime(15, 45)
 S3_CAP, SMC_N = 3, 3
@@ -590,6 +595,13 @@ def open_inverted(st, e0, chain, S):
         return None
 
 
+def open_copies(st, e0):
+    """H-V9BE (s0e): نسخة من دخول s0 بالعقد والسعر نفسيهما؛ الخروج وحده يختلف. خروجها لا يتأخر عن s0، فلا تجتمع جهتان."""
+    for v in st.get("strat", []):
+        if v["params"].get("copy"):
+            v["open"].append(dict(e0))
+
+
 def late_pos(m1, now, S, side):
     """موقع السعر من مدى آخر 60 دقيقة في جهة الإشارة (1 = عند الطرف). None بلا بيانات."""
     if m1 is None or not len(m1):
@@ -694,7 +706,7 @@ def bias_block(v, now, side, tdate, bias=None):
     return (bear - bull >= p["daybias"]) if side == "CALL" else (bull - bear >= p["daybias"])
 
 
-REGIME_SKIP = {"s0", "s0r", "s0k", "s0p", "s0w", "s0i"}   # H-REGIME (4/12/2026): v9 الحية مرجع؛ s0r/s0k بمنطق الصندوق (H-RANGEBOX)
+REGIME_SKIP = {"s0", "s0r", "s0k", "s0p", "s0w", "s0i", "s0e"}   # H-REGIME (4/12/2026): v9 الحية مرجع؛ s0r/s0k بمنطق الصندوق (H-RANGEBOX)
 BOX_MAX_W, BOX_MIN_W, BOX_MIN_N, BOX_TOUCH, BOX_LOOK, BOX_DAY_CAP = 40.0, 20.0, 8, 4.0, 6, 4
 
 
@@ -1242,7 +1254,7 @@ def main(argv):
                 print("دخول", v["vid"], sd, k["strike"], k["ask"], vbox["status"])
                 break
         for v in st.get("strat", []):
-            if v["params"].get("box") or v["params"].get("invert"):      # s0i تدخل مع s0 فقط
+            if v["params"].get("box") or v["params"].get("invert") or v["params"].get("copy"):      # s0i وs0e تدخلان مع s0 فقط
                 continue
             if sctx is None and v["level"] >= 2:
                 continue
@@ -1293,6 +1305,7 @@ def main(argv):
                                   "delta": k.get("delta"), **({"setup": su["key"], "ce": su["ce"]} if su else {})})
                 print("دخول", v["vid"], sd, k["strike"], k["ask"], trig)
                 if v["vid"] == "s0":
+                    open_copies(st, v["open"][-1])
                     open_inverted(st, v["open"][-1], chain, S)
                     open_mirrors(st, v["open"][-1], now)
                 break

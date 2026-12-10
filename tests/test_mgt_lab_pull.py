@@ -137,3 +137,23 @@ def test_s0i_failure_never_raises(monkeypatch):
     monkeypatch.setattr(ml, "pick", lambda *a: 1 / 0)
     assert ml.open_inverted(st, _e0(), CH, 7200.0) is None
     assert ml.strat_variants("2026-12-14")[0]["params"] == ml.V9        # v9 بلا تغيير
+
+
+def test_s0e_raises_stop_to_entry_after_30pct():
+    p = {**ml.V9, **ml.STRAT_PARAMS["s0e"]}
+    e = {"entry": 5.0, "peak": 5.0, "tdate": "2026-12-08"}
+    assert not ml.manage(e, p, 4.0, t(10, 0))[0]          # قبل +30%: الوقف الأصلي
+    assert not ml.manage(e, p, 6.5, t(10, 1))[0]
+    assert not ml.manage(e, p, 5.1, t(10, 2))[0]
+    assert ml.manage(e, p, 4.9, t(10, 3)) == (True, "وقف مرفوع") and e["usd"] == -10.0
+    e0 = {"entry": 5.0, "peak": 6.5, "tdate": "2026-12-08"}
+    assert not ml.manage(e0, dict(ml.V9), 4.9, t(10, 3))[0]      # s0 لا تتغير
+
+
+def test_s0e_copies_s0_entry_independently():
+    st = {"strat": ml.strat_variants("2026-12-10")}
+    e0 = {"t": "2026-12-10T10:00-05:00", "side": "PUT", "entry": 5.0, "peak": 5.0}
+    ml.open_copies(st, e0)
+    got = {v["vid"]: v["open"] for v in st["strat"] if v["open"]}
+    assert got == {"s0e": [e0]} and got["s0e"][0] is not e0
+    assert "s0e" in ml.REGIME_SKIP
