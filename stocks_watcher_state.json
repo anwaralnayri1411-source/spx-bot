@@ -698,7 +698,8 @@
    "mottu raises us 125 million at us 1 2 billion valuation as uber baillie gifford and valor join cap table",
    "uber dec 2026 55 000 call uber261211c00055000 interactive stock chart",
    "rivian s point to point starts next week but rivn falls 8 7",
-   "tsmc what a 50 nvidia cut would really do to the stock nyse tsm"
+   "tsmc what a 50 nvidia cut would really do to the stock nyse tsm",
+   "rivian ceo ties stock price rebound to profitability first autonomy second"
   ],
   "DIS:CALL": [
    "skydance rises 5 as steep post merger slide pauses disney gains 2 netflix slips",
@@ -3715,7 +3716,11 @@
    "nvidia a speed bump for ai nasdaq nvda",
    "nvidia the dark days are over rating upgrade nasdaq nvda",
    "broadcom built its ai chip business through big deals and custom chips",
-   "nvidia stock still in the penalty box dan ives says but jensen soap opera won t slow the ai boom"
+   "nvidia stock still in the penalty box dan ives says but jensen soap opera won t slow the ai boom",
+   "nvidia the late 10 q was worth the wait nasdaq nvda",
+   "why nvidia shares are down over 4 on thursday",
+   "nvidia and apple stocks wall street says to buy 1 and avoid the other in 2027",
+   "jensen huang salary drops to 1 but he ll make 811 million in dividends from nvidia stock annually"
   ],
   "AMZN:PUT": [
    "amazon com price target lowered to 300 from 325 at scotiabank",
@@ -3760,7 +3765,8 @@
    "amazon amzn books 70 rocket launches with relativity space for leo satellites",
    "what s going on with amazon stock thursday",
    "amazon amzn cloud and ai demand holds up after re invent susquehanna says",
-   "amazon expands relativity space deal secures 28 firm launches on terran r a look at the key updates"
+   "amazon expands relativity space deal secures 28 firm launches on terran r a look at the key updates",
+   "amazon aws re invent catalysts for sale at 20x p e only nasdaq amzn"
   ],
   "RIVN:CALL": [
    "why rivian rivn stock is up today",
@@ -5841,7 +5847,9 @@
    "rivian automotive nasdaq rivn hits new 52 week low time to sell",
    "los angeles auto show highlights rivian s r2 as rivn stock trades near 1 year low",
    "tesla slides 6 as eu delays vote on its self driving software rivian and lucid drop 4",
-   "rivian just unlocked 250 million more from uber"
+   "rivian just unlocked 250 million more from uber",
+   "rivian rivn loan terms revised as analysts eye 2027 gross profit goal",
+   "jpmorgan keeps underweight on rivian rivn after autonomy and ai event"
   ],
   "F:PUT": [
    "dz bank upgrades ford to buy but cuts its tp",
@@ -6150,7 +6158,8 @@
    "which dates could move mastercard stock the most",
    "a fintech vc says ai and stablecoins make a perfect storm for incumbents bad sign for jpmorgan and visa",
    "mastercard sees no cracks in consumer spending even as the fed prepares to hike"
-  ]
+  ],
+  "T:PUT": []
  },
  "fired": {
   "DIS:CALL:2026-12-18:131": [
@@ -6255,18 +6264,31 @@
    "up0.25"
   ],
   "NVDA:PUT:2026-12-18:121": [
-   "sharp@2026-12-10T10:49-05:00"
+   "sharp@2026-12-10T10:49-05:00",
+   "news:why nvidia shares are down over 4 on thursday"
   ],
   "UBER:PUT:2026-12-31:60": [],
   "AMZN:PUT:2026-12-18:245": [
    "news:amazon amzn signs relativity space deal for 70 rocket launches to expand leo network",
    "news:amazon com amzn backs 10 billion raise to speed 120 satellite launches",
-   "news:amazon amzn cloud and ai demand holds up after re invent susquehanna says"
+   "news:amazon amzn cloud and ai demand holds up after re invent susquehanna says",
+   "up0.25"
   ],
   "RIVN:PUT:2026-12-31:11.5": [
    "news:rivian just unlocked 250 million more from uber",
    "sharp@2026-12-10T11:33-05:00",
    "stock1",
+   "down-0.15",
+   "news:jpmorgan keeps underweight on rivian rivn after autonomy and ai event"
+  ],
+  "SNAP:PUT:2026-12-31:6": [
+   "down-0.15",
+   "stock1",
+   "sharp@2026-12-10T13:01-05:00",
+   "stock2",
+   "sharp@2026-12-10T13:09-05:00"
+  ],
+  "T:PUT:2026-12-31:23": [
    "down-0.15"
   ]
  },
@@ -6274,24 +6296,10 @@
   "NFLX:PUT:2026-12-18:60": 1,
   "UBER:PUT:2026-12-24:60": 1,
   "JPM:PUT:2026-12-18:302.5": 1,
-  "RIVN:PUT:2026-12-31:11.5": 1
+  "RIVN:PUT:2026-12-31:11.5": 1,
+  "SNAP:PUT:2026-12-31:6": 2
  },
  "seen_macro": [
-  "u s treasury eurozone government bond yields turn lower",
-  "trump s trade policy needs a scalpel not another hammer",
-  "jeremy siegel says one and done might be the best for fed as markets price in more hikes in 2027",
-  "rand steadies eyes on us fed inflation",
-  "if you invested 10 000 in apple when warren buffett did here s what you d have today",
-  "editorial america needs better relations with canada it may be too late",
-  "banned chinese cotton is lurking in us drugstore swabs tests show",
-  "wall street s new overnight session kicks off in asia with nvidia led tech weakness",
-  "morgan stanley s caron lifts rates exposure after three year gap",
-  "gold falls as traders assess federal reserve rate outlook",
-  "wall street s 2027 s p 500 targets range from 7",
-  "share market today nifty 50 bank nifty dec 07 2026",
-  "gold faces a fresh test with fed decision and inflation data looming fxstreet",
-  "gold struggles for traction ahead of pivotal week for fed rate hike expectations",
-  "canadians back china trade deal poll finds",
   "wall street enters a new sleepless era",
   "stock market today update dec 7 6 30 am et",
   "fed why another rate hike looms despite declining u s employment",
@@ -6876,7 +6884,22 @@
   "morning business report federal reserve raises interest rates as fbi warns of accelerating ai cyberattacks",
   "wall street analysts think honeywell international hon is a good investment is it",
   "u s stocks tumble as inflation and ai financing concerns hit wall street",
-  "trump says us will extend china trade truce"
+  "trump says us will extend china trade truce",
+  "fallout after federal reserve raises interest rates despite criticism from trump",
+  "trump extends us china trade truce ahead of xi meeting",
+  "inflation eased in november but price increases remain widespread",
+  "trump moves to restrict canadian firms from federal contracts",
+  "trump agrees to extend us china trade truce",
+  "trump blasts fed over rate hike what it means for mortgage rates",
+  "fed raises interest rates hints at two more hikes coming next year",
+  "here is how the latest rate hike will impact your money",
+  "trump pledges to extend us china trade truce",
+  "trump targets canadian firms in us federal contracts",
+  "nvidia and apple stocks wall street says to buy 1 and avoid the other in 2027",
+  "why the bull market is likely to survive the fed s latest interest rate hike",
+  "qatar 2027 budget qar 208 7bn spending qar 19 7bn deficit usd 60 oil assumption news and statistics",
+  "stock market sell off wipes 1 trillion off wall street as nvidia slides and anthropic jumps",
+  "federal reserve hikes interest rates as brian moynihan warns of overshooting"
  ],
  "sharp": {
   "NFLX:PUT:2026-12-18:60": 60.89,
@@ -6891,6 +6914,7 @@
   "JPM:PUT:2026-12-18:302.5": 312.29,
   "BA:PUT:2026-12-18:157.5": 161.69,
   "NVDA:PUT:2026-12-18:121": 128.53,
-  "RIVN:PUT:2026-12-31:11.5": 11.025
+  "RIVN:PUT:2026-12-31:11.5": 11.025,
+  "SNAP:PUT:2026-12-31:6": 5.365
  }
 }
