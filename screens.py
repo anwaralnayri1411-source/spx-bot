@@ -282,6 +282,35 @@ def night_line(pre, day):
     return f"## قراءة الليل (09:00): {w} ({pre['up']} صعود · {pre['dn']} هبوط) | ES {pre['es_ch'] * 100:+.2f}% منذ التسوية"
 
 
+_TYPE_CACHE = {}
+
+
+def type_verdicts(cum, min_days=5, min_n=40, draws=1000):
+    """H-SCREENS-V1: لكل (شاشة، نوع يوم) الدقة 30د وعدد الأيام وحكم إعادة السحب بالأيام مقابل 50%:
+    +1 أصدق (الحد الأدنى للمجال >50%)، −1 أضعف (الأعلى <50%)، 0 غير محسوم. يُحفظ مؤقتاً حسب حجم السجل."""
+    if cum is None or not len(cum) or "day_type" not in cum:
+        return {}
+    key = (len(cum), str(cum["day"].max()))
+    if key in _TYPE_CACHE:
+        return _TYPE_CACHE[key]
+    rng, out = np.random.default_rng(7), {}
+    c = cum.assign(h=cum["hit30"].fillna(0.5) * cum["n"])
+    for (name, t), g in c.groupby(["screen", "day_type"]):
+        H, N = g["h"].to_numpy(float), g["n"].to_numpy(float)
+        if not N.sum():
+            continue
+        acc, days, v = H.sum() / N.sum(), g["day"].nunique(), 0
+        if days >= min_days and N.sum() >= min_n:
+            i = rng.integers(0, len(g), (draws, len(g)))
+            bs = H[i].sum(1) / np.maximum(N[i].sum(1), 1)
+            lo, hi = np.percentile(bs, [2.5, 97.5])
+            v = 1 if lo > 0.5 else (-1 if hi < 0.5 else 0)
+        out[(name, t)] = (acc, days, v)
+    _TYPE_CACHE.clear()
+    _TYPE_CACHE[key] = out
+    return out
+
+
 def panel_text(log, cum, now, max_age=10):
     """لوحة الشاشات لقرار الصقر: آخر قراءة لكل شاشة (خلال max_age دقيقة) مع إصابتها التراكمية 30د وعدد قراءاتها."""
     if log is None or not len(log):
@@ -301,10 +330,16 @@ def panel_text(log, cum, now, max_age=10):
     up, dn = int((x["dir"] == 1).sum()), int((x["dir"] == -1).sum())
     L = [f"## لوحة الشاشات ({x['time'].iloc[0][11:16]}): صعود {up} · هبوط {dn} · محايد {len(x) - up - dn}",
          "(الدقة = نسبة إصابة الشاشة بعد 30 دقيقة منذ بدء القياس؛ أرقام الأيام الأولى قليلة فلا تعتمد عليها وحدها)"]
+    tv = type_verdicts(cum)
+    if tv:
+        L.append("حكم الشاشات (10/12، H-SCREENS-V1): لا شاشة تصدق كل يوم. قدّر نوع اليوم أولاً (اتجاه أو تذبذب)، ثم زِن كل شاشة "
+                 "بدقتها في ذلك النوع: ✅ أصدق من 50% بثبات، ❌ أضعف من 50% بثبات (اعكس قراءتها أو تجاهلها)، بلا علامة = غير محسوم.")
     for r in x.itertuples():
         hr = rate.get(r.screen)
         acc = f"دقة {hr[0]:.0%} من {hr[1]} قراءة في {hr[2]} يوم" if hr and hr[1] else "لا سجل بعد"
-        L.append(f"- {r.screen}: {word.get(int(r.dir), r.dir)} | {acc}")
+        by = [f"{t} {a:.0%}{' ✅' if v > 0 else ' ❌' if v < 0 else ''} ({d} يوم)"
+              for t in ("اتجاه", "تذبذب") if (a_ := tv.get((r.screen, t))) for a, d, v in [a_]]
+        L.append(f"- {r.screen}: {word.get(int(r.dir), r.dir)} | {acc}" + (" | " + " · ".join(by) if by else ""))
     return "\n".join(L)
 
 

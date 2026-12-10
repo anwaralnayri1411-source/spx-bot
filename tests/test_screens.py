@@ -126,3 +126,17 @@ def test_night_report_records_preopen_without_rd(tmp_path, monkeypatch):
     bars = pd.DataFrame({"Open": 100.0, "Close": np.linspace(100, 99, 78)}, index=idx)
     sc.night_report(datetime(2026, 12, 7, 16, 10, tzinfo=NY), bars)
     assert sc.live_acc() == {"آسيا": (1, 1), "الذهب": (0, 1)}
+
+
+def test_panel_type_verdicts():
+    now = datetime(2026, 11, 9, 11, 0, tzinfo=NY)
+    log = pd.DataFrame({"time": ["2026-11-09T10:55-05:00"] * 2, "S": 7400, "screen": ["أ", "ب"], "dir": [1, -1]})
+    days = [f"2026-11-{d:02d}" for d in range(1, 13)]
+    cum = pd.DataFrame({"screen": ["أ"] * 12 + ["ب"] * 12, "n": 20, "day": days * 2,
+                        "day_type": (["اتجاه"] * 6 + ["تذبذب"] * 6) * 2,
+                        "hit30": [0.8] * 6 + [0.3] * 6 + [0.5, 0.6, 0.4, 0.5, 0.55, 0.45] + [0.5] * 6})
+    sc._TYPE_CACHE.clear()
+    t = sc.panel_text(log, cum, now)
+    assert "قدّر نوع اليوم أولاً" in t
+    assert "- أ: صعود | دقة 55% من 240 قراءة في 12 يوم | اتجاه 80% ✅ (6 يوم) · تذبذب 30% ❌ (6 يوم)" in t
+    assert "اتجاه 50% (6 يوم) · تذبذب 50% (6 يوم)" in t
