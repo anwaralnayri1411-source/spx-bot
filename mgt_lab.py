@@ -565,7 +565,7 @@ def narrow_day(st, tdate, ranges=None):
     return val
 
 
-INVERT_START = "2026-12-14"      # بعد دفعة الجمعة 11/12
+INVERT_START = "2026-12-10"      # بقرار المستخدم: من اليوم
 
 
 def open_inverted(st, e0, chain, S):

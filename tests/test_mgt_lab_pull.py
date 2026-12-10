@@ -127,7 +127,7 @@ def test_s0i_opens_opposite_side_only_on_narrow_days(monkeypatch):
 
 def test_s0i_start_date_and_sharia(monkeypatch):
     st = _inv(monkeypatch)
-    assert ml.open_inverted(st, _e0(day="2026-12-11"), CH, 7200.0) is None
+    assert ml.open_inverted(st, _e0(day="2026-12-09"), CH, 7200.0) is None
     assert ml.open_inverted(st, _e0("CALL"), CH, 7200.0)["side"] == "PUT"
     assert ml.open_inverted(st, _e0("PUT"), CH, 7200.0) is None         # PUT مفتوح لها فلا CALL
 
