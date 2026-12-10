@@ -97,3 +97,43 @@ def test_s0w_closes_like_inside_and_min_width():
     assert ml.range_box(m1, t(10, 30)) is None                                       # الحد الأدنى 20 لا يراه
     b = ml.range_box(m1, t(10, 30), 12.0)
     assert b and b["lo"] == 7205.0 and b["hi"] == 7222.0 and b["status"] == "inside"
+
+
+# ============================ H-V9FLIP (s0i) ============================
+CH = [{"strike": 7230.0, "symbol": "C7230", "ask": 5.1, "bid": 5.0, "side": "CALL", "delta": 0.2},
+      {"strike": 7170.0, "symbol": "P7170", "ask": 4.9, "bid": 4.8, "side": "PUT", "delta": -0.2}]
+
+
+def _inv(monkeypatch, narrow=True):
+    monkeypatch.setattr(ml, "narrow_day", lambda st, d: narrow)
+    monkeypatch.setattr(ml, "pick", lambda chain, sd, S, px: next(r for r in chain if r["side"] == sd))
+    return {"strat": ml.strat_variants("2026-12-14")}
+
+
+def _e0(side="CALL", day="2026-12-14"):
+    return {"t": day + "T10:00-05:00", "sess": "rth", "tdate": day, "side": side, "strike": 7230.0, "symbol": "X", "entry": 5.0,
+            "S": 7200.0, "score": 5, "adx": 20.0, "trigger": "any", "peak": 5.0}
+
+
+def test_s0i_opens_opposite_side_only_on_narrow_days(monkeypatch):
+    st = _inv(monkeypatch)
+    e0 = _e0()
+    e = ml.open_inverted(st, e0, CH, 7200.0)
+    v = next(x for x in st["strat"] if x["vid"] == "s0i")
+    assert (e["side"], e["symbol"], e["entry"], e["t"]) == ("PUT", "P7170", 4.9, e0["t"]) and v["open"] == [e]
+    assert e0 == _e0() and all(not x["open"] for x in st["strat"] if x["vid"] != "s0i")
+    assert ml.open_inverted(_inv(monkeypatch, False), _e0(), CH, 7200.0) is None
+
+
+def test_s0i_start_date_and_sharia(monkeypatch):
+    st = _inv(monkeypatch)
+    assert ml.open_inverted(st, _e0(day="2026-12-11"), CH, 7200.0) is None
+    assert ml.open_inverted(st, _e0("CALL"), CH, 7200.0)["side"] == "PUT"
+    assert ml.open_inverted(st, _e0("PUT"), CH, 7200.0) is None         # PUT مفتوح لها فلا CALL
+
+
+def test_s0i_failure_never_raises(monkeypatch):
+    st = _inv(monkeypatch)
+    monkeypatch.setattr(ml, "pick", lambda *a: 1 / 0)
+    assert ml.open_inverted(st, _e0(), CH, 7200.0) is None
+    assert ml.strat_variants("2026-12-14")[0]["params"] == ml.V9        # v9 بلا تغيير
