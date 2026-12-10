@@ -699,7 +699,8 @@
    "uber dec 2026 55 000 call uber261211c00055000 interactive stock chart",
    "rivian s point to point starts next week but rivn falls 8 7",
    "tsmc what a 50 nvidia cut would really do to the stock nyse tsm",
-   "rivian ceo ties stock price rebound to profitability first autonomy second"
+   "rivian ceo ties stock price rebound to profitability first autonomy second",
+   "uber invests in mottu motorcycle rental startup"
   ],
   "DIS:CALL": [
    "skydance rises 5 as steep post merger slide pauses disney gains 2 netflix slips",
@@ -2484,7 +2485,9 @@
    "bank of america projects q4 ib fees to decline 10 what s next",
    "jpmorgan chase s daniel pinto to depart with 115 million retention bonus",
    "jpmorgan plans pyramid shaped london hq set to be among europe s largest buildings",
-   "market chatter jpmorgan chase hits 400 000 chase clients over 21 billion in deposits in germany"
+   "market chatter jpmorgan chase hits 400 000 chase clients over 21 billion in deposits in germany",
+   "fed board approves new rules that lower banks capital requirements jpm nyse",
+   "jp morgan chase jpm jpmorgan notes tied to s p 500 mature january 2029"
   ],
   "COIN:PUT": [
    "goldman sachs doubles bitcoin etf holdings",
@@ -3599,7 +3602,9 @@
    "boeing stock slips 6 9 in a month is a recovery still possible",
    "boeing is down 19 in a year despite a record 745 billion backlog time to buy",
    "defense stocks jumped 7 in a week 2 i d still buy before the new congress is seated",
-   "boeing keeps sliding why barclays sees 57 upside"
+   "boeing keeps sliding why barclays sees 57 upside",
+   "boeing stock nyse ba slips as patterns emerge for the layoff notices",
+   "wall street analysts are bullish on top industrial goods picks"
   ],
   "NVDA:PUT": [
    "nvidia stock is set for its worst month in a year time to buy the dip",
@@ -3720,7 +3725,9 @@
    "nvidia the late 10 q was worth the wait nasdaq nvda",
    "why nvidia shares are down over 4 on thursday",
    "nvidia and apple stocks wall street says to buy 1 and avoid the other in 2027",
-   "jensen huang salary drops to 1 but he ll make 811 million in dividends from nvidia stock annually"
+   "jensen huang salary drops to 1 but he ll make 811 million in dividends from nvidia stock annually",
+   "nebius sinks 7 as nvidia flags neocloud financing delays cramer says the winnowing out is beginning",
+   "stock market sell off wipes 1 trillion off wall street as nvidia slides and anthropic jumps"
   ],
   "AMZN:PUT": [
    "amazon com price target lowered to 300 from 325 at scotiabank",
@@ -3766,7 +3773,8 @@
    "what s going on with amazon stock thursday",
    "amazon amzn cloud and ai demand holds up after re invent susquehanna says",
    "amazon expands relativity space deal secures 28 firm launches on terran r a look at the key updates",
-   "amazon aws re invent catalysts for sale at 20x p e only nasdaq amzn"
+   "amazon aws re invent catalysts for sale at 20x p e only nasdaq amzn",
+   "amazon s next big ai bet could put alexa in your pocket"
   ],
   "RIVN:CALL": [
    "why rivian rivn stock is up today",
@@ -6159,7 +6167,10 @@
    "a fintech vc says ai and stablecoins make a perfect storm for incumbents bad sign for jpmorgan and visa",
    "mastercard sees no cracks in consumer spending even as the fed prepares to hike"
   ],
-  "T:PUT": []
+  "T:PUT": [
+   "ast spacemobile is down 7 as spacex brushes off its partner s challenge over t mobile s airwaves as a laughable conspira",
+   "lulu stock dips overnight analysts see more pressure ahead as lululemon prepares for a 2027 reset"
+  ]
  },
  "fired": {
   "DIS:CALL:2026-12-18:131": [
@@ -6212,7 +6223,8 @@
    "sharp@2026-12-09T09:52-05:00",
    "down-0.3",
    "news:jpmorgan jpm raises 2027 expense outlook to 116 117 billion",
-   "news:wall street banks are set to get capital relief as fed revamps rules report jpm nyse"
+   "news:wall street banks are set to get capital relief as fed revamps rules report jpm nyse",
+   "news:fed board approves new rules that lower banks capital requirements jpm nyse"
   ],
   "BA:PUT:2026-12-18:160": [
    "down-0.15",
@@ -6265,7 +6277,9 @@
   ],
   "NVDA:PUT:2026-12-18:121": [
    "sharp@2026-12-10T10:49-05:00",
-   "news:why nvidia shares are down over 4 on thursday"
+   "news:why nvidia shares are down over 4 on thursday",
+   "news:nebius sinks 7 as nvidia flags neocloud financing delays cramer says the winnowing out is beginning",
+   "news:stock market sell off wipes 1 trillion off wall street as nvidia slides and anthropic jumps"
   ],
   "UBER:PUT:2026-12-31:60": [],
   "AMZN:PUT:2026-12-18:245": [
@@ -6281,13 +6295,6 @@
    "down-0.15",
    "news:jpmorgan keeps underweight on rivian rivn after autonomy and ai event"
   ],
-  "SNAP:PUT:2026-12-31:6": [
-   "down-0.15",
-   "stock1",
-   "sharp@2026-12-10T13:01-05:00",
-   "stock2",
-   "sharp@2026-12-10T13:09-05:00"
-  ],
   "T:PUT:2026-12-31:23": [
    "down-0.15"
   ]
@@ -6296,16 +6303,9 @@
   "NFLX:PUT:2026-12-18:60": 1,
   "UBER:PUT:2026-12-24:60": 1,
   "JPM:PUT:2026-12-18:302.5": 1,
-  "RIVN:PUT:2026-12-31:11.5": 1,
-  "SNAP:PUT:2026-12-31:6": 2
+  "RIVN:PUT:2026-12-31:11.5": 1
  },
  "seen_macro": [
-  "wall street enters a new sleepless era",
-  "stock market today update dec 7 6 30 am et",
-  "fed why another rate hike looms despite declining u s employment",
-  "5 events that could move crypto this week fomc us cpi and shutdown deadline",
-  "tech stocks slide as wall street launches overnight trading",
-  "wall street opens overnight trading as nvidia shares slide",
   "aud usd signal brace for volatility ahead of fed and rba interest rate decision",
   "should you open a cd account before the next fed meeting",
   "stock market today dow s p 500 and nasdaq in focus at the opening bell",
@@ -6899,7 +6899,13 @@
   "why the bull market is likely to survive the fed s latest interest rate hike",
   "qatar 2027 budget qar 208 7bn spending qar 19 7bn deficit usd 60 oil assumption news and statistics",
   "stock market sell off wipes 1 trillion off wall street as nvidia slides and anthropic jumps",
-  "federal reserve hikes interest rates as brian moynihan warns of overshooting"
+  "federal reserve hikes interest rates as brian moynihan warns of overshooting",
+  "u s core cpi inflation hits 6 month high further tightening still possible roundup",
+  "trump says us and china will extend their trade truce before xi meeting",
+  "trump tariffs and trade reform brussels and beijing s common ground",
+  "inflation loses momentum but new data fails to spark hope for 2027",
+  "wall street bloodbath as stock markets hit by fed rates and inflation",
+  "affirm wins fdic approval to establish its own bank as fed raises interest rates"
  ],
  "sharp": {
   "NFLX:PUT:2026-12-18:60": 60.89,
@@ -6914,7 +6920,6 @@
   "JPM:PUT:2026-12-18:302.5": 312.29,
   "BA:PUT:2026-12-18:157.5": 161.69,
   "NVDA:PUT:2026-12-18:121": 128.53,
-  "RIVN:PUT:2026-12-31:11.5": 11.025,
-  "SNAP:PUT:2026-12-31:6": 5.365
+  "RIVN:PUT:2026-12-31:11.5": 11.025
  }
 }
