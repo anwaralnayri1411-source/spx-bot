@@ -140,7 +140,10 @@
    "bank of america latest results q4 ib revenue down 10 loan growth at 8",
    "mizuho financial group inc stock mfg moved down by 3 70 on dec 9 key drivers unveiled",
    "bank of america at goldman sachs conference core banking drives growth by investing com",
-   "bank of america vs goldman sachs which bank stock is a better buy for 2027"
+   "bank of america vs goldman sachs which bank stock is a better buy for 2027",
+   "wells fargo cut its bank of america target to 58 it still sees 24 upside",
+   "bank of america names 10 european tech stocks to watch for 2027",
+   "strategy surpasses bank of america in dollar trading volume"
   ],
   "AMZN:CALL": [
    "starting jan 1 2027 amazon seasonal workers get day one health coverage if they work at least 30 hours a week",
@@ -676,7 +679,11 @@
    "uber uber stock forecast price prediction for 2026 2027 2028 2030 2040 and beyond",
    "the bancorp tbbk jumps 6 on uber driver credit line partnership",
    "why the bancorp tbbk stock is jumping today uber driver credit line",
-   "rivian just lost nearly 800 million in market value in a day despite unveiling a robotaxi built for uber here s what it "
+   "rivian just lost nearly 800 million in market value in a day despite unveiling a robotaxi built for uber here s what it ",
+   "should one number scare you about uber stock",
+   "uber stock latest falls 1 30 on wednesday down 12 1 in a month",
+   "rivian rivn stock down 9 but uber linked deal brings in 250 million",
+   "autonomous driving is going to be its downfall uber is down 13 in a month is the selling overdone"
   ],
   "DIS:CALL": [
    "skydance rises 5 as steep post merger slide pauses disney gains 2 netflix slips",
@@ -975,7 +982,12 @@
    "netflix nasdaq nflx unveils a big family slate of films series and games",
    "is netflix stock riskier than it looks",
    "netflix trades at 17x forward earnings is it a buy before 2027",
-   "owens corning stock pops 9 5 as an activist pushes a sale"
+   "owens corning stock pops 9 5 as an activist pushes a sale",
+   "netflix stock outlook in 2027 how to trade nflx on bybit",
+   "netflix inc nasdaq nflx stock has average price target of 88 02 according to brokerages",
+   "big short investor steve eisman won t sell very expensive apple stock weighs musk s telepocalypse and meta s soaring cos",
+   "scott galloway gta vi cost about 1 4 billion to make day one paid it back netflix should worry",
+   "harsh netflix s only win with gaming was hosting a rival s trailer per scott galloway"
   ],
   "AVGO:PUT": [
    "3 artificial intelligence ai stocks that look like great buys right now",
@@ -1140,7 +1152,13 @@
    "financial stocks to follow now december 9th",
    "visa v stock looks near fair value today",
    "warren buffett never touched his american express stock since 1995 here s what 10 000 invested 25 years ago is worth tod",
-   "how much divo does a 64 year old need to collect 2 000 a month at its latest payout about 500 000 with one catch"
+   "how much divo does a 64 year old need to collect 2 000 a month at its latest payout about 500 000 with one catch",
+   "etfs are net sellers of visa v on tuesday",
+   "mastercard wonderful business but 34x earnings is too rich rating downgrade nyse ma",
+   "5 best wide moat stocks to buy for 2027",
+   "a fintech vc says ai and stablecoins make a perfect storm for incumbents bad sign for jpmorgan and visa",
+   "visa inc receives shareholder proposal from national legal and policy center",
+   "visa inc receives shareholder proposal from bowyer research inc"
   ],
   "PLTR:CALL": [
    "palantir sees ark invest reduce position and uk fund review pltr remains under pressure",
@@ -2427,7 +2445,10 @@
    "jpmorgan chase co nyse jpm plans quarterly dividend of 1 65",
    "3 investment bank stocks to watch in 2027 as deal activity faces new tests",
    "jpmorgan jpm raises 2027 expense outlook to 116 117 billion",
-   "jpm jpmorgan builds ai foundation models to forecast market prices"
+   "jpm jpmorgan builds ai foundation models to forecast market prices",
+   "jpmorgan is building ai models to forecast pric",
+   "jpmorgan jpm unveils plans for massive london headquarters",
+   "how much jpm stock does jpmorganchase ceo jamie dimon actually own"
   ],
   "COIN:PUT": [
    "goldman sachs doubles bitcoin etf holdings",
@@ -3538,7 +3559,8 @@
    "boeing plans 2 500 job cuts amid 737 max production struggles report",
    "boeing nyse ba strengthens aircraft portfolio with fresh global orders",
    "boeing stock the planemaker is having its best delivery year since 2018 and still falling short",
-   "boeing stock nyse ba slips layoff notices inbound"
+   "boeing stock nyse ba slips layoff notices inbound",
+   "boeing stock slips 6 9 in a month is a recovery still possible"
   ],
   "NVDA:PUT": [
    "nvidia stock is set for its worst month in a year time to buy the dip",
@@ -6067,7 +6089,10 @@
    "what mastercard doubters got wrong",
    "can digital trade help finance the energy transition",
    "cme vs sofi technologies which stock is a better buy for 2027",
-   "nu vs sofi technologies which stock is a better buy for 2027"
+   "nu vs sofi technologies which stock is a better buy for 2027",
+   "mastercard wonderful business but 34x earnings is too rich rating downgrade nyse ma",
+   "which dates could move mastercard stock the most",
+   "a fintech vc says ai and stablecoins make a perfect storm for incumbents bad sign for jpmorgan and visa"
   ]
  },
  "fired": {
@@ -6096,7 +6121,8 @@
    "news:bank of america stock wells fargo cuts target to usd 58",
    "sharp@2026-12-09T09:45-05:00",
    "news:bank of america ceo sees 10 drop in fourth quarter investment banking fees",
-   "news:bank of america latest results q4 ib revenue down 10 loan growth at 8"
+   "news:bank of america latest results q4 ib revenue down 10 loan growth at 8",
+   "news:wells fargo cut its bank of america target to 58 it still sees 24 upside"
   ],
   "BAC:PUT:2026-12-18:47": [
    "up0.25",
@@ -6145,7 +6171,8 @@
   ],
   "MA:CALL:2026-12-18:700": [
    "down-0.15",
-   "down-0.3"
+   "down-0.3",
+   "stock1"
   ],
   "UBER:PUT:2026-12-18:62": [
    "down-0.15",
@@ -6171,33 +6198,10 @@
    "sharp@2026-12-09T15:51-05:00"
   ]
  },
- "stock_level": {},
+ "stock_level": {
+  "MA:CALL:2026-12-18:700": 1
+ },
  "seen_macro": [
-  "november jobs report could decide how hard the fed hikes rates as hiring looks set to cool to 90 000",
-  "stocks fall as openai report revives payoff fears markets wrap",
-  "the week ahead fed meeting us cpi broadcom earnings",
-  "oecd lifts global growth forecasts as economy weathers energy shock",
-  "rbi rate hike will contain inflation exporters need higher credit support industry bodies",
-  "canadian dollar jobs data key for bank of canada path bbh",
-  "signals from rbi buoyant economy stubborn inflation",
-  "2 weekly sell off swiss franc has been crushed by monetary policy divergence fxstreet",
-  "2 weekly sell off swiss franc has been crushed by monetary policy divergence",
-  "stock market news for dec 4 2026",
-  "fed expected to raise rates in december and early 2027 says oecd sees us inflation returning to target in 2028",
-  "jobs report shows payrolls fell as pay growth trailed prices",
-  "us stock market today december 4 dow jones falls 100 points nasdaq gains nvidia and jobs data in focus",
-  "us jobs report economy loses 6 000 jobs despite shrinking workforce as unemployment falls to 4 what it",
-  "here s what the november jobs report says about the us labor market",
-  "jobs report today shows the u s lost 6 000 jobs in november the last time payrolls fell kevin warsh s fed raised rates a",
-  "u s hiring stalls as employers cut 6 000 jobs in november and wage growth was weak",
-  "inflation refuses to cool why the rbi s jumbo rate hike may not be the last",
-  "rbi signals further rate hikes ahead to combat high persistent inflation",
-  "us stock market today wall street mixed as dow up 100 pts nasdaq slides on nvidia led ai chip rout",
-  "weak november jobs report locks in a 25bps fed rate hike",
-  "fed seen sticking to rate hike next week",
-  "despite lackluster job gains fed remains focused on inflation",
-  "trump says fed chair kevin warsh called him days before an expected rate hike",
-  "us stocks will begin 23 hour trading in three days but wall street isn t ready",
   "bofa s hartnett holds risk off stance until fed done ai credit risks ease",
   "trump s tariffs have a congressional achilles heel",
   "goldman sachs says micron s pullback creates a tactical entry point today the stock is down 6 as openai s revenue report",
@@ -6772,7 +6776,32 @@
   "us federal reserve raises key interest rate by 0 25 points",
   "federal reserve raises interest rates",
   "fed unanimously raises rates treasury yields pull back",
-  "fed unanimously raises interest rates with two more hikes forecasted for 2027"
+  "fed unanimously raises interest rates with two more hikes forecasted for 2027",
+  "federal reserve raises interest rates at least 2 more rate hikes likely coming next year",
+  "microsoft s spending warning has wall street worried again investors have seen this pivot before",
+  "s p 500 today nvidia backed data center delay rattles markets",
+  "stock market today the fed inflation nvidia and jensen huang set to make for a volatile morning",
+  "nasdaq composite today inflation and ai financing jitters raising tech fears",
+  "u s consumer prices dip in november but annual rate still 3 7",
+  "inflation held steady as expected in november",
+  "cpi data matches forecast indicates stabilization in consumer prices",
+  "cpi report shows prices dipping while yearly core inflation climbs to 2 9",
+  "despite trump s best efforts the fed pushes ahead with higher rates",
+  "us cpi 10 december 2026 november inflation data preview",
+  "inflation slowed but prices rose faster than pay again november cpi shows",
+  "us consumer prices fall 0 1 on cheaper gas core cpi eases",
+  "inflation held at 3 7 in november despite drop in energy prices",
+  "fed rate hike could make your credit card debt more expensive here s what you can do",
+  "u s inflation cools sharply as gasoline prices drop",
+  "november cpi report shows inflation at a 3 7 annual rate",
+  "inflation stayed high last month even as gas prices eased keeping the federal reserve on alert",
+  "if you invested 10 000 alongside warren buffett in moody s in 2000 you d have this much today",
+  "us monthly consumer prices fall in november inflation still too high by reuters",
+  "nasdaq to launch tokenized stock market in 2027 q2 amid wall street digital trading race",
+  "inflation was 3 7 in november helped by falling gas prices",
+  "view soft inflation report does little to reduce inflation concerns",
+  "wall street futures extend declines after economic data",
+  "what today s inflation report means for nvidia broadcom and micron stocks and what wall street sees next"
  ],
  "sharp": {
   "NFLX:PUT:2026-12-18:60": 60.38,
