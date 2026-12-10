@@ -149,7 +149,8 @@
    "jpmorgan targets 2027 growth amid rising expenses what s ahead",
    "fed s hawkish pivot will big banks have edge over regional lenders",
    "bank of america bac bofa finance notes tied to lowest of three equity indexes due 2032",
-   "bank stocks to follow today december 10th"
+   "bank stocks to follow today december 10th",
+   "morgan stanley stock ms moved down by 3 18 on dec 10 what signal does it send"
   ],
   "AMZN:CALL": [
    "starting jan 1 2027 amazon seasonal workers get day one health coverage if they work at least 30 hours a week",
@@ -700,7 +701,9 @@
    "rivian s point to point starts next week but rivn falls 8 7",
    "tsmc what a 50 nvidia cut would really do to the stock nyse tsm",
    "rivian ceo ties stock price rebound to profitability first autonomy second",
-   "uber invests in mottu motorcycle rental startup"
+   "uber invests in mottu motorcycle rental startup",
+   "tesla s robotaxi says miami cybercab rides start dec 10 its first cybercab city outside texas should worry uber",
+   "rivian sinks 12 in a week after ai day its uber robotaxi won t carry riders until 2028"
   ],
   "DIS:CALL": [
    "skydance rises 5 as steep post merger slide pauses disney gains 2 netflix slips",
@@ -2487,7 +2490,9 @@
    "jpmorgan plans pyramid shaped london hq set to be among europe s largest buildings",
    "market chatter jpmorgan chase hits 400 000 chase clients over 21 billion in deposits in germany",
    "fed board approves new rules that lower banks capital requirements jpm nyse",
-   "jp morgan chase jpm jpmorgan notes tied to s p 500 mature january 2029"
+   "jp morgan chase jpm jpmorgan notes tied to s p 500 mature january 2029",
+   "jp morgan unveils plans to build london glass pyramid",
+   "how much jpmorganchase stock does ceo jamie dimon actually own"
   ],
   "COIN:PUT": [
    "goldman sachs doubles bitcoin etf holdings",
@@ -3774,7 +3779,8 @@
    "amazon amzn cloud and ai demand holds up after re invent susquehanna says",
    "amazon expands relativity space deal secures 28 firm launches on terran r a look at the key updates",
    "amazon aws re invent catalysts for sale at 20x p e only nasdaq amzn",
-   "amazon s next big ai bet could put alexa in your pocket"
+   "amazon s next big ai bet could put alexa in your pocket",
+   "amazon stock stays above the 200 day moving average as oversold signals limit further selling"
   ],
   "RIVN:CALL": [
    "why rivian rivn stock is up today",
@@ -5857,7 +5863,8 @@
    "tesla slides 6 as eu delays vote on its self driving software rivian and lucid drop 4",
    "rivian just unlocked 250 million more from uber",
    "rivian rivn loan terms revised as analysts eye 2027 gross profit goal",
-   "jpmorgan keeps underweight on rivian rivn after autonomy and ai event"
+   "jpmorgan keeps underweight on rivian rivn after autonomy and ai event",
+   "rivian sinks 12 in a week after ai day its uber robotaxi won t carry riders until 2028"
   ],
   "F:PUT": [
    "dz bank upgrades ford to buy but cuts its tp",
@@ -6169,7 +6176,8 @@
   ],
   "T:PUT": [
    "ast spacemobile is down 7 as spacex brushes off its partner s challenge over t mobile s airwaves as a laughable conspira",
-   "lulu stock dips overnight analysts see more pressure ahead as lululemon prepares for a 2027 reset"
+   "lulu stock dips overnight analysts see more pressure ahead as lululemon prepares for a 2027 reset",
+   "ast spacemobile vs intuitive machines which space infrastructure stock is a better buy for 2027"
   ]
  },
  "fired": {
@@ -6306,12 +6314,6 @@
   "RIVN:PUT:2026-12-31:11.5": 1
  },
  "seen_macro": [
-  "aud usd signal brace for volatility ahead of fed and rba interest rate decision",
-  "should you open a cd account before the next fed meeting",
-  "stock market today dow s p 500 and nasdaq in focus at the opening bell",
-  "fed rate hike looms as trump blames fed for housing slump",
-  "morgan stanley s caron boosts us rates risk after three year gap",
-  "the dollar is facing a double test the federal reserve s decision and inflation will determine the market s direction",
   "wall street futures fall sharply as tesla and nvidia decline ahead of federal reserve rate decision dow jones s p nasdaq",
   "federal reserve rate path seen below market pricing rabobank",
   "trump slams fed for housing slump as rate hike looms",
@@ -6905,7 +6907,13 @@
   "trump tariffs and trade reform brussels and beijing s common ground",
   "inflation loses momentum but new data fails to spark hope for 2027",
   "wall street bloodbath as stock markets hit by fed rates and inflation",
-  "affirm wins fdic approval to establish its own bank as fed raises interest rates"
+  "affirm wins fdic approval to establish its own bank as fed raises interest rates",
+  "oil market outlook points to lower crude prices despite geopolitical risks",
+  "stocks tumble as investors fret over stubborn inflation and rising interest rates",
+  "stocks fall as fed bets ai jitters rattle trading markets wrap",
+  "federal reserve raises key interest rate by a quarter point",
+  "amid high prices the fed raises interest rates what tennessee consumers should know",
+  "stock market sell off wipes 1 5 trillion off wall street as nvidia sinks to november low"
  ],
  "sharp": {
   "NFLX:PUT:2026-12-18:60": 60.89,
