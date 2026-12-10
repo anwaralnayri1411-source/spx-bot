@@ -693,7 +693,10 @@
    "uber technologies stock charge with uber targets ev adoption",
    "rivian just unlocked 250 million more from uber",
    "can the uber roots tie up transform on demand apparel delivery",
-   "mottu raises us 125 million at us 1 2 billion valuation as uber baillie gifford and valor join cap table"
+   "mottu raises us 125 million at us 1 2 billion valuation as uber baillie gifford and valor join cap table",
+   "uber dec 2026 55 000 call uber261211c00055000 interactive stock chart",
+   "rivian s point to point starts next week but rivn falls 8 7",
+   "tsmc what a 50 nvidia cut would really do to the stock nyse tsm"
   ],
   "DIS:CALL": [
    "skydance rises 5 as steep post merger slide pauses disney gains 2 netflix slips",
@@ -1001,7 +1004,10 @@
    "harsh netflix s only win with gaming was hosting a rival s trailer per scott galloway",
    "should you worry about what netflix stopped saying",
    "netflix says subscribers stuck around after its latest price increase here s what i think of the stock now",
-   "netflix s u s and canada churn improved after"
+   "netflix s u s and canada churn improved after",
+   "youtube captures 14 15 of all connected tv viewing in the u s julia alexander says netflix s biggest rival isn t hbo",
+   "netflix nflx stock sees modest fair value cut as analysts debate engagement and ad growth",
+   "netflix stock down 44 from april peak as co ceo ted sarandos defends pricing power"
   ],
   "AVGO:PUT": [
    "3 artificial intelligence ai stocks that look like great buys right now",
@@ -2470,7 +2476,9 @@
    "jpmorgan jpm unveils plans for massive london headquarters",
    "how much jpm stock does jpmorganchase ceo jamie dimon actually own",
    "wall street banks are set to get capital relief as fed revamps rules report jpm nyse",
-   "jpmorgan targets 2027 growth amid rising expenses what s ahead"
+   "jpmorgan targets 2027 growth amid rising expenses what s ahead",
+   "bank of america projects q4 ib fees to decline 10 what s next",
+   "jpmorgan chase s daniel pinto to depart with 115 million retention bonus"
   ],
   "COIN:PUT": [
    "goldman sachs doubles bitcoin etf holdings",
@@ -3695,7 +3703,10 @@
    "intel expects rivals like nvidia to take its ai server chip share but it s betting on ai agents can the stock get back t",
    "nvidia stock hold your nose and wait",
    "shareholder alert bernstein liebhard llp announces a",
-   "5 star stonex analyst calls nvidia s delayed 10 q and huang probe distractions as he backs nvda stock to double to 270"
+   "5 star stonex analyst calls nvidia s delayed 10 q and huang probe distractions as he backs nvda stock to double to 270",
+   "opinion at 20x earnings the s p is going to get to 10 000 by end of next year dan greenhaus",
+   "midday need to know broadcom rallies nvidia chip prices surge on china black market more",
+   "nvidia s private investments jumped from 8 billion to 62 billion in a year"
   ],
   "AMZN:PUT": [
    "amazon com price target lowered to 300 from 325 at scotiabank",
@@ -3732,7 +3743,12 @@
    "amazon stock climbs after phillip securities upgrade to buy",
    "amazon stock price target raised to 330 by phillip securities",
    "amazon amzn signs relativity space deal for 70 rocket launches to expand leo network",
-   "amazon stock slips despite a new leo launch agreement with relativity space"
+   "amazon stock slips despite a new leo launch agreement with relativity space",
+   "amazon com amzn backs 10 billion raise to speed 120 satellite launches",
+   "amazon seeing healthy demand for cloud ai agent adoption still early susquehanna amzn nasdaq",
+   "spcx stock forecast amazon s latest deals could create two problems for spacex",
+   "amazon com nasdaq amzn revives convertible notes for a cheap ai funding boost",
+   "amazon amzn books 70 rocket launches with relativity space for leo satellites"
   ],
   "RIVN:CALL": [
    "why rivian rivn stock is up today",
@@ -6223,42 +6239,30 @@
    "down-0.15",
    "down-0.3",
    "sharp@2026-12-09T15:51-05:00",
-   "stock1"
+   "stock1",
+   "up0.25"
   ],
   "NVDA:PUT:2026-12-18:121": [
    "sharp@2026-12-10T10:49-05:00"
   ],
   "UBER:PUT:2026-12-31:60": [],
   "AMZN:PUT:2026-12-18:245": [
-   "news:amazon amzn signs relativity space deal for 70 rocket launches to expand leo network"
+   "news:amazon amzn signs relativity space deal for 70 rocket launches to expand leo network",
+   "news:amazon com amzn backs 10 billion raise to speed 120 satellite launches"
   ],
   "RIVN:PUT:2026-12-31:11.5": [
    "news:rivian just unlocked 250 million more from uber",
-   "sharp@2026-12-10T11:33-05:00"
+   "sharp@2026-12-10T11:33-05:00",
+   "stock1"
   ]
  },
  "stock_level": {
   "NFLX:PUT:2026-12-18:60": 1,
   "UBER:PUT:2026-12-24:60": 1,
-  "JPM:PUT:2026-12-18:302.5": 1
+  "JPM:PUT:2026-12-18:302.5": 1,
+  "RIVN:PUT:2026-12-31:11.5": 1
  },
  "seen_macro": [
-  "gold xauusd price forecast can the rebound survive the fed and cpi",
-  "gold silver price outlook can the recent rebound continue key levels to watch as fed decision us inflation data loom",
-  "wall street was up all night as 1st day of 23 hour trading kicks off",
-  "stock market today dow s p 500 nasdaq futures mixed after trump calls for a giant fed rate cut mod",
-  "copper trade flow flips to china from u s",
-  "wall street s 2027 stock market outlook",
-  "to defend jensen huang nvidia turns to neal katyal the indian origin trump tariff slayer",
-  "auto market weekly summary",
-  "u s stock market today can wall street stabilise while tech stocks remain under pressure",
-  "trump demands giant fed rate cut three days before central bank s expected hike",
-  "wall street s new trading day begins monday morning in asia",
-  "fed on the hot seat with likely interest rate hike national news u s news",
-  "the united states and like minded trading partners must join forces to address china s industrial overcapacity",
-  "gold retreats from two week high fed rate decision in focus",
-  "how india weathered the 2026 oil shock and key priorities for 2027",
-  "new 23 hour a day wall street trading kicks off",
   "wall street opens overnight trading as nvidia shares fall",
   "the fed is set to raise rates this week its next move is less clear",
   "the fed is expected to raise interest rates here s what it could mean for your credit card debt",
@@ -6842,7 +6846,23 @@
   "fed hikes rates signals for more",
   "they re going to buy a lot more soybeans trump says us china to extend trade deal expiring in january",
   "trump says china trade truce will continue with promises by beijing to buy a lot more soybeans",
-  "what imperial petroleum impp said on its q3 earnings call"
+  "what imperial petroleum impp said on its q3 earnings call",
+  "trump says fed chairman warsh doesn t want to take on the board",
+  "fed s warsh doesn t want to take on his board trump says",
+  "federal reserve rate hike could make borrowing more expensive at home",
+  "pre markets fall heavily after key economic data",
+  "us stock market today dow plunges 450 points in post fed hike bear attack s p 500 nasdaq in red",
+  "is the us china trade truce being extended trump says yes before it runs out january 10",
+  "kevin warsh just told wall street which jobs number really matters it hasn t looked this good in 57 years",
+  "inflation report will land a day after fed hikes rates",
+  "wall st declines as tech industrials weigh rate hike bets build after data",
+  "wall street analysts cut micron stock price target for 2027 by over 33",
+  "breaking trump says us will extend china trade truce ahead of g20 meeting with xi in miami",
+  "what the fed rate hike means for credit cards mortgages and savings",
+  "brazil may buck g20 consensus in miami and line up with china canada on tariffs",
+  "the federal reserve on wednesday raised interest rates for the second time this year ignoring president donald trump s d",
+  "us consumer prices fall 0 1 on cheaper gas core gauge eases",
+  "fed raises interest rates again will annuity owners trade up"
  ],
  "sharp": {
   "NFLX:PUT:2026-12-18:60": 60.89,
