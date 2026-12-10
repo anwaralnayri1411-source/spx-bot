@@ -143,7 +143,8 @@
    "bank of america vs goldman sachs which bank stock is a better buy for 2027",
    "wells fargo cut its bank of america target to 58 it still sees 24 upside",
    "bank of america names 10 european tech stocks to watch for 2027",
-   "strategy surpasses bank of america in dollar trading volume"
+   "strategy surpasses bank of america in dollar trading volume",
+   "wall street banks are set to get capital relief as fed revamps rules report jpm nyse"
   ],
   "AMZN:CALL": [
    "starting jan 1 2027 amazon seasonal workers get day one health coverage if they work at least 30 hours a week",
@@ -684,7 +685,8 @@
    "uber stock latest falls 1 30 on wednesday down 12 1 in a month",
    "rivian rivn stock down 9 but uber linked deal brings in 250 million",
    "autonomous driving is going to be its downfall uber is down 13 in a month is the selling overdone",
-   "3 etfs that give you uber in very different doses"
+   "3 etfs that give you uber in very different doses",
+   "rivian just rose 4 after needham s chris pierce called its vertical integration a durable competitive advantage can the "
   ],
   "DIS:CALL": [
    "skydance rises 5 as steep post merger slide pauses disney gains 2 netflix slips",
@@ -793,7 +795,8 @@
    "disney the critical netflix lesson rating upgrade",
    "stonex raises walt disney stock price target to 150 on holiday catalyst outlook",
    "is disney nyse dis building a stronger streaming business",
-   "disney finance executive sells 2 400 shares at 132 as stock sits near 52 week high"
+   "disney finance executive sells 2 400 shares at 132 as stock sits near 52 week high",
+   "walt disney stock price target raised to 170 by tigress financial partners"
   ],
   "NFLX:PUT": [
    "djt stock plummets to new lows trump appeal fades as 2026 midterms draw closer",
@@ -1161,7 +1164,10 @@
    "visa inc receives shareholder proposal from national legal and policy center",
    "visa inc receives shareholder proposal from bowyer research inc",
    "visa stock to combine ceo and chair roles from january 26",
-   "mastercard sees no cracks in consumer spending even as the fed prepares to hike"
+   "mastercard sees no cracks in consumer spending even as the fed prepares to hike",
+   "twelve women artists from 11 markets show their takes on women s football in s o paulo",
+   "visa nyse v builds new digital commerce capabilities through ai",
+   "bofa adjusts price target on visa to 500 from 450 keeps buy rating"
   ],
   "PLTR:CALL": [
    "palantir sees ark invest reduce position and uk fund review pltr remains under pressure",
@@ -2451,7 +2457,8 @@
    "jpm jpmorgan builds ai foundation models to forecast market prices",
    "jpmorgan is building ai models to forecast pric",
    "jpmorgan jpm unveils plans for massive london headquarters",
-   "how much jpm stock does jpmorganchase ceo jamie dimon actually own"
+   "how much jpm stock does jpmorganchase ceo jamie dimon actually own",
+   "wall street banks are set to get capital relief as fed revamps rules report jpm nyse"
   ],
   "COIN:PUT": [
    "goldman sachs doubles bitcoin etf holdings",
@@ -3563,7 +3570,9 @@
    "boeing nyse ba strengthens aircraft portfolio with fresh global orders",
    "boeing stock the planemaker is having its best delivery year since 2018 and still falling short",
    "boeing stock nyse ba slips layoff notices inbound",
-   "boeing stock slips 6 9 in a month is a recovery still possible"
+   "boeing stock slips 6 9 in a month is a recovery still possible",
+   "boeing is down 19 in a year despite a record 745 billion backlog time to buy",
+   "defense stocks jumped 7 in a week 2 i d still buy before the new congress is seated"
   ],
   "NVDA:PUT": [
    "nvidia stock is set for its worst month in a year time to buy the dip",
@@ -6105,7 +6114,8 @@
    "down-0.15",
    "news:walt disney nyse dis lifts its cash dividend and splits it into instalments",
    "news:disneyland hotel workers authorize strike due to healthcare concerns dis nyse",
-   "news:disney dis faces possible strike at disneyland area hotels after union vote"
+   "news:disney dis faces possible strike at disneyland area hotels after union vote",
+   "news:walt disney stock price target raised to 170 by tigress financial partners"
   ],
   "NFLX:PUT:2026-12-18:60": [
    "up0.25",
@@ -6128,7 +6138,8 @@
    "sharp@2026-12-09T09:45-05:00",
    "news:bank of america ceo sees 10 drop in fourth quarter investment banking fees",
    "news:bank of america latest results q4 ib revenue down 10 loan growth at 8",
-   "news:wells fargo cut its bank of america target to 58 it still sees 24 upside"
+   "news:wells fargo cut its bank of america target to 58 it still sees 24 upside",
+   "news:wall street banks are set to get capital relief as fed revamps rules report jpm nyse"
   ],
   "BAC:PUT:2026-12-18:47": [
    "up0.25",
@@ -6144,7 +6155,8 @@
    "down-0.15",
    "down-0.3",
    "news:lithic enters into agreement with visa for intelligent commerce tokenization services",
-   "news:visa v powers new ai agent payments layer"
+   "news:visa v powers new ai agent payments layer",
+   "news:bofa adjusts price target on visa to 500 from 450 keeps buy rating"
   ],
   "JPM:PUT:2026-12-18:305": [
    "down-0.15",
@@ -6152,7 +6164,8 @@
    "news:jpmorgan chase co nyse jpm stock price target cut by wells fargo company",
    "sharp@2026-12-09T09:52-05:00",
    "down-0.3",
-   "news:jpmorgan jpm raises 2027 expense outlook to 116 117 billion"
+   "news:jpmorgan jpm raises 2027 expense outlook to 116 117 billion",
+   "news:wall street banks are set to get capital relief as fed revamps rules report jpm nyse"
   ],
   "BA:PUT:2026-12-18:160": [
    "down-0.15",
@@ -6172,10 +6185,6 @@
    "news:boeing stock nyse ba slips layoff notices inbound",
    "up0.25"
   ],
-  "DIS:CALL:2026-12-24:135": [
-   "down-0.15",
-   "down-0.3"
-  ],
   "UBER:PUT:2026-12-18:62": [
    "down-0.15",
    "up0.25",
@@ -6190,19 +6199,22 @@
   "BA:PUT:2026-12-18:155@2026-12-09": [
    "down-0.15",
    "sharp@2026-12-09T13:30-05:00",
-   "down-0.3"
+   "down-0.3",
+   "up0.25"
   ],
   "BA:PUT:2026-12-18:157.5": [
    "down-0.15",
    "sharp@2026-12-09T15:52-05:00",
-   "down-0.3"
+   "down-0.3",
+   "up0.25"
   ],
   "JPM:PUT:2026-12-18:302.5": [
    "down-0.15",
    "down-0.3",
    "sharp@2026-12-09T15:51-05:00",
    "stock1"
-  ]
+  ],
+  "NVDA:PUT:2026-12-18:121": []
  },
  "stock_level": {
   "NFLX:PUT:2026-12-18:60": 1,
@@ -6210,24 +6222,6 @@
   "JPM:PUT:2026-12-18:302.5": 1
  },
  "seen_macro": [
-  "nvidia and other ai stocks drag down wall street even as most u s stocks rise",
-  "barclays mathieu robilliard upgraded ast spacemobile monday with a 30 target today the stock is sliding 6 and dropping b",
-  "inflation worries driving boc and fed interest rate hikes",
-  "slower jobs growth won t thwart fed s rate plans",
-  "us november nonfarm payrolls unexpectedly contract unemployment rate falls to 4 clouding federal reserve s rate path",
-  "china says to take countermeasures if us bent on putting tariffs on chinese goods",
-  "hassett calls nov jobs report full employment sees no fed hike pressure",
-  "federal reserve updates interest rate policy amid inflation and home sales reports this week hindustan times",
-  "3 things to look for in the federal reserve december interest rate decision nasdaq ief",
-  "tc energy could be open to return to b c lng pipeline project as global gas crunch threatens",
-  "us economy loses 6 000 jobs in november ahead of fed rate decision",
-  "markets price 94 6 chance of 25 basis point fed hike dec 9",
-  "oil extends decline amid equities slump seasonal trading dip",
-  "us stock market today nasdaq plunges as ai sell off and unexpected job losses rattle wall street",
-  "president trump just revealed what kevin warsh told him privately wall street may not like what comes next",
-  "stock market midday dec 4 nasdaq plunges nearly 2 as nvidia and amd lead ai sell off",
-  "bernstein s douglas harned says spacex could double to 268 today the stock is down 5 back below its 135 ipo price",
-  "jpmorgan just warned wall street not to confuse a stock market bounce with a recovery 100 years of history suggests it h",
   "oil shipping shocks can raise inflation for two years",
   "best cd rates today earn up to 5 10 apy before the december fed meeting",
   "trump s plan to revive u s manufacturing hits a supply chain snag",
@@ -6809,7 +6803,25 @@
   "trump says us will extend its trade truce with china",
   "stock market today wall street stages stunning late rebound after hawkish fed hike",
   "trump says u s and china will extend a trade truce set to expire jan 10 as he prepares to meet xi",
-  "us november cpi details matter more than headline"
+  "us november cpi details matter more than headline",
+  "nasdaq futures slide ahead of cpi 5 things to know before wall street opens",
+  "headline cpi eases slightly in november as expected inflation remains elevated",
+  "us inflation remains stubbornly high as consumer prices rise",
+  "most of wall street falls but gains for broadcom and other ai stocks keep the losses in check",
+  "trump says he will extend us china trade truce ahead of xi summit",
+  "trump says us and china will extend a trade truce set to expire jan 10 as he prepares to meet xi",
+  "trump says u s china to extend trade truce past jan 10",
+  "cpi report today november inflation 3 7 prices fall 0 1 what it means",
+  "the fed rate hike means for credit cards mortgages and savings",
+  "us china to extend trade truce trump",
+  "stock market today dow drops 766 points s p 500 falls 0 85 as nvidia slides on nscale project pause",
+  "fed interest rate us federal reserve raises rates by 0 25 amid ai inflation",
+  "inflation eased in november but not everywhere",
+  "inflation eased in november as gas prices fell but remains well above fed s target",
+  "interest rates today fed raises rates to 4 25 signals more hikes in 2027",
+  "federal reserve lifts key interest rate and signals more hikes despite trump s pressure",
+  "u s federal reserve unanimously votes to raise interest rates",
+  "inflation cooled slightly in november but remains stubbornly high"
  ],
  "sharp": {
   "NFLX:PUT:2026-12-18:60": 60.89,
