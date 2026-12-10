@@ -151,7 +151,8 @@
    "bank of america bac bofa finance notes tied to lowest of three equity indexes due 2032",
    "bank stocks to follow today december 10th",
    "morgan stanley stock ms moved down by 3 18 on dec 10 what signal does it send",
-   "bank of america stock continues dropping what s going on"
+   "bank of america stock continues dropping what s going on",
+   "bank of america nyse bac eyes a record markets quarter as deal fees soften"
   ],
   "AMZN:CALL": [
    "starting jan 1 2027 amazon seasonal workers get day one health coverage if they work at least 30 hours a week",
@@ -706,7 +707,10 @@
    "tesla s robotaxi says miami cybercab rides start dec 10 its first cybercab city outside texas should worry uber",
    "rivian sinks 12 in a week after ai day its uber robotaxi won t carry riders until 2028",
    "uber stock hits 52 week low at 60 77 usd",
-   "uber stock hits 52 week low at 60 77 usd by investing com"
+   "uber stock hits 52 week low at 60 77 usd by investing com",
+   "uber dec 2026 70 000 put uber261211p00070000 stock price news quote and history",
+   "musk says tesla plans a driverless model y for six or seven with no steering wheel cybercab seats two",
+   "uber technologies nyse uber goes driverless in vegas while its chart sinks"
   ],
   "DIS:CALL": [
    "skydance rises 5 as steep post merger slide pauses disney gains 2 netflix slips",
@@ -2496,7 +2500,9 @@
    "fed board approves new rules that lower banks capital requirements jpm nyse",
    "jp morgan chase jpm jpmorgan notes tied to s p 500 mature january 2029",
    "jp morgan unveils plans to build london glass pyramid",
-   "how much jpmorganchase stock does ceo jamie dimon actually own"
+   "how much jpmorganchase stock does ceo jamie dimon actually own",
+   "jpmorgan chase nyse jpm opens its wallet wider to chase new growth avenues",
+   "jp morgan chase jpm jpmorgan notes tied to s p 500 futures 60 barrier due 2033"
   ],
   "COIN:PUT": [
    "goldman sachs doubles bitcoin etf holdings",
@@ -3613,7 +3619,9 @@
    "defense stocks jumped 7 in a week 2 i d still buy before the new congress is seated",
    "boeing keeps sliding why barclays sees 57 upside",
    "boeing stock nyse ba slips as patterns emerge for the layoff notices",
-   "wall street analysts are bullish on top industrial goods picks"
+   "wall street analysts are bullish on top industrial goods picks",
+   "boeing vs lockheed martin which aerospace stock is a better buy for 2027",
+   "boeing nyse ba sheds its air taxi units and wins a fresh fedex freighter order"
   ],
   "NVDA:PUT": [
    "nvidia stock is set for its worst month in a year time to buy the dip",
@@ -3738,7 +3746,12 @@
    "nebius sinks 7 as nvidia flags neocloud financing delays cramer says the winnowing out is beginning",
    "stock market sell off wipes 1 trillion off wall street as nvidia slides and anthropic jumps",
    "nvidia stock falls anew after disclosure of risks",
-   "nvidia stock wipes out all gains from jensen huang s return as ceo"
+   "nvidia stock wipes out all gains from jensen huang s return as ceo",
+   "nvidia plans to retain ownership of systems to crack down on smuggling ceo",
+   "nvidia sends warning on coreweave stock after bank of america nod",
+   "nvda stock rose after nvidia beat its 10 q deadline by less than an hour here s the bad news hidden inside",
+   "nvidia stock puts secure ai chip demand in focus",
+   "nvidia to tighten grip on ai hardware retaining ownership to curb china chip smuggling nvda stock erases gains from huan"
   ],
   "AMZN:PUT": [
    "amazon com price target lowered to 300 from 325 at scotiabank",
@@ -3787,7 +3800,8 @@
    "amazon aws re invent catalysts for sale at 20x p e only nasdaq amzn",
    "amazon s next big ai bet could put alexa in your pocket",
    "amazon stock stays above the 200 day moving average as oversold signals limit further selling",
-   "amazon com inc stock amzn moved down by 3 04 on dec 10 facts behind the movement"
+   "amazon com inc stock amzn moved down by 3 04 on dec 10 facts behind the movement",
+   "amazon books 70 more launches in its race with starlink"
   ],
   "RIVN:CALL": [
    "why rivian rivn stock is up today",
@@ -6187,7 +6201,8 @@
    "ast spacemobile is down 7 as spacex brushes off its partner s challenge over t mobile s airwaves as a laughable conspira",
    "lulu stock dips overnight analysts see more pressure ahead as lululemon prepares for a 2027 reset",
    "ast spacemobile vs intuitive machines which space infrastructure stock is a better buy for 2027",
-   "at t nyse t lifts its ebitda target after its best customer gains in years"
+   "at t nyse t lifts its ebitda target after its best customer gains in years",
+   "at t or constellation brands i can only pick one dividend stock for the next 10 years here s mine"
   ]
  },
  "fired": {
@@ -6232,7 +6247,8 @@
   "BAC:PUT:2026-12-24:46": [
    "down-0.15",
    "sharp@2026-12-09T09:45-05:00",
-   "down-0.3"
+   "down-0.3",
+   "up0.25"
   ],
   "JPM:PUT:2026-12-18:305": [
    "down-0.15",
@@ -6260,7 +6276,8 @@
    "news:boeing plans 2 500 job cuts amid 737 max production struggles report",
    "sharp@2026-12-09T13:30-05:00",
    "news:boeing stock nyse ba slips layoff notices inbound",
-   "up0.25"
+   "up0.25",
+   "news:boeing nyse ba sheds its air taxi units and wins a fresh fedex freighter order"
   ],
   "UBER:PUT:2026-12-18:62": [
    "down-0.15",
@@ -6298,7 +6315,8 @@
    "news:why nvidia shares are down over 4 on thursday",
    "news:nebius sinks 7 as nvidia flags neocloud financing delays cramer says the winnowing out is beginning",
    "news:stock market sell off wipes 1 trillion off wall street as nvidia slides and anthropic jumps",
-   "news:nvidia stock falls anew after disclosure of risks"
+   "news:nvidia stock falls anew after disclosure of risks",
+   "news:nvidia to tighten grip on ai hardware retaining ownership to curb china chip smuggling nvda stock erases gains from huan"
   ],
   "UBER:PUT:2026-12-31:60": [],
   "AMZN:PUT:2026-12-18:245": [
@@ -6326,20 +6344,6 @@
   "RIVN:PUT:2026-12-31:11.5": 1
  },
  "seen_macro": [
-  "retailers facing risks to earnings estimates due to new tariffs",
-  "senators pile on lutnick ahead of hearing",
-  "gold prices retreat as traders assess federal reserve rate outlook",
-  "fed expected to raise rates dec 9 with 2027 hikes possible",
-  "fed expected to raise rates in december as more hikes may follow",
-  "federal reserve three consecutive rate hikes expected td securities fxstreet",
-  "fed expected to raise rates adding to credit card debt costs",
-  "major bank cds at chase bank of america draw focus dec 7",
-  "falling global food prices may not ease nigeria s inflation in 2027",
-  "wall street s 2027 stock market forecasts are in here s why i m ignoring them",
-  "bond traders guessing fed s path in 2027 are casting a wide net",
-  "stock market news for dec 7 2026",
-  "gold silver retreat as u s payrolls unexpectedly decline kitco am report",
-  "goldman sachs flags major risk for stock market investors",
   "us stocks today nasdaq falls 1 at open as ai jitters linger tesla drops",
   "interested in interest rates ucla students win federal reserve economics contest",
   "what to expect from the us fed s last meeting of 2026",
@@ -6925,7 +6929,21 @@
   "watch trump weighs in on fed rate hike epstein files bill aoc s senate bid",
   "natalie harp took trump s demands to the fed and came up empty",
   "fitch raises 2027 brent forecast to 80 on geopolitical risks",
-  "trump signals extension of us china trade truce"
+  "trump signals extension of us china trade truce",
+  "current u s inflation rate report inflation is up 3 7",
+  "chris hayes torches natalie harp s letter to the federal reserve that s where we are america",
+  "treasuries slip as cpi data backs the case for more fed hikes",
+  "stocks sink after fed hikes rates and signals more are on the way",
+  "dow tumbles 1 100 points as ai selloff deepens rate bets climb",
+  "warsh pitches fed s interest rate move as a hike for main street",
+  "us inflation remains high but lower gasoline prices offer some relief by reuters",
+  "why is nvidia stock down today shares fall 5 3 to 125 78 as tech sell off hits wall street",
+  "more fed rate hikes still seen in play despite november cpi decline",
+  "trump signals major move to extend us china trade truce what to know",
+  "stocks fall dollar rises as rate hike outlook in focus",
+  "wsj opinion the federal reserve raises rates despite donald trump s objections",
+  "trump criticizes fed s interest rate policy blames it for stock market decline",
+  "how a fed rate decision ripples through stocks bonds and the dollar"
  ],
  "sharp": {
   "NFLX:PUT:2026-12-18:60": 60.89,
