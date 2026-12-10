@@ -31,7 +31,7 @@ main() {
       files="spx_positions.json spx_track.csv spx_thesis_log.csv messages_options_bot.jsonl live_quotes_log.csv"
       msg="update spx monitor" ;;
     stocks)
-      group=stocks-bot; envs="TG ALPACA LQS TASTY"; extra_env="FORCE=0 BOT_MODE=scan"
+      group=stocks-bot; envs="TG ALPACA LQS TASTY ANTHROPIC"; extra_env="FORCE=0 BOT_MODE=scan"   # ANTHROPIC: وكيل الشركات H-STOCKAGENT
       cmds=("$py stocks_bot.py")
       files="stocks_log.csv stocks_track.csv messages_stocks_bot.jsonl stocks_state.json stocks_positions.json stocks_shadow_log.csv stocks_flow_log.csv live_quotes_stocks_log.csv stocks_sector_live_log.csv data_gaps_stocks_log.csv blocked_inbox_stocks.csv pro_inbox_stocks.csv stocks_rule_compare_log.csv stocks_live_px_log.csv stocks_news_compare_log.csv"
       msg="update stocks state" ;;

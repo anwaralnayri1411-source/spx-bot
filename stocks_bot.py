@@ -840,6 +840,8 @@ def add_position(P, n, idea, spy_px):
         p.update(entry_src=k["price_src"], entry_yahoo=round(float(k.get("yahoo_price", k["price"])), 2))
     if idea.get("stop"):
         p["stop_frac"] = idea["stop"][1]           # H-PRO2: الوقف بالهيكل
+    if idea.get("agent"):
+        p["agent"] = idea["agent"]             # H-STOCKAGENT: رأي الوكيل للمقارنة لاحقاً
     if k.get("spr") is not None:
         p["entry_spr"] = round(float(k["spr"]), 3)    # فرق الشراء/البيع عند الدخول: لدراسة أثره على النتيجة (لا يغيّر قراراً)
     ctx = _entry_ctx(idea, k, n)
@@ -1770,7 +1772,16 @@ def idea_line(i):
         f"💵 <b>${k['cost']:,.0f}</b> ({k['price']:.2f}) | يحتاج {'+' if call else '-'}{k['need'] * 100:.1f}% | {mark}",
         f"├ 🟢 <b>دخول</b> بسعر حتى <b>{k['price']:.2f}</b> (لا تلاحقه فوق +10%)"
         + (f" · 📡 {ob.SRC_NOTE[k['price_src']]}" if k.get("price_src") in ob.SRC_NOTE else ""),
-    ] + ([w] if (w := event_warning(k, i.get("ticker"))) else []) + stock_levels(i, k))
+    ] + ([w] if (w := event_warning(k, i.get("ticker"))) else []) + stock_levels(i, k) + ([al] if (al := _agent_line(i)) else []))
+
+
+def _agent_line(i):
+    """H-STOCKAGENT: سطر رأي الوكيل (عرض فقط)."""
+    try:
+        import stock_agent as sa
+        return sa.line(i.get("agent"), ob.esc)
+    except Exception:  # noqa: BLE001
+        return ""
 
 
 def event_warning(k, ticker=None):
@@ -1838,6 +1849,7 @@ def idea_caption(i):
         quote_line(k),
         *([w] if (w := event_warning(k, i.get("ticker"))) else []),
         *([cl] if (cl := _ctx_line(i)) else []),
+        *([al] if (al := _agent_line(i)) else []),
         *ob.night_news_lines(side, i["ticker"]),
         *ob.heavy_lines(side, i["ticker"]),
         lv[0], lv[1],
@@ -2115,6 +2127,12 @@ def do_scan(n, force, P):
     except Exception as e:
         print("تعذر تسجيل ظل قواعد المحترفين:", e)
     if new:
+        try:   # H-STOCKAGENT: رأي الوكيل قبل الإرسال (لا يمنع ولا يغيّر)
+            import stock_agent as sa
+            for i in new:
+                i["agent"] = sa.review(i, a, n)
+        except Exception as e:
+            print("تعذر رأي الوكيل:", e)
         mid = send_ideas(a, new)
         shown, full = ob.analysis_wrap(details_message(a, new, log_line))
         ob.send_telegram(shown, reply_to=mid, full_text=full)
