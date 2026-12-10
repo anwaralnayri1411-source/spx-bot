@@ -1,4 +1,6 @@
 """اختبارات أدوات B (H-BTOOLS). لا شبكة ولا طلبات Claude."""
+import json
+import os
 from datetime import datetime
 from types import SimpleNamespace as NS
 
@@ -186,3 +188,50 @@ def test_run_lab_report(monkeypatch):
     txt = at.run_lab(st, now, at.new_memory(), {"pb_path": None})
     assert "مختبر B" in txt and "65%" in txt and "سجّل في دفتره 1" in txt
     assert "PUT 7300" in seen["p"] and seen["schema"] is at.LAB_SCHEMA and "backtest" in seen["s"]
+
+
+BUY = {"symbol": "SPY   261210C00720000", "qty": 2, "stop_price": 1.5, "target_price": 3.0}
+
+
+def _client(inputs, sent):
+    """عميل وهمي: كل رد استدعاء decide بالمدخل التالي."""
+    it = iter(inputs)
+
+    class C:
+        class messages:
+            @staticmethod
+            def create(**k):
+                sent.append(k)
+                return _resp([NS(type="tool_use", name="decide", id=f"t{len(sent)}", input=next(it))])
+    return C
+
+
+def test_agent_buy_as_json_string_is_parsed(tmp_path, monkeypatch):   # 10/12: شراء B ضاع لأن buy وصل نصاً أو ناقصاً
+    monkeypatch.setattr(at, "USAGE", str(tmp_path / "ai_trader_b_usage.csv"))
+    now, sent = datetime(2026, 12, 10, 10, 36, tzinfo=at.NY), []
+    d, _ = at.ask_agent("p", now, "s", {"now": now, "menu": []}, client=_client([{"action": "شراء", "buy": json.dumps(BUY)}], sent))
+    assert d["buy"] == BUY and len(sent) == 1
+
+
+def test_agent_incomplete_buy_is_asked_again(tmp_path, monkeypatch):
+    monkeypatch.setattr(at, "USAGE", str(tmp_path / "ai_trader_b_usage.csv"))
+    now, sent = datetime(2026, 12, 10, 10, 36, tzinfo=at.NY), []
+    d, trail = at.ask_agent("p", now, "s", {"now": now, "menu": []},
+                            client=_client([{"action": "شراء"}, {"action": "شراء", "buy": BUY}], sent))
+    assert d["buy"] == BUY and trail == ["شراء-ناقص"]
+    res = sent[1]["messages"][2]["content"][0]
+    assert res["is_error"] and res["tool_use_id"] == "t1" and "symbol" in res["content"]
+
+
+def test_journal_survives_incomplete_buy(tmp_path, monkeypatch):
+    monkeypatch.setattr(at, "JOURNAL", str(tmp_path / "j" / "j.md"))
+    now = datetime(2026, 12, 10, 10, 36, tzinfo=at.NY)
+    at.journal(now, 717.0, at._agent_decision({"action": "شراء"}), "لم يُنفَّذ", "رُفض")
+    assert "رُفض" in open(at.JOURNAL, encoding="utf-8").read()
+
+
+def test_structured_schema_stays_small():   # المخطط الكامل يرفضه الخادم (400 grammar too large) فتوقف الصقر 8–10/12
+    assert not {"wake", "plan", "requests"} & set(at.SCHEMA_B_CORE["properties"])
+    assert set(at.SCHEMA_B_CORE["required"]) == set(at.SCHEMA_B_CORE["properties"])
+    src = open(os.path.join(os.path.dirname(at.__file__), "falcon.py"), encoding="utf-8").read()
+    assert "at.SCHEMA_B_CORE" in src and "at.SCHEMA_B," not in src

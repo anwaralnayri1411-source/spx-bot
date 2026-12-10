@@ -173,7 +173,7 @@ def handle_signal(st, sig, eng, marks, now):
     note += f"## إشارة المحرك الآن: {sig['side']} ({'عبور خط ' + str(sig['line']) if sig['kind'] == 'خط' else 'تقدم 5 نقاط'}) | الأصوات {eng['total']} | ADX {eng['det']['adx']:.0f}"
     prompt = "\n\n".join(x for x in [text, scr.panel(now), at.memory_text(at.load_memory()), at.portfolio_text(st, marks, now), note,
                                        f"الوقت الآن {now:%H:%M} نيويورك. قرّر."] if x)
-    d = at.ask_claude(prompt, now, at.SCHEMA_B, RULES)
+    d = at.ask_claude(prompt, now, at.SCHEMA_B_CORE, RULES)
     if d is None:
         add_signal(dict(row, decision=decision_word(None, False)))
         return

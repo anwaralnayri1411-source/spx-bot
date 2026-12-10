@@ -158,6 +158,12 @@ SCHEMA_B["properties"]["plan"] = {"type": "array", "items": dp.PLAN_SCHEMA}
 SCHEMA_B["properties"]["requests"] = {"type": "array", "items": {"type": "string"}}
 SCHEMA_B["required"].append("playbook_used")
 SCHEMA_B["properties"]["playbook_used"] = {"type": "string"}     # H-BTOOLS: اسم استراتيجية الدفتر التي بنيت عليها الصفقة أو ""
+# المخرج المنظم له حد حجم: إضافات H-BSELF جعلت الخادم يرفض المخطط (400 grammar too large) فتوقف الصقر من 8/12.
+# SCHEMA_B الكامل لأداة decide فقط؛ وكل طلب بمخرج منظم (الصقر والقرار الاحتياطي) يستعمل هذا.
+SCHEMA_B_CORE = copy.deepcopy(SCHEMA_B)
+for _k in ("wake", "plan", "requests"):
+    SCHEMA_B_CORE["required"].remove(_k)
+    del SCHEMA_B_CORE["properties"][_k]
 RULES_TOOLS = """
 تحديث H-BTOOLS (7/12/2026) بقرار المستخدم: أنت الآن متداول يملك أدواته، لا قارئ صورة جاهزة. المدخلات ملخص؛ اطلب ما تحتاجه:
 - chart وindicator: اختر الفريم والمؤشر الذي يخدم قراءتك (لا تطلب كل شيء كل مرة؛ اطلب ما يجيب سؤالك الآن).
@@ -523,10 +529,10 @@ def journal(now, spot, d, executed, note):
           for f in d["factors"]]
     if d["action"] == "شراء":
         b = d["buy"]
-        L += [f"- العقد: {b['symbol']} ×{b['qty']} | وقف {b['stop_price']} · هدف {b['target_price']}",
-              f"- لماذا: {b['why_contract']}", f"- كيف: {b['how_chosen']}"]
-        L += [f"  - رفض {r['contract']}: {r['why_not']}" for r in b.get("rejected") or []]
-        L.append(f"- تُلغى إن: {b['invalidation']}")
+        L += [f"- العقد: {b.get('symbol')} ×{b.get('qty')} | وقف {b.get('stop_price')} · هدف {b.get('target_price')}",
+              f"- لماذا: {b.get('why_contract', '')}", f"- كيف: {b.get('how_chosen', '')}"]
+        L += [f"  - رفض {r.get('contract')}: {r.get('why_not')}" for r in b.get("rejected") or [] if isinstance(r, dict)]
+        L.append(f"- تُلغى إن: {b.get('invalidation', '')}")
     elif d["action"] == "بيع":
         L.append(f"- بيع {', '.join(d['sell_ids'])}: {d['sell_reason']}")
     else:
@@ -785,6 +791,12 @@ def _agent_log(now, kind, r, model):
 
 def _agent_decision(d):
     d = dict(d)
+    for k, v in list(d.items()):     # أداة decide غير صارمة: قد يصل الحقل المركّب نصَّ JSON بدل كائن
+        if isinstance(v, str) and v.strip()[:1] in ("{", "["):
+            try:
+                d[k] = json.loads(v, strict=False)
+            except ValueError:
+                print(f"B: حقل {k} نص غير مفهوم: {v[:300]}")
     for k, v in (("lessons_used", []), ("playbook_used", ""), ("sell_ids", []), ("sell_reason", ""), ("wait_reason", ""),
                  ("factors", []), ("confidence", 0), ("market_read", ""), ("plan", []), ("requests", []), ("wake", {})):
         d.setdefault(k, v)
@@ -793,6 +805,14 @@ def _agent_decision(d):
     if d.get("action") not in ("شراء", "بيع", "انتظار"):
         d["action"] = "انتظار"
     return d
+
+
+def buy_missing(d):
+    """حقول الشراء الناقصة في قرار «شراء» (قائمة فارغة = مكتمل أو ليس شراءً)."""
+    if d.get("action") != "شراء":
+        return []
+    b = d["buy"]
+    return [k for k in ("symbol", "qty") if not b.get(k)] + [k for k in ("stop_price", "target_price") if b.get(k) is None]
 
 
 def ask_agent(prompt, now, system, ctx, schema=None, client=None):
@@ -830,7 +850,20 @@ def ask_agent(prompt, now, system, ctx, schema=None, client=None):
         calls = [b for b in r.content if getattr(b, "type", "") == "tool_use"]
         dec = next((b for b in calls if b.name == "decide"), None)
         if dec is not None:          # H-BSELF: لا إلزام بقراءة أداة قبل القرار
-            return _agent_decision(dec.input), trail
+            d = _agent_decision(dec.input)
+            miss = buy_missing(d)
+            if not miss:
+                return d, trail
+            print("B: شراء ناقص:", miss, json.dumps(dec.input, ensure_ascii=False)[:1500])
+            trail.append("شراء-ناقص")
+            msgs += [{"role": "assistant", "content": r.content}, {"role": "user", "content": [
+                {"type": "tool_result", "tool_use_id": b.id, "is_error": True,
+                 "content": f"لم يُنفَّذ: قرارك شراء لكن buy ينقصه {', '.join(miss)}. أعد استدعاء decide كاملاً، وbuy كائن فيه كل حقوله."
+                 if b is dec else "لم تُشغَّل: أُرسلت مع القرار."} for b in calls]}]
+            notes.append(f"### قرارك السابق (شراء ناقص: {', '.join(miss)})\n{json.dumps(dec.input, ensure_ascii=False)[:2500]}")
+            if spent >= B_DAILY_USD - B_RESERVE / 2:
+                break
+            continue
         last = turn == B_TOOL_TURNS - 2 or spent >= B_DAILY_USD - B_RESERVE / 2
         nudge = "هذه جولتك الأخيرة: استدعِ decide الآن بقرارك الكامل." if last else ""
         if not calls:
@@ -853,7 +886,7 @@ def ask_agent(prompt, now, system, ctx, schema=None, client=None):
         r = client.messages.create(model=B_MODEL, max_tokens=8000, system=system,
                                    messages=[{"role": "user", "content": prompt + "\n\n## ما جمعته بأدواتك في هذه الدورة\n"
                                               + ("\n\n".join(notes) or "لا شيء") + "\n\nقرّر الآن."}],
-                                   output_config={"effort": "medium", "format": {"type": "json_schema", "schema": schema}})
+                                   output_config={"effort": "medium", "format": {"type": "json_schema", "schema": SCHEMA_B_CORE if schema is SCHEMA_B else schema}})
         _agent_log(now, "agent_final", r, B_MODEL)
         if r.stop_reason != "end_turn":
             return None, trail
