@@ -6341,19 +6341,18 @@
   ],
   "T:PUT:2026-12-31:23": [
    "down-0.15",
-   "news:at t nyse t lifts its ebitda target after its best customer gains in years"
+   "news:at t nyse t lifts its ebitda target after its best customer gains in years",
+   "stock1"
   ]
  },
  "stock_level": {
   "NFLX:PUT:2026-12-18:60": 1,
   "UBER:PUT:2026-12-24:60": 1,
   "JPM:PUT:2026-12-18:302.5": 1,
-  "RIVN:PUT:2026-12-31:11.5": 1
+  "RIVN:PUT:2026-12-31:11.5": 1,
+  "T:PUT:2026-12-31:23": 1
  },
  "seen_macro": [
-  "news by cnbc tv18 on tradingview 2026 12 08 cnbctv 0135bdd1b094b 0",
-  "the fed could kick off a wave of interest rate hikes later this year",
-  "us fed rate decision on december 9 will gold prices fall in india if the central bank raises interest rates",
   "the federal reserve could be the stock market s next big problem",
   "us stock market today s p 500 futures rebound on higher for longer rate fears",
   "stock market today dow s p 500 nasdaq 100 futures rise as iran signals hormuz offer bessent flags zer",
@@ -6950,7 +6949,10 @@
   "trump says almost as though federal reserve wants to see our country do badly after interest rate hike",
   "michael burry bucks wall street with major adobe stock bet",
   "gold prices await fed decision and inflation data",
-  "trump blasts fed rate hike stock market wipes out 2 3 trillion says 1 point rate cut would save 660 billion"
+  "trump blasts fed rate hike stock market wipes out 2 3 trillion says 1 point rate cut would save 660 billion",
+  "crude oil prices expected to ease in 2027",
+  "trump pushes for rate cuts as fed signals more hikes in 2027",
+  "trump blames fed s insane rates policy for stock market slide"
  ],
  "sharp": {
   "NFLX:PUT:2026-12-18:60": 60.89,
