@@ -67,6 +67,7 @@ EM_CHASE = 0.80                     # H-PRO2: لا ملاحقة بعد 80% من 
 MIN_FALLBACK_DTE = 8                # H-PRO2: العقود الاحتياطية (القاعدة القديمة) لا تقل عن 8 أيام
 MKT_AGAINST_SECTORS = 8             # H-PRO2: 8 قطاعات من 11 ضد العقد + القيادة ضده = حجب
 TIME_STOP_DAYS = 7
+BE_TRIGGER = 0.30                   # H-SBE30 (10/12/2026، قرار المستخدم): بعد +30% يصير الوقف سعر الدخول
 TIME_STOP_AT = (15, 45)
 WINDOW_START = (10, 0)      # بتوقيت نيويورك
 WINDOW_END = (15, 30)
@@ -725,7 +726,7 @@ def make_pos(tk, side, exp, strike, entry, t_iso, entry_spot=None, entry_spy=Non
     return {"id": pos_id(tk, side, exp, strike), "ticker": tk, "side": side, "exp": exp,
             "strike": float(strike), "entry": round(float(entry), 2), "time": t_iso,
             "entry_spot": entry_spot, "entry_spy": entry_spy, "strength": strength, "earn": earn,
-            "status": "open", "peak": 0.0, "alerts": {}}
+            "status": "open", "peak": 0.0, "alerts": {}, "be": BE_TRIGGER}
 
 
 def spot_at(tk, t_iso):
@@ -1065,6 +1066,12 @@ def evaluate(p, n, q, spot, spy_spot):
             p["status"] = "stopped"
             p["closed"] = {"kind": "stop", "time": n.isoformat(timespec="minutes"), "pnl": round(pnl, 4)}
             changed = True
+        elif p.get("be") and p.get("peak", 0.0) >= p["be"] and pnl <= 0:     # H-SBE30
+            fire("stop", f"وقف عند سعر الدخول: بلغ العقد {p['peak'] * 100:+.0f}% ثم عاد إلى سعر الدخول. "
+                         f"اخرج الآن؛ قيمة العقد ≈ ${val * 100:,.0f} ({pnl * 100:+.0f}%). القاعدة تحمي الصفقة من التحول إلى خسارة.")
+            p["status"] = "stopped"
+            p["closed"] = {"kind": "stop", "why": "be", "time": n.isoformat(timespec="minutes"), "pnl": round(pnl, 4)}
+            changed = True
         elif pnl <= -WARN_LOSS:
             fire("warn", f"العقد نزل {abs(pnl) * 100:.0f}%. الوقف على السهم: الخروج إن تحرك {(p.get('stop_frac') or STOCK_STOP) * 100:.1f}% ضدك منذ التوصية.")
     if live and pnl >= EXIT_TP and ep.eligible(p, p.get("stop_frac") or STOCK_STOP):
@@ -1359,7 +1366,7 @@ def day_report(rows, n, title="🌇 <b>الشركات — تقرير اليوم<
         L.append("لا عقود نشطة الآن.")
     if opened:
         L.append(f"العائم على الورق: <b>{floating:+,.0f}$</b> (بسعر الوسط، لو بعت الآن)")
-    L += ["", f"⚠️ <i>المقفل بقاعدة الهدف +{EXIT_TP * 100:.0f}% / وقف السهم {STOCK_STOP * 100:.1f}% / الخروج قبل الانتهاء بأسبوع: قيمة نظرية، "
+    L += ["", f"⚠️ <i>المقفل بقاعدة الهدف +{EXIT_TP * 100:.0f}% / وقف السهم {STOCK_STOP * 100:.1f}% / وقف الدخول بعد +{BE_TRIGGER * 100:.0f}% / الخروج قبل الانتهاء بأسبوع: قيمة نظرية، "
               "فالفحص كل نصف ساعة وقد يفوتنا أعلى سعر حقيقي ويختلف سعر تنفيذك.</i>", short_footer()]
     return "\n".join(L)
 
@@ -1962,6 +1969,7 @@ def details_message(a, ideas, log_line):
     L += ["", "🛠️ <b>إدارة الصفقة (اقتراح)</b>",
           "• عقد واحد لكل فكرة، وأقصى خسارة = سعر العقد",
           f"• جني الربح +{EXIT_TP * 100:.0f}%، ووقف إن تحرك السهم {STOCK_STOP * 100:.1f}% ضدك، والخروج قبل الانتهاء بأسبوع",
+          f"• إذا ارتفع العقد +{BE_TRIGGER * 100:.0f}% يصير الوقف سعر الدخول",
           "• لا تدخل قبل إعلان أرباح إلا إذا كنت تقبل الخسارة الكاملة",
           "", f"📒 <b>السجل</b>: {ob.esc(log_line)}", "",
           "⚠️ <i>الأخبار والتدفق مقاييس تقريبية من بيانات مجانية متأخرة. أسهم الشركات قد تتحرك بخبر مفاجئ ضد توقعك، "

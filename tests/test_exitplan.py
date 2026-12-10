@@ -68,3 +68,28 @@ def test_stocks_evaluate_runner():
     assert new[0][0] == "runner_exit" and p["closed"]["pnl"] == round(0.5 * 1.05 + 0.5 * 0.95, 4)
     assert "🏁" in sb.alert_block(p, {"val": 3.9, "pnl": 0.95, "spot": 103.0, "mv": 0.03, "need": None, "prob": None,
                                       "spr": 0.05, "dte": 15}, new)
+
+
+def test_stocks_be30_stop_after_30pct():
+    import options_bot as ob
+    import stocks_bot as sb
+    n = datetime(2026, 12, 10, 11, 0, tzinfo=ob.NY)
+    p = sb.make_pos("AAPL", "CALL", "2026-12-31", 101.0, 2.0, "2026-12-10T10:00-05:00", entry_spot=100.0)
+    p["stop_frac"] = 0.03
+    assert p["be"] == 0.30
+    sb.evaluate(p, n, {"val": 2.5, "iv": 0.4, "spr": 0.05}, 100.5, None)          # +25%: لا شيء
+    _, new = sb.evaluate(p, n.replace(hour=12), {"val": 1.95, "iv": 0.4, "spr": 0.05}, 100.0, None)
+    assert p["status"] == "open" and all(k != "stop" for k, _ in new)
+    sb.evaluate(p, n.replace(hour=13), {"val": 2.7, "iv": 0.4, "spr": 0.05}, 101.0, None)          # +35%
+    _, new = sb.evaluate(p, n.replace(hour=14), {"val": 1.98, "iv": 0.4, "spr": 0.05}, 100.0, None)
+    assert p["status"] == "stopped" and p["closed"]["why"] == "be" and new[0][0] == "stop" and "سعر الدخول" in new[0][1]
+
+
+def test_stocks_be30_not_on_old_positions():
+    import options_bot as ob
+    import stocks_bot as sb
+    n = datetime(2026, 12, 10, 11, 0, tzinfo=ob.NY)
+    p = {"id": "X", "ticker": "AAPL", "side": "CALL", "exp": "2026-12-31", "strike": 101.0, "entry": 2.0,
+         "time": "2026-12-01T10:00-05:00", "entry_spot": 100.0, "status": "open", "peak": 0.6, "alerts": {}, "stop_frac": 0.03}
+    sb.evaluate(p, n, {"val": 1.9, "iv": 0.4, "spr": 0.05}, 100.0, None)
+    assert p["status"] == "open"
