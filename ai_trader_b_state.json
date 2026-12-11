@@ -654,15 +654,5 @@
    "on": true
   }
  ],
- "watch_notes": [],
- "trigger": {
-  "side": "CALL",
-  "kind": "zone",
-  "low": 7088,
-  "high": 7100,
-  "stop": 7076,
-  "until": "14:00",
-  "note": "إعادة اختبار منطقة الكسر وصمودها فوق VWAP",
-  "set": "2026-12-11T11:26-05:00"
- }
+ "watch_notes": []
 }
