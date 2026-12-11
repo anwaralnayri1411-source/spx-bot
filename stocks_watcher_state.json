@@ -165,7 +165,10 @@
    "bank of america stock bac is set to benefit from higher rates in 2027",
    "bac deadline tuesday bragar eagel squire p c urges",
    "does fed capital relief cushion bank of america nyse bac after it edges down to 45 32",
-   "why are bank of america nyse bac shares hitting a 52 week low even as capital rules ease"
+   "why are bank of america nyse bac shares hitting a 52 week low even as capital rules ease",
+   "bank of america bac stock still looks reasonable following its 43 run",
+   "bac deadline rosen top ranked global counsel encourages",
+   "a lawsuit alleges bank of america misled invest"
   ],
   "AMZN:CALL": [
    "starting jan 1 2027 amazon seasonal workers get day one health coverage if they work at least 30 hours a week",
@@ -749,7 +752,9 @@
    "tesla is down 16 this week ahead of an eu vote on its self driving software what will it take to get tsla stock back to ",
    "uber stock drops to new 52 week low what s going on",
    "rivian rises 6 as stifel stands by its 22 target days after the stock fell on its robotaxi reveal with uber",
-   "does uber technologies uber change the case with a 1 25 billion robotaxi deal"
+   "does uber technologies uber change the case with a 1 25 billion robotaxi deal",
+   "uber shares hit 52 week low of 59 80 amid wave of analyst downgrades",
+   "robotaxi competition pressures uber as shares hit annual low"
   ],
   "DIS:CALL": [
    "skydance rises 5 as steep post merger slide pauses disney gains 2 netflix slips",
@@ -2577,7 +2582,9 @@
    "jpmorgan chase nyse jpm maintains momentum with strong banking activity",
    "jpmorgan short interest rises after third quarter earnings",
    "financial stocks bet on ai can it drive profitability in 2027",
-   "these are jpmorgan s top internet picks for 2027"
+   "these are jpmorgan s top internet picks for 2027",
+   "jpmorgan chase jpm loses daniel pinto as jamie dimon successor search continues",
+   "roblox stock rblx soars after jpmorgan and piper sandler upgrade to buy"
   ],
   "COIN:PUT": [
    "goldman sachs doubles bitcoin etf holdings",
@@ -3869,7 +3876,11 @@
    "huang is turning nvidia into world s gatekeeper of ai computing",
    "nvidia corporation nvda to stock price news quote history",
    "analysts offer insights on technology companies nvidia nvda and celestica cls",
-   "nvidia nvda stock fair value edges lower as analyst views split on ai and risk"
+   "nvidia nvda stock fair value edges lower as analyst views split on ai and risk",
+   "nvidia stock pops as chip sector attempts to rebound",
+   "nvidia your money isn t safe here nasdaq nvda",
+   "analysts have conflicting sentiments on these technology companies nvidia nvda and adobe adbe",
+   "nvidia stock nvda hits 52 week low after jensen huang s latest testimony on capitol hill"
   ],
   "AMZN:PUT": [
    "amazon com price target lowered to 300 from 325 at scotiabank",
@@ -6447,7 +6458,9 @@
    "news:arete just cut its uber target from 74 to 46 that looks too harsh to me",
    "news:uber downgraded by wells fargo price target cut to 64",
    "news:wells fargo slashes uber stock target over tesla threat",
-   "news:uber faces downgrade as robotaxi competition grows"
+   "news:uber faces downgrade as robotaxi competition grows",
+   "news:uber shares hit 52 week low of 59 80 amid wave of analyst downgrades",
+   "news:robotaxi competition pressures uber as shares hit annual low"
   ],
   "UBER:PUT:2026-12-24:60": [
    "sharp@2026-12-09T15:44-05:00",
@@ -6491,7 +6504,8 @@
    "news:nvidia nvda leads ai stock selloff as fed rate hike rattles markets",
    "news:jensen huang has resigned from nvidia its board is searching for a permanent ceo",
    "news:nvidia backed data center player nscale pauses construction due to financing issues",
-   "down-0.15"
+   "down-0.15",
+   "news:nvidia stock nvda hits 52 week low after jensen huang s latest testimony on capitol hill"
   ],
   "UBER:PUT:2026-12-31:60": [
    "up0.25",
@@ -6515,10 +6529,6 @@
   "JPM:PUT:2026-12-18:302.5": 1
  },
  "seen_macro": [
-  "oil snaps losing streak amid gulf tensions",
-  "liesman fed s warsh is set to defy trump on rates again",
-  "federal reserve shifts to data driven rate decisions",
-  "federal reserve expected to raise interest rates as inflation stays above target",
   "trump administration pushing federal reserve to lower interest rates",
   "canadian stock market today tsx futures steady as traders eye dual rate calls",
   "us stock market today s p 500 futures dip as traders weigh fed path",
@@ -7114,7 +7124,11 @@
   "china silent on trump s promise to extend trade truce ahead of xi s touchdown on us soil",
   "trump blames the federal reserve for stocks slumping is he right",
   "the federal reserve just crushed the stock market here s why i m not worried about 2027",
-  "trump s trade chief accuses south korea of laundering chinese parts into cars sold in america targeted tariffs on the ta"
+  "trump s trade chief accuses south korea of laundering chinese parts into cars sold in america targeted tariffs on the ta",
+  "fed adopts tougher stance on rate hikes as inflation spreads",
+  "fed raises rates again signals more hikes in 2027 as inflation persists",
+  "rambus stock has a new growth catalyst wall street may be underestimating",
+  "oil plummets for the day and week as netanyahu ouster stokes u s iran peace hopes again"
  ],
  "sharp": {
   "BAC:PUT:2026-12-18:48": 46.915,
