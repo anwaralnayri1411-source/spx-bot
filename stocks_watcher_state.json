@@ -156,7 +156,8 @@
    "bank of america 20261210 irish residential 38 5 a ie mli",
    "how bank of america nyse bac slipped on the s p 500 but held up better than most banks",
    "exxon vs bank of america which dividend stock pays you more in 10 years",
-   "bank stocks are crashing eight of america s biggest banks are now in a bear market"
+   "bank stocks are crashing eight of america s biggest banks are now in a bear market",
+   "citigroup just dropped 11 in a month i am buying citigroup says jim lebenthal is he right"
   ],
   "AMZN:CALL": [
    "starting jan 1 2027 amazon seasonal workers get day one health coverage if they work at least 30 hours a week",
@@ -726,7 +727,10 @@
    "wells fargo cuts uber lyft on tesla waymo robotaxi threat to u s rideshare",
    "wells fargo flags tesla robotaxi threat downgrades uber and lyft",
    "this uber analyst is no longer bullish here are top 5 downgrades for friday",
-   "uber is bringing in 9 8 billion of free cash flow a year per jenny harrington robotaxis can t starve it"
+   "uber is bringing in 9 8 billion of free cash flow a year per jenny harrington robotaxis can t starve it",
+   "wells fargo downgrades uber lyft 64 and 14 targets",
+   "uber uninvestable lyft a short analysts warn on rideshares",
+   "wells fargo flags tesla robotaxi threat downgrades uber and lyft lyft nasdaq"
   ],
   "DIS:CALL": [
    "skydance rises 5 as steep post merger slide pauses disney gains 2 netflix slips",
@@ -1052,7 +1056,8 @@
    "netflix downgraded by piper sandler with a new price target",
    "is wall street underpricing netflix stock",
    "netflix subscribers stuck around after its latest price hike is the stock finally a buy",
-   "netflix was 2 6x disney s size in june last year that gap has shrunk to under 10 now"
+   "netflix was 2 6x disney s size in june last year that gap has shrunk to under 10 now",
+   "piper sandler downgrades netflix to neutral cuts pt to 70 nflx nasdaq"
   ],
   "AVGO:PUT": [
    "3 artificial intelligence ai stocks that look like great buys right now",
@@ -3797,7 +3802,9 @@
    "nvidia stock is now back where it was before huang returned",
    "dan ives says bears will rule in nvidia led category 5 hurricane of ai trade flags msft amzn meta googl stock as winners",
    "jensen huang told congress his affair with a suspected chinese spy was a serious personal mistake nvidia has tumbled 16 ",
-   "nvidia nvda fuels ai funding fears as global stocks slide"
+   "nvidia nvda fuels ai funding fears as global stocks slide",
+   "broadcom s ai revenue is on track to double in 2027 and 2028 per analysts nvidia has a rival",
+   "billionaire paul marshall s marshall wace reported a 114 billion 13f portfolio and nvidia is its largest individual stoc"
   ],
   "AMZN:PUT": [
    "amazon com price target lowered to 300 from 325 at scotiabank",
@@ -3857,7 +3864,9 @@
    "amazon if i could own only one stock for 10 years nasdaq amzn",
    "how amazon could benefit from rivals 515b ai spending cut amazon com nasdaq amzn",
    "dan ives says bears will rule in nvidia led category 5 hurricane of ai trade flags msft amzn meta googl stock as winners",
-   "we knew there were problems says larry ellison of the 27 billion va health records deal oracle is down 50 in 2026 ahead "
+   "we knew there were problems says larry ellison of the 27 billion va health records deal oracle is down 50 in 2026 ahead ",
+   "amazon could be a big winner as ai cloud rivals face 515b spending cut says investor joseph carlson",
+   "how amazon com stacks up against mercadolibre and ebay and the rest of the broadline retail sector"
   ],
   "RIVN:CALL": [
    "why rivian rivn stock is up today",
@@ -6265,7 +6274,8 @@
    "at t price target lowered to 27 from 28 at citi",
    "at t or altria only one gets my dividend dollars for the next 20 years",
    "2027 telecom dividends at t offers stronger cushion than verizon nyse t nyse vz",
-   "hood stock declines overnight robinhood reports 362 9b in total platform assets options crypto volumes fall"
+   "hood stock declines overnight robinhood reports 362 9b in total platform assets options crypto volumes fall",
+   "at t stock seamless satellite voice handoff marks industry first"
   ]
  },
  "fired": {
@@ -6276,7 +6286,8 @@
    "news:disneyland hotel workers authorize strike due to healthcare concerns dis nyse",
    "news:disney dis faces possible strike at disneyland area hotels after union vote",
    "news:walt disney stock price target raised to 170 by tigress financial partners",
-   "news:disney raises epic games stake to 10 as dis bets on fortnite ecosystem"
+   "news:disney raises epic games stake to 10 as dis bets on fortnite ecosystem",
+   "sharp@2026-12-11T09:51-05:00"
   ],
   "NFLX:PUT:2026-12-18:60": [
    "up0.25",
@@ -6291,7 +6302,8 @@
    "sharp@2026-12-10T09:46-05:00",
    "news:netflix s u s and canada churn improved after",
    "news:netflix nasdaq nflx cut to neutral at piper sandler",
-   "news:netflix downgraded by piper sandler with a new price target"
+   "news:netflix downgraded by piper sandler with a new price target",
+   "news:piper sandler downgrades netflix to neutral cuts pt to 70 nflx nasdaq"
   ],
   "BAC:PUT:2026-12-18:48": [
    "news:bank of america nyse bac cut to equal weight at morgan stanley",
@@ -6358,7 +6370,9 @@
    "news:uber downgraded by wells fargo with a new price target",
    "news:uber technologies stock cut to equal weight as wells fargo lowers target",
    "news:wells fargo cuts uber lyft on tesla waymo robotaxi threat to u s rideshare",
-   "news:wells fargo flags tesla robotaxi threat downgrades uber and lyft"
+   "news:wells fargo flags tesla robotaxi threat downgrades uber and lyft",
+   "news:wells fargo downgrades uber lyft 64 and 14 targets",
+   "news:wells fargo flags tesla robotaxi threat downgrades uber and lyft lyft nasdaq"
   ],
   "UBER:PUT:2026-12-24:60": [
    "sharp@2026-12-09T15:44-05:00",
@@ -6412,72 +6426,30 @@
    "stock1",
    "down-0.15",
    "news:jpmorgan keeps underweight on rivian rivn after autonomy and ai event",
-   "down-0.3"
+   "down-0.3",
+   "stock2",
+   "stock3",
+   "stock4",
+   "sharp@2026-12-11T09:45-05:00"
   ],
   "T:PUT:2026-12-31:23": [
    "down-0.15",
    "news:at t nyse t lifts its ebitda target after its best customer gains in years",
    "stock1",
    "down-0.3",
-   "news:at t price target lowered to 27 from 28 at citi"
+   "news:at t price target lowered to 27 from 28 at citi",
+   "sharp@2026-12-11T10:00-05:00",
+   "stock2"
   ]
  },
  "stock_level": {
   "NFLX:PUT:2026-12-18:60": 1,
   "UBER:PUT:2026-12-24:60": 1,
   "JPM:PUT:2026-12-18:302.5": 1,
-  "RIVN:PUT:2026-12-31:11.5": 1,
-  "T:PUT:2026-12-31:23": 1
+  "RIVN:PUT:2026-12-31:11.5": 4,
+  "T:PUT:2026-12-31:23": 2
  },
  "seen_macro": [
-  "the federal reserve could be the stock market s next big problem",
-  "us stock market today s p 500 futures rebound on higher for longer rate fears",
-  "stock market today dow s p 500 nasdaq 100 futures rise as iran signals hormuz offer bessent flags zer",
-  "fed interest rate hike anticipated with inflation remaining stubbornly persistent",
-  "the federal reserve is expected to raise interest rates again this week leading wall street to recall the sharp market d",
-  "china s trade surplus hits us 1 16 trillion ahead of xi trump talks",
-  "the market is pretty extreme today says michael burry his model values nvidia near 52 after a 29 one month plunge here s",
-  "world stocks advance after nvidia and other ai stocks drag wall st lower",
-  "share market today nifty 50 bank nifty dec 08 2026",
-  "pakistan s foreign portfolio outflows hit 10 year high at 701 6 million",
-  "gold silver rally over 5 in december nilesh shah explains what is driving prices should you invest",
-  "gold steadies as focus turns to federal reserve s rate hike path",
-  "in an uncertain world economic resilience matters as much as growth",
-  "oil prices fall for fourth session as supply concerns ease",
-  "why is poland scrapping a qatari lng deal",
-  "jet fuel stocks stay near historic lows",
-  "aviation sector faces race to rebuild jet fuel stocks rethink hedging",
-  "five lessons for managing international transactions in 2027",
-  "goldman warns ai becoming major disinflationary force amid fed policy talks",
-  "dow jones index",
-  "the biggest market event of the week is routine",
-  "gold could hit 5 000 in late 2027 here are the conditions",
-  "gold retreats after hitting two week high ubs sees 5 000 an ounce by end of 2027",
-  "can the ecb and federal reserve tame inflation without hurting economic growth",
-  "wednesday s fed rate hike could be bigger than wall street expects here s why",
-  "wall street goes 23 5 and turns to crypto because banks can t keep up",
-  "fed chair risks trump s wrath ahead of expected rate rise",
-  "canadian stock market today tsx futures edge lower on higher for longer rate fears",
-  "forget nvidia 3 reasons this storage giant could surprise wall street",
-  "rba holds at 4 85 while trump opposes fed hike 8 dec 2026",
-  "trump tariffs fail to stop 15 surge in u s trade deficit",
-  "gold edges up as traders brace for fed s final rate decision of the year",
-  "a week of doubt",
-  "as fed kicks off meeting today trump demands giant rate cut but most expect rate increase and ongoing high mortgage rate",
-  "gold consolidates below 3 800 amid pre fed caution us dollar rebound",
-  "experts agree the fed might halt the us dollar rally",
-  "housing slump persists as mortgage rates top 7",
-  "futures edge up on commodity gains rate hike worries persist",
-  "fed could bring us dollar rally to a halt experts agree",
-  "pakistan fuel pricing update lifts petrol rate for dec 8 diesel held steady",
-  "wall street opens higher as enthusiasm brews before fed s decision",
-  "okta okta new products agentic security and sales momentum drive the rally",
-  "2 tn us federal deficit fuels fiscal stimulus as the economy grows 4 3",
-  "japan s economy contracts as bitcoin faces two potential rate hikes nine days apart",
-  "wall street opens higher ending two day sell off",
-  "it feels like december 2018 in the stock market ahead of the fed decision and investors should be worried",
-  "wall street s 23 hour day puts asia s stock markets on notice",
-  "european stocks trade in narrow ranges ahead of federal reserve interest rate decision dax cac ftse100",
   "prediction amd stock may have more upside than wall street expects",
   "wall street gains ground following a two day sell off",
   "november cpi report what the inflation data is expected to show",
@@ -7029,7 +7001,55 @@
   "trump blasts fed rate hike stock market wipes out 2 3 trillion says 1 point rate cut would save 660 billion",
   "crude oil prices expected to ease in 2027",
   "trump pushes for rate cuts as fed signals more hikes in 2027",
-  "trump blames fed s insane rates policy for stock market slide"
+  "trump blames fed s insane rates policy for stock market slide",
+  "oil prices sink below 86 as middle east exports surge",
+  "oil prices drop 4 6 as iran war risks ease on december 11",
+  "oil becomes the new gold in 2026 how iran war shook global markets hit indian consumers",
+  "stocks fall after federal reserve raises interest rates by a quarter point",
+  "wall street fears the fed is hiking rates too aggressively u s stocks plummet across the board while gold and silver",
+  "trump wanted a disruptor at the fed instead he got jay powell 2 0",
+  "federal reserve raises interest rates as farm debt mounts",
+  "us equity funds post weekly outflows on ai and rate concerns",
+  "us stock market today s p 500 futures edge higher on stubborn inflation and fed path",
+  "rupee strengthens to 92 43 per dollar on softer crude foreign inflows",
+  "u s stock market today can s p 500 hold at 7 000 after losing key support",
+  "stock futures steady as investors catch breath after thursday selloff",
+  "global oil prices tumble over 5 dragging down oil stocks",
+  "trump s tariffs undermine us standing in the global south",
+  "president tokayev says cpc transports over 80 of kazakhstan s exported oil",
+  "iea cuts global oil supply estimates amid middle east russia conflicts",
+  "stock of the week broadcom has wall street found a new ai bull market favorite",
+  "chemicals feedstocks to underpin global oil demand recovery in 2027 iea",
+  "fed raises interest rates as inflation persists",
+  "why raising interest rates won t fix geopolitical inflation umd s michael faulkender on the november cpi report newswise",
+  "oil slips below 85 per barrel iea cautions against global supply recovery risks",
+  "oil prices plunge as gulf exports recover despite tanker attacks",
+  "has the federal reserve overdone rate hikes ai bonds and high yield bond market sound alarm",
+  "gadi eisenkot s rise in israel reportedly sends oil prices tumbling",
+  "oil prices fall to lowest level in months on middle east optimism",
+  "us oil prices drop below 77 barrel first time since august 7",
+  "us stock futures jump today 5 things to know before wall street opens",
+  "global oil prices fall amid hopes of iran war ending",
+  "crude slides to august lows brent drops nearly 5 on signs of west asia tension easing",
+  "principal financial s stock tumbles as wall street wakes up to cyber incident that is locking thousands of employees fro",
+  "inflation marches on",
+  "cpi november report shows yet another month of rising price inflation",
+  "global equity funds see renewed outflows on ai concerns fed rate hike bets",
+  "sensex jumps above 700 points nifty surges above 25 900 key reasons why the stock market is up today",
+  "brent falls to lowest since august as middle east tensions ease",
+  "stocks plunge bonds rally as ai concerns mount markets wrap",
+  "gulf oil exports rise despite strait of hormuz attacks",
+  "did the fed just go too far in hiking rates cracks in ai debt and riskier credit say so",
+  "commentary israel s shakeup junk bond jitters and higher for longer fed the financial week in five charts",
+  "gold rises on softer oil and yields set for weekly loss on fed rate hike bets",
+  "it s time trump calls netanyahu s departure a major turning point for israel can the oil market rest easy",
+  "us futures bounce but ai selloff knocks asia and europe",
+  "dow jones drops thursday after federal reserve raises interest rates amid inflation concerns",
+  "wall street futures edge higher as ai sector recovers ground",
+  "oil prices fall to lowest since august as middle east tensions ease",
+  "beyond the cpi the complete inflation story november 2026",
+  "us stock market today wall street in green as dow nasdaq rise on ai trade recovery",
+  "chicago fed president goolsbee speaks with marketplace s kai ryssdal"
  ],
  "sharp": {
   "NFLX:PUT:2026-12-18:60": 60.89,
@@ -7044,6 +7064,8 @@
   "JPM:PUT:2026-12-18:302.5": 312.29,
   "BA:PUT:2026-12-18:157.5": 161.69,
   "NVDA:PUT:2026-12-18:121": 128.53,
-  "RIVN:PUT:2026-12-31:11.5": 11.025
+  "RIVN:PUT:2026-12-31:11.5": 11.41,
+  "DIS:CALL:2026-12-18:131": 132.37,
+  "T:PUT:2026-12-31:23": 22.675
  }
 }
