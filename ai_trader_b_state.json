@@ -681,15 +681,5 @@
    "on": true
   }
  ],
- "watch_notes": [],
- "trigger": {
-  "side": "CALL",
-  "kind": "zone",
-  "low": 7084,
-  "high": 7090,
-  "stop": 7073,
-  "until": "14:30",
-  "note": "إعادة اختبار الدعم وصموده فوق VWAP",
-  "set": "2026-12-11T12:06-05:00"
- }
+ "watch_notes": []
 }
