@@ -168,7 +168,8 @@
    "why are bank of america nyse bac shares hitting a 52 week low even as capital rules ease",
    "bank of america bac stock still looks reasonable following its 43 run",
    "bac deadline rosen top ranked global counsel encourages",
-   "a lawsuit alleges bank of america misled invest"
+   "a lawsuit alleges bank of america misled invest",
+   "bank of america nyse bac leans on core banking as its dealmaking fees dip"
   ],
   "AMZN:CALL": [
    "starting jan 1 2027 amazon seasonal workers get day one health coverage if they work at least 30 hours a week",
@@ -2586,7 +2587,8 @@
    "financial stocks bet on ai can it drive profitability in 2027",
    "these are jpmorgan s top internet picks for 2027",
    "jpmorgan chase jpm loses daniel pinto as jamie dimon successor search continues",
-   "roblox stock rblx soars after jpmorgan and piper sandler upgrade to buy"
+   "roblox stock rblx soars after jpmorgan and piper sandler upgrade to buy",
+   "jpmorgan chase jpm says fed likely to hike rates only once in 2027"
   ],
   "COIN:PUT": [
    "goldman sachs doubles bitcoin etf holdings",
@@ -3883,7 +3885,10 @@
    "nvidia your money isn t safe here nasdaq nvda",
    "analysts have conflicting sentiments on these technology companies nvidia nvda and adobe adbe",
    "nvidia stock nvda hits 52 week low after jensen huang s latest testimony on capitol hill",
-   "nvidia stock has almost erased its huang bump what happens next"
+   "nvidia stock has almost erased its huang bump what happens next",
+   "sa asks is nvidia s stock a buy right now nvda nasdaq",
+   "fairlead strategies katie stockton on the potential for nvidia stock rebound before year end",
+   "if you d put 10 000 into nvidia in january here s how much you d have now"
   ],
   "AMZN:PUT": [
    "amazon com price target lowered to 300 from 325 at scotiabank",
@@ -6527,16 +6532,15 @@
    "news:amazon amzn plans 3 billion data center campus in sidney ohio",
    "down-0.3",
    "news:amazon amzn plans 3 billion ohio data center campus in sidney"
-  ]
+  ],
+  "INTC:PUT:2026-12-31:52": [],
+  "HOOD:PUT:2026-12-31:65": []
  },
  "stock_level": {
   "UBER:PUT:2026-12-24:60": 1,
   "JPM:PUT:2026-12-18:302.5": 1
  },
  "seen_macro": [
-  "us stock market today s p 500 futures dip as traders weigh fed path",
-  "bofa sees gold struggling to hold 4 000 as iran war oil shock keeps fed hawkish",
-  "trump pushes federal reserve to lower interest rates via email",
   "stock market today dow s p 500 nasdaq 100 futures decline ahead of fed rate decision mod snps casy",
   "asian stocks face ai volatility fed rate test markets wrap",
   "what to expect from the fed s decision on interest rates today",
@@ -7133,7 +7137,10 @@
   "rambus stock has a new growth catalyst wall street may be underestimating",
   "oil plummets for the day and week as netanyahu ouster stokes u s iran peace hopes again",
   "fed raises rates a quarter percent how it affects your debt and savings",
-  "fed officials differ on pace of rate hikes as inflation risks persist"
+  "fed officials differ on pace of rate hikes as inflation risks persist",
+  "fed chair kevin warsh views strong dollar as key inflation curb",
+  "wall st bounces back with pause in ai selling decline in oil",
+  "fed s cook fears white house hearing into fraud allegations an ambush lawyer"
  ],
  "sharp": {
   "BAC:PUT:2026-12-18:48": 46.915,
