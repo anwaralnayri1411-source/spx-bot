@@ -3152,3 +3152,8 @@ id,time,project,tag,sym,root,side,strike,exp,entry,spot,edge,strength
 20261211T1212|stocks|market_against|INTC|PUT|52|2026-12-31,2026-12-11T12:12-05:00,stocks,market_against,INTC,INTC,PUT,52.0,2026-12-31,2.5,55.06,6.5,7.6
 20261211T1212|stocks|market_against|HOOD|PUT|65|2026-12-31,2026-12-11T12:12-05:00,stocks,market_against,HOOD,HOOD,PUT,65.0,2026-12-31,3.25,67.78,4.5,7.2
 20261211T1212|stocks|market_against|BAC|PUT|46|2026-12-31,2026-12-11T12:12-05:00,stocks,market_against,BAC,BAC,PUT,46.0,2026-12-31,1.28,45.84,3.5,6.7
+20261211T1227|stocks|chase_em|CVX|PUT|195|2026-12-31,2026-12-11T12:27-05:00,stocks,chase_em,CVX,CVX,PUT,195.0,2026-12-31,2.96,199.16,9.0,9.4
+20261211T1227|stocks|market_against|UBER|PUT|60|2026-12-31,2026-12-11T12:27-05:00,stocks,market_against,UBER,UBER,PUT,60.0,2026-12-31,1.81,60.3,8.0,9.2
+20261211T1227|stocks|market_against|INTC|PUT|52|2026-12-31,2026-12-11T12:27-05:00,stocks,market_against,INTC,INTC,PUT,52.0,2026-12-31,2.56,54.66,6.5,7.6
+20261211T1227|stocks|market_against|HOOD|PUT|65|2026-12-31,2026-12-11T12:27-05:00,stocks,market_against,HOOD,HOOD,PUT,65.0,2026-12-31,3.37,67.23,4.5,7.2
+20261211T1227|stocks|market_against|BAC|PUT|46|2026-12-31,2026-12-11T12:27-05:00,stocks,market_against,BAC,BAC,PUT,46.0,2026-12-31,1.29,45.69,3.5,6.7
