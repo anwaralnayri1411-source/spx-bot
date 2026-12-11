@@ -49,6 +49,9 @@ TOOLS = [
                                                       "offset": {"type": "integer"}}}},
     {"name": "world", "description": "الوضع العالمي الآن: أوروبا، آسيا، الدولار وغيرها منذ إغلاقها السابق (ياهو، متأخر ~15د)، "
      "وبطاقة شاشات 09:00 ودقة كل شاشة الحية.", "input_schema": {"type": "object", "properties": {}}},
+    {"name": "screens", "description": "لوحة الشاشات الحية (H-SCREENS): رأي كل شاشة الآن (صعود/هبوط/محايد) ودقتها المقيسة بعد 30 دقيقة "
+     "في أيام الاتجاه وأيام التذبذب، مع علامات الحكم. الشرح في المكتبة: screens_guide_ar.md. اختيارية.",
+     "input_schema": {"type": "object", "properties": {}}},
     {"name": "chart", "description": "شموع SPY (O,H,L,C,V) لفريم تختاره. اضرب في نسبة SPX/SPY للتحويل.",
      "input_schema": {"type": "object", "required": ["tf"], "properties": {
          "tf": {"type": "string", "enum": list(TF)}, "n": {"type": "integer", "description": "عدد الشموع الأخيرة (≤80)"}}}},
@@ -564,6 +567,9 @@ def run(name, args, ctx):
             return library_text(args)
         if name == "world":
             return world_text(ctx["now"])
+        if name == "screens":
+            import screens as sc
+            return sc.panel(ctx["now"]) or "لا قراءة شاشات حديثة (خارج الجلسة أو قبل 09:35)."
         if name == "news":
             return news_text(ctx["now"], args.get("scope", "today"))
         if name == "contracts":

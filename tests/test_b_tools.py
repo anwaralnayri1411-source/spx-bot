@@ -235,3 +235,13 @@ def test_structured_schema_stays_small():   # المخطط الكامل يرفض
     assert set(at.SCHEMA_B_CORE["required"]) == set(at.SCHEMA_B_CORE["properties"])
     src = open(os.path.join(os.path.dirname(at.__file__), "falcon.py"), encoding="utf-8").read()
     assert "at.SCHEMA_B_CORE" in src and "at.SCHEMA_B," not in src
+
+
+def test_screens_tool(monkeypatch):
+    import screens as sc
+    assert any(t["name"] == "screens" for t in bt.TOOLS)
+    monkeypatch.setattr(sc, "panel", lambda now: "## لوحة الشاشات")
+    assert bt.run("screens", {}, {"now": None}) == "## لوحة الشاشات"
+    monkeypatch.setattr(sc, "panel", lambda now: "")
+    assert "لا قراءة شاشات" in bt.run("screens", {}, {"now": None})
+    assert "screens_guide_ar.md" in bt.library_files()
