@@ -742,7 +742,10 @@
    "guggenheim cut its uber target to 110 it still sees 82 upside",
    "uber downgraded by wells fargo price target cut to 64",
    "how tesla and waymo threaten to topple uber and lyft s rideshare duopoly",
-   "wells fargo slashes uber stock target over tesla threat"
+   "wells fargo slashes uber stock target over tesla threat",
+   "uber faces downgrade as robotaxi competition grows",
+   "tesla is down 16 this week ahead of an eu vote on its self driving software what will it take to get tsla stock back to ",
+   "uber stock drops to new 52 week low what s going on"
   ],
   "DIS:CALL": [
    "skydance rises 5 as steep post merger slide pauses disney gains 2 netflix slips",
@@ -3861,7 +3864,8 @@
    "3 stocks to buy if you don t trust nvidia anymore",
    "huang is turning nvidia into world s gatekeeper of ai computing",
    "nvidia corporation nvda to stock price news quote history",
-   "analysts offer insights on technology companies nvidia nvda and celestica cls"
+   "analysts offer insights on technology companies nvidia nvda and celestica cls",
+   "nvidia nvda stock fair value edges lower as analyst views split on ai and risk"
   ],
   "AMZN:PUT": [
    "amazon com price target lowered to 300 from 325 at scotiabank",
@@ -3940,7 +3944,9 @@
    "the ai trade may wobble in the short term the long term is a different story",
    "amazon amzn plans 3 billion ohio data center campus in sidney",
    "billionaire nat simons meritage group reported a 2 8 billion 13f portfolio with just 13 stocks and microsoft alone is ne",
-   "amazon leo vs spacex starlink who is winning vista partners llc"
+   "amazon leo vs spacex starlink who is winning vista partners llc",
+   "trainium 3 showed 2x better performance than the gb300 says aws s ceo nvidia s pricing power takes a hit",
+   "which of five ai names has the greatest stake in the nscale funding standstill nebius nasdaq nbis amazon nasdaq amzn spa"
   ],
   "RIVN:CALL": [
    "why rivian rivn stock is up today",
@@ -6435,7 +6441,8 @@
    "news:wells fargo flags tesla robotaxi threat downgrades uber and lyft lyft nasdaq",
    "news:arete just cut its uber target from 74 to 46 that looks too harsh to me",
    "news:uber downgraded by wells fargo price target cut to 64",
-   "news:wells fargo slashes uber stock target over tesla threat"
+   "news:wells fargo slashes uber stock target over tesla threat",
+   "news:uber faces downgrade as robotaxi competition grows"
   ],
   "UBER:PUT:2026-12-24:60": [
    "sharp@2026-12-09T15:44-05:00",
@@ -6478,7 +6485,8 @@
    "news:nvidia nvda price target cut as ai stocks face earnings reset",
    "news:nvidia nvda leads ai stock selloff as fed rate hike rattles markets",
    "news:jensen huang has resigned from nvidia its board is searching for a permanent ceo",
-   "news:nvidia backed data center player nscale pauses construction due to financing issues"
+   "news:nvidia backed data center player nscale pauses construction due to financing issues",
+   "down-0.15"
   ],
   "UBER:PUT:2026-12-31:60": [
    "up0.25",
@@ -6502,8 +6510,6 @@
   "JPM:PUT:2026-12-18:302.5": 1
  },
  "seen_macro": [
-  "pimco suggests inflation may have peaked influencing fed rate expectations",
-  "fed likely to forge ahead with rate hikes despite warnings from wall street",
   "falling gas prices seen driving november cpi down but core inflation remains elevated",
   "wall street gains ground as big technology companies shake off a two day sell off",
   "bitcoin ethereum altcoins face fresh volatility ahead of the fed rate decision is another downfall ahead",
@@ -7101,7 +7107,9 @@
   "pres trump announces extension of u s china trade truce ahead of meeting with china s xi jinping",
   "gold and silver rebound as crude oil u s dollar and treasury yields retreat",
   "why is the us stock market rising today dow gains 190 points s p 500 and nasdaq also climb as micron me",
-  "higher rates do pose a threat to us fiscal sustainability"
+  "higher rates do pose a threat to us fiscal sustainability",
+  "fed increased rates again and the fear of additional hikes triggered a downdraft",
+  "what made the fed change its tune on inflation and start talking tough about raising rates"
  ],
  "sharp": {
   "BAC:PUT:2026-12-18:48": 46.915,
