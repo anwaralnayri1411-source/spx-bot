@@ -150,18 +150,19 @@ SCHEMA_B["properties"]["scenarios"] = {
     "type": "object", "additionalProperties": False, "required": ["day_type", "likely", "alt", "cancel"],
     "properties": {"day_type": {"type": "string", "enum": ["اتجاه صاعد", "اتجاه هابط", "نطاق", "غير محسوم"]},
                    "likely": {"type": "string"}, "alt": {"type": "string"}, "cancel": {"type": "string"}}}
-SCHEMA_B["required"] += ["wake", "plan", "requests"]          # H-BSELF
+SCHEMA_B["required"] += ["wake", "plan", "requests", "watch"]          # H-BSELF؛ watch: عيون B (H-BEYES)
 SCHEMA_B["properties"]["wake"] = {"type": "object", "additionalProperties": False, "required": ["minutes", "above", "below", "note"],
                                   "properties": {"minutes": {"type": "integer"}, "above": {"type": "number"},
                                                  "below": {"type": "number"}, "note": {"type": "string"}}}
 SCHEMA_B["properties"]["plan"] = {"type": "array", "items": dp.PLAN_SCHEMA}
 SCHEMA_B["properties"]["requests"] = {"type": "array", "items": {"type": "string"}}
+SCHEMA_B["properties"]["watch"] = __import__("b_eyes").SCHEMA
 SCHEMA_B["required"].append("playbook_used")
 SCHEMA_B["properties"]["playbook_used"] = {"type": "string"}     # H-BTOOLS: اسم استراتيجية الدفتر التي بنيت عليها الصفقة أو ""
 # المخرج المنظم له حد حجم: إضافات H-BSELF جعلت الخادم يرفض المخطط (400 grammar too large) فتوقف الصقر من 8/12.
 # SCHEMA_B الكامل لأداة decide فقط؛ وكل طلب بمخرج منظم (الصقر والقرار الاحتياطي) يستعمل هذا.
 SCHEMA_B_CORE = copy.deepcopy(SCHEMA_B)
-for _k in ("wake", "plan", "requests"):
+for _k in ("wake", "plan", "requests", "watch"):
     SCHEMA_B_CORE["required"].remove(_k)
     del SCHEMA_B_CORE["properties"][_k]
 RULES_TOOLS = """
@@ -185,6 +186,13 @@ RULES_SELF = """
 - **وقتك بيدك (wake):** اكتب متى توقظك الإدارة: minutes بعد كم دقيقة، above إذا تجاوز SPX هذا المستوى، below إذا نزل تحته (0 = لا).
   الإدارة تراقب السعر مجاناً كل 5 دقائق وتوقظك عند طلبك، أو عند تحقق شرطك الملتزم، أو إذا أُغلق مركزك آلياً؛ وإن لم تحدد شيئاً
   أيقظتك بعد 60 دقيقة. تعمل من 09:00 حتى 16:00 نيويورك. كل استيقاظ يكلّف من ميزانيتك اليومية (نحو 0.03–0.08$)، فأدِرها كما يدير المتداول رأس ماله.
+- **عيونك (watch، H-BEYES 11/12/2026):** المتداول عيناه على الشاشة وعقله يعمل عند الحاجة. عيونك مجانية: اكتب ما تريد مراقبته
+  والإدارة تفحصه كل دقيقة بلا تكلفة، وتوقظك فور تحقق أي تنبيه وتقول لك أيّه. أنت تختار الرموز والنقاط: أي سهم أو صندوق أمريكي أو SPX؛
+  above/below سعر، chg_above/chg_below تغير اليوم % عن إغلاق أمس (مثلاً NVDA ≤ -2)، rsi_above/rsi_below (RSI 14 على SPY 5د)،
+  vwap_above/vwap_below (SPX يعبر VWAP اليوم)، news خبر مهم جديد على رمز (sym=MARKET لأي خبر عالي الأهمية). ابحث بنفسك عن القياديات
+  المؤثرة بأداة quote (بلا رموز تعطيك أوزان أكبر الشركات). القائمة تُستبدل في كل قرار ([] = لا شيء)، والتنبيه المتحقق لحظة وضعه لا يُفعَّل.
+  تفكيرك هو الذي يكلّف (~0.08$ للاستيقاظ)، والعيون لا تكلّف. مركزك المفتوح يُدار آلياً بوقفك وهدفك وتُوقَظ فور إغلاقه، فلا تحتاج أن تستيقظ لتتفقده.
+  وقتك ما زال بيدك: minutes وabove/below في wake كما هي.
 - **خطتك (plan):** اكتب خطتك لليوم عنصراً واحداً متى كتبتها أو عدّلتها، واتركها [] إن لم تتغير. الإدارة تختبر أهداف سيناريوهاتك
   من الشموع وتعرض لك ما تحقق منها، وتقيّمها آخر اليوم.
 - **مواردك:** الدروس والدراسات (library)، الوضع العالمي (world)، وأدواتك الأخرى. اختبر الدروس بـbacktest قبل أن تعتمد عليها،
@@ -798,7 +806,7 @@ def _agent_decision(d):
             except ValueError:
                 print(f"B: حقل {k} نص غير مفهوم: {v[:300]}")
     for k, v in (("lessons_used", []), ("playbook_used", ""), ("sell_ids", []), ("sell_reason", ""), ("wait_reason", ""),
-                 ("factors", []), ("confidence", 0), ("market_read", ""), ("plan", []), ("requests", []), ("wake", {})):
+                 ("factors", []), ("confidence", 0), ("market_read", ""), ("plan", []), ("requests", []), ("wake", {}), ("watch", [])):
         d.setdefault(k, v)
     if not isinstance(d.get("buy"), dict):
         d["buy"] = {"symbol": "", "qty": 0}
@@ -1366,6 +1374,16 @@ def spx_ratio(spot):
     return (float(spot["SPX"]) / float(spot["SPY"])) if isinstance(spot, dict) and spot.get("SPX") and spot.get("SPY") else 1.0
 
 
+def b_ratio(r=1.0):
+    """نسبة SPX/SPY: الحالية، وإلا آخر نسبة حقيقية محفوظة، وإلا 10."""
+    if r and abs(r - 1.0) > 1e-9:
+        return r
+    try:
+        return float(json.load(open(RATIO_FILE, encoding="utf-8"))["ratio"])
+    except Exception:  # noqa: BLE001
+        return 10.0
+
+
 def today_bars(now, days=1):
     """شموع SPY 5د: اليوم فقط (days=1) أو آخر days أيام تقويمية. None عند التعذر."""
     try:
@@ -1409,6 +1427,13 @@ def b_wake_due(st, now, spx_now, bars, ratio, t_status, exits, day):
         return True, "أُغلق مركزك آلياً: " + "، ".join(f"{r.get('side')} {r.get('strike')} ({r.get('why')})" for r in exits)
     if t_status == "hit":
         return True, "تحقق شرطك الملتزم"
+    try:                                                # H-BEYES: عيونه المجانية
+        import b_eyes as be
+        hits = be.check(st.get("watch"), now, b_ratio(ratio), consume=True)
+        if hits:
+            return True, "تحقق من عيونك: " + "؛ ".join(hits)
+    except Exception as e:  # noqa: BLE001
+        print("عيون B:", type(e).__name__, e)
     w = st.get("wake") or {}
     try:
         set_t = datetime.fromisoformat(w["set"])
@@ -1467,6 +1492,17 @@ def b_after(st, d, now, ratio, day, no_send):
                   "note": w.get("note", ""), "set": now.isoformat(timespec="minutes")}
     st["wake_day"] = day
     note = f"موعده: {wake_desc(st['wake'])}"
+    try:                                                # H-BEYES: عيونه
+        import b_eyes as be
+        r_ = b_ratio(ratio)
+        sp = be.snapshots(["SPY"]).get("SPY")
+        st["wake"]["spx"] = round(sp["px"] * r_, 1) if sp and sp.get("px") else None
+        st["watch"], wn = be.arm(d.get("watch"), now, r_)
+        st["watch_notes"] = wn
+        if st["watch"]:
+            note += " | عيونه: " + "، ".join(be.desc(a) for a in st["watch"] if a.get("on"))[:200]
+    except Exception as e:  # noqa: BLE001
+        print("عيون B:", type(e).__name__, e)
     items = [x for x in d.get("plan") or [] if isinstance(x, dict)]
     if items:
         p = dp.clean(items[0], dp.PLAN_SCHEMA)
@@ -1660,6 +1696,17 @@ def run_book(now, force, no_send, no_ai, cache, learner=False):
                            + f"\n## ميزانيتك اليوم\nصرفت {spent:.2f}$ من {B_DAILY_USD:g}$؛ يبقى للجلسة {max(B_DAILY_USD - B_RESERVE - spent, 0):.2f}$ "
                            f"و{B_RESERVE:g}$ محجوزة لمختبر المساء."
                            + ("\n## استيقاظاتك السابقة اليوم\n" + "\n".join(f"- {t}: {x}" for t, x in j[-8:]) if j else ""))
+                try:                                    # H-BEYES: ماذا تغيّر منذ آخر قرار
+                    import b_eyes as be
+                    w_ = st.get("wake") or {}
+                    prompt += "\n\n" + be.since_text(st.get("watch"), w_.get("set") if st.get("wake_day") == day else None, now,
+                                                       b_ratio(spx_ratio(spot)), w_.get("spx"))
+                    if st.get("watch_notes"):
+                        prompt += "\nملاحظات عيونك: " + "؛ ".join(st["watch_notes"])
+                    on = [be.desc(a) for a in st.get("watch") or [] if a.get("on")]
+                    prompt += "\nعيونك المفعّلة الآن: " + ("، ".join(on) if on else "لا شيء")
+                except Exception as e:  # noqa: BLE001
+                    print("عيون B:", type(e).__name__, e)
             ctx = {"now": now, "menu": menu, "spot": spot, "closed": st["closed"], "pb_path": pb_path, "bt_path": bt_path}
             d, trail = (ask_agent(prompt, now, RULES_B + RULES_FREE_B + B_PLAYBOOK + B_KNOWLEDGE + RULES_TRUE + RULES_TOOLS + RULES_SELF, ctx)
                         if b_slot else (None, []))
@@ -1739,6 +1786,8 @@ def main(argv):
     if not force and (now.weekday() >= 5 or not PREP_FROM <= t <= END_T):
         print("خارج الجلسة.")
         return
+    if "--b-eyes" in argv:                       # H-BEYES: فحص مجاني كل دقيقة؛ Claude فقط إن تحقق تنبيه
+        return b_eyes_run(now, no_send, no_ai)
     cache = {}
     start_learner(STATE)
     phase = "prep" if "--prep" in argv else "open" if "--open-review" in argv else None
@@ -1754,6 +1803,34 @@ def main(argv):
     STATE, LOG, JOURNAL, USAGE = (b_path(x) for x in base)
     try:
         run_book(now, force, no_send, no_ai, cache, learner=True)
+    finally:
+        STATE, LOG, JOURNAL, USAGE = base
+
+
+def b_eyes_run(now, no_send, no_ai):
+    """H-BEYES: يقرأ قائمة B ويفحصها بلا Claude. لا يكتب شيئاً إن لم يتحقق تنبيه."""
+    global STATE, LOG, JOURNAL, USAGE
+    if not OPEN_T <= now.time() < REPORT_AT:
+        print("عيون B: خارج ساعات التداول.")
+        return
+    import b_eyes as be
+    try:
+        st = json.load(open(b_path(STATE), encoding="utf-8"))
+    except Exception as e:  # noqa: BLE001
+        print("عيون B: لا حالة", type(e).__name__)
+        return
+    if st.get("wake_day") != now.date().isoformat() or not any(a.get("on") for a in st.get("watch") or []):
+        print("عيون B: لا تنبيهات مفعّلة.")
+        return
+    hits = be.check([dict(a) for a in st["watch"]], now, b_ratio())
+    if not hits:
+        print("عيون B: لا جديد.")
+        return
+    print("عيون B: تحقق", hits)
+    base = STATE, LOG, JOURNAL, USAGE
+    STATE, LOG, JOURNAL, USAGE = (b_path(x) for x in base)
+    try:
+        run_book(now, False, no_send, no_ai, {}, learner=True)
     finally:
         STATE, LOG, JOURNAL, USAGE = base
 

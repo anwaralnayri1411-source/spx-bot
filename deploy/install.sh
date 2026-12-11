@@ -62,6 +62,8 @@ rule_c|Mon..Fri *-*-* 21:40:00
 calendar_watch|Mon..Fri *-*-* 19:40:00;Mon..Fri *-*-* 20:40:00
 trade_memory|Mon..Fri *-*-* 21:30:00
 ai_trader|Mon..Fri *-*-* 13..21:01/5:00
+# عيون B (H-BEYES 11/12/2026): فحص مجاني كل دقيقة، Claude فقط عند تحقق تنبيه رسمه B
+b_eyes|Mon..Fri *-*-* 14..21:*:40
 mgt_shadow|*-*-* *:*:30
 mgt_lab|*-*-* *:*:05
 stocks_lab|Mon..Fri *-*-* 13..21:01/5:30
