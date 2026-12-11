@@ -732,7 +732,10 @@
    "wells fargo downgrades uber lyft 64 and 14 targets",
    "uber uninvestable lyft a short analysts warn on rideshares",
    "wells fargo flags tesla robotaxi threat downgrades uber and lyft lyft nasdaq",
-   "rivian s d2 robotaxi tackles forgotten phones a pain point uber ceo dara khosrowshahi raised on tesla robotaxi plans"
+   "rivian s d2 robotaxi tackles forgotten phones a pain point uber ceo dara khosrowshahi raised on tesla robotaxi plans",
+   "arete just cut its uber target from 74 to 46 that looks too harsh to me",
+   "guggenheim cut its uber target to 110 it still sees 82 upside",
+   "uber downgraded by wells fargo price target cut to 64"
   ],
   "DIS:CALL": [
    "skydance rises 5 as steep post merger slide pauses disney gains 2 netflix slips",
@@ -850,7 +853,8 @@
    "how bad would a u s parks slowdown be for dis stock",
    "disney warns against screen addiction in toy story 5 while pushing kids icons into casino style games",
    "disney raises epic games stake to 10 as dis bets on fortnite ecosystem",
-   "labor noise but strong fundamentals why disney s strike threat doesn t derail the bull case for dis stock"
+   "labor noise but strong fundamentals why disney s strike threat doesn t derail the bull case for dis stock",
+   "walt disney dis names jennifer prince its first head of commercial partnerships"
   ],
   "NFLX:PUT": [
    "djt stock plummets to new lows trump appeal fades as 2026 midterms draw closer",
@@ -1060,7 +1064,10 @@
    "netflix subscribers stuck around after its latest price hike is the stock finally a buy",
    "netflix was 2 6x disney s size in june last year that gap has shrunk to under 10 now",
    "piper sandler downgrades netflix to neutral cuts pt to 70 nflx nasdaq",
-   "netflix stock falls after downgrade ahead of tyson fury vs anthony joshua fight"
+   "netflix stock falls after downgrade ahead of tyson fury vs anthony joshua fight",
+   "80 billion in debt puts paramount in a straitjacket per scott galloway fortunately netflix doesn t have that problem",
+   "netflix stock downgraded as viewer engagement wanes",
+   "netflix downgraded roblox upgraded wall street s top analyst calls"
   ],
   "AVGO:PUT": [
    "3 artificial intelligence ai stocks that look like great buys right now",
@@ -2542,7 +2549,8 @@
    "jp morgan chase jpm jpmorgan notes tied to s p 500 futures 60 barrier due 2033",
    "etfs are net sellers of jpmorgan chase jpm on dec 9",
    "jpmorgan and wall street get capital relief",
-   "jpm sec form 424b3 filed by jp morgan chase co"
+   "jpm sec form 424b3 filed by jp morgan chase co",
+   "jpmorgan chase nyse jpm maintains momentum with strong banking activity"
   ],
   "COIN:PUT": [
    "goldman sachs doubles bitcoin etf holdings",
@@ -3813,7 +3821,11 @@
    "nvidia vs sk hynix which ai stock is a better buy for 2027",
    "nvidia nvda price target cut as ai stocks face earnings reset",
    "nvidia nvda leads ai stock selloff as fed rate hike rattles markets",
-   "nvidia nvda receives a rating update from a top analyst"
+   "nvidia nvda receives a rating update from a top analyst",
+   "caterpillar stock plunges 8 as an ai data center hits pause",
+   "dan ives names 7 ai stocks that can weather the perfect storm nvidia nasdaq nvda",
+   "jensen huang has resigned from nvidia its board is searching for a permanent ceo",
+   "nvidia stock tests a 13 year floor at a valuation not seen since 2008"
   ],
   "AMZN:PUT": [
    "amazon com price target lowered to 300 from 325 at scotiabank",
@@ -3877,7 +3889,10 @@
    "amazon could be a big winner as ai cloud rivals face 515b spending cut says investor joseph carlson",
    "how amazon com stacks up against mercadolibre and ebay and the rest of the broadline retail sector",
    "spacex s new competition a company backed by ex google ceo schmidt spacex nasdaq spcx",
-   "what s going on with amd stock friday"
+   "what s going on with amd stock friday",
+   "5 bold predictions for the stock market in 2027 and how my 2026 calls turned out",
+   "amazon amzn plans 3 billion data center campus in sidney ohio",
+   "amazon just signed a deal for over 70 rocket launches what it means for the stock"
   ],
   "RIVN:CALL": [
    "why rivian rivn stock is up today",
@@ -6317,7 +6332,9 @@
    "news:netflix nasdaq nflx cut to neutral at piper sandler",
    "news:netflix downgraded by piper sandler with a new price target",
    "news:piper sandler downgrades netflix to neutral cuts pt to 70 nflx nasdaq",
-   "news:netflix stock falls after downgrade ahead of tyson fury vs anthony joshua fight"
+   "news:netflix stock falls after downgrade ahead of tyson fury vs anthony joshua fight",
+   "news:netflix stock downgraded as viewer engagement wanes",
+   "news:netflix downgraded roblox upgraded wall street s top analyst calls"
   ],
   "BAC:PUT:2026-12-18:48": [
    "news:bank of america nyse bac cut to equal weight at morgan stanley",
@@ -6386,7 +6403,9 @@
    "news:wells fargo cuts uber lyft on tesla waymo robotaxi threat to u s rideshare",
    "news:wells fargo flags tesla robotaxi threat downgrades uber and lyft",
    "news:wells fargo downgrades uber lyft 64 and 14 targets",
-   "news:wells fargo flags tesla robotaxi threat downgrades uber and lyft lyft nasdaq"
+   "news:wells fargo flags tesla robotaxi threat downgrades uber and lyft lyft nasdaq",
+   "news:arete just cut its uber target from 74 to 46 that looks too harsh to me",
+   "news:uber downgraded by wells fargo price target cut to 64"
   ],
   "UBER:PUT:2026-12-24:60": [
    "sharp@2026-12-09T15:44-05:00",
@@ -6427,10 +6446,12 @@
    "news:jensen huang told congress his affair with a suspected chinese spy was a serious personal mistake nvidia has tumbled 16 ",
    "news:nvidia nvda fuels ai funding fears as global stocks slide",
    "news:nvidia nvda price target cut as ai stocks face earnings reset",
-   "news:nvidia nvda leads ai stock selloff as fed rate hike rattles markets"
+   "news:nvidia nvda leads ai stock selloff as fed rate hike rattles markets",
+   "news:jensen huang has resigned from nvidia its board is searching for a permanent ceo"
   ],
   "UBER:PUT:2026-12-31:60": [
-   "up0.25"
+   "up0.25",
+   "sharp@2026-12-11T10:40-05:00"
   ],
   "AMZN:PUT:2026-12-18:245": [
    "news:amazon amzn signs relativity space deal for 70 rocket launches to expand leo network",
@@ -6439,7 +6460,9 @@
    "up0.25",
    "news:amazon s anthropic stake sat at 238 7 billion on sept 30 303 million shares hitting the market will test it",
    "sharp@2026-12-11T10:31-05:00",
-   "down-0.15"
+   "down-0.15",
+   "news:amazon amzn plans 3 billion data center campus in sidney ohio",
+   "down-0.3"
   ]
  },
  "stock_level": {
@@ -6448,19 +6471,6 @@
   "JPM:PUT:2026-12-18:302.5": 1
  },
  "seen_macro": [
-  "gas prices surge more than 60 cents per gallon from monday",
-  "low valuations softer crude oil price outlook for 2027 positive for omcs",
-  "india us seek to wrap up trade talks in days diplomat says",
-  "bitcoin exchange reserves return to 2024 highs as fed rate decision looms",
-  "thursday s cpi report is expected to show a dip in overall prices but higher yearly core inflation",
-  "us cpi preview 10 december 2026 consensus and scenarios",
-  "gold price on 8 december 2026 xau usd before the fed",
-  "u s productivity surges as small business optimism slips",
-  "zacks investment ideas feature highlights broadcom adobe and ciena",
-  "brent crude falls below 90 amid dimming demand outlook fed rate concerns",
-  "chinese cars can t cross from canada to u s trump s envoy says",
-  "wall street fears another 2018 crash but banks say ai boom strengthens economic resilience",
-  "wall street wobbles under the weight of big technology companies following a two day sell off",
   "federal reserve set to raise rates despite trump s pressure for cuts",
   "rate hike already expected how will fed s december meeting impact 2027 s p 500 earnings and valuations",
   "the federal reserve meets this week what another rate decision could mean for savers with 50 000",
@@ -7047,7 +7057,20 @@
   "stock market news for dec 11 2026",
   "peru bcr maintains reference rate at 4 25",
   "gold prices fell sharply after the fed s decision to raise interest rates",
-  "us stock futures point to flat open following wall street sell off as rate and ai financing concerns persist dow jones s"
+  "us stock futures point to flat open following wall street sell off as rate and ai financing concerns persist dow jones s",
+  "conocophillips shares decline amid easing geopolitical risk in iran",
+  "bofa s hartnett staying risk off until policymakers flip to cuts",
+  "stock markets oil prices slump on growing ai fears",
+  "xi to attend miami g20 trump says china trade truce will be extended",
+  "canadian stock market today tsx futures edge lower on higher for longer rate worries",
+  "canadian dollar remains near 20 month low as fed rate outlook props up greenback",
+  "steve forbes slams federal reserve over interest rate hikes and policy decisions",
+  "china resumes us sorghum purchases ahead of xi trump meeting",
+  "video federal reserve raises interest rates ratcheting up inflation fight abc news",
+  "fed rate hike will hit those with credit card debt hardest",
+  "netflix downgraded roblox upgraded wall street s top analyst calls",
+  "oil prices fall as gulf exports recover on december 11 2026",
+  "oil prices drop 7 as peace hopes outweigh gulf conflict fears"
  ],
  "sharp": {
   "NFLX:PUT:2026-12-18:60": 60.89,
@@ -7063,6 +7086,7 @@
   "BA:PUT:2026-12-18:157.5": 161.69,
   "NVDA:PUT:2026-12-18:121": 128.53,
   "DIS:CALL:2026-12-18:131": 132.37,
-  "AMZN:PUT:2026-12-18:245": 254.4
+  "AMZN:PUT:2026-12-18:245": 254.4,
+  "UBER:PUT:2026-12-31:60": 60.34
  }
 }
