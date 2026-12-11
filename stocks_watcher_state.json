@@ -2997,9 +2997,6 @@
    "bitcoin price prediction can btc recover to 55 000 before christmas"
   ],
   "HOOD:PUT": [
-   "bitwise bitcoin eth sol to face tsunami of demand in 2027 so why are they dropping",
-   "bitcoin price prediction strategy buys 457 btc amid fear as pepeto presale tops 11 3m",
-   "gemini ai predicts a wild btc recovery if this catalyst lands",
    "coinbase bitcoin discount stretches to 80 consecutive days",
    "ai trade never died traders see room for market recovery but bitcoin s participation another story",
    "how bitcoin counts toward exchange reserves under cftc guidance",
@@ -3396,7 +3393,10 @@
    "bitcoin s realized price fell for a month before crash to 40 8k",
    "big short michael burry says bitcoin s price is still laughable after quantum leap downward",
    "bitcoin price prediction can btc recover to 55 000 before christmas",
-   "jim cramer extends margin warning to bitcoin btc after 3 8 billion liquidation day"
+   "jim cramer extends margin warning to bitcoin btc after 3 8 billion liquidation day",
+   "bitcoin is breaking all the wrong records bottom signal or more pain ahead",
+   "bitcoin price today crashes near 45 000 why does qcp predict btc usd could fall to 41 000 next and what",
+   "bitcoin is over twice its 2022 price yet miners earn 63 less"
   ],
   "AAPL:CALL": [
    "loop capital lowers apple stock price target on iphone shipment concerns",
@@ -6545,16 +6545,15 @@
    "news:amazon amzn plans 3 billion ohio data center campus in sidney"
   ],
   "INTC:PUT:2026-12-31:52": [],
-  "HOOD:PUT:2026-12-31:65": []
+  "HOOD:PUT:2026-12-31:65": [
+   "news:bitcoin price today crashes near 45 000 why does qcp predict btc usd could fall to 41 000 next and what"
+  ]
  },
  "stock_level": {
   "UBER:PUT:2026-12-24:60": 1,
   "JPM:PUT:2026-12-18:302.5": 1
  },
  "seen_macro": [
-  "fed poised to unveil rate hike updated policymakers projections",
-  "tech stocks under pressure again ahead of likely interest rate hike from the fed",
-  "inflation replaces fed rate move as stock traders biggest worry",
   "trump tells fed to cut interest rates in email to board of directors sources say",
   "path to us mexico trade deal outlined in atlantic council report",
   "trump tells federal reserve to cut interest rates in email to board of directors sources say abc news",
@@ -7151,7 +7150,10 @@
   "kosmos energy stock trades down here is why",
   "ahead of trump xi meeting us trade chief slams china over excess capacity",
   "fed s waller says he read email on rate demands from trump and deleted it",
-  "wall street halts a global sell off after oil prices drop and ai stocks stabilize at least for now"
+  "wall street halts a global sell off after oil prices drop and ai stocks stabilize at least for now",
+  "u s restaurant prices rose 3 9 in the year through november",
+  "poundland administration store closures jobs and gift cards explained",
+  "brace for ai to reignite the us china trade war morgan stanley says"
  ],
  "sharp": {
   "BAC:PUT:2026-12-18:48": 46.915,
