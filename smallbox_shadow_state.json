@@ -1,57 +1,6 @@
 {
  "date": null,
- "items": [
-  {
-   "id": "20261210T1034|ic|day-2026-12-10",
-   "kind": "ic",
-   "pos_id": "day-2026-12-10",
-   "date": "2026-12-10",
-   "side": "BOTH",
-   "exp": "2026-12-11",
-   "entry_time": "2026-12-10T10:34-05:00",
-   "entry_spot": 713.35,
-   "legs": [
-    {
-     "occ": "SPY261211P00704000",
-     "strike": 704.0,
-     "side": "PUT",
-     "qty": -1
-    },
-    {
-     "occ": "SPY261211P00701000",
-     "strike": 701.0,
-     "side": "PUT",
-     "qty": 1
-    },
-    {
-     "occ": "SPY261211C00722000",
-     "strike": 722.0,
-     "side": "CALL",
-     "qty": -1
-    },
-    {
-     "occ": "SPY261211C00725000",
-     "strike": 725.0,
-     "side": "CALL",
-     "qty": 1
-    }
-   ],
-   "capital": 1.87,
-   "entry_cash": 1.13,
-   "peak": 1.1,
-   "last_pnl": 1.07,
-   "quotes": 107,
-   "t60_pnl": "",
-   "t60_time": "",
-   "eod_pnl": "",
-   "eod_time": "",
-   "hold_pnl": "",
-   "hold_time": "",
-   "managed_pnl": 0.57,
-   "managed_out": "tp",
-   "managed_time": "2026-12-11T10:54-05:00"
-  }
- ],
+ "items": [],
  "done_recs": [
   "2026-12-08|bnc|1|724.32",
   "2026-12-08|bnc|6|722.50",
