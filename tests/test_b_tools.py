@@ -245,3 +245,44 @@ def test_screens_tool(monkeypatch):
     monkeypatch.setattr(sc, "panel", lambda now: "")
     assert "لا قراءة شاشات" in bt.run("screens", {}, {"now": None})
     assert "screens_guide_ar.md" in bt.library_files()
+
+
+def _zigzag(days=40):
+    """أيام صناعية: صعود قصير، ثم هبوط 1% (وقف)، ثم صعود حتى الإغلاق (ارتداد)."""
+    out, pc = [], 100.0
+    for i in range(days):
+        path = np.concatenate([np.linspace(pc, pc * 1.003, 4)[1:], np.linspace(pc * 1.003, pc * 0.99, 13)[1:],
+                               np.linspace(pc * 0.99, pc * 1.01, 70)[1:]])[:78]
+        op = np.concatenate([[pc], path[:-1]])
+        a = np.stack([op, np.maximum(op, path) + 0.005, np.minimum(op, path) - 0.005, path, np.full(78, 1000.0)], 1)
+        out.append((f"2026-{1 + i // 28:02d}-{1 + i % 28:02d}", a, pc))
+        pc = float(path[-1])
+    return out
+
+
+def test_prev_day_levels_features():
+    h = _hist(days=30, drift=0.02)
+    f = bt.features(h)
+    pdh = h[0][1][:, 1].max()
+    assert np.isnan(f["dist_pdh_pct"][0, 0])
+    assert abs(f["dist_pdh_pct"][1, 0] - (h[1][1][0, 3] / pdh - 1) * 100) < 1e-9
+    assert f["dist_pdl_pct"][1, 0] > 0 and "dist_pdl_pct" in bt.FEATURES
+    assert (f["vol"] >= 0.08).all()
+
+
+def test_backtest_contract_partial_and_reentry():
+    h = _hist(days=60, drift=0.02)
+    base = {"direction": "up", "conditions": [], "from": "10:00", "to": "10:00", "exit": "15:00"}
+    txt, c = bt.backtest({**base, "measure": "contract", "contract": {"delta": 0.5, "dte": 0}}, h)
+    assert c["idea"]["n"] == 60 and c["idea"]["avg"] > 0 and "سعر العقد" in txt and "نظري" in txt
+    _, cp = bt.backtest({**base, "measure": "contract", "contract": {"delta": 0.5}, "target_pct": 50}, h)
+    assert cp["idea"]["avg"] < 50                       # الهدف 50% من العقد يُنفَّذ بالعرض بعد الفرق
+    _, pt = bt.backtest({**base, "target_pct": 0.3, "partial_pct": 50, "partial_at_pct": 0.1}, h)
+    assert abs(pt["idea"]["avg"] - 0.2) < 1e-9         # نصف عند 0.1 ونصف عند 0.3
+    z = _zigzag()
+    zz = {"direction": "up", "conditions": [{"feature": "bar_pct", "op": ">", "value": -0.05}],
+          "from": "09:35", "to": "14:00", "exit": "15:50", "stop_pct": 0.3}
+    _, one = bt.backtest(zz, z)
+    _, two = bt.backtest({**zz, "reentry": "after_stop"}, z)
+    assert one["idea"]["n"] == len(z)
+    assert two["idea"]["n"] > one["idea"]["n"] and two["idea"]["avg"] > one["idea"]["avg"]   # الدخول بعد الارتداد مسموح

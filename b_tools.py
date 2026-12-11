@@ -12,8 +12,10 @@ B لا يُعطى صورة جاهزة فقط؛ يستدعي ما يحتاجه ف
 الحساب صافٍ وقابل للاختبار؛ الجلب في _bars وحدها. أي فشل يرجع نصاً «تعذر» ولا يوقف القرار.
 """
 import json
+import math
 import os
 from datetime import datetime, timedelta
+from statistics import NormalDist
 
 import numpy as np
 import pandas as pd
@@ -38,6 +40,8 @@ FEATURES = {
     "prev_day_pct": "تغير يوم أمس %",
     "down_days": "عدد الإغلاقات الهابطة المتتالية قبل اليوم",
     "weekday": "يوم الأسبوع 0=الاثنين … 4=الجمعة",
+    "dist_pdh_pct": "بُعد السعر عن قمة أمس % (موجب = فوقها، سالب = تحتها)",
+    "dist_pdl_pct": "بُعد السعر عن قاع أمس % (موجب = فوقه، سالب = تحته)",
 }
 
 _S = lambda d: {"type": "string", "description": d}          # noqa: E731
@@ -72,7 +76,8 @@ TOOLS = [
          "under": {"type": "string", "enum": ["SPY", "SPX"]}, "side": {"type": "string", "enum": ["CALL", "PUT"]},
          "expiry": {"type": "string", "enum": ["nearest", "next", "any"]}, "n": {"type": "integer", "description": "العدد (≤20)"}}}},
     {"name": "backtest", "description": "يختبر فكرة دخول على تاريخ SPY 5د منذ 2019: أول شمعة في النافذة تحقق كل الشروط = دخول بإغلاقها، "
-                                        "ثم الخروج بالهدف أو الوقف (% من السعر) أو وقت الخروج. يقارنها بالدخول الساذج أول النافذة كل يوم. "
+                                        "ثم الخروج بالهدف أو الوقف أو وقت الخروج، مع خروج جزئي اختياري وإعادة دخول بعد الوقف بإشارة جديدة. "
+                                        "القياس بحركة SPY أو بسعر العقد نفسه (measure=contract: دلتا وانتهاء وفرق عرض/طلب، تسعير نظري). يقارنها بالدخول الساذج أول النافذة كل يوم. "
                                         "الشروط على هذه الخصائص: " + "؛ ".join(f"{k}: {v}" for k, v in FEATURES.items()),
      "input_schema": {"type": "object", "required": ["direction", "conditions", "from", "to", "exit"], "properties": {
          "direction": {"type": "string", "enum": ["up", "down"], "description": "up = CALL، down = PUT"},
@@ -81,7 +86,16 @@ TOOLS = [
              "value": {"type": "number"}}}},
          "from": _S("بداية نافذة الدخول HH:MM نيويورك"), "to": _S("نهاية نافذة الدخول HH:MM"),
          "target_pct": _N("الهدف % من السعر (0 = بلا هدف)"), "stop_pct": _N("الوقف % من السعر (0 = بلا وقف)"),
-         "exit": _S("وقت الخروج HH:MM إن لم يُضرب هدف أو وقف"), "years": {"type": "integer", "description": "عدد السنوات الأخيرة 1–8 (افتراضي 3)"}}}},
+         "exit": _S("وقت الخروج HH:MM إن لم يُضرب هدف أو وقف"), "years": {"type": "integer", "description": "عدد السنوات الأخيرة 1–8 (افتراضي 3)"},
+         "measure": {"type": "string", "enum": ["underlying", "contract"], "description": "underlying (افتراضي): % من حركة SPY. contract: % من سعر العقد نفسه (نظري)"},
+         "contract": {"type": "object", "description": "مع measure=contract: العقد", "properties": {
+             "delta": _N("دلتا العقد عند الدخول 0.05–0.95 (افتراضي 0.5)"), "dte": {"type": "integer", "description": "0 أو 1"},
+             "spread_pct": _N("الفرق بين العرض والطلب % من الوسط (افتراضي 3 للدلتا ≥0.4 و6 لما دونها)"),
+             "iv_mult": _N("مضاعف التذبذب (افتراضي 1.0)")}},
+         "partial_pct": _N("نسبة تُباع عند الهدف الأول 0–99 (0 = بلا جزئي)"), "partial_at_pct": _N("الهدف الأول بالمقياس نفسه"),
+         "breakeven_after_partial": {"type": "boolean", "description": "بعد الجزئي يصبح وقف الباقي عند الدخول"},
+         "reentry": {"type": "string", "enum": ["none", "after_stop"], "description": "after_stop: بعد الوقف يُسمح بدخول جديد عند إشارة جديدة (الشروط تسقط ثم تعود، مثل ارتداد السوق)"},
+         "max_entries": {"type": "integer", "description": "أقصى دخول في اليوم 1–3"}}}},
     {"name": "playbook", "description": "دفتر استراتيجياتك. read: كل استراتيجية بنتيجتها التاريخية والحية. "
                                         "write: تسجيل استراتيجية (لا تُقبل بلا backtest_id من اختبار أجريته). retire: إيقاف استراتيجية مع السبب.",
      "input_schema": {"type": "object", "required": ["action"], "properties": {
@@ -256,6 +270,15 @@ def features(hist):
     f["down_days"] = np.repeat(dd[:, None], 78, 1)
     wd = np.array([datetime.fromisoformat(str(d)[:10]).weekday() for d in f["days"]], float)
     f["weekday"] = np.repeat(wd[:, None], 78, 1)
+    pdh = np.concatenate([[np.nan], H.max(1)[:-1]])
+    pdl = np.concatenate([[np.nan], L.min(1)[:-1]])
+    f["dist_pdh_pct"] = (C / pdh[:, None] - 1) * 100
+    f["dist_pdl_pct"] = (C / pdl[:, None] - 1) * 100
+    lr = np.log(pc[1:] / pc[:-1])                                  # إغلاقات معروفة قبل اليوم: pc[i] = إغلاق أمس
+    vol = np.full(D, np.nan)
+    for i in range(21, D):
+        vol[i] = np.std(lr[i - 20:i], ddof=1) * np.sqrt(252)   # 20 عائداً يومياً حتى إغلاق أمس
+    f["vol"] = np.maximum(np.nan_to_num(vol, nan=0.16), 0.08)
     _FEAT.update(key=key, f=f)
     return f
 
@@ -265,24 +288,105 @@ def _slot(hm):
     return max(0, min(77, ((h * 60 + m) - 570) // 5))      # الشمعة التي تبدأ عند الوقت (09:30 = 0)
 
 
-def _trades(f, rows, entry_slots, up, tgt, stp, ex):
+_TMIN = 252 * 390                     # زمن التداول بالدقائق في السنة (كما في research/option_buyer_cost.py)
+
+
+def _ncdf(x):
+    return 0.5 * (1.0 + math.erf(x / math.sqrt(2.0)))
+
+
+def _bs(S, K, T, sig, call):
+    T = max(T, 1e-7)
+    d1 = (math.log(S / K) + 0.5 * sig * sig * T) / (sig * math.sqrt(T))
+    c = S * _ncdf(d1) - K * _ncdf(d1 - sig * math.sqrt(T))
+    return max(c if call else c - S + K, 0.0)
+
+
+def _mins_left(j, dte):
+    return 390 - 5 * (j + 1) + 390 * dte            # من إغلاق الشمعة j حتى إغلاق يوم الانتهاء
+
+
+class _Leg:
+    """مقياس الصفقة: حركة السعر % (underlying) أو سعر العقد % (contract، بلاك-شولز نظري)."""
+
+    def __init__(self, f, d, s, up, opt):
+        self.f, self.d, self.up, self.opt = f, d, up, opt
+        e = float(f["C"][d, s])
+        self.e = e
+        if opt:
+            self.sig, self.dte = float(f["vol"][d]) * opt["iv_mult"], opt["dte"]
+            T = _mins_left(s, self.dte) / _TMIN
+            z = NormalDist().inv_cdf(min(max(opt["delta"], 0.05), 0.95))
+            z = z if up else -z                          # دلتا البوت سالبة: نفس البعد على الجهة الأخرى
+            self.K = e * math.exp(-(z * self.sig * math.sqrt(T) - 0.5 * self.sig ** 2 * T))
+            self.h = opt["half_spread"]
+            self.m0 = _bs(e, self.K, T, self.sig, up)
+            self.ask = self.m0 * (1 + self.h)
+
+    def mid_pct(self, S, j):
+        if not self.opt:
+            return (S / self.e - 1) * 100 * (1 if self.up else -1)
+        m = _bs(S, self.K, _mins_left(j, self.dte) / _TMIN, self.sig, self.up)
+        return (m / max(self.m0, 1e-9) - 1) * 100
+
+    def fill(self, pct):
+        """العائد المنفَّذ: في العقد البيع بسعر العرض (الوسط − نصف الفرق) مقابل الشراء بالطلب."""
+        if not self.opt:
+            return pct
+        m = self.m0 * (1 + pct / 100)
+        return (m * (1 - self.h) / max(self.ask, 1e-9) - 1) * 100
+
+    def extremes(self, j):
+        H, L = float(self.f["H"][self.d, j]), float(self.f["L"][self.d, j])
+        a, b = self.mid_pct(H, j), self.mid_pct(L, j)
+        return max(a, b), min(a, b)                    # (أفضل، أسوأ) داخل الشمعة
+
+
+def _run_trade(f, d, s, up, rules, ex, opt):
+    """صفقة واحدة من إغلاق الشمعة s. يرجع (عائد منفذ %، شمعة الخروج، هل ضُرب الوقف، سعر الطلب أو None)."""
+    leg = _Leg(f, d, s, up, opt)
+    tgt, stp, p_pct, p_at, be = rules
+    left, got, part = 1.0, 0.0, False
+    for j in range(s + 1, ex + 1):
+        fav, adv = leg.extremes(j)
+        cur_stop = (0.0 if (part and be) else (-stp if stp else None))
+        if cur_stop is not None and adv <= cur_stop:           # الوقف أولاً إن ضُرب مع الهدف في الشمعة نفسها (تحفظاً)
+            got += left * leg.fill(cur_stop)
+            return got, j, not part or not be, getattr(leg, "ask", None)
+        if p_pct and not part and fav >= p_at:
+            got += p_pct * leg.fill(p_at)
+            left -= p_pct
+            part = True
+            fav = -1e9                                          # الهدف الثاني يُقاس من الشمعة التالية
+        if tgt and fav >= tgt:
+            got += left * leg.fill(tgt)
+            return got, j, False, getattr(leg, "ask", None)
+    got += left * leg.fill(leg.mid_pct(float(f["C"][d, ex]), ex))
+    return got, ex, False, getattr(leg, "ask", None)
+
+
+def _sim(f, rows, mask, up, rules, ex, opt, reentry, max_entries):
+    """لكل يوم: أول إشارة = دخول. reentry=after_stop: بعد الوقف يُسمح بدخول جديد فقط عند إشارة جديدة
+    (الشروط تسقط ثم تعود) — لا يمنع الشراء بعد ارتداد السوق، ولا يكرر الدخول في الإشارة نفسها."""
     out = []
-    C, H, L = f["C"], f["H"], f["L"]
-    for d, s in zip(rows, entry_slots):
-        e = C[d, s]
-        r = None
-        for j in range(s + 1, ex + 1):
-            hi, lo = (H[d, j] / e - 1) * 100, (L[d, j] / e - 1) * 100
-            fav, adv = (hi, -lo) if up else (-lo, hi)
-            if stp and adv >= stp:          # الوقف أولاً إن ضُرب الاثنان في الشمعة نفسها (تحفظاً)
-                r = -stp
+    for d in rows:
+        m, s, n = mask[d], int(np.argmax(mask[d])), 0
+        while s is not None and n < max_entries:
+            r, j, stopped, ask = _run_trade(f, d, s, up, rules, ex, opt)
+            out.append((f["days"][d], float(r), ask, n > 0))
+            n += 1
+            if not (reentry == "after_stop" and stopped):
                 break
-            if tgt and fav >= tgt:
-                r = tgt
-                break
-        if r is None:
-            r = (C[d, ex] / e - 1) * 100 * (1 if up else -1)
-        out.append((f["days"][d], float(r)))
+            s = None
+            armed = not m[j]                                     # إشارة جديدة: لا بد أن تسقط الشروط بعد الوقف ثم تعود
+            for k in range(j + 1, len(m)):
+                if not m[k]:
+                    armed = True
+                elif armed:
+                    s = k
+                    break
+            if s is not None and s >= ex:
+                s = None
     return out
 
 
@@ -292,6 +396,17 @@ def _stats(tr):
     r = np.array([x[1] for x in tr])
     return {"n": len(r), "win": round(float((r > 0).mean() * 100), 1), "avg": round(float(r.mean()), 3),
             "med": round(float(np.median(r)), 3), "worst": round(float(r.min()), 2), "best": round(float(r.max()), 2)}
+
+
+def _opt_spec(spec):
+    c = spec.get("contract")
+    if not isinstance(c, dict) or spec.get("measure") != "contract":
+        return None
+    dl = abs(float(c.get("delta") or 0.5))
+    hs = c.get("spread_pct")
+    hs = (float(hs) / 2 / 100) if hs not in (None, "") else (0.015 if dl >= 0.4 else 0.03)
+    return {"delta": dl, "dte": 1 if int(c.get("dte") or 0) >= 1 else 0, "half_spread": hs,
+            "iv_mult": float(c.get("iv_mult") or 1.0)}
 
 
 def backtest(spec, hist, spx_ratio=10.0):
@@ -311,29 +426,56 @@ def backtest(spec, hist, spx_ratio=10.0):
             return f"شرط غير مفهوم: {c}", None
         x = f[c["feature"]]
         mask &= ~np.isnan(x) & ops[c["op"]](np.where(np.isnan(x), 0, x), float(c["value"]))
-    hit = mask.any(1)
-    rows = np.where(hit)[0]
-    slots = mask[rows].argmax(1)
+    rows = np.where(mask.any(1))[0]
     up = spec.get("direction") != "down"
+    opt = _opt_spec(spec)
     tgt, stp = float(spec.get("target_pct") or 0), float(spec.get("stop_pct") or 0)
-    tr = _trades(f, rows, slots, up, tgt, stp, ex)
-    base = _trades(f, np.arange(D), np.full(D, a), up, tgt, stp, ex)
+    p_pct = min(max(float(spec.get("partial_pct") or 0), 0), 100) / 100
+    p_at = float(spec.get("partial_at_pct") or 0)
+    if not (p_pct and p_at > 0) or p_pct >= 1:
+        p_pct = 0.0
+    rules = (tgt, stp, p_pct, p_at, bool(spec.get("breakeven_after_partial")))
+    reentry = spec.get("reentry") if spec.get("reentry") in ("none", "after_stop") else "none"
+    max_e = max(1, min(3, int(spec.get("max_entries") or (2 if reentry == "after_stop" else 1))))
+    tr = _sim(f, rows, mask, up, rules, ex, opt, reentry, max_e)
+    naive = np.zeros((D, 78), bool)
+    naive[:, a] = True
+    base = _sim(f, np.arange(D), naive, up, rules, ex, opt, "none", 1)
     s, sb = _stats(tr), _stats(base)
-    pts = spx_ratio * float(f["C"][-1, -1]) / 100
+    unit = "% من سعر العقد" if opt else "%"
     by_year = {}
-    for d, r in tr:
+    for d, r, *_ in tr:
         by_year.setdefault(str(d)[:4], []).append(r)
     L = [f"الفترة {hist[0][0]} → {hist[-1][0]} ({D} يوماً). الإشارة ظهرت في {len(rows)} يوماً ({len(rows) / max(D, 1) * 100:.0f}%)."]
+    if opt:
+        L.append(f"المقياس: سعر العقد {'CALL' if up else 'PUT'} دلتا {opt['delta']:.2f} {opt['dte']}DTE، شراء بالطلب وبيع بالعرض "
+                 f"(نصف الفرق {opt['half_spread'] * 100:.1f}%)، الهدف/الوقف/الجزئي بنسبة من سعر العقد.")
     if s["n"]:
-        L.append(f"فكرتك: {s['n']} صفقة، رابحة {s['win']}%، المتوسط {s['avg']:+.3f}% (≈{s['avg'] * pts:+.1f} نقطة SPX)، "
-                 f"الوسيط {s['med']:+.3f}%، الأسوأ {s['worst']:+.2f}%، الأفضل {s['best']:+.2f}%")
-        L.append("حسب السنة: " + " | ".join(f"{y}: {len(v)} صفقة، {np.mean(np.array(v) > 0) * 100:.0f}% رابحة، {np.mean(v):+.3f}%"
+        pts = "" if opt else f" (≈{s['avg'] * spx_ratio * float(f['C'][-1, -1]) / 100:+.1f} نقطة SPX)"
+        L.append(f"فكرتك: {s['n']} صفقة، رابحة {s['win']}%، المتوسط {s['avg']:+.3f}{unit}{pts}، "
+                 f"الوسيط {s['med']:+.3f}، الأسوأ {s['worst']:+.2f}، الأفضل {s['best']:+.2f}")
+        L.append("حسب السنة: " + " | ".join(f"{y}: {len(v)} صفقة، {np.mean(np.array(v) > 0) * 100:.0f}% رابحة، {np.mean(v):+.3f}"
                                          for y, v in sorted(by_year.items())))
+        re_ = [x[1] for x in tr if x[3]]
+        if reentry == "after_stop":
+            L.append(f"إعادة الدخول بعد الوقف بإشارة جديدة: {len(re_)} صفقة"
+                     + (f"، رابحة {np.mean(np.array(re_) > 0) * 100:.0f}%، المتوسط {np.mean(re_):+.3f}{unit}" if re_ else ""))
+        if p_pct:
+            L.append(f"خروج جزئي: {p_pct * 100:.0f}% عند +{p_at:g}{unit}"
+                     + ("، والباقي وقفه عند الدخول" if rules[4] else "") + ".")
+        if opt:
+            asks = np.array([x[2] for x in tr if x[2] is not None])
+            if len(asks):
+                L.append(f"سعر الطلب النظري عند الدخول: الوسيط {np.median(asks):.2f}$، و{(asks > 5).mean() * 100:.0f}% منها فوق 5$.")
     else:
         L.append("لا صفقات: الشروط لم تجتمع أبداً.")
-    L.append(f"المقارنة (دخول ساذج {spec.get('from') or '09:45'} كل يوم بالخروج نفسه): رابحة {sb.get('win', 0)}%، المتوسط {sb.get('avg', 0):+.3f}%")
-    L.append("تنبيه: النتيجة بحركة السعر لا بسعر العقد؛ العقد يتأثر بالدلتا والتآكل الزمني والفرق بين العرض والطلب. "
-             "العينة < 30 صفقة ضعيفة، وتفوّق أقل من 0.05% على الساذج قد يكون صدفة.")
+    L.append(f"المقارنة (دخول ساذج {spec.get('from') or '09:45'} كل يوم بالخروج نفسه): رابحة {sb.get('win', 0)}%، المتوسط {sb.get('avg', 0):+.3f}{unit}")
+    if opt:
+        L.append("تنبيه: سعر العقد هنا نظري (بلاك-شولز بتذبذب محقق 20 يوماً من تاريخ SPY)، لا أسعار عقود تاريخية حقيقية؛ "
+                 "يصلح لمقارنة الأفكار ببعضها لا للدولار الدقيق. العينة < 30 صفقة ضعيفة.")
+    else:
+        L.append("تنبيه: النتيجة بحركة السعر لا بسعر العقد؛ للعقد استعمل measure=contract. "
+                 "العينة < 30 صفقة ضعيفة، وتفوّق أقل من 0.05% على الساذج قد يكون صدفة.")
     return "\n".join(L), {"idea": s, "naive": sb}
 
 
