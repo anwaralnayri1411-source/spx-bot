@@ -34,3 +34,4 @@ time,kind,model,input,output,usd,status
 2026-12-09T16:50:07-05:00,daily,claude-haiku-5-5,7152,2846,0.00214,ok
 2026-12-10T16:50:07-05:00,daily,claude-haiku-5-5,7694,3280,0.00241,ok
 2026-12-11T16:50:09-05:00,daily,claude-haiku-5-5,7080,2047,0.00173,ok
+2026-12-12T04:40:09-05:00,weekly,claude-sonnet-5-5,13437,4000,0.06687,max_tokens
