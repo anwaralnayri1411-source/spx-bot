@@ -1601,3 +1601,4 @@ time,kind,model,input,output,usd,status
 2026-12-12T10:34:03-05:00,classify,claude-haiku-5-5,1153,523,0.00038,end_turn
 2026-12-12T11:04:03-05:00,classify,claude-haiku-5-5,1139,383,0.00031,end_turn
 2026-12-12T11:34:03-05:00,classify,claude-haiku-5-5,1205,547,0.00039,end_turn
+2026-12-12T12:04:03-05:00,classify,claude-haiku-5-5,1108,370,0.0003,end_turn
