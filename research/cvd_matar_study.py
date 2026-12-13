@@ -22,7 +22,7 @@ ALPHA = 1 - 0.05 / 3                         # 98.33%
 
 def load(paths):
     df = pd.concat([pd.read_csv(p) for p in paths.split(",")], ignore_index=True)
-    df["t"] = pd.to_datetime(df["t"], utc=True).dt.tz_convert("America/New_York")
+    df["t"] = pd.to_datetime(df["t"], utc=True, format="ISO8601").dt.tz_convert("America/New_York")   # صيغ مختلطة (تاريخ + تسجيل حي)
     df = df.drop_duplicates("t").sort_values("t").reset_index(drop=True)
     df["d"] = (df["buy"].astype("int64") - df["sell"].astype("int64")).astype(float)
     return df

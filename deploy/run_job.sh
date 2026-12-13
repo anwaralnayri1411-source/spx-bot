@@ -347,6 +347,15 @@ main() {
       group=market-live; envs="TASTY"; long=1
       cmds=("$py market_live.py --loop")
       msg="market live" ;;
+    of_rec)
+      group=of-rec; envs="TASTY"; long=1   # H-CVDMATAR-FWD: تسجيل شريط صفقات ES من بث Tastytrade إلى SPXBOT_DATA/orderflow_live (لا git)
+      cmds=("$py orderflow_live.py --record")
+      msg="orderflow record" ;;
+    of_eval)
+      group=of-rec   # بعد الإغلاق: إشارات 15د الأمامية بتعريف cvd_matar_study حرفياً
+      cmds=("$py orderflow_live.py --eval")
+      files="research/cvd15_shadow_results.md"
+      msg="orderflow 15m shadow" ;;
     tasty_health)
       group=tasty-health; envs="TG TASTY"
       cmds=("$py tasty_health.py")

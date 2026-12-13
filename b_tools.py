@@ -56,6 +56,10 @@ TOOLS = [
     {"name": "screens", "description": "لوحة الشاشات الحية (H-SCREENS): رأي كل شاشة الآن (صعود/هبوط/محايد) ودقتها المقيسة بعد 30 دقيقة "
      "في أيام الاتجاه وأيام التذبذب، مع علامات الحكم. الشرح في المكتبة: screens_guide_ar.md. اختيارية.",
      "input_schema": {"type": "object", "properties": {}}},
+    {"name": "orderflow", "description": "الأوردر فلو على ES من شريط الصفقات (جهة المنفّذ): اتجاه الساعة، آخر قاعين وقمتين حقيقيين على 15د "
+                                         "بالدلتا التراكمية (CVD) عندهما، هل هناك تباعد وقرب مستويات 10 أيام، وهل اكتملت الإشارة المختبرة "
+                                         "(H-CVDMATAR: نجحت تاريخياً على 15د، 39 صفقة +0.49R). الشرح في المكتبة: orderflow_guide_ar.md.",
+     "input_schema": {"type": "object", "properties": {}}},
     {"name": "quote", "description": "أسعار أي رموز أمريكية الآن (أسهم وصناديق، وSPX): السعر وتغير اليوم ومن الافتتاح وأعلى/أدنى اليوم "
      "وآخر عناوينها المهمة. بلا رموز: أوزان أكبر شركات S&P 500 لتبحث منها عن القياديات المؤثرة. لاختيار ما تضعه في عيونك (watch).",
      "input_schema": {"type": "object", "properties": {"symbols": {"type": "array", "items": {"type": "string"}}}}},
@@ -712,6 +716,9 @@ def run(name, args, ctx):
             return library_text(args)
         if name == "world":
             return world_text(ctx["now"])
+        if name == "orderflow":
+            import orderflow_live as ol
+            return ol.state_text(ctx.get("now"))
         if name == "quote":
             import b_eyes as be
             return be.quote_text(args.get("symbols"), ctx["now"])
