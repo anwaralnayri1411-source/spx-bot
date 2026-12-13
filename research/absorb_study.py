@@ -72,7 +72,9 @@ def row(name, ev):
 def main():
     src = sys.argv[1] if len(sys.argv) > 1 else DEF_IN
     dst = sys.argv[2] if len(sys.argv) > 2 else DEF_OUT
-    df = pd.read_csv(src)
+    global MIN_EV
+    MIN_EV = int(sys.argv[3]) if len(sys.argv) > 3 else MIN_EV       # H-ABSORB-REP: 40 للعينة الأقصر (مسجّل مسبقاً)
+    df = pd.concat([pd.read_csv(x) for x in src.split(",")], ignore_index=True)
     df["t"] = pd.to_datetime(df["t"], utc=True).dt.tz_convert("America/New_York")
     ev, ev60 = events(df), events(df, hold=12)
     na = int(ev["div"].sum())
