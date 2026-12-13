@@ -64,6 +64,11 @@ TOOLS = [
     {"name": "autopsy", "description": "تشريح صفقاتك المغلقة (طلبك): لكل صفقة أقصى صعود وهبوط مرّ به العقد بعد دخولك ووقته، وخروجك، "
                                        "ونتيجة شبكة أوقاف 20/30/40% وأهداف 40/100/150% على المسارات نفسها بالدولار مقارنة بنتيجتك.",
      "input_schema": {"type": "object", "properties": {"last": {"type": "integer", "description": "آخر كم صفقة (افتراضي 40)"}}}},
+    {"name": "similar", "description": "الأيام المشابهة (طلبك): أقرب 10 أيام تاريخية (SPY منذ 2019) لشكل اليوم حتى الآن، وماذا فعلت بقية اليوم، "
+                                       "مقابل كل الأيام عند الشمعة نفسها، مع دقة الطريقة التاريخية مقابل المعدل.",
+     "input_schema": {"type": "object", "properties": {}}},
+    {"name": "daytype", "description": "نوع اليوم (طلبك): نسبة الأيام المشابهة التي انتهت «اتجاهاً» مقابل المعدل، مع دقة هذا التقدير تاريخياً.",
+     "input_schema": {"type": "object", "properties": {}}},
     {"name": "orderflow", "description": "الأوردر فلو على ES من شريط الصفقات (جهة المنفّذ): اتجاه الساعة، آخر قاعين وقمتين حقيقيين على 15د "
                                          "بالدلتا التراكمية (CVD) عندهما، هل هناك تباعد وقرب مستويات 10 أيام، وهل اكتملت الإشارة المختبرة "
                                          "(H-CVDMATAR: نجحت تاريخياً على 15د، 39 صفقة +0.49R). الشرح في المكتبة: orderflow_guide_ar.md.",
@@ -888,6 +893,13 @@ def run(name, args, ctx):
             return library_text(args)
         if name == "world":
             return world_text(ctx["now"])
+        if name in ("similar", "daytype"):
+            import b_analogs as ba
+            import trader_context as tc
+            if "hist" not in ctx:
+                ctx["hist"] = tc.load_hist()
+            bars = ctx.get("bars5") if ctx.get("bars5") is not None else tc.fetch_bars(ctx["now"], "5Min", 2)
+            return (ba.similar_text if name == "similar" else ba.daytype_text)(ctx["hist"], ctx["now"], bars)
         if name == "calc":
             return calc_text(args, ctx)
         if name == "autopsy":

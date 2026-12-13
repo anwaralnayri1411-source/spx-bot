@@ -4,6 +4,7 @@ import sys
 from datetime import datetime
 from zoneinfo import ZoneInfo
 
+import numpy as np
 import pandas as pd
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -57,3 +58,31 @@ def test_close15_alert():
     assert w[0]["sym"] == "SPX"
     hits = be.check([dict(w[0], on=True)], now, 10.0, snaps={}, bars=b)
     assert hits and "إغلاق 15د فوق" in hits[0]
+
+
+def _fake_hist(D=320, seed=1):
+    rng = np.random.default_rng(seed)
+    hist, pc = [], 100.0
+    for i in range(D):
+        o = pc * (1 + rng.normal(0, 0.003))
+        steps = rng.normal(0.0002 * (1 if i % 2 else -1), 0.001, 78)
+        c = o * np.cumprod(1 + steps)
+        h, l = c * 1.0005, c * 0.9995
+        arr = np.stack([np.r_[o, c[:-1]], h, l, c, np.ones(78)], 1)
+        hist.append((f"2025-{1 + i // 28:02d}-{1 + i % 28:02d}", arr, pc))
+        pc = c[-1]
+    return hist
+
+
+def test_similar_and_daytype():
+    import b_analogs as ba
+    hist = _fake_hist()
+    idx = pd.date_range("2026-12-14 09:30", periods=12, freq="5min", tz=NY)
+    c = np.linspace(100, 100.5, 12)
+    bars = pd.DataFrame({"Open": c, "High": c + 0.05, "Low": c - 0.05, "Close": c, "Volume": 1}, index=idx)
+    now = datetime(2026, 12, 14, 10, 31, tzinfo=NY)
+    s = ba.similar_text(hist, now, bars)
+    assert "أقرب 10 أيام" in s and "الدقة التاريخية" in s and "كل الأيام" in s
+    d = ba.daytype_text(hist, now, bars)
+    assert "انتهت اتجاهاً" in d and "المعدل" in d
+    assert "قبل 09:45" in ba.similar_text(hist, datetime(2026, 12, 14, 9, 36, tzinfo=NY), bars)
