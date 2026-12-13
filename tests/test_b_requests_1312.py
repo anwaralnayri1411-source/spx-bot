@@ -107,3 +107,30 @@ def test_update_spy_hist(tmp_path):
     n = us.main(str(p), get=lambda url: {"bars": bars}, now=datetime(2026, 12, 13, tzinfo=ZoneInfo("UTC")))
     assert n == 1
     assert pd.read_csv(p)["t"].iloc[-1] == "2026-11-30T14:30:00Z"
+
+
+def test_trailing_stop_backtest():
+    from tests.test_b_tools import _zigzag
+    z = _zigzag()
+    base = {"direction": "up", "conditions": [], "from": "09:35", "to": "09:35", "exit": "15:50"}
+    t0, a = bt.backtest(base, z)
+    t1, b = bt.backtest({**base, "trail_pct": 0.1}, z)
+    assert "وقف متحرك" in t1 and "وقف متحرك" not in t0
+    assert b["idea"]["avg"] != a["idea"]["avg"]
+    rules = (0, 0, 0, 0, False, 0.1, 0.0)
+    f = bt.features(z)
+    r, j, stopped, _ = bt._run_trade(f, 0, 1, True, rules, 76, None)
+    assert j < 76                              # خرج بالوقف المتحرك قبل الإغلاق
+
+
+def test_exit_shadow(tmp_path):
+    idx = pd.date_range("2026-12-14 10:00", "2026-12-14 15:55", freq="5min", tz=NY)
+    px = [1.0 + 2.0 * min(i, 20) / 20 for i in range(len(idx))]       # يصل +200%
+    bars = pd.DataFrame({"o": px, "h": px, "l": [p * 0.999 for p in px], "c": px}, index=idx)
+    closed = [{"id": "x", "symbol": "SPY   261214C00700000", "side": "CALL", "strike": 700.0, "qty": 1, "entry": 1.0,
+               "time": "2026-12-14T10:01-05:00", "exit": 1.3, "pnl": 30.0},
+              {"id": "old", "symbol": "SPY   261211C00700000", "side": "CALL", "strike": 700.0, "qty": 1, "entry": 1.0,
+               "time": "2026-12-11T10:01-05:00", "exit": 1.3, "pnl": 30.0}]
+    out = bt.exit_shadow(closed, {"option_bars": lambda o, d: {o[0]: bars}, "autopsy_path": str(tmp_path / "c.json")})
+    assert "صفقات مقيسة: 1 من 1" in out and "+150$" in out and "+30$" in out
+    assert "لا صفقات بعد" in bt.exit_shadow(closed[1:], {"autopsy_path": str(tmp_path / "c.json")})

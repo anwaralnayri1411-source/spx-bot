@@ -351,6 +351,11 @@ main() {
       group=of-rec; envs="TASTY"; long=1   # H-CVDMATAR-FWD: تسجيل شريط صفقات ES من بث Tastytrade إلى SPXBOT_DATA/orderflow_live (لا git)
       cmds=("$py orderflow_live.py --record")
       msg="orderflow record" ;;
+    b_exit_shadow)
+      group=of-rec; envs="ALPACA"   # H-BEXITSHADOW: وقف 20% وهدف 150% على صفقات B الفعلية من 14/12 (قياس فقط)
+      cmds=("$py b_tools.py --exit-shadow")
+      files="research/b_exit_shadow_results.md"
+      msg="B exit shadow" ;;
     spy_hist)
       group=of-rec; envs="ALPACA"   # تحديث تاريخ SPY 5د لأدوات B (backtest/similar/daytype) بعد الإغلاق
       cmds=("$py update_spy_hist.py")

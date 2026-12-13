@@ -112,6 +112,8 @@ TOOLS = [
              "delta": _N("دلتا العقد عند الدخول 0.05–0.95 (افتراضي 0.5)"), "dte": {"type": "integer", "description": "0 أو 1"},
              "spread_pct": _N("الفرق بين العرض والطلب % من الوسط (افتراضي 3 للدلتا ≥0.4 و6 لما دونها)"),
              "iv_mult": _N("مضاعف التذبذب (افتراضي 1.0)")}},
+         "trail_pct": _N("وقف متحرك: الخروج إذا تراجع المقياس هذا العدد من النقاط المئوية عن أعلى قمة بعد الدخول (0 = بلا)"),
+         "trail_start_pct": _N("لا يبدأ الوقف المتحرك قبل ربح بهذه النسبة (افتراضي 0)"),
          "partial_pct": _N("نسبة تُباع عند الهدف الأول 0–99 (0 = بلا جزئي)"), "partial_at_pct": _N("الهدف الأول بالمقياس نفسه"),
          "breakeven_after_partial": {"type": "boolean", "description": "بعد الجزئي يصبح وقف الباقي عند الدخول"},
          "reentry": {"type": "string", "enum": ["none", "after_stop"], "description": "after_stop: بعد الوقف يُسمح بدخول جديد عند إشارة جديدة (الشروط تسقط ثم تعود، مثل ارتداد السوق)"},
@@ -365,14 +367,21 @@ class _Leg:
 def _run_trade(f, d, s, up, rules, ex, opt):
     """صفقة واحدة من إغلاق الشمعة s. يرجع (عائد منفذ %، شمعة الخروج، هل ضُرب الوقف، سعر الطلب أو None)."""
     leg = _Leg(f, d, s, up, opt)
-    tgt, stp, p_pct, p_at, be = rules
-    left, got, part = 1.0, 0.0, False
+    tgt, stp, p_pct, p_at, be = rules[:5]
+    trail, t_on = (rules[5], rules[6]) if len(rules) > 5 else (0.0, 0.0)
+    left, got, part, peak = 1.0, 0.0, False, 0.0
     for j in range(s + 1, ex + 1):
         fav, adv = leg.extremes(j)
         cur_stop = (0.0 if (part and be) else (-stp if stp else None))
+        trailed = False
+        if trail and peak >= t_on and peak > 0:                 # الوقف المتحرك من قمة الشموع السابقة (بطلب B 13/12)
+            ts = peak - trail
+            if cur_stop is None or ts > cur_stop:
+                cur_stop, trailed = ts, True
         if cur_stop is not None and adv <= cur_stop:           # الوقف أولاً إن ضُرب مع الهدف في الشمعة نفسها (تحفظاً)
             got += left * leg.fill(cur_stop)
-            return got, j, not part or not be, getattr(leg, "ask", None)
+            return got, j, (cur_stop < 0) if trailed else (not part or not be), getattr(leg, "ask", None)
+        peak = max(peak, fav)
         if p_pct and not part and fav >= p_at:
             got += p_pct * leg.fill(p_at)
             left -= p_pct
@@ -454,7 +463,8 @@ def backtest(spec, hist, spx_ratio=10.0):
     p_at = float(spec.get("partial_at_pct") or 0)
     if not (p_pct and p_at > 0) or p_pct >= 1:
         p_pct = 0.0
-    rules = (tgt, stp, p_pct, p_at, bool(spec.get("breakeven_after_partial")))
+    rules = (tgt, stp, p_pct, p_at, bool(spec.get("breakeven_after_partial")),
+             max(float(spec.get("trail_pct") or 0), 0.0), max(float(spec.get("trail_start_pct") or 0), 0.0))
     reentry = spec.get("reentry") if spec.get("reentry") in ("none", "after_stop") else "none"
     max_e = max(1, min(3, int(spec.get("max_entries") or (2 if reentry == "after_stop" else 1))))
     tr = _sim(f, rows, mask, up, rules, ex, opt, reentry, max_e)
@@ -484,6 +494,8 @@ def backtest(spec, hist, spx_ratio=10.0):
         if p_pct:
             L.append(f"خروج جزئي: {p_pct * 100:.0f}% عند +{p_at:g}{unit}"
                      + ("، والباقي وقفه عند الدخول" if rules[4] else "") + ".")
+        if rules[5]:
+            L.append(f"وقف متحرك: {rules[5]:g} نقطة تحت أعلى قمة" + (f"، يبدأ بعد +{rules[6]:g}{unit}" if rules[6] else "") + ".")
         if opt:
             asks = np.array([x[2] for x in tr if x[2] is not None])
             if len(asks):
@@ -818,10 +830,7 @@ def _autopsy_one(c, bars):
     return out
 
 
-def autopsy_text(args, ctx):
-    closed = ctx.get("closed") or []
-    if not closed:
-        return "لا صفقات مغلقة بعد."
+def _autopsy_cache(closed, ctx):
     path = ctx.get("autopsy_path") or os.path.join(os.getenv("SPXBOT_DATA", "/opt/spxbot/data"), "b_autopsy.json")
     try:
         cache = json.load(open(path, encoding="utf-8"))
@@ -852,6 +861,14 @@ def autopsy_text(args, ctx):
             json.dump(cache, open(path, "w", encoding="utf-8"), ensure_ascii=False)
         except Exception:  # noqa: BLE001
             pass
+    return cache
+
+
+def autopsy_text(args, ctx):
+    closed = ctx.get("closed") or []
+    if not closed:
+        return "لا صفقات مغلقة بعد."
+    cache = _autopsy_cache(closed, ctx)
     rows = [c for c in closed if c["id"] in cache][-int(args.get("last") or 40):]
     if not rows:
         return "تعذر جلب مسارات العقود (شموع Alpaca)."
@@ -873,6 +890,39 @@ def autopsy_text(args, ctx):
                  f"{a['mae']:+.0f}% ({a['mae_t']}) | {a['close']:+.0f}%")
     return "\n".join(L)
 
+
+
+EXIT_SHADOW_FROM, EXIT_SHADOW_RULE = "2026-12-14", "20/150"
+
+
+def exit_shadow(closed, ctx=None, since=EXIT_SHADOW_FROM):
+    """ظل الخروج (طلب B 13/12): على صفقاته الفعلية من since، ماذا كانت ستعطي «وقف 20% وهدف 150%» وبقية الشبكة مقابل خروجه.
+    قياس فقط؛ لا يغيّر قراره. يرجع نص التقرير."""
+    ctx = ctx or {}
+    rows = [c for c in closed if str(c.get("time", ""))[:10] >= since and c.get("entry")]
+    head = [f"# ظل الخروج لـB — وقف 20% وهدف 150% (H-BEXITSHADOW، من {since})", "",
+            "قياس فقط: شموع العقد الحقيقية 5د بعد دخول B حتى 15:50، أسعار تداول لا عرض/طلب (التنفيذ الفعلي أسوأ قليلاً).",
+            "الفرضية من تشريح 28 صفقة سابقة (رُئيت)، فهذا الظل هو اختبارها الأمامي. لا حكم قبل 30 صفقة.", ""]
+    if not rows:
+        return "\n".join(head + ["لا صفقات بعد."])
+    cache = _autopsy_cache(rows, ctx)
+    ok = [c for c in rows if c["id"] in cache]
+    usd = lambda c, pct: pct / 100 * float(c["entry"]) * 100 * int(c.get("qty") or 1)  # noqa: E731
+    act = sum(float(c.get("pnl") or 0) for c in ok)
+    rule = sum(usd(c, cache[c["id"]]["grid"][EXIT_SHADOW_RULE]) for c in ok)
+    L = head + [f"صفقات مقيسة: {len(ok)} من {len(rows)}. خروج B الفعلي: {act:+.0f}$. وقف 20% وهدف 150%: {rule:+.0f}$ "
+                f"(الفرق {rule - act:+.0f}$).", "",
+                "| وقف \\ هدف | " + " | ".join(f"+{t}%" for t in AUTOPSY_TGTS) + " |", "|---|" + "---|" * len(AUTOPSY_TGTS)]
+    for sp in AUTOPSY_STOPS:
+        L.append(f"| −{sp}% | " + " | ".join(f"{sum(usd(c, cache[c['id']]['grid'][f'{sp}/{tg}']) for c in ok):+.0f}$"
+                                               for tg in AUTOPSY_TGTS) + " |")
+    L += ["", "| الدخول | العقد | الكمية | خروج B | B $ | 20/150 | 20/150 $ |", "|---|---|---|---|---|---|---|"]
+    for c in ok:
+        g = cache[c["id"]]["grid"][EXIT_SHADOW_RULE]
+        mine = (float(c["exit"]) / float(c["entry"]) - 1) * 100 if c.get("exit") else float("nan")
+        L.append(f"| {c['time'][:16]} | {c['side']} {c['strike']:g} @{float(c['entry']):.2f} | {c.get('qty')} | {mine:+.0f}% | "
+                 f"{float(c.get('pnl') or 0):+.0f}$ | {g:+.0f}% | {usd(c, g):+.0f}$ |")
+    return "\n".join(L)
 
 def run(name, args, ctx):
     """ينفذ أداة ويرجع نصاً. ctx: now، menu (≤5$)، spot، closed، hist (اختياري)، paths."""
@@ -948,3 +998,11 @@ def playbook_brief(closed, path=None):
         return "## دفترك: فارغ. ابنِ استراتيجياتك: اختبر بـbacktest ثم سجّل بـplaybook."
     return "## دفترك (استراتيجيات مختبرة)\n" + "\n".join(
         f"- {s['name']}: {s['idea'][:120]} | متى: {s['when'][:80]} | تاريخياً: {s['bt']} | {live_stats(s['name'], closed)}" for s in act_s)
+
+
+
+if __name__ == "__main__" and "--exit-shadow" in __import__("sys").argv:      # مهمة b_exit_shadow بعد الإغلاق
+    _st = json.load(open(os.path.join(ROOT, "ai_trader_b_state.json"), encoding="utf-8"))
+    _txt = exit_shadow(_st["closed"])
+    open(os.path.join(ROOT, "research", "b_exit_shadow_results.md"), "w", encoding="utf-8").write(_txt + "\n")
+    print(_txt)
