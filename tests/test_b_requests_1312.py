@@ -94,3 +94,16 @@ def test_replay_past_day():
     out = ba.replay(ba.daytype_text, hist, str(hist[300][0])[:10], "11:00")
     assert "ما حدث فعلاً" in out and "انتهت اتجاهاً" in out
     assert "لا بيانات" in ba.replay(ba.similar_text, hist, "1999-01-01", "11:00")
+
+
+def test_update_spy_hist(tmp_path):
+    import gzip
+    import update_spy_hist as us
+    p = tmp_path / "spy.csv.gz"
+    with gzip.open(p, "wt") as f:
+        f.write("t,o,h,l,c,v\n2026-11-27T16:10:00Z,1,1,1,1,1\n")
+    bars = [{"t": "2026-11-27T16:10:00Z", "o": 1, "h": 1, "l": 1, "c": 1, "v": 1},
+            {"t": "2026-11-30T14:30:00Z", "o": 2, "h": 2, "l": 2, "c": 2, "v": 5}]
+    n = us.main(str(p), get=lambda url: {"bars": bars}, now=datetime(2026, 12, 13, tzinfo=ZoneInfo("UTC")))
+    assert n == 1
+    assert pd.read_csv(p)["t"].iloc[-1] == "2026-11-30T14:30:00Z"

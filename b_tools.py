@@ -458,6 +458,7 @@ def backtest(spec, hist, spx_ratio=10.0):
     reentry = spec.get("reentry") if spec.get("reentry") in ("none", "after_stop") else "none"
     max_e = max(1, min(3, int(spec.get("max_entries") or (2 if reentry == "after_stop" else 1))))
     tr = _sim(f, rows, mask, up, rules, ex, opt, reentry, max_e)
+    n_tr = len(tr)
     naive = np.zeros((D, 78), bool)
     naive[:, a] = True
     base = _sim(f, np.arange(D), naive, up, rules, ex, opt, "none", 1)
@@ -492,10 +493,10 @@ def backtest(spec, hist, spx_ratio=10.0):
     L.append(f"المقارنة (دخول ساذج {spec.get('from') or '09:45'} كل يوم بالخروج نفسه): رابحة {sb.get('win', 0)}%، المتوسط {sb.get('avg', 0):+.3f}{unit}")
     if opt:
         L.append("تنبيه: سعر العقد هنا نظري (بلاك-شولز بتذبذب محقق 20 يوماً من تاريخ SPY)، لا أسعار عقود تاريخية حقيقية؛ "
-                 "يصلح لمقارنة الأفكار ببعضها لا للدولار الدقيق. العينة < 30 صفقة ضعيفة.")
+                 "يصلح لمقارنة الأفكار ببعضها لا للدولار الدقيق." + (" العينة < 30 صفقة ضعيفة." if n_tr < 30 else ""))
     else:
-        L.append("تنبيه: النتيجة بحركة السعر لا بسعر العقد؛ للعقد استعمل measure=contract. "
-                 "العينة < 30 صفقة ضعيفة، وتفوّق أقل من 0.05% على الساذج قد يكون صدفة.")
+        L.append("تنبيه: النتيجة بحركة السعر لا بسعر العقد؛ للعقد استعمل measure=contract. " +
+                 ("العينة < 30 صفقة ضعيفة، و" if n_tr < 30 else "") + "تفوّق أقل من 0.05% على الساذج قد يكون صدفة.")
     return "\n".join(L), {"idea": s, "naive": sb}
 
 

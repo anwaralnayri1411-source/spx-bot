@@ -31,6 +31,7 @@ market_read|Mon..Fri *-*-* 14,15:05:00;Mon..Fri *-*-* 17,18:00:00
 market_live|Mon..Fri *-*-* 13..20:00/5:00
 of_rec|Mon..Fri *-*-* 13..20:00/5:00
 of_eval|Mon..Fri *-*-* 21:20:00
+spy_hist|Mon..Fri *-*-* 21:35:00
 # متوقف (H-PAPER 4/11/2026، تقليل الضجيج): preopen_shadow|Mon..Fri *-*-* 12,13:55:00;Mon..Fri *-*-* 13,14:46:00;Mon..Fri *-*-* 20,21:20:00
 stocks_watcher|Mon..Fri *-*-* 11..20:00/5:00
 # متوقف (H-PAPER 4/11/2026، تقليل الضجيج): momentum_shadow|Mon..Fri *-*-* 11..20:00/5:00

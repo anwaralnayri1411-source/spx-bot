@@ -351,6 +351,11 @@ main() {
       group=of-rec; envs="TASTY"; long=1   # H-CVDMATAR-FWD: تسجيل شريط صفقات ES من بث Tastytrade إلى SPXBOT_DATA/orderflow_live (لا git)
       cmds=("$py orderflow_live.py --record")
       msg="orderflow record" ;;
+    spy_hist)
+      group=of-rec; envs="ALPACA"   # تحديث تاريخ SPY 5د لأدوات B (backtest/similar/daytype) بعد الإغلاق
+      cmds=("$py update_spy_hist.py")
+      files=""
+      msg="spy history" ;;
     of_eval)
       group=of-rec   # بعد الإغلاق: إشارات 15د الأمامية بتعريف cvd_matar_study حرفياً
       cmds=("$py orderflow_live.py --eval")
