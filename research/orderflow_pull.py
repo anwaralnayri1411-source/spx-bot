@@ -32,8 +32,9 @@ def bars(path, day):
     df = df.reset_index()
     t = pd.to_datetime(df["ts_event"], utc=True).dt.tz_convert("America/New_York")
     df["bar"] = t.dt.floor("5min")
-    df["buy"] = df["size"].where(df["side"] == "B", 0)        # Databento: side=B منفّذ مشترٍ (عدواني)
-    df["sell"] = df["size"].where(df["side"] == "A", 0)       # side=A منفّذ بائع (عدواني)
+    # فحص السلامة على بياناتنا (13/12): side=A يرتبط بصعود الشمعة، أي صفقة ضربت العرض (Ask) = مشترٍ عدواني.
+    df["buy"] = df["size"].where(df["side"] == "A", 0)
+    df["sell"] = df["size"].where(df["side"] == "B", 0)
     g = df.groupby("bar")
     b = pd.DataFrame({"o": g["price"].first(), "h": g["price"].max(), "l": g["price"].min(), "c": g["price"].last(),
                       "v": g["size"].sum(), "buy": g["buy"].sum(), "sell": g["sell"].sum(), "n": g.size()})
