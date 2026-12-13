@@ -254,8 +254,10 @@ def state_text(now=None):
         daily = b5.groupby("day").agg(h=("h", "max"), l=("l", "min"))
         days = [d for d in sorted(daily.index) if d < today][-10:]
         lv_lo, lv_hi = daily.loc[days, "l"].to_numpy(), daily.loc[days, "h"].to_numpy()
-        L = [f"ES (عقد الأعلى حجماً) — آخر شمعة مسجّلة حتى {last_t.strftime('%H:%M')} نيويورك"
-             + (f" (تأخر البث ≈{lag:.0f} دقيقة)" if lag > 2 else ""),
+        stale = str(last_t.date()) != today
+        L = [f"ES (عقد الأعلى حجماً) — " + (f"بيانات آخر جلسة مسجّلة ({last_t.date()} حتى {last_t.strftime('%H:%M')})؛ لا تسجيل لليوم بعد"
+                                              if stale else f"آخر شمعة مسجّلة حتى {last_t.strftime('%H:%M')} نيويورك"
+                                              + (f" (تأخر البث ≈{lag:.0f} دقيقة)" if lag > 2 else "")),
              f"اتجاه الساعة (SMA50): {'صاعد' if tr > 0 else 'هابط' if tr < 0 else 'غير محدد'}؛ آخر سعر {done['c'].iat[-1]:.2f}؛ "
              f"CVD الآن {done['cvd'].iat[-1]:+,.0f}"]
         for side, nm, lv in (("lo", "القيعان", lv_lo), ("hi", "القمم", lv_hi)):
