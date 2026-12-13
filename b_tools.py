@@ -56,6 +56,14 @@ TOOLS = [
     {"name": "screens", "description": "لوحة الشاشات الحية (H-SCREENS): رأي كل شاشة الآن (صعود/هبوط/محايد) ودقتها المقيسة بعد 30 دقيقة "
      "في أيام الاتجاه وأيام التذبذب، مع علامات الحكم. الشرح في المكتبة: screens_guide_ar.md. اختيارية.",
      "input_schema": {"type": "object", "properties": {}}},
+    {"name": "calc", "description": "حاسبة العقد (طلبك): لعقد من قائمتك، كم يصبح سعره لو تحرك SPX عدد نقاط خلال دقائق، وعند حركة وقفك، "
+                                    "وبلا حركة (التآكل)، وكم نقطة SPX يحتاج ليغطي الفرق بين العرض والطلب والتآكل. تقدير نظري بتذبذب ضمني من الوسط.",
+     "input_schema": {"type": "object", "required": ["symbol"], "properties": {
+         "symbol": _S("رمز العقد كما في contracts"), "move": _N("حركة SPX المتوقعة بالنقاط في صالحك"),
+         "stop_move": _N("حركة SPX ضدك عند وقفك بالنقاط"), "minutes": _N("المدة بالدقائق (افتراضي 30)")}}},
+    {"name": "autopsy", "description": "تشريح صفقاتك المغلقة (طلبك): لكل صفقة أقصى صعود وهبوط مرّ به العقد بعد دخولك ووقته، وخروجك، "
+                                       "ونتيجة شبكة أوقاف 20/30/40% وأهداف 40/100/150% على المسارات نفسها بالدولار مقارنة بنتيجتك.",
+     "input_schema": {"type": "object", "properties": {"last": {"type": "integer", "description": "آخر كم صفقة (افتراضي 40)"}}}},
     {"name": "orderflow", "description": "الأوردر فلو على ES من شريط الصفقات (جهة المنفّذ): اتجاه الساعة، آخر قاعين وقمتين حقيقيين على 15د "
                                          "بالدلتا التراكمية (CVD) عندهما، هل هناك تباعد وقرب مستويات 10 أيام، وهل اكتملت الإشارة المختبرة "
                                          "(H-CVDMATAR: نجحت تاريخياً على 15د، 39 صفقة +0.49R). الشرح في المكتبة: orderflow_guide_ar.md.",
@@ -89,7 +97,8 @@ TOOLS = [
              "feature": {"type": "string", "enum": list(FEATURES)}, "op": {"type": "string", "enum": [">", "<", ">=", "<="]},
              "value": {"type": "number"}}}},
          "from": _S("بداية نافذة الدخول HH:MM نيويورك"), "to": _S("نهاية نافذة الدخول HH:MM"),
-         "target_pct": _N("الهدف % من السعر (0 = بلا هدف)"), "stop_pct": _N("الوقف % من السعر (0 = بلا وقف)"),
+         "target_pct": _N("الهدف % من سعر الدخول — سعر العقد إن measure=contract (0 = بلا هدف)"),
+         "stop_pct": _N("الوقف % من سعر الدخول — سعر العقد إن measure=contract (0 = بلا وقف)"),
          "exit": _S("وقت الخروج HH:MM إن لم يُضرب هدف أو وقف"), "years": {"type": "integer", "description": "عدد السنوات الأخيرة 1–8 (افتراضي 3)"},
          "measure": {"type": "string", "enum": ["underlying", "contract"], "description": "underlying (افتراضي): % من حركة SPY. contract: % من سعر العقد نفسه (نظري)"},
          "contract": {"type": "object", "description": "مع measure=contract: العقد", "properties": {
@@ -694,6 +703,169 @@ def world_text(now):
     return "\n".join(L)
 
 
+# ---------------------------------------------------------------- حاسبة العقد وتشريح الصفقات (طلبا B، 13/12/2026)
+def _trade_minutes(now, expiry):
+    """دقائق التداول المتبقية حتى إغلاق يوم الانتهاء (16:00 نيويورك)."""
+    from datetime import date as _d
+    end_today = now.replace(hour=16, minute=0, second=0, microsecond=0)
+    left = max((end_today - now).total_seconds() / 60, 1.0)
+    days = 0
+    d0, d1 = now.date(), _d.fromisoformat(str(expiry)[:10])
+    x = d0
+    while x < d1:
+        x += timedelta(days=1)
+        if x.weekday() < 5:
+            days += 1
+    return left + 390 * days
+
+
+def _implied(price, S, K, T, call):
+    lo, hi = 0.01, 5.0
+    for _ in range(60):
+        mid = (lo + hi) / 2
+        if _bs(S, K, T, mid, call) > price:
+            hi = mid
+        else:
+            lo = mid
+    return (lo + hi) / 2
+
+
+def calc_text(args, ctx):
+    """حاسبة العقد: سعره المقدّر بعد حركة SPX ودقائق، والحركة اللازمة لتغطية الفرق والتآكل. نظرية (بلاك-شولز بتذبذب ضمني من الوسط)."""
+    menu, spot, now = ctx.get("menu") or [], ctx.get("spot") or {}, ctx["now"]
+    sym = str(args.get("symbol") or "").replace(" ", "")
+    m = next((x for x in menu if str(x.get("symbol", "")).replace(" ", "") == sym), None)
+    if not m:
+        return "العقد غير موجود في قائمتك الحالية؛ انسخ الرمز من أداة contracts."
+    under = m.get("under", "SPY")
+    S = float(spot.get(under) or 0) if isinstance(spot, dict) else 0.0
+    ratio = float(spot["SPX"]) / float(spot["SPY"]) if isinstance(spot, dict) and spot.get("SPX") and spot.get("SPY") else 10.0
+    if not S or not m.get("bid") or not m.get("ask"):
+        return "لا سعر حي للعقد أو للمؤشر."
+    bid, ask = float(m["bid"]), float(m["ask"])
+    mid, half = (bid + ask) / 2, (ask - bid) / 2
+    call = m["side"] == "CALL"
+    K = float(m["strike"])
+    mins = float(args.get("minutes") or 30)
+    T0 = _trade_minutes(now, m["expiry"]) / _TMIN
+    T1 = max(T0 - mins / _TMIN, 1e-7)
+    sig = _implied(mid, S, K, T0, call)
+    k = 1.0 if under == "SPX" else 1 / ratio                  # حركة SPX بالنقاط ← حركة الأصل
+    def after(spx_pts):
+        new_mid = _bs(S + spx_pts * k, K, T1, sig, call)
+        return new_mid, max(new_mid - half, 0.0)
+    L = [f"{sym}: طلب {ask:.2f} / عرض {bid:.2f} (الفرق {ask - bid:.2f} = {(ask - bid) / ask * 100:.0f}% من سعر الشراء)، "
+         f"{under} {S:g}، تذبذب ضمني من الوسط {sig * 100:.0f}%، دقائق التداول حتى الانتهاء {T0 * _TMIN:.0f}."]
+    sgn = 1 if call else -1
+    for name, pts in (("الحركة التي تتوقعها", args.get("move")), ("حركة الوقف (ضدك)", args.get("stop_move")), ("بلا حركة", 0)):
+        if pts is None or pts == "":
+            continue
+        pts = float(pts)
+        signed = sgn * pts if name != "حركة الوقف (ضدك)" else -sgn * abs(pts)
+        nm, nb = after(signed)
+        L.append(f"- {name} ({signed:+g} نقطة SPX خلال {mins:g}د): الوسط ≈{nm:.2f}، البيع بالعرض ≈{nb:.2f} → {(nb / ask - 1) * 100:+.0f}% من سعر الشراء")
+    lo, hi = 0.0, 200.0
+    if after(sgn * hi)[1] < ask:
+        L.append("- التعادل: لا تكفي حتى 200 نقطة SPX خلال هذه المدة.")
+    else:
+        for _ in range(50):
+            md = (lo + hi) / 2
+            if after(sgn * md)[1] >= ask:
+                hi = md
+            else:
+                lo = md
+        L.append(f"- التعادل (البيع بالعرض = سعر الشراء) يحتاج ≈{hi:.1f} نقطة SPX في صالحك خلال {mins:g}د "
+                 f"(يغطي الفرق والتآكل). ضعفها ≈{2 * hi:.1f} نقطة.")
+    L.append("تقدير نظري: يفترض ثبات التذبذب الضمني؛ في 0DTE قد يتغير بسرعة بعد الأخبار أو قرب الإغلاق.")
+    return "\n".join(L)
+
+
+AUTOPSY_STOPS, AUTOPSY_TGTS = (20, 30, 40), (40, 100, 150)
+
+
+def _autopsy_one(c, bars):
+    """مسار العقد بعد الدخول (شموع 5د حقيقية) حتى 15:50 أو الانتهاء: أقصى صعود/هبوط ونتيجة شبكة الوقف/الهدف."""
+    t = datetime.fromisoformat(c["time"])
+    start = pd.Timestamp(t).ceil("5min")
+    b = bars[(bars.index >= start) & (bars.index.date == t.date())]
+    b = b[b.index.hour * 60 + b.index.minute < 15 * 60 + 50]
+    if not len(b):
+        return None
+    e = float(c["entry"])
+    hi, lo = b["h"].astype(float), b["l"].astype(float)
+    out = {"mfe": round((hi.max() / e - 1) * 100, 1), "mfe_t": hi.idxmax().strftime("%H:%M"),
+           "mae": round((lo.min() / e - 1) * 100, 1), "mae_t": lo.idxmin().strftime("%H:%M"),
+           "close": round((float(b["c"].iloc[-1]) / e - 1) * 100, 1), "grid": {}}
+    for sp in AUTOPSY_STOPS:
+        for tg in AUTOPSY_TGTS:
+            r = None
+            for h, l in zip(hi, lo):
+                if l <= e * (1 - sp / 100):
+                    r = -sp
+                    break
+                if h >= e * (1 + tg / 100):
+                    r = tg
+                    break
+            out["grid"][f"{sp}/{tg}"] = r if r is not None else out["close"]
+    return out
+
+
+def autopsy_text(args, ctx):
+    closed = ctx.get("closed") or []
+    if not closed:
+        return "لا صفقات مغلقة بعد."
+    path = ctx.get("autopsy_path") or os.path.join(os.getenv("SPXBOT_DATA", "/opt/spxbot/data"), "b_autopsy.json")
+    try:
+        cache = json.load(open(path, encoding="utf-8"))
+    except Exception:  # noqa: BLE001
+        cache = {}
+    todo = [c for c in closed if c["id"] not in cache and c.get("time") and c.get("entry")]
+    if todo:
+        fetch = ctx.get("option_bars")
+        if fetch is None:
+            import rule_c_shadow as rc
+            fetch = rc.option_bars
+        by_day = {}
+        for c in todo:
+            by_day.setdefault(c["time"][:10], []).append(c)
+        for day, cs in by_day.items():
+            try:
+                got = fetch([c["symbol"].replace(" ", "") for c in cs], datetime.fromisoformat(day).date())
+            except Exception as e:  # noqa: BLE001
+                print("تشريح: تعذرت الشموع", day, type(e).__name__)
+                continue
+            for c in cs:
+                b = got.get(c["symbol"].replace(" ", ""))
+                if b is not None and len(b):
+                    r = _autopsy_one(c, b)
+                    if r:
+                        cache[c["id"]] = r
+        try:
+            json.dump(cache, open(path, "w", encoding="utf-8"), ensure_ascii=False)
+        except Exception:  # noqa: BLE001
+            pass
+    rows = [c for c in closed if c["id"] in cache][-int(args.get("last") or 40):]
+    if not rows:
+        return "تعذر جلب مسارات العقود (شموع Alpaca)."
+    usd = lambda c, pct: pct / 100 * float(c["entry"]) * 100 * int(c.get("qty") or 1)  # noqa: E731
+    act = sum(float(c.get("pnl") or 0) for c in rows)
+    L = [f"تشريح {len(rows)} صفقة (شموع 5د حقيقية للعقد بعد الدخول حتى 15:50؛ أسعار تداول لا عرض/طلب، فالتنفيذ الفعلي أسوأ قليلاً).",
+         f"نتيجتك الفعلية: {act:+.0f}$.", "", "ماذا كانت ستعطي شبكة الوقف/الهدف (% من سعر الدخول) على المسارات نفسها، بالدولار وبكمياتك:",
+         "| وقف \\ هدف | " + " | ".join(f"+{t}%" for t in AUTOPSY_TGTS) + " |", "|---|" + "---|" * len(AUTOPSY_TGTS)]
+    for sp in AUTOPSY_STOPS:
+        L.append(f"| −{sp}% | " + " | ".join(f"{sum(usd(c, cache[c['id']]['grid'][f'{sp}/{tg}']) for c in rows):+.0f}$"
+                                               for tg in AUTOPSY_TGTS) + " |")
+    mfe = np.array([cache[c["id"]]["mfe"] for c in rows])
+    L += ["", f"وسيط أقصى صعود بعد الدخول {np.median(mfe):+.0f}%؛ صفقات بلغت +40% أو أكثر في وقت ما: {(mfe >= 40).sum()} من {len(rows)}.",
+          "", "لكل صفقة: الدخول | خروجك | أقصى صعود (وقته) | أقصى هبوط (وقته) | لو بقيت حتى 15:50"]
+    for c in rows:
+        a = cache[c["id"]]
+        mine = (float(c["exit"]) / float(c["entry"]) - 1) * 100 if c.get("exit") else float("nan")
+        L.append(f"{c['time'][5:16]} {c['side']} {c['strike']:g} @{float(c['entry']):.2f} | {mine:+.0f}% | {a['mfe']:+.0f}% ({a['mfe_t']}) | "
+                 f"{a['mae']:+.0f}% ({a['mae_t']}) | {a['close']:+.0f}%")
+    return "\n".join(L)
+
+
 def run(name, args, ctx):
     """ينفذ أداة ويرجع نصاً. ctx: now، menu (≤5$)، spot، closed، hist (اختياري)، paths."""
     args = args or {}
@@ -716,6 +888,10 @@ def run(name, args, ctx):
             return library_text(args)
         if name == "world":
             return world_text(ctx["now"])
+        if name == "calc":
+            return calc_text(args, ctx)
+        if name == "autopsy":
+            return autopsy_text(args, ctx)
         if name == "orderflow":
             import orderflow_live as ol
             return ol.state_text(ctx.get("now"))

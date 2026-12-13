@@ -11,9 +11,10 @@ import pandas as pd
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 NEWS_LOG = os.path.join(ROOT, "news_memory_log.csv")
-OPS = ("above", "below", "chg_above", "chg_below", "rsi_above", "rsi_below", "vwap_above", "vwap_below", "news")
+OPS = ("above", "below", "chg_above", "chg_below", "rsi_above", "rsi_below", "vwap_above", "vwap_below", "c15_above", "c15_below", "news")
 OP_AR = {"above": "فوق", "below": "تحت", "chg_above": "تغير اليوم ≥", "chg_below": "تغير اليوم ≤", "rsi_above": "RSI 5د ≥",
-         "rsi_below": "RSI 5د ≤", "vwap_above": "فوق VWAP", "vwap_below": "تحت VWAP", "news": "خبر جديد"}
+         "rsi_below": "RSI 5د ≤", "vwap_above": "فوق VWAP", "vwap_below": "تحت VWAP", "c15_above": "إغلاق 15د فوق",
+         "c15_below": "إغلاق 15د تحت", "news": "خبر جديد"}           # c15: بطلب B 13/12 — آخر شمعة 15د مكتملة لـSPX
 MAX_WATCH = 12
 SCHEMA = {"type": "array", "items": {"type": "object", "additionalProperties": False, "required": ["sym", "op", "level", "note"],
                                      "properties": {"sym": {"type": "string"}, "op": {"type": "string", "enum": list(OPS)},
@@ -54,13 +55,30 @@ def _quote(sym, snaps, ratio):
 def _ind(now, bars):
     """RSI 14 على SPY 5د وموقع SPY من VWAP اليوم: (rsi، فرق السعر عن VWAP)."""
     if bars is None or not len(bars):
-        return None, None
+        return None, None, None
     import b_tools as bt
     b = bars.astype(float)
     r = bt.rsi(b["Close"]).iloc[-1] if len(b) > 15 else None
     t = b[b.index.date == now.date()]
     vw = bt.day_vwap(t).iloc[-1] if len(t) else None
-    return (float(r) if r is not None and r == r else None), (float(t["Close"].iloc[-1] - vw) if vw is not None else None)
+    return ((float(r) if r is not None and r == r else None), (float(t["Close"].iloc[-1] - vw) if vw is not None else None),
+            close15(now, t))
+
+
+def close15(now, t):
+    """إغلاق SPY لآخر شمعة 15د مكتملة اليوم (من شموع 5د تبدأ 09:30)، أو None."""
+    if t is None or not len(t):
+        return None
+    mins = t.index.hour * 60 + t.index.minute - 570
+    k = pd.Series(mins // 15, index=t.index)
+    best = None
+    for key, g in t.groupby(k.values):
+        if key < 0 or len(g) < 3:
+            continue
+        end = g.index[0].normalize() + pd.Timedelta(minutes=570 + 15 * (int(key) + 1))
+        if end <= pd.Timestamp(now):
+            best = float(g["Close"].iloc[-1])
+    return best
 
 
 def news_since(syms, since, path=None, market=False):
@@ -84,6 +102,8 @@ def _value(a, snaps, ratio, ind):
         return ind[0]
     if op in ("vwap_above", "vwap_below"):
         return ind[1]
+    if op in ("c15_above", "c15_below"):
+        return ind[2] * ratio if ind[2] is not None else None
     q = _quote(sym, snaps, ratio)
     if not q or not q.get("px"):
         return None
@@ -103,7 +123,7 @@ def _hit(a, v):
 
 def _need(watch):
     syms = {("SPY" if a["sym"] == "SPX" else a["sym"]) for a in watch if a["op"] in ("above", "below", "chg_above", "chg_below")}
-    return syms, any(a["op"].startswith(("rsi", "vwap")) for a in watch)
+    return syms, any(a["op"].startswith(("rsi", "vwap", "c15")) for a in watch)
 
 
 def _ctx(watch, now, ratio, snaps=None, bars=None):
@@ -115,7 +135,7 @@ def _ctx(watch, now, ratio, snaps=None, bars=None):
             bars = tc.fetch_bars(now, "5Min", 4)
         except Exception as e:  # noqa: BLE001
             print("عيون B: تعذرت الشموع", type(e).__name__)
-    return snaps, (_ind(now, bars) if ind_need else (None, None))
+    return snaps, (_ind(now, bars) if ind_need else (None, None, None))
 
 
 def clean(raw):
@@ -126,7 +146,7 @@ def clean(raw):
         sym = str(a.get("sym") or "").upper().strip().lstrip("$").replace(".", "-")
         if a["op"] == "news" and sym in ("", "MARKET", "السوق"):
             sym = "MARKET"
-        if a["op"].startswith(("rsi", "vwap")):
+        if a["op"].startswith(("rsi", "vwap", "c15")):
             sym = "SPX"
         if not sym:
             continue
