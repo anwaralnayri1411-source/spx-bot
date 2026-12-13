@@ -27,6 +27,9 @@ HIST = [os.path.join(DATA, "research", "orderflow_rep", "bars_5m.csv"), os.path.
 HIST_END = "2026-12-11"
 SHADOW = os.path.join(LIVE, "shadow_15m.csv")
 REPORT = os.path.join(ROOT, "research", "cvd15_shadow_results.md")
+SHADOW_SCORE = os.path.join(LIVE, "shadow_score.csv")
+# H-OFSCORE على 248 يوماً (research/of_score_results.md): متوسط R لكل عدد نقاط (صفقات)
+SCORE_HIST = {0: (-0.08, 48), 1: (-0.26, 143), 2: (0.08, 177), 3: (-0.09, 122), 4: (0.23, 54), 5: (0.60, 10)}
 FIELDS = ["eventType", "eventSymbol", "time", "price", "size", "aggressorSide", "spreadLeg", "validTick", "type"]
 MAX_MIN = 345
 
@@ -216,9 +219,37 @@ def evaluate():
         L += ["", f"**الحكم الأمامي:** {'✅ صمدت' if ok else '❌ لم تصمد'} (حد 90% الأدنى {lo:+.2f}R)."]
     else:
         L += ["", f"⚖️ لا حكم قبل 30 صفقة أمامية ({n} حتى الآن)."]
+    L += score_section(b5, h1, daily)
     open(REPORT, "w", encoding="utf-8").write("\n".join(L) + "\n")
     print("\n".join(L))
     return 0
+
+
+def score_section(b5, h1, daily):
+    """H-OFSCORE-FWD: كون النقاط على الأيام الأمامية فقط، بتعريف research/of_score_study.py حرفياً."""
+    import of_score_study as os_
+    ev = os_.events(b5, h1, daily, os_.absorb_q(b5))
+    fwd = ev[ev["day"] > HIST_END].copy()
+    fwd.to_csv(SHADOW_SCORE, index=False)
+    L = ["", "## نقاط الأوردر فلو الأمامية (H-OFSCORE-FWD)", "",
+         f"- حالات أمامية: {len(fwd)} (الحكم عند 150)."]
+    if len(fwd):
+        L += ["", "| النقاط | صفقات | متوسط R | التاريخ (248 يوماً) |", "|---|---|---|---|"]
+        for k in range(6):
+            g = fwd[fwd["score"] == k]["r"]
+            L.append(f"| {k} | {len(g)} | {g.mean():+.2f} | {SCORE_HIST[k][0]:+.2f} ({SCORE_HIST[k][1]}) |" if len(g)
+                     else f"| {k} | 0 | — | {SCORE_HIST[k][0]:+.2f} ({SCORE_HIST[k][1]}) |")
+        sl = os_.slope(fwd)
+        L.append(f"- الميل الأمامي: {sl:+.3f}R لكل نقطة (التاريخ +0.102).")
+        if len(fwd) >= 150:
+            lo, _ = os_.boot_slope(fwd)
+            rng = np.random.default_rng(7)
+            days = fwd["day"].unique()
+            by = {d: g for d, g in fwd.groupby("day")}
+            sls = [os_.slope(pd.concat([by[d] for d in rng.choice(days, len(days))])) for _ in range(10000)]
+            lo90 = float(np.nanpercentile(sls, 5))
+            L.append(f"**الحكم الأمامي للنقاط:** {'✅ صمد' if lo90 > 0 else '❌ لم يصمد'} (حد 90% الأدنى للميل {lo90:+.3f}).")
+    return L
 
 
 # ---------------------------------------------------------------- أداة B
@@ -254,6 +285,11 @@ def state_text(now=None):
         daily = b5.groupby("day").agg(h=("h", "max"), l=("l", "min"))
         days = [d for d in sorted(daily.index) if d < today][-10:]
         lv_lo, lv_hi = daily.loc[days, "l"].to_numpy(), daily.loc[days, "h"].to_numpy()
+        import of_score_study as os_
+        b30 = cm.resample(b5, 30)
+        t5 = b5["t"].dt.tz_convert("UTC").dt.tz_localize(None).to_numpy()
+        d5 = b5["d"].to_numpy(float)
+        aq = os_.absorb_q(b5).get(today) or os_.absorb_q(pd.concat([b5, b5.iloc[-1:].assign(day="9999")])).get("9999")
         stale = str(last_t.date()) != today
         L = [f"ES (عقد الأعلى حجماً) — " + (f"بيانات آخر جلسة مسجّلة ({last_t.date()} حتى {last_t.strftime('%H:%M')})؛ لا تسجيل لليوم بعد"
                                               if stale else f"آخر شمعة مسجّلة حتى {last_t.strftime('%H:%M')} نيويورك"
@@ -272,13 +308,24 @@ def state_text(now=None):
             near = bool(np.any(np.abs(px[i] / lv - 1) <= cm.NEAR)) if len(lv) else False
             aligned = (tr > 0) if side == "lo" else (tr < 0)
             sig = new_ext and div and near and aligned
+            sc = ""
+            if new_ext:
+                up = side == "lo"
+                ab = os_.absorb_at(t5, d5, done["t"].iat[i], done["end"].iat[i], up, aq) if aq else False
+                d30 = os_.div30_at(b30, done["t"].iat[i], done["t"].iat[p], up)
+                n = int(div) + int(aligned) + int(near) + int(ab) + int(d30)
+                m, c = SCORE_HIST[n]
+                sc = (f" | النقاط {n}/5 (تباعد15 {'✓' if div else '✗'}، اتجاه {'✓' if aligned else '✗'}، مستوى {'✓' if near else '✗'}، "
+                      f"امتصاص {'✓' if ab else '✗'}، تباعد30 {'✓' if d30 else '✗'}) — تاريخياً {m:+.2f}R ({c} حالة)")
             L.append(f"آخر {nm} 15د: {done['end'].iat[p].strftime('%m-%d %H:%M')} @ {px[p]:.2f} (CVD {cv[p]:+,.0f}) ← "
                      f"{done['end'].iat[i].strftime('%m-%d %H:%M')} @ {px[i]:.2f} (CVD {cv[i]:+,.0f}): "
                      f"{'طرف جديد' if new_ext else 'ليس طرفاً جديداً'}، {'تباعد' if div else 'بلا تباعد'}، "
                      f"{'قرب مستوى 10 أيام' if near else 'بعيد عن مستويات 10 أيام'}، {'مع' if aligned else 'ضد'} اتجاه الساعة"
-                     + (" ⇐ **الإشارة المختبرة مكتملة**" if sig else ""))
+                     + (" ⇐ **الإشارة المختبرة مكتملة**" if sig else "") + sc)
         L.append("مستويات 10 أيام (ES): قيعان " + ", ".join(f"{x:.2f}" for x in sorted(set(lv_lo))[:4])
                  + " | قمم " + ", ".join(f"{x:.2f}" for x in sorted(set(lv_hi))[-4:]))
+        L.append("النقاط (H-OFSCORE): كل أداة متفقة تضيف ≈+0.10R تاريخياً؛ ≥4 نقاط +0.29R مقابل ≤1 −0.22R. السلّم غير منتظم "
+                 "(3 نقاط −0.09)، وتُقاس الآن أمامياً. تُحسب فقط عند طرف جديد يكسر السابق.")
         L.append("ملاحظة: أسعار ES وليست SPX (الفرق بينهما ثابت تقريباً خلال اليوم). معلومة لا أمر؛ الدليل في المكتبة: orderflow_guide_ar.md.")
         return "\n".join(L)
     except Exception as e:  # noqa: BLE001

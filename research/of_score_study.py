@@ -27,6 +27,23 @@ def absorb_q(b5):
     return out
 
 
+def _utc(ts):
+    return ts.tz_convert("UTC").tz_localize(None).to_datetime64()
+
+
+def absorb_at(t5, d5, t0, t1, up, q):
+    """امتصاص: شمعة 5د داخل [t0, t1) دلتاها في العشر الأقصى ضد الصفقة. t5 بتوقيت UTC بلا منطقة."""
+    m = (t5 >= _utc(t0)) & (t5 < _utc(t1))
+    return bool(np.any(d5[m] <= q[0])) if up else bool(np.any(d5[m] >= q[1]))
+
+
+def div30_at(b30, t_i, t_p, up):
+    k = b30["t"].searchsorted(t_i, side="right") - 1
+    j = b30["t"].searchsorted(t_p, side="right") - 1
+    a, c = b30["cvd"].iat[k], b30["cvd"].iat[j]
+    return bool(a > c) if up else bool(a < c)
+
+
 def events(b5, h1, daily, aq):
     b = cm.resample(b5, 15)
     b30 = cm.resample(b5, 30)
@@ -35,9 +52,6 @@ def events(b5, h1, daily, aq):
     L, H, C, CV = b["l"].to_numpy(), b["h"].to_numpy(), b["c"].to_numpy(), b["cvd"].to_numpy()
     t5 = b5["t"].dt.tz_convert("UTC").dt.tz_localize(None).to_numpy()
     d5 = b5["d"].to_numpy(float)
-    def cvd30(t):
-        k = b30["t"].searchsorted(t, side="right") - 1
-        return b30["cvd"].iat[k]
     out, prev = [], {"lo": None, "hi": None}
     for i in range(2, len(b) - 2):
         for side in ("lo", "hi"):
@@ -67,15 +81,12 @@ def events(b5, h1, daily, aq):
             div = CV[i] > CV[p] if up else CV[i] < CV[p]
             trend = cm.trend_at(h1, b["end"].iat[conf]) == (1 if up else -1)
             lev = bool(np.any(np.abs(x / ref["l" if up else "h"].to_numpy() - 1) <= cm.NEAR))
-            m = (t5 >= b["t"].iat[i].tz_convert("UTC").tz_localize(None).to_datetime64()) & (t5 < b["end"].iat[i].tz_convert("UTC").tz_localize(None).to_datetime64())
-            lo_q, hi_q = aq[day]
-            absorb = bool(np.any(d5[m] <= lo_q)) if up else bool(np.any(d5[m] >= hi_q))
-            c_i, c_p = cvd30(b["t"].iat[i]), cvd30(b["t"].iat[p])
-            div30 = c_i > c_p if up else c_i < c_p
+            absorb = absorb_at(t5, d5, b["t"].iat[i], b["end"].iat[i], up, aq[day])
+            div30 = div30_at(b30, b["t"].iat[i], b["t"].iat[p], up)
             r = cm.simulate(b5, b["end"].iat[conf], entry, stop, up)
             out.append((day, side, int(div), int(trend), int(lev), int(absorb), int(div30), r))
     ev = pd.DataFrame(out, columns=["day", "side", "div", "trend", "lev", "absorb", "div30", "r"])
-    ev["score"] = ev[["div", "trend", "lev", "absorb", "div30"]].sum(1)
+    ev["score"] = ev[["div", "trend", "lev", "absorb", "div30"]].sum(axis=1)
     return ev
 
 

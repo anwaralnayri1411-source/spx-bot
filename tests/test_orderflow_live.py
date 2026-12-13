@@ -61,11 +61,12 @@ def test_evaluate_and_state(tmp_path, monkeypatch):
     monkeypatch.setattr(ol, "LIVE", str(live))
     monkeypatch.setattr(ol, "SHADOW", str(live / "shadow.csv"))
     monkeypatch.setattr(ol, "REPORT", str(tmp_path / "rep.md"))
+    monkeypatch.setattr(ol, "SHADOW_SCORE", str(live / "score.csv"))
     assert ol.evaluate() == 0
     rep = (tmp_path / "rep.md").read_text(encoding="utf-8")
-    assert "2026-12-15" in rep and "لا حكم" in rep
+    assert "2026-12-15" in rep and "لا حكم" in rep and "H-OFSCORE-FWD" in rep
     txt = ol.state_text(datetime(2026, 12, 15, 13, 0, tzinfo=NY))
-    assert "اتجاه الساعة" in txt and "ES" in txt and "تعذر" not in txt
+    assert "اتجاه الساعة" in txt and "ES" in txt and "تعذر" not in txt and "H-OFSCORE" in txt
     out = bt.run("orderflow", {}, {"now": datetime(2026, 12, 15, 13, 0, tzinfo=NY)})
     assert "اتجاه الساعة" in out
     assert "orderflow_guide_ar.md" in bt.library_files()
