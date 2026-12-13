@@ -32,9 +32,12 @@ def bars(path, day):
     df = df.reset_index()
     t = pd.to_datetime(df["ts_event"], utc=True).dt.tz_convert("America/New_York")
     df["bar"] = t.dt.floor("5min")
-    # فحص السلامة على بياناتنا (13/12): side=A يرتبط بصعود الشمعة، أي صفقة ضربت العرض (Ask) = مشترٍ عدواني.
-    df["buy"] = df["size"].where(df["side"] == "A", 0)
-    df["sell"] = df["size"].where(df["side"] == "B", 0)
+    # side=B مشترٍ عدواني وside=A بائع عدواني (وثائق Databento، وتأكد بالكسح 13/12: أسعار B داخل اللحظة نفسها ترتفع 100%).
+    # الحجم uint في DBN: يُحوَّل إلى int64 وإلا انقلب الطرح بالتجاوز (overflow) فخدع فحص السلامة.
+    sz = df["size"].astype("int64")
+    df["size"] = sz
+    df["buy"] = sz.where(df["side"] == "B", 0)
+    df["sell"] = sz.where(df["side"] == "A", 0)
     g = df.groupby("bar")
     b = pd.DataFrame({"o": g["price"].first(), "h": g["price"].max(), "l": g["price"].min(), "c": g["price"].last(),
                       "v": g["size"].sum(), "buy": g["buy"].sum(), "sell": g["sell"].sum(), "n": g.size()})
@@ -67,7 +70,7 @@ def main():
     out = pd.concat([b for b in allb if len(b)], ignore_index=True)
     out.to_csv(os.path.join(OUT, "bars_5m.csv"), index=False)
     print(f"تم: {out['day'].nunique()} يوماً، {len(out)} شمعة → bars_5m.csv", flush=True)
-    chk = ((out["buy"] - out["sell"]).corr(out["c"] - out["o"]))
+    chk = ((out["buy"].astype("int64") - out["sell"].astype("int64")).corr(out["c"] - out["o"]))
     print(f"فحص سلامة: ارتباط الدلتا بحركة الشمعة = {chk:+.2f} (يجب أن يكون موجباً بوضوح)", flush=True)
     return 0
 
