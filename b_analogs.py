@@ -144,3 +144,32 @@ def daytype_text(hist, now, bars, n=30):
         f"- الدقة التاريخية عند هذه الشمعة (آخر {EVAL_DAYS} يوم، جيران سابقة فقط): حين قالت الطريقة «اتجاه» (≥60% من الجيران، "
         f"{ev['trend_calls']} مرة) كان اليوم اتجاهاً فعلاً {ev['trend_prec'] * 100:.0f}% مقابل معدل {ev['trend_base'] * 100:.0f}%.",
         "معلومة لا أمر؛ قارن الدقة بالمعدل قبل أن تبني عليها."])
+
+
+def replay(fn, hist, day, hhmm):
+    """تشغيل الأداة على يوم ماضٍ كما لو كان حياً: التاريخ قبله فقط، ثم ما حدث فعلاً بقية اليوم."""
+    import pandas as pd
+    from datetime import datetime
+    from zoneinfo import ZoneInfo
+    days = [str(h[0])[:10] for h in hist]
+    if day not in days:
+        return f"لا بيانات ليوم {day} (أيام تداول 2019 حتى {days[-1]})."
+    i = days.index(day)
+    if i < MIN_PRIOR:
+        return "يوم مبكر جداً (يلزم 250 يوماً قبله)."
+    A = np.asarray(hist[i][1], float)
+    NY = ZoneInfo("America/New_York")
+    idx = pd.date_range(day + " 09:30", periods=78, freq="5min", tz=NY)
+    bars = pd.DataFrame(A[:, :5], columns=["Open", "High", "Low", "Close", "Volume"], index=idx)
+    now = datetime.fromisoformat(f"{day}T{hhmm}").replace(tzinfo=NY)
+    _CACHE.clear()
+    out = fn(hist[:i], now, bars)
+    _CACHE.clear()
+    k = len(today_bars(now, bars))
+    if 3 <= k < 78:
+        ref, o = A[k - 1, 3], A[0, 0]
+        body = abs(A[-1, 3] - o) / max(A[:, 1].max() - A[:, 2].min(), 1e-9)
+        out += (f"\n\nما حدث فعلاً في {day} بعد {hhmm}: بقية اليوم {(A[-1, 3] / ref - 1) * 100:+.2f}%، "
+                f"أقصى صعود {(A[k:, 1].max() / ref - 1) * 100:+.2f}% وأقصى هبوط {(A[k:, 2].min() / ref - 1) * 100:+.2f}%، "
+                f"اليوم انتهى {'اتجاهاً' if body >= TREND_BODY else 'تذبذباً'} (الجسم {body:.0%} من المدى).")
+    return out

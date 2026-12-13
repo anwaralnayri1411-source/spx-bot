@@ -86,3 +86,11 @@ def test_similar_and_daytype():
     d = ba.daytype_text(hist, now, bars)
     assert "انتهت اتجاهاً" in d and "المعدل" in d
     assert "قبل 09:45" in ba.similar_text(hist, datetime(2026, 12, 14, 9, 36, tzinfo=NY), bars)
+
+
+def test_replay_past_day():
+    import b_analogs as ba
+    hist = _fake_hist()
+    out = ba.replay(ba.daytype_text, hist, str(hist[300][0])[:10], "11:00")
+    assert "ما حدث فعلاً" in out and "انتهت اتجاهاً" in out
+    assert "لا بيانات" in ba.replay(ba.similar_text, hist, "1999-01-01", "11:00")

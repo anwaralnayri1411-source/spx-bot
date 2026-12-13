@@ -65,10 +65,12 @@ TOOLS = [
                                        "ونتيجة شبكة أوقاف 20/30/40% وأهداف 40/100/150% على المسارات نفسها بالدولار مقارنة بنتيجتك.",
      "input_schema": {"type": "object", "properties": {"last": {"type": "integer", "description": "آخر كم صفقة (افتراضي 40)"}}}},
     {"name": "similar", "description": "الأيام المشابهة (طلبك): أقرب 10 أيام تاريخية (SPY منذ 2019) لشكل اليوم حتى الآن، وماذا فعلت بقية اليوم، "
-                                       "مقابل كل الأيام عند الشمعة نفسها، مع دقة الطريقة التاريخية مقابل المعدل.",
-     "input_schema": {"type": "object", "properties": {}}},
-    {"name": "daytype", "description": "نوع اليوم (طلبك): نسبة الأيام المشابهة التي انتهت «اتجاهاً» مقابل المعدل، مع دقة هذا التقدير تاريخياً.",
-     "input_schema": {"type": "object", "properties": {}}},
+                                       "مقابل كل الأيام عند الشمعة نفسها، مع دقة الطريقة التاريخية مقابل المعدل. "
+                                       "لاختبارها على يوم ماضٍ: date وtime (تُستعمل الأيام قبله فقط).",
+     "input_schema": {"type": "object", "properties": {"date": _S("يوم ماضٍ YYYY-MM-DD (اختياري)"), "time": _S("HH:MM نيويورك (مع date)")}}},
+    {"name": "daytype", "description": "نوع اليوم (طلبك): نسبة الأيام المشابهة التي انتهت «اتجاهاً» مقابل المعدل، مع دقة هذا التقدير تاريخياً. "
+                                       "لاختباره على يوم ماضٍ: date وtime، ويُعرض ما حدث فعلاً.",
+     "input_schema": {"type": "object", "properties": {"date": _S("يوم ماضٍ YYYY-MM-DD (اختياري)"), "time": _S("HH:MM نيويورك (مع date)")}}},
     {"name": "orderflow", "description": "الأوردر فلو على ES من شريط الصفقات (جهة المنفّذ): اتجاه الساعة، آخر قاعين وقمتين حقيقيين على 15د "
                                          "بالدلتا التراكمية (CVD) عندهما، هل هناك تباعد وقرب مستويات 10 أيام، وهل اكتملت الإشارة المختبرة "
                                          "(H-CVDMATAR: نجحت تاريخياً على 15د، 39 صفقة +0.49R). الشرح في المكتبة: orderflow_guide_ar.md.",
@@ -898,8 +900,11 @@ def run(name, args, ctx):
             import trader_context as tc
             if "hist" not in ctx:
                 ctx["hist"] = tc.load_hist()
+            fn = ba.similar_text if name == "similar" else ba.daytype_text
+            if args.get("date"):
+                return ba.replay(fn, ctx["hist"], str(args["date"])[:10], str(args.get("time") or "11:00")[:5])
             bars = ctx.get("bars5") if ctx.get("bars5") is not None else tc.fetch_bars(ctx["now"], "5Min", 2)
-            return (ba.similar_text if name == "similar" else ba.daytype_text)(ctx["hist"], ctx["now"], bars)
+            return fn(ctx["hist"], ctx["now"], bars)
         if name == "calc":
             return calc_text(args, ctx)
         if name == "autopsy":
