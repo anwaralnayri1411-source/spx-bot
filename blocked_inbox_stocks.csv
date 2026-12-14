@@ -3236,3 +3236,5 @@ id,time,project,tag,sym,root,side,strike,exp,entry,spot,edge,strength
 20261214T1012|stocks|chase_em|BA|PUT|150|2026-12-24,2026-12-14T10:12-05:00,stocks,chase_em,BA,BA,PUT,150.0,2026-12-24,3.36,151.19,9.0,9.7
 20261214T1012|stocks|market_against|UBER|PUT|60|2026-12-31,2026-12-14T10:12-05:00,stocks,market_against,UBER,UBER,PUT,60.0,2026-12-31,1.29,61.55,5.0,6.8
 20261214T1012|stocks|btc_against|HOOD|PUT|65|2026-12-31,2026-12-14T10:12-05:00,stocks,btc_against,HOOD,HOOD,PUT,65.0,2026-12-31,2.88,67.33,3.5,6.4
+20261214T1027|stocks|market_against|UBER|PUT|60|2026-12-31,2026-12-14T10:27-05:00,stocks,market_against,UBER,UBER,PUT,60.0,2026-12-31,1.36,61.29,6.0,7.3
+20261214T1027|stocks|btc_against|HOOD|PUT|65|2026-12-31,2026-12-14T10:27-05:00,stocks,btc_against,HOOD,HOOD,PUT,65.0,2026-12-31,2.66,67.84,3.5,6.7
