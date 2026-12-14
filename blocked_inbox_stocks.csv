@@ -3356,3 +3356,10 @@ id,time,project,tag,sym,root,side,strike,exp,entry,spot,edge,strength
 20261214T1512|stocks|same_contract_open|CVX|PUT|195|2026-12-31,2026-12-14T15:12-05:00,stocks,same_contract_open,CVX,CVX,PUT,195.0,2026-12-31,3.52,196.79,5.5,7.5
 20261214T1512|stocks|open_same_dir|UBER|PUT|60|2026-12-31,2026-12-14T15:12-05:00,stocks,open_same_dir,UBER,UBER,PUT,60.0,2026-12-31,1.67,60.64,5.0,7.5
 20261214T1512|stocks|same_contract_open|F|PUT|12.5|2026-12-31,2026-12-14T15:12-05:00,stocks,same_contract_open,F,F,PUT,12.5,2026-12-31,0.99,11.59,4.5,7.5
+20261214T1527|stocks|chase_em|BA|PUT|150|2026-12-24,2026-12-14T15:27-05:00,stocks,chase_em,BA,BA,PUT,150.0,2026-12-24,2.78,152.17,9.0,9.9
+20261214T1527|stocks|chase_em|INTC|PUT|52|2026-12-31,2026-12-14T15:27-05:00,stocks,chase_em,INTC,INTC,PUT,52.0,2026-12-31,2.99,52.78,6.5,8.6
+20261214T1527|stocks|chase_em|BAC|PUT|44|2026-12-31,2026-12-14T15:27-05:00,stocks,chase_em,BAC,BAC,PUT,44.0,2026-12-31,0.85,44.41,4.0,7.0
+20261214T1527|stocks|chase_em|NFLX|PUT|59|2026-12-31,2026-12-14T15:27-05:00,stocks,chase_em,NFLX,NFLX,PUT,59.0,2026-12-31,1.84,59.33,5.5,8.0
+20261214T1527|stocks|same_contract_open|CVX|PUT|195|2026-12-31,2026-12-14T15:27-05:00,stocks,same_contract_open,CVX,CVX,PUT,195.0,2026-12-31,3.46,197.06,5.5,7.5
+20261214T1527|stocks|same_contract_open|F|PUT|12.5|2026-12-31,2026-12-14T15:27-05:00,stocks,same_contract_open,F,F,PUT,12.5,2026-12-31,0.97,11.57,4.5,7.5
+20261214T1527|stocks|open_same_dir|UBER|PUT|60|2026-12-31,2026-12-14T15:27-05:00,stocks,open_same_dir,UBER,UBER,PUT,60.0,2026-12-31,1.71,60.5,5.0,7.0
