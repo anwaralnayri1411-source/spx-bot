@@ -46,7 +46,12 @@ def f_c(g, hi):
     return 1.0 if g >= 0.3 else 0.4
 
 
-RULES = {"base": f_base, "BE30": f_be30, "A": _steps(1.2), "B": _steps(1.3), "C": f_c}
+def f_d(g, hi):
+    """د (تعديل 2): بلا خطوة +30%؛ من +50% ← 1.3E ثم +0.25E لكل +25%."""
+    return 1.3 + 0.25 * math.floor((g - 0.5) / 0.25 + 1e-9) if g >= 0.5 else 0.4
+
+
+RULES = {"base": f_base, "BE30": f_be30, "A": _steps(1.2), "B": _steps(1.3), "C": f_c, "D": f_d}
 VARIANTS = [(n, t) for n in RULES for t in (True, False)]          # (الصيغة، مع هدف؟)
 NAME = lambda n, t: f"{n}_{'T' if t else 'N'}"  # noqa: E731
 PICK = [NAME(n, t) for n, t in VARIANTS if n != "base"]           # الثماني المرشحة
