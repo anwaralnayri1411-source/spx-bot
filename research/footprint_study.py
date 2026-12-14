@@ -35,7 +35,7 @@ def runs(mask):
     return out
 
 
-def day_footprint(path):
+def day_footprint(path, tf=5):
     """(إشارات الشمعات، ملخص اليوم). الإشارة: (بداية الشمعة، +1/−1، سعر الوقف قبل التيك)."""
     import databento as db
     df = db.DBNStore.from_file(path).to_df().reset_index()
@@ -48,7 +48,7 @@ def day_footprint(path):
     buy = np.where(df["side"].to_numpy() == "B", sz, 0)
     sell = np.where(df["side"].to_numpy() == "A", sz, 0)
     x = pd.DataFrame({"k": k, "buy": buy, "sell": sell})
-    x["bar"] = t.dt.floor("5min").reset_index(drop=True)
+    x["bar"] = t.dt.floor(f"{tf}min").reset_index(drop=True)
     sig = []
     for bar, g in x.groupby("bar", sort=True):
         f = g.groupby("k")[["buy", "sell"]].sum()

@@ -36,8 +36,8 @@ def load(path):
 
 def value_area(a):
     """(VAL, VAH, POC) من شموع يوم: الحجم موزع بالتساوي على خانات BIN بين الأدنى والأعلى."""
-    base = np.floor(a[:, 3].min() / BIN)
-    lo_i = (np.floor(a[:, 3] / BIN) - base).astype(int)
+    base = np.floor(a[:, 2].min() / BIN)
+    lo_i = (np.floor(a[:, 2] / BIN) - base).astype(int)
     hi_i = (np.floor(a[:, 1] / BIN) - base).astype(int)
     prof = np.zeros(hi_i.max() + 1)
     for lo, hi, v in zip(lo_i, hi_i, a[:, 4]):
@@ -89,7 +89,7 @@ def day_trades(prev, a):
         if val <= c30[k] <= vah and val <= c30[k + 1] <= vah:
             entry = c30[k + 1]
             seg = a[:end_bar]
-            stop = seg[:, 3].min() - TICK if up else seg[:, 1].max() + TICK
+            stop = seg[:, 2].min() - TICK if up else seg[:, 1].max() + TICK
             if (up and (tgt <= entry or entry <= stop)) or (not up and (tgt >= entry or entry >= stop)):
                 break
             r, hit = sim(a, end_bar, entry, stop, tgt, up)
