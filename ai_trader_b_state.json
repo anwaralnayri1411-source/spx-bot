@@ -858,15 +858,5 @@
    "on": true
   }
  ],
- "watch_notes": [],
- "trigger": {
-  "side": "PUT",
-  "kind": "break",
-  "low": 6998,
-  "high": 7000,
-  "stop": 7015,
-  "until": "15:00",
-  "note": "إغلاق 5د تحت 6998 يتبع الكسر",
-  "set": "2026-12-14T13:01-05:00"
- }
+ "watch_notes": []
 }
