@@ -156,7 +156,8 @@ async def _watch(qtok, url, track, day, stop_at, tok):
         await send({"type": "CHANNEL_REQUEST", "channel": 3, "service": "FEED", "parameters": {"contract": "AUTO"}})
         await send({"type": "FEED_SETUP", "channel": 3, "acceptAggregationPeriod": 0, "acceptDataFormat": "FULL",
                     "acceptEventFields": {"Quote": ["eventType", "eventSymbol", "bidPrice", "askPrice", "time"]}})
-        last_ka = last_poll = 0.0
+        last_ka = last_poll = last_beat = 0.0
+        nq = nd = 0
         while time.time() < stop_at:
             now = time.time()
             if now - last_ka > 30:
@@ -185,17 +186,24 @@ async def _watch(qtok, url, track, day, stop_at, tok):
                 for tr in live.values():
                     tr["alive"] = now
                 save_track(day, track)
+                if now - last_beat >= 60:          # نبضة تشخيص في السجل كل دقيقة
+                    last_beat = now
+                    print(f"نبضة: رسائل بيانات {nd}، تسعيرات مطابقة {nq}، اشتراكات {list(sym_of)}", flush=True)
             try:
                 msg = json.loads(await asyncio.wait_for(ws.recv(), timeout=1))
             except asyncio.TimeoutError:
                 continue
             if msg.get("type") != "FEED_DATA":
+                if msg.get("type") in ("ERROR", "AUTH_STATE", "CHANNEL_CLOSED"):
+                    print("dxlink:", str(msg)[:200], flush=True)
                 continue
+            nd += 1
             for ev in msg.get("data") or []:
                 if not isinstance(ev, dict) or ev.get("eventType") != "Quote":
                     continue
                 for k in sym_of.get(ev.get("eventSymbol"), []):
                     tr = track[k]
+                    nq += 1
                     if on_quote(tr, ev.get("bidPrice"), ev.get("time") or int(time.time() * 1000)):
                         print("لمس لحظي:", k, tr["tick_exit"], tr["tick_px"], flush=True)
                         save_track(day, track)
