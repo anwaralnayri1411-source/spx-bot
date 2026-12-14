@@ -151,14 +151,30 @@ async def _watch(qtok, url, track, day, stop_at, tok):
     async with websockets.connect(url, open_timeout=20, max_size=2 ** 24) as ws:
         async def send(m):
             await ws.send(json.dumps(m))
+        async def expect(pred, what, secs=20):
+            """انتظار رسالة بعينها في المصافحة؛ خطأ أو مهلة ← استثناء فيعيد watch() الاتصال."""
+            t_end = time.time() + secs
+            while time.time() < t_end:
+                m = json.loads(await asyncio.wait_for(ws.recv(), timeout=max(t_end - time.time(), 0.1)))
+                if m.get("type") in ("ERROR", "CHANNEL_CLOSED"):
+                    raise RuntimeError(f"dxlink أثناء {what}: {str(m)[:150]}")
+                if pred(m):
+                    return m
+            raise RuntimeError(f"مهلة انتظار {what}")
+        # المصافحة بالترتيب: SETUP ← AUTH ← تأكيد التفويض ← فتح القناة ← FEED_SETUP (إرسالها دفعة واحدة سبّب «AUTH step missing» 14/12)
         await send({"type": "SETUP", "channel": 0, "version": "0.1-spxbot-v9tick", "keepaliveTimeout": 60, "acceptKeepaliveTimeout": 60})
+        await expect(lambda m: m.get("type") == "AUTH_STATE", "حالة التفويض")
         await send({"type": "AUTH", "channel": 0, "token": qtok})
+        await expect(lambda m: m.get("type") == "AUTH_STATE" and m.get("state") == "AUTHORIZED", "التفويض")
         await send({"type": "CHANNEL_REQUEST", "channel": 3, "service": "FEED", "parameters": {"contract": "AUTO"}})
+        await expect(lambda m: m.get("type") == "CHANNEL_OPENED" and m.get("channel") == 3, "فتح القناة")
         await send({"type": "FEED_SETUP", "channel": 3, "acceptAggregationPeriod": 0, "acceptDataFormat": "FULL",
                     "acceptEventFields": {"Quote": ["eventType", "eventSymbol", "bidPrice", "askPrice", "time"]}})
+        print("dxlink: مصافحة مكتملة", flush=True)
         last_ka = last_poll = last_beat = 0.0
         nq = nd = 0
-        opened = False                            # الاشتراك قبل فتح القناة يُهمَل بصمت
+        last_data = time.time()
+        opened = True
         while time.time() < stop_at:
             now = time.time()
             if now - last_ka > 30:
@@ -189,6 +205,10 @@ async def _watch(qtok, url, track, day, stop_at, tok):
                 for tr in live.values():
                     tr["alive"] = now
                 save_track(day, track)
+                if sym_of and now - last_data > 120:   # اشتراك بلا بيانات دقيقتين ← إعادة الاتصال
+                    raise RuntimeError("لا بيانات منذ دقيقتين رغم الاشتراك")
+                if not sym_of:
+                    last_data = now
                 if now - last_beat >= 60:          # نبضة تشخيص في السجل كل دقيقة
                     last_beat = now
                     print(f"نبضة: رسائل بيانات {nd}، تسعيرات مطابقة {nq}، اشتراكات {list(sym_of)}", flush=True)
@@ -196,13 +216,12 @@ async def _watch(qtok, url, track, day, stop_at, tok):
                 msg = json.loads(await asyncio.wait_for(ws.recv(), timeout=1))
             except asyncio.TimeoutError:
                 continue
-            if msg.get("type") == "CHANNEL_OPENED" and msg.get("channel") == 3:
-                opened, last_poll = True, 0.0             # اشترك فوراً في الدورة التالية
+            if msg.get("type") in ("ERROR", "CHANNEL_CLOSED") or (msg.get("type") == "AUTH_STATE" and msg.get("state") != "AUTHORIZED"):
+                raise RuntimeError(f"dxlink: {str(msg)[:200]}")
             if msg.get("type") != "FEED_DATA":
-                if msg.get("type") in ("ERROR", "AUTH_STATE", "CHANNEL_CLOSED"):
-                    print("dxlink:", str(msg)[:200], flush=True)
                 continue
             nd += 1
+            last_data = time.time()
             for ev in msg.get("data") or []:
                 if not isinstance(ev, dict) or ev.get("eventType") != "Quote":
                     continue
