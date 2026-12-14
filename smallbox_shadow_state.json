@@ -27,8 +27,8 @@
    "capital": 1.55,
    "entry_cash": -1.55,
    "peak": 0.0,
-   "last_pnl": "",
-   "quotes": 0,
+   "last_pnl": -0.25,
+   "quotes": 1,
    "t60_pnl": "",
    "t60_time": "",
    "eod_pnl": "",
@@ -58,6 +58,76 @@
    ],
    "capital": 1.44,
    "entry_cash": -1.44,
+   "peak": 0.0,
+   "last_pnl": -0.33,
+   "quotes": 1,
+   "t60_pnl": "",
+   "t60_time": "",
+   "eod_pnl": "",
+   "eod_time": "",
+   "hold_pnl": "",
+   "hold_time": "",
+   "managed_pnl": "",
+   "managed_out": "",
+   "managed_time": ""
+  },
+  {
+   "id": "20261214T0954|vert|box:2026-12-14|bnc|3|710.34",
+   "kind": "vert",
+   "pos_id": "box:2026-12-14|bnc|3|710.34",
+   "date": "2026-12-14",
+   "side": "PUT",
+   "exp": "2026-12-15",
+   "entry_time": "2026-12-14T09:54-05:00",
+   "entry_spot": 710.14,
+   "legs": [
+    {
+     "occ": "SPY261215P00710000",
+     "strike": 710.0,
+     "side": "PUT",
+     "qty": 1
+    },
+    {
+     "occ": "SPY261215P00707000",
+     "strike": 707.0,
+     "side": "PUT",
+     "qty": -1
+    }
+   ],
+   "capital": 1.17,
+   "entry_cash": -1.17,
+   "peak": 0.0,
+   "last_pnl": "",
+   "quotes": 0,
+   "t60_pnl": "",
+   "t60_time": "",
+   "eod_pnl": "",
+   "eod_time": "",
+   "hold_pnl": "",
+   "hold_time": "",
+   "managed_pnl": "",
+   "managed_out": "",
+   "managed_time": ""
+  },
+  {
+   "id": "20261214T0954|em05|box:2026-12-14|bnc|3|710.34",
+   "kind": "em05",
+   "pos_id": "box:2026-12-14|bnc|3|710.34",
+   "date": "2026-12-14",
+   "side": "PUT",
+   "exp": "2026-12-15",
+   "entry_time": "2026-12-14T09:54-05:00",
+   "entry_spot": 710.14,
+   "legs": [
+    {
+     "occ": "SPY261215P00705000",
+     "strike": 705.0,
+     "side": "PUT",
+     "qty": 1
+    }
+   ],
+   "capital": 2.07,
+   "entry_cash": -2.07,
    "peak": 0.0,
    "last_pnl": "",
    "quotes": 0,
@@ -131,7 +201,8 @@
   "2026-12-10|brk|11|714.58",
   "2026-12-10|bnc|12|714.57",
   "2026-12-10|brk|17|711.64",
-  "2026-12-14|brk|2|710.21"
+  "2026-12-14|brk|2|710.21",
+  "2026-12-14|bnc|3|710.34"
  ],
  "condor_days": [
   "2026-12-08",
