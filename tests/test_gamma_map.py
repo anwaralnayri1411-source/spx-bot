@@ -62,3 +62,19 @@ def test_commands_bot_gamma_shortcut():
     for t in ("الجاما", "/gamma", "جاما", "القاما", "خريطة الجاما"):
         assert cb.parse(t)[0] == "gamma", t
     assert any(c == "gamma" for c, _ in cb.MENU) and "الجاما" in cb.KEYBOARD
+
+
+def test_morning_stability_marks(tmp_path, monkeypatch):
+    monkeypatch.setattr(gm, "DIR", str(tmp_path))
+    monkeypatch.setattr(gm, "MORNING", str(tmp_path / "m.json"))
+    am = {"pivot": 7100.0, "res": [7125.0], "sup": [7075.0], "call_wall": 7150.0, "put_wall": 7000.0, "flip": 7138.0,
+          "regime": "سالبة", "net_gex_m": -1.0}
+    ms = gm.morning("2026-12-14", am)
+    assert gm.morning("2026-12-14", dict(am, pivot=7050.0)) == ms          # الصباح لا يُستبدل
+    now = dict(am, pivot=7050.0, flip=7110.0)
+    st, nw = gm.split_stable(now, ms)
+    assert 7150.0 in st and 7000.0 in st and 7050.0 in nw and 7110.0 in nw
+    assert gm.stable(7138.4, ms) and not gm.stable(7050.0, ms)
+    assert "ثابتة منذ الصباح" in gm.agent_line(now, "11:00", ms)
+    assert "✦ جديدة: 7,050" in gm.caption(now, "x", False, ms)
+    assert gm.morning("2026-12-15") is None

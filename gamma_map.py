@@ -22,6 +22,7 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 DIR = os.path.join(os.getenv("SPXBOT_DATA", "/opt/spxbot/data"), "gamma_map")
 LATEST = os.path.join(DIR, "latest.json")
 SENT = os.path.join(DIR, "sent.json")
+MORNING = os.path.join(DIR, "morning.json")   # مستويات أول خريطة في اليوم: ما بقي منها = «ثابت منذ الصباح»
 PRE_FROM, OPEN, LAST_SEND, CLOSE = dtime(9, 15), dtime(9, 30), dtime(15, 45), dtime(16, 0)
 PIVOT_BAND = 0.003           # المحور: أكبر مجموع GEX ضمن ±0.3% من السعر
 FLIP_MOVE = 10.0             # تحرك خط التحول بهذا القدر = تغيّر مهم
@@ -101,7 +102,45 @@ def due(sent, lv, now):
     return True, why
 
 
-def agent_line(lv, t=""):
+def level_set(lv):
+    """كل مستويات الخريطة (خط التحول مقرّباً لأقرب 5)."""
+    xs = [lv.get("pivot"), lv.get("call_wall"), lv.get("put_wall"), *lv.get("res", []), *lv.get("sup", [])]
+    if lv.get("flip"):
+        xs.append(round(lv["flip"] / 5) * 5)
+    return sorted({float(x) for x in xs if x})
+
+
+def morning(day, lv=None):
+    """مجموعة مستويات الصباح لليوم. إن لم تُسجَّل بعد وأُعطيت lv صارت هي مستويات الصباح."""
+    try:
+        d = json.load(open(MORNING, encoding="utf-8"))
+        if d.get("day") == day:
+            return set(d["set"])
+    except Exception:  # noqa: BLE001
+        pass
+    if lv is None:
+        return None
+    os.makedirs(DIR, exist_ok=True)
+    json.dump({"day": day, "set": level_set(lv)}, open(MORNING, "w", encoding="utf-8"))
+    return set(level_set(lv))
+
+
+def stable(x, mset):
+    """ثابت منذ الصباح؟ (None إن لم تتوفر مستويات الصباح)."""
+    if mset is None or not x:
+        return None
+    return float(round(x / 5) * 5) in mset or float(x) in mset
+
+
+def split_stable(lv, mset):
+    """(الثابتة منذ الصباح، الجديدة) من مستويات الخريطة الحالية."""
+    if mset is None:
+        return [], []
+    xs = level_set(lv)
+    return [x for x in xs if x in mset], [x for x in xs if x not in mset]
+
+
+def agent_line(lv, t="", mset=None):
     """سطر معلوماتي للوكلاء (A وB والصقر)."""
     if not lv:
         return ""
@@ -109,7 +148,8 @@ def agent_line(lv, t=""):
     n = lambda x: f"{x:,.0f}" if x else "–"
     return (f"خريطة الجاما {t} ({TAG}، معلومة لا أمر): المحور {n(lv['pivot'])}؛ مقاومات {f(lv['res'])}؛ دعوم {f(lv['sup'])}؛ "
             f"جدار الكول {n(lv['call_wall'])}؛ جدار البوت {n(lv['put_wall'])}؛ خط التحول {n(lv['flip'])}؛ "
-            f"الجاما {lv['regime']} ({lv['net_gex_m']:+,.0f}م).")
+            f"الجاما {lv['regime']} ({lv['net_gex_m']:+,.0f}م)."
+            + (lambda a, b: f" ثابتة منذ الصباح: {f(a)}؛ جديدة: {f(b)}." if mset is not None else "")(*split_stable(lv, mset)))
 
 
 def read_latest(day=None):
@@ -121,7 +161,7 @@ def read_latest(day=None):
 
 
 # ====================== البطاقة ======================
-def card_html(lv, g, now, pre=False):
+def card_html(lv, g, now, pre=False, mset=None):
     """بطاقة GEXMAP v1: أعمدة الجاما لكل سترايك (البوت يساراً والكول يميناً) وبطاقات المستويات بجانبها والسيناريوهان."""
     from cards import esc, ltr, logo_svg
     S = lv["spot"]
@@ -149,8 +189,10 @@ def card_html(lv, g, now, pre=False):
             done = True
         m = marks.get(r.strike)
         band = f' style="--c:{m[2]}" data-on="1"' if m else ""
+        st = stable(r.strike, mset) if m else None
+        tag = "" if st is None else ('<em class="st">● ثابت</em>' if st else '<em class="nw">✦ جديد</em>')
         chip = (f'<div class="chip" style="--c:{m[2]}"><div class="cv">{ltr(f"{r.strike:,.0f}")}</div>'
-                f'<div class="cn"><b>{esc(m[0])}</b><i>{esc(m[1])}</i></div></div>') if m else ""
+                f'<div class="cn"><b>{esc(m[0])} {tag}</b><i>{esc(m[1])}</i></div></div>') if m else ""
         rows += (f'<div class="r"{band}><div class="bars">'
                  f'<div class="pb"><span style="width:{max(100 * r.put / mx, 0.8):.1f}%"></span></div>'
                  f'<div class="k">{r.strike:,.0f}</div>'
@@ -174,12 +216,12 @@ font-family:'Noto Sans Arabic','DejaVu Sans',Tahoma,sans-serif;padding:26px 30px
 .ttl h1{{font-size:38px;font-weight:800;letter-spacing:.5px}} .ttl h1 em{{font-style:normal;color:#f5c542}}
 .ttl p{{margin-top:6px;color:#9aa6c4;font-size:17px}}
 .badge{{display:inline-block;margin-top:10px;padding:4px 14px;border-radius:999px;border:1px solid #6b5516;background:#2a2208;color:#f5c542;font-size:14px}}
-.lg{{width:84px;height:84px}}
-.legend{{direction:ltr;display:grid;grid-template-columns:1fr 250px;margin:18px 0 6px}}
+.lg{{width:84px;height:84px}} .mk{{margin-top:8px!important;font-size:14px!important;color:#9fb3d9!important}}
+.legend{{direction:ltr;display:grid;grid-template-columns:1fr 280px;margin:18px 0 6px}}
 .legend .l{{display:flex;justify-content:center;gap:28px;font-size:15px;color:#9aa6c4}}
 .legend b.p{{color:#ff5c9a}} .legend b.c{{color:#2fd39a}}
 .panel{{border:1px solid #20283f;border-radius:18px;background:linear-gradient(180deg,#0e1322,#0b0f1b);padding:10px 0}}
-.r{{direction:ltr;display:grid;grid-template-columns:1fr 250px;align-items:center;height:36px;position:relative}}
+.r{{direction:ltr;display:grid;grid-template-columns:1fr 280px;align-items:center;height:36px;position:relative}}
 .r[data-on]{{background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--c) 14%,transparent) 30%,color-mix(in srgb,var(--c) 14%,transparent) 70%,transparent)}}
 .bars{{display:grid;grid-template-columns:1fr 74px 1fr;align-items:center;height:100%;padding:0 14px;position:relative}}
 .pb,.cb{{height:14px;position:relative}}
@@ -192,6 +234,7 @@ font-family:'Noto Sans Arabic','DejaVu Sans',Tahoma,sans-serif;padding:26px 30px
 border:1.5px solid var(--c);background:color-mix(in srgb,var(--c) 10%,#0b0f1b);box-shadow:0 0 14px color-mix(in srgb,var(--c) 30%,transparent)}}
 .cn{{display:flex;flex-direction:column;justify-content:center;text-align:right}} .cn b{{font-size:14px;line-height:16px}} .cn i{{font-style:normal;font-size:9px;line-height:11px;color:#8f9ab8;letter-spacing:.6px}}
 .cv{{font-size:18px;font-weight:800;color:var(--c)}}
+.cn b{{white-space:nowrap}} .cn em{{font-style:normal;font-size:11px;font-weight:600;margin-right:4px}} .cn em.st{{color:#9fb3d9}} .cn em.nw{{color:#ffb340}}
 .spotr{{height:34px}}
 .sline{{position:absolute;left:14px;right:14px;top:50%;border-top:2px solid #f5c542;box-shadow:0 0 12px #f5c54288}}
 .pill{{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:3px 16px;border-radius:999px;background:#fff;color:#0a0e1a;font-weight:800;font-size:16px;box-shadow:0 0 18px #f5c54299}}
@@ -204,7 +247,7 @@ border:1.5px solid var(--c);background:color-mix(in srgb,var(--c) 10%,#0b0f1b);b
 </style><body>
 <div class="hd"><div class="lg">{logo_svg(84)}</div>
 <div class="ttl"><h1>خريطة <em>الجاما</em> · {ltr("SPX")}</h1><p>عقود اليوم 0DTE · {esc(when)} · الجاما {esc(lv['regime'])} {ltr(f"({lv['net_gex_m']:+,.0f}M)")}</p>
-<span class="badge">{TAG}: نقيس صمود هذه المستويات قبل الاعتماد عليها</span></div><div class="lg"></div></div>
+<span class="badge">{TAG}: نقيس صمود هذه المستويات قبل الاعتماد عليها</span>{'<p class="mk">● ثابت = موجود منذ أول خريطة اليوم · ✦ جديد = ظهر بعدها</p>' if mset is not None else ''}</div><div class="lg"></div></div>
 <div class="legend"><div class="l"><b class="p">◀ Put GEX</b><span>التعرّض لكل سترايك</span><b class="c">Call GEX ▶</b></div><div></div></div>
 <div class="panel">{rows}</div>
 <div class="sc">
@@ -215,13 +258,16 @@ border:1.5px solid var(--c);background:color-mix(in srgb,var(--c) 10%,#0b0f1b);b
 </body></html>"""
 
 
-def caption(lv, why, pre=False):
+def caption(lv, why, pre=False, mset=None):
     up, dn = scenario(lv)
     a = lambda xs: " ← ".join(f"{x:,.0f}" for x in xs) or "–"
+    st, nw = split_stable(lv, mset)
+    c = lambda xs: "، ".join(f"{x:,.0f}" for x in xs) or "–"
+    extra = [f"● ثابتة منذ الصباح: {c(st)}", f"✦ جديدة: {c(nw)}"] if mset is not None and not pre else []
     pv = f"{lv['pivot']:,.0f}" if lv["pivot"] else "–"
     head = "🗺️ <b>خريطة الجاما SPX</b>" + (" · قبل الافتتاح" if pre else "") + " #جاما"
     return "\n".join([head, f"📌 {why}", f"🔑 المحور {pv} · الجاما {lv['regime']}",
-                      f"🟢 ثبات فوقه: {a(up)}", f"🔴 كسره: {a(dn)}",
+                      f"🟢 ثبات فوقه: {a(up)}", f"🔴 كسره: {a(dn)}", *extra,
                       f"⚠️ {TAG}: معلومة للمتابعة لا توصية."])
 
 
@@ -245,8 +291,9 @@ def build(now):
         return None
     T = fw.years_left(now)
     lv = levels(df, S, T)
-    png = cards.render_png(card_html(lv, strike_gex(df, S, T), now, pre))
-    return lv, png, caption(lv, "بطلبك الآن", pre)
+    mset = morning(now.date().isoformat(), lv)
+    png = cards.render_png(card_html(lv, strike_gex(df, S, T), now, pre, mset))
+    return lv, png, caption(lv, "بطلبك الآن", pre, mset)
 
 
 def run(now, send=True, force=False):
@@ -264,7 +311,9 @@ def run(now, send=True, force=False):
     T = fw.years_left(now)
     lv = levels(df, S, T)
     os.makedirs(DIR, exist_ok=True)
-    json.dump({"day": day, "t": now.isoformat(timespec="minutes"), "pre": pre, "lv": lv, "line": agent_line(lv, now.strftime("%H:%M"))},
+    mset = morning(day, lv)
+    json.dump({"day": day, "t": now.isoformat(timespec="minutes"), "pre": pre, "lv": lv, "morning": sorted(mset),
+               "line": agent_line(lv, now.strftime("%H:%M"), mset)},
               open(LATEST, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     try:
         sent = json.load(open(SENT, encoding="utf-8"))
@@ -275,13 +324,13 @@ def run(now, send=True, force=False):
     if not ok:
         return lv
     import cards
-    png = cards.render_png(card_html(lv, strike_gex(df, S, T), now, pre))
+    png = cards.render_png(card_html(lv, strike_gex(df, S, T), now, pre, mset))
     if send:
         import options_bot as ob
-        ob.send_photo(png, caption(lv, why, pre))
+        ob.send_photo(png, caption(lv, why, pre, mset))
     else:
         open(os.path.join(DIR, "preview.png"), "wb").write(png)
-        print(caption(lv, why, pre))
+        print(caption(lv, why, pre, mset))
         return lv                          # المعاينة لا تُحسب إرسالاً
     json.dump({"day": day, "t": now.isoformat(timespec="seconds"), "lv": lv}, open(SENT, "w", encoding="utf-8"),
               ensure_ascii=False, indent=1)
