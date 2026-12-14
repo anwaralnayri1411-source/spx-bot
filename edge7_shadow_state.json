@@ -1,7 +1,68 @@
 {
- "open": [],
+ "open": [
+  {
+   "entry_time": "2026-12-14T14:35-05:00",
+   "side": "PUT",
+   "role": "bot",
+   "contract": "SPXW261215P07030000",
+   "strike": 7030,
+   "exp": "2026-12-15",
+   "edge": 8.7,
+   "bot_sent": 0,
+   "reasons": "ملاحقة: السعر قطع 106% من النطاق المتوقع لليوم (±4",
+   "spot": 7030.47,
+   "entry": 35.9,
+   "entry_src": "tasty",
+   "val30": ""
+  },
+  {
+   "entry_time": "2026-12-14T14:35-05:00",
+   "side": "CALL",
+   "role": "opp",
+   "contract": "SPXW261215C07030000",
+   "strike": 7030,
+   "exp": "2026-12-15",
+   "edge": 8.7,
+   "bot_sent": 0,
+   "reasons": "ملاحقة: السعر قطع 106% من النطاق المتوقع لليوم (±4",
+   "spot": 7030.47,
+   "entry": 36.8,
+   "entry_src": "tasty",
+   "val30": ""
+  },
+  {
+   "entry_time": "2026-12-14T14:35-05:00",
+   "side": "PUT",
+   "role": "spy_bot",
+   "contract": "SPY261215P00702000",
+   "strike": 702,
+   "exp": "2026-12-15",
+   "edge": 8.7,
+   "bot_sent": 0,
+   "reasons": "ملاحقة: السعر قطع 106% من النطاق المتوقع لليوم (±4",
+   "spot": 702.12,
+   "entry": 3.59,
+   "entry_src": "tasty",
+   "val30": ""
+  },
+  {
+   "entry_time": "2026-12-14T14:35-05:00",
+   "side": "CALL",
+   "role": "spy_opp",
+   "contract": "SPY261215C00702000",
+   "strike": 702,
+   "exp": "2026-12-15",
+   "edge": 8.7,
+   "bot_sent": 0,
+   "reasons": "ملاحقة: السعر قطع 106% من النطاق المتوقع لليوم (±4",
+   "spot": 702.12,
+   "entry": 3.8,
+   "entry_src": "tasty",
+   "val30": ""
+  }
+ ],
  "last": {
   "CALL": "2026-12-01T14:35-05:00",
-  "PUT": "2026-12-14T12:05-05:00"
+  "PUT": "2026-12-14T14:35-05:00"
  }
 }
