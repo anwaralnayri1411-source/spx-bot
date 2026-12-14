@@ -182,7 +182,8 @@
    "fed finalizes capital rules can bank of america accelerate buybacks",
    "bank of america bac what is behind the fresh attention now",
    "should bank of america bac investors worry about its bear market warning",
-   "bofa ceo moynihan revival plan faces headwinds missed growth reuters says"
+   "bofa ceo moynihan revival plan faces headwinds missed growth reuters says",
+   "fed raises interest rates again can bac s nii gain momentum"
   ],
   "AMZN:CALL": [
    "starting jan 1 2027 amazon seasonal workers get day one health coverage if they work at least 30 hours a week",
@@ -1676,7 +1677,8 @@
    "intc shareholder notice intel corporation investors with",
    "a securities lawsuit alleges intel misrepresent",
    "micron options price a 12 earnings swing as traders pay for both sides options chatter",
-   "intel corp stock intc moved down by 3 22 on dec 14 drivers behind the movement"
+   "intel corp stock intc moved down by 3 22 on dec 14 drivers behind the movement",
+   "intel slides as analyst target cut adds to ongoing outlook pressure"
   ],
   "CVX:CALL": [
    "maine gas prices fall below 3 75 per gallon aaa says",
@@ -3046,8 +3048,6 @@
    "bitcoin price prediction can btc recover to 55 000 before christmas"
   ],
   "HOOD:PUT": [
-   "bitcoin price slumps below 57 500 as nasdaq sinks 4 at open",
-   "btc price breakdown is 48 798 the next major target",
    "strategy now holds more than 850 000 bitcoin where could its stock go next",
    "btc price at 10 am cst on nov 25 2026",
    "xrp price prediction kalshi traders eye 0 80 crash this month",
@@ -3445,7 +3445,9 @@
    "bitcoin price slides below 47k as analyst identifies 40k as potential support",
    "1 btc to snowball bitcoin to snowball live exchange rate",
    "bitcoin is repeating the price movement seen before the last four halvings",
-   "crypto news crypto turns defensive after snapping nine week losing streak as traders price january fed hike"
+   "crypto news crypto turns defensive after snapping nine week losing streak as traders price january fed hike",
+   "bitcoin slips below 47k as us stocks rise ahead of trump xi talks",
+   "kraken debuts bitcoin backed usdc loans at 6 5 tying fee revenue to outstanding debt"
   ],
   "AAPL:CALL": [
    "loop capital lowers apple stock price target on iphone shipment concerns",
@@ -4743,10 +4745,6 @@
    "dow rallies over 1 000 points and nasdaq gains 2 5 as stocks rebound"
   ],
   "CVX:PUT": [
-   "malaysian palm oil prices fall to nearly eight month low amid rising inventories",
-   "lower gas prices draw detroiters to trump touted gas stations",
-   "stocks surge as tariff concerns ease oil prices fall",
-   "conocophillips profit rises as oil prices climb",
    "euro edges lower as oil prices rise",
    "forex euro edges lower as oil prices rise",
    "freedom broker upgrades chevron stock rating on strong earnings by investing com",
@@ -5142,7 +5140,11 @@
    "gold falls on dollar strength higher energy prices stir hawkish fed bets",
    "roanoke gas prices down slightly over the last week",
    "oil markets face fragile surplus in 2027 amid persistent gulf supply risks",
-   "campbell county s average gas price plunges alongside dropping state national averages"
+   "campbell county s average gas price plunges alongside dropping state national averages",
+   "uk says russia targeted its energy sector in cyber attack in june",
+   "india s midwest energy to boost domestic rare earth output",
+   "iowa gas prices drop nearly 14 cents per gallon averaging 3 statewide",
+   "palm oil prices rise in indonesia 14 dec 2026"
   ],
   "JPM:CALL": [
    "which profit leader pays the most with yields between 0 31 and 2 32 bank of america nyse bac exxon mobil nyse xom johnso",
@@ -6476,7 +6478,8 @@
    "sharp@2026-12-14T09:47-05:00",
    "news:bank of america has lowered expectations for intel nasdaq intc stock price",
    "news:intc price target cut to 60 by b of a securities",
-   "news:bofa securities maintains intel intc us with hold rating cuts target price to 60"
+   "news:bofa securities maintains intel intc us with hold rating cuts target price to 60",
+   "news:intel slides as analyst target cut adds to ongoing outlook pressure"
   ],
   "HOOD:PUT:2026-12-31:65": [
    "news:bitcoin price today crashes near 45 000 why does qcp predict btc usd could fall to 41 000 next and what",
@@ -6507,7 +6510,9 @@
    "news:bitcoin etfs snap six week outflow streak with 571m in inflows",
    "news:bitcoin price slides below 47k as analyst identifies 40k as potential support"
   ],
-  "BAC:PUT:2026-12-31:45": [],
+  "BAC:PUT:2026-12-31:45": [
+   "up0.25"
+  ],
   "CVX:PUT:2026-12-31:195": [
    "news:war on iran threatens global economy with heavy losses in 2026",
    "news:crude prices move higher as saudi oil production declines",
@@ -6522,10 +6527,6 @@
   "INTC:PUT:2026-12-31:52": 1
  },
  "seen_macro": [
-  "cna938 rewind stock take today trump delays china tariffs hints at nvidia chip sales",
-  "bitcoin goes over 51 000 ahead of fed decision 2nd update",
-  "home sales plunge to lowest point since 2010 amid inflation and high mortgage rates",
-  "bank of canada raises interest rate to 2 75 in december",
   "vietnam gdp growth forecast at 9 2 in 2026 world bank",
   "will fed chair warsh give clear signs of 2027 rate path",
   "how trump is again trying to sway fed rate decisions",
@@ -7121,7 +7122,11 @@
   "bitcoin falls below 47 000 as traders price in more fed rate hikes",
   "provincial economic forecast",
   "gold falls on dollar strength higher energy prices stir hawkish fed bets",
-  "g20 summit xi takes swipe at trump s tariffs calls for us china cooperation top developments"
+  "g20 summit xi takes swipe at trump s tariffs calls for us china cooperation top developments",
+  "india s total exports rise 10 2 pc to 79 48 billion in november despite global tensions",
+  "fed raises interest rates again can bac s nii gain momentum",
+  "uk fuel retailers criticized over rising wartime prices",
+  "wall street wobbles as bank stocks fall and tech stocks swing"
  ],
  "sharp": {
   "BAC:PUT:2026-12-24:46": 46.915,
