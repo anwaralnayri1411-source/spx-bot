@@ -793,7 +793,8 @@
    "pepsico stock looks undervalued is it a smart buy or risky bet",
    "rivian rivn unveils d2 robotaxi for uber targeting 2028 driverless launch",
    "where does uber technologies uber value sit after its latest expansion moves",
-   "industrial stocks to add to your watchlist december 14th"
+   "industrial stocks to add to your watchlist december 14th",
+   "rivian has slid for a year why stifel still sees 82 upside"
   ],
   "DIS:CALL": [
    "skydance rises 5 as steep post merger slide pauses disney gains 2 netflix slips",
@@ -3053,9 +3054,6 @@
    "bitcoin price prediction can btc recover to 55 000 before christmas"
   ],
   "HOOD:PUT": [
-   "robinhood hood s expansion into wealth management could bear fruit in 2027",
-   "bitcoin falls below 60k as etfs bleed another 231m is the worst still ahead",
-   "how low can bitcoin price drop",
    "bitcoin falls toward 58 000 as u s proposes new tariffs",
    "strategy plans to buy all remaining 900 000 bit",
    "unicredit sells italian savers a bitcoin note with their money back and a 65 ceiling",
@@ -3452,7 +3450,10 @@
    "wells fargo slashes coinbase robinhood price targets",
    "1 anime to eur anime bitcoin to euro live exchange rate",
    "cryptocurrencies price prediction bitcoin xrp dogecoin american wrap 14 december",
-   "bitcoin faces risk of further losses after 36 price decline"
+   "bitcoin faces risk of further losses after 36 price decline",
+   "1 btc to aci bitcoin to artificial chinese inu live exchange rate",
+   "xrp price prediction xrp could rally to 0 80 before the next leg down begins",
+   "btc price at 3 pm est on dec 14 2026"
   ],
   "AAPL:CALL": [
    "loop capital lowers apple stock price target on iphone shipment concerns",
@@ -4750,13 +4751,6 @@
    "dow rallies over 1 000 points and nasdaq gains 2 5 as stocks rebound"
   ],
   "CVX:PUT": [
-   "ai stocks keep falling as oil prices and bond yields steady following their post election slides",
-   "pentagon eyes unprecedented 75 year deal to end china s rare earth stranglehold",
-   "european gas drops as us vote spurs hopes for iran resolution",
-   "will chevron stock consolidate or break 207 11 support as seller pressure builds",
-   "the u s spent 50 years trying to escape oil shocks they still upend elections",
-   "india to require state utilities to add energy storage capacity",
-   "ai stocks fall oil bounces back after blue wave drop",
    "us upstream m a value climbs to 12 6 billion in third quarter enverus says",
    "conocophillips just raised its dividend 11 is the stock a buy",
    "oil prices plunge as vance blames iran war for republican election defeat",
@@ -5149,7 +5143,14 @@
    "bp shares yield 4 8 could a drop in oil prices lift this to a massive 8 5",
    "average baltimore area gas prices fall for fifth straight week",
    "stanislaus county gas prices continue to dip as the middle east outlook improves",
-   "gas prices drop 8 cents in rhode island"
+   "gas prices drop 8 cents in rhode island",
+   "canada s inflation rate cools by more than expected as oil prices fall",
+   "saudi arabia cuts oil production by over 10 in november",
+   "trump wants china to refine american oil",
+   "new imbalances reshape global oil markets as 2027 outlooks diverge",
+   "oil swung wildly in 2026 why this 6 yielding pipeline giant could be the calmest energy dividend for 2027",
+   "gasbuddy report shows nc gas prices continue to rise",
+   "map shows states where average gas price is under 3"
   ],
   "JPM:CALL": [
    "which profit leader pays the most with yields between 0 31 and 2 32 bank of america nyse bac exxon mobil nyse xom johnso",
@@ -6529,9 +6530,11 @@
    "news:oil prices rebound amid tanker fires and shipping threats in strait of hormuz 7 outlets compared",
    "news:oil price forecast wti 78 33 1 5 81 90 brent 86 00 1 5 90 20 upside targets on hormuz mines",
    "news:crude rebounds as continued attacks renew supply concerns",
-   "news:oil prices fall amid potential iran conflict de escalation key implications for fintech crypto ai infrastructure heading"
+   "news:oil prices fall amid potential iran conflict de escalation key implications for fintech crypto ai infrastructure heading",
+   "news:saudi arabia cuts oil production by over 10 in november"
   ],
-  "F:PUT:2026-12-31:12.5": []
+  "F:PUT:2026-12-31:12.5": [],
+  "INTC:PUT:2026-12-31:53": []
  },
  "stock_level": {
   "UBER:PUT:2026-12-24:60": 1,
@@ -6539,14 +6542,6 @@
   "INTC:PUT:2026-12-31:52": 1
  },
  "seen_macro": [
-  "fed votes to raise interest rates for second time this year in bid to curb inflation",
-  "federal reserve hikes interest rate to 4 25",
-  "fed rate decision brings a second rate hike in three months",
-  "us federal reserve makes interest rate decision",
-  "federal reserve hikes interest rates in defiance of trump",
-  "federal reserve lifts key interest rate signals more hikes to come despite trump s pressure",
-  "the federal reserve raises key interest rate despite pressure from trump to cut",
-  "cpi jobless claims and bond auction among key data due thursday by investing com",
   "fed raises rates sees more to come in 27",
   "why the federal reserve has historically been independent of the white house abc news",
   "trump wants lower interest rates here s what s driving them higher",
@@ -7138,7 +7133,15 @@
   "asx set to decline as wall street wobbles aussie dollar falls",
   "arunachal in pre budget meet seeks special funds for strategic rail projects airport upgrade",
   "retail inflation continues rising hits 25 month high of 6 2 in november 2026",
-  "how a cap on credit card interest rates could impact borrowers and rewards programs"
+  "how a cap on credit card interest rates could impact borrowers and rewards programs",
+  "federal reserve rate hike tightens rural credit outlook",
+  "tensions over ukraine war dominate opening of trump s g20 summit",
+  "white house holds hearing on fed governor lisa cook as trump seeks to fire her abc news",
+  "cloudflare stock moves higher what s going on",
+  "xi trump split on tariffs ahead of trade talks at g20 summit",
+  "wall street regulator warns broker dealers of microcap ipos",
+  "gold price can fall further on back of us fed rate hikes former miif ceo warns",
+  "vanguard refused to join wall street s new 23 hour stock trading and schwab fenced it off retirement savers should thank"
  ],
  "sharp": {
   "BAC:PUT:2026-12-24:46": 46.915,
