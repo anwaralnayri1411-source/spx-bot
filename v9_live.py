@@ -39,11 +39,19 @@ def save(st):
 
 def exit_kind(e):
     E, x = e["entry"], e.get("exit_px", 0)
+    if e.get("why") == "وقف مرفوع":                                  # V9.1
+        return f"🔒 <b>وقف مرفوع ({(x / E - 1) * 100:+.0f}%)</b>"
     if x >= 2 * E - 1e-9:
         return "✅ <b>هدف +100%</b>"
     if x <= E * 0.4 + 1e-9:
         return "🛑 <b>وقف −60%</b>"
     return "⏰ <b>إغلاق 15:55</b>"
+
+
+def raise_msg(e, sl):
+    E = e["entry"]
+    return (f"🔒 <b>ارفع الوقف</b> إلى <b>{sl:.2f}$</b> ({(sl / E - 1) * 100:+.0f}% من الدخول {E:.2f}$)\n"
+            f"أعلى سعر حتى الآن {e.get('peak', E):.2f}$ · الهدف كما هو {2 * E:.2f}$")
 
 
 def entry_msg(e, k):
@@ -54,7 +62,7 @@ def entry_msg(e, k):
         f"العقد: <b>SPXW {e['strike']:g} {e['side']}</b> ينتهي {e['tdate']}",
         f"الدخول (سعر الطلب): <b>{E:.2f}$</b> = {E * 100:,.0f}$ للعقد",
         f"🎯 الهدف: بيع عند <b>{2 * E:.2f}$</b> (+100%)",
-        f"🛑 الوقف: <b>{0.4 * E:.2f}$</b> (−60%)",
+        f"🛑 الوقف: <b>{0.4 * E:.2f}$</b> (−60%)، ويرتفع: +30% ← سعر الدخول، +50% ← +20%، ثم +25% مع كل +25%",
         "⏰ إن لم يتحقق أيهما: بيع 15:55",
         f"SPX {e['S']:,.0f} · الأصوات {e['score']:+g} من 7 · ADX {e['adx']:g}",
         f"📌 {head}. اتجاه واحد فقط مفتوح.",
@@ -84,7 +92,7 @@ def summary_msg(day, rows, extra=None):
     return "\n".join(L)
 
 
-SHORT = {"✅": "هدف", "🛑": "وقف", "⏰": "15:55"}
+SHORT = {"✅": "هدف", "🛑": "وقف", "⏰": "15:55", "🔒": "وقف مرفوع"}
 
 
 def board_msg(day, root, rows):
@@ -160,6 +168,13 @@ def step(st, v, day, send, after_summary=False, mirrors=()):
         k = sum(1 for x in entries if x["side"] == e["side"] and key(x) in st["sent"]) + 1
         st["sent"][kk] = send(entry_msg(e, k), None)
         out += 1
+    raised = st.setdefault("raised", {})        # V9.1: رد على التوصية كلما ارتفع وقفها
+    for e in v["open"]:
+        kk, sl = key(e), e.get("sl_px")
+        if sl and kk in st["sent"] and sl > raised.get(kk, 0) + 1e-9:
+            raised[kk] = sl
+            send(raise_msg(e, sl), st["sent"][kk])
+            out += 1
     for e in v["closed"]:
         kk = key(e)
         if kk in st["sent"] and kk not in st["closed"]:
@@ -183,6 +198,7 @@ def step(st, v, day, send, after_summary=False, mirrors=()):
     keep |= {mkey(m, e) for m in mirrors for e in m["open"] + [c for c in m["closed"] if c["tdate"] >= day]}
     st["sent"] = {k: m for k, m in st["sent"].items() if k in keep}
     st["skipped"] = [k for k in st["skipped"] if k in keep]
+    st["raised"] = {k: x for k, x in st.get("raised", {}).items() if k in keep}
     closed_keys |= {mkey(m, e) for m in mirrors for e in m["closed"]}
     st["closed"] = [k for k in st["closed"] if k in closed_keys and k in st["sent"]]
     return out

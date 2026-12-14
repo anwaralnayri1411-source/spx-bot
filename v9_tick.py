@@ -48,6 +48,12 @@ def on_quote(tr, bid, t_ms):
     """يحدّث صفقة بتسعيرة عرض واحدة. يرجع True إن خرجت الآن. منطق صافٍ."""
     if tr.get("tick_exit") or tr.get("min_done") or bid is None or not bid > 0:
         return False
+    if tr.get("trail"):                           # V9.1: الوقف المرفوع من أعلى عرض قبل هذه التسعيرة (كما في الدقيقة)
+        import mgt_lab as ml
+        lvl = ml.trail_level({"trail": tr["trail"]}, tr["entry"], tr.get("tick_peak") or 0)
+        if lvl is not None and bid <= tr["entry"] * lvl + 1e-9:
+            tr.update(tick_exit="وقف مرفوع", tick_px=bid, tick_ms=t_ms)
+            return True
     tr["tick_peak"] = max(tr.get("tick_peak") or 0, bid)
     if bid >= tr["tp"] - 1e-9:
         tr.update(tick_exit="هدف", tick_px=round(tr["tp"], 2), tick_ms=t_ms)
@@ -85,7 +91,7 @@ def sync(track, v, day, now_s):
         if k not in track:
             tp, sl = levels(v["params"], e["entry"])
             t0 = datetime.fromisoformat(e["t"]).timestamp()
-            track[k] = {"symbol": e["symbol"], "entry": e["entry"], "tp": tp, "sl": sl, "from": now_s,
+            track[k] = {"symbol": e["symbol"], "entry": e["entry"], "tp": tp, "sl": sl, "trail": v["params"].get("trail"), "from": now_s,
                         "full": now_s - t0 <= MAX_LATE + 60}   # t = دقيقة الدخول (بلا ثوانٍ)
             new.append(e["symbol"])
     for e in v["closed"]:

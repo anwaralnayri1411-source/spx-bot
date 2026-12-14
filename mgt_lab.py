@@ -8,6 +8,7 @@
 تشغيل كل دقيقة بعد ظل MGT: python mgt_lab.py [--force] [--no-send]
 """
 import json
+import math
 import os
 import random
 import sys
@@ -165,6 +166,17 @@ def can_add(v, side, S, tdate):
     return (S - last["S"]) * (1 if side == "CALL" else -1) >= p["ladder"]
 
 
+def trail_level(p, E, peak):
+    """V9.1 (15/12/2026، قرار المستخدم؛ صيغة أ من H-V9TRAIL): الوقف المرفوع كنسبة من الدخول، أو None.
+    +30% ← سعر الدخول؛ +50% ← +20%؛ ثم كل +25% إضافية يرتفع الوقف 25%. الوقف لا ينزل لأن peak لا ينزل."""
+    if p.get("trail") != "A" or not E:
+        return None
+    g = peak / E - 1
+    if g >= 0.5:
+        return 1.2 + 0.25 * math.floor((g - 0.5) / 0.25 + 1e-9)
+    return 1.0 if g >= 0.3 else None
+
+
 def manage(e, p, bid, now):
     """قواعد خروج النسخة على مركز واحد (وحدة = عقد). يرجع (مغلق؟، سبب)."""
     E = e["entry"]
@@ -184,6 +196,12 @@ def manage(e, p, bid, now):
     if p.get("be") and bid <= E and e["peak"] >= E * (1 + p["be"]):      # H-V9BE: الوقف المرفوع إلى الدخول
         e["usd"] = round((bid - E) * 100, 2)
         return True, "وقف مرفوع"
+    lvl = trail_level(p, E, e["peak"])
+    if lvl is not None:
+        e["sl_px"] = round(E * lvl, 2)
+        if bid <= E * lvl:                                               # V9.1: الوقف المتحرك بدرجات
+            e["usd"] = round((bid - E) * 100, 2)
+            return True, "وقف مرفوع"
     if p["exit"] == "half" and bid >= 2 * E:
         e["half"], e["half_usd"], e["trail"] = True, 0.5 * (bid - E) * 100, bid
         return False, ""
@@ -245,7 +263,7 @@ def left_text(v, day):
 # ====================== استراتيجية «استمرار الترند بعد التصحيح» (H-TRENDPB) ======================
 # نسخ ثابتة لا تدخل التطور: كل نسخة تضيف شيئاً واحداً على سابقتها (التسجيل في CLAUDE.md 13/11/2026).
 V9 = {"score": 4, "adx": 15, "price": 5.0, "stop": 0.6, "exit": "tp100", "ladder": 10, "cap": 12, "sess": "rth", "trig": "any"}
-STRAT = [("s0", 0), ("s1", 1), ("s2", 2), ("s3", 3), ("s0b", 0), ("s0f", 0), ("s0v", 0), ("s0q", 0), ("s0j", 0), ("s0x", 0), ("s0h", 0), ("s0d", 0), ("s0r", 0), ("s0k", 0), ("s0p", 0), ("s0w", 0), ("s0i", 0), ("s0e", 0)]   # المستوى: 1 خروج الهيكل، 2 فلتر اليوم، 3 دخول الهيكل
+STRAT = [("s0", 0), ("s1", 1), ("s2", 2), ("s3", 3), ("s0b", 0), ("s0f", 0), ("s0v", 0), ("s0q", 0), ("s0j", 0), ("s0x", 0), ("s0h", 0), ("s0d", 0), ("s0r", 0), ("s0k", 0), ("s0p", 0), ("s0w", 0), ("s0i", 0), ("s0e", 0), ("s0o", 0)]   # المستوى: 1 خروج الهيكل، 2 فلتر اليوم، 3 دخول الهيكل
 STRAT_NAMES = {"s0": "v9 مجمّدة", "s1": "+ خروج يتبع الهيكل", "s2": "+ فلتر نوع اليوم", "s3": "+ دخول الهيكل (MSS ثم FVG)",
                "s0b": "v7g7 مجمّدة (سلّم 5ن×6)", "s0f": "v9 + الانقلاب (إغلاق ثم عكس)",
                "s0v": "v9 + VWAP مُصلَح + الارتداد السريع", "s0q": "v9 على فريمي الدقيقة و5د",
@@ -254,7 +272,8 @@ STRAT_NAMES = {"s0": "v9 مجمّدة", "s1": "+ خروج يتبع الهيكل"
                "s0p": "v9 + دخول الارتداد ولا إضافات في أيام الضيق",
                "s0w": "الصندوق الصغير — مع جهة الكسر",
                "s0i": "عكس v9 في أيام الضيق",
-               "s0e": "v9 + رفع الوقف إلى الدخول عند +30%"}
+               "s0e": "v9 + رفع الوقف إلى الدخول عند +30%",
+               "s0o": "v9 القديمة: وقف ثابت −60% (مرجع V9.1)"}
 STRAT_PARAMS = {"s0b": {"ladder": 5, "cap": 6},                    # s0b (24/11/2026): v7g7 بالقيد الشرعي، CLAUDE.md
                 "s0f": {"flip": True},                             # s0f (25/11/2026): H-FLIP، CLAUDE.md
                 "s0v": {"vwap": True, "fastrev": True},            # s0v (30/11/2026): H-FASTREV، CLAUDE.md
@@ -268,7 +287,9 @@ STRAT_PARAMS = {"s0b": {"ladder": 5, "cap": 6},                    # s0b (24/11/
                 "s0p": {"pull": True},                             # s0p (8/12/2026): H-V9PULL، CLAUDE.md
                 "s0w": {"box": "inside_dir", "box_min_w": 12.0},   # s0w (8/12/2026): H-BOXDIR، CLAUDE.md
                 "s0i": {"invert": True},                           # s0i (10/12/2026): H-V9FLIP، CLAUDE.md
-                "s0e": {"copy": True, "be": 0.3}}                  # s0e (10/12/2026): H-V9BE، CLAUDE.md
+                "s0e": {"copy": True, "be": 0.3},                  # s0e (10/12/2026): H-V9BE، CLAUDE.md
+                "s0o": {"copy": True, "trail": None}}              # s0o (15/12/2026): V9 قبل V9.1 مرجعاً، CLAUDE.md
+V91_TRAIL = "A"      # V9.1 (15/12/2026، قرار المستخدم): الوقف المتحرك بدرجات على s0 ومرآتيها
 RETIRED = {"s0c"}   # H-CHOP أُلغي قبل أن يتداول (1/12/2026)
 S_FIRST, S_LAST, S_FORCE = ms.dtime(10, 0), ms.dtime(14, 30), ms.dtime(15, 45)
 S3_CAP, SMC_N = 3, 3
@@ -284,6 +305,9 @@ def ensure_strat(st, day):
     st["strat"] = [v for v in st["strat"] if v["vid"] not in RETIRED or v["closed"] or v["open"]]
     have = {v["vid"] for v in st["strat"]}
     st["strat"] += [v for v in strat_variants(day) if v["vid"] not in have]
+    for v in st["strat"]:                          # V9.1: يُضاف للحالة المحفوظة مرة واحدة، دون تصفير العدّ
+        if v["vid"] == "s0" and "params" in v and "trail" not in v["params"]:
+            v["params"]["trail"], v["params"]["v91_from"] = V91_TRAIL, day
     st.pop("chop_hist", None)
 
 
@@ -293,7 +317,7 @@ MIRROR = [("m_spy", "SPY", "SPY", "SPY"), ("m_ndx", "NDX", "NDXP", "NDX")]   # (
 
 def mirror_variants(day):
     return [{"vid": vid, "born": day, "under": u, "root": r, "spot": sp, "pinned": True, "open": [], "closed": [],
-             "params": dict(V9)} for vid, u, r, sp in MIRROR]
+             "params": {**V9, "trail": V91_TRAIL}} for vid, u, r, sp in MIRROR]
 
 
 def pick_delta(chain, side, S, delta):
@@ -976,6 +1000,8 @@ def load_state(day):
     st.setdefault("strat", strat_variants(day))
     ensure_strat(st, day)
     st.setdefault("mirror", mirror_variants(day))
+    for v in st["mirror"]:                         # V9.1 على المرآتين أيضاً (حالة محفوظة)
+        v["params"].setdefault("trail", V91_TRAIL)
     st.setdefault("vp", vp_variants(day))
     ensure_exits(st)
     return st
