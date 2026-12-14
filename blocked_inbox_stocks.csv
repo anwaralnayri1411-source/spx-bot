@@ -3335,3 +3335,9 @@ id,time,project,tag,sym,root,side,strike,exp,entry,spot,edge,strength
 20261214T1427|stocks|market_against|RIVN|CALL|11.5|2026-12-31,2026-12-14T14:27-05:00,stocks,market_against,RIVN,RIVN,CALL,11.5,2026-12-31,1.1,12.18,5.5,8.0
 20261214T1427|stocks|same_contract_open|UBER|PUT|60|2026-12-31,2026-12-14T14:27-05:00,stocks,same_contract_open,UBER,UBER,PUT,60.0,2026-12-31,1.72,60.47,4.5,7.2
 20261214T1427|stocks|same_contract_open|F|PUT|12.5|2026-12-31,2026-12-14T14:27-05:00,stocks,same_contract_open,F,F,PUT,12.5,2026-12-31,0.97,11.61,3.5,6.9
+20261214T1442|stocks|chase_em|BA|PUT|150|2026-12-24,2026-12-14T14:42-05:00,stocks,chase_em,BA,BA,PUT,150.0,2026-12-24,2.32,153.41,9.0,9.4
+20261214T1442|stocks|chase_em|BAC|PUT|44|2026-12-31,2026-12-14T14:42-05:00,stocks,chase_em,BAC,BAC,PUT,44.0,2026-12-31,0.86,44.55,4.0,6.2
+20261214T1442|stocks|chase_em|WMT|PUT|120|2026-12-31,2026-12-14T14:42-05:00,stocks,chase_em,WMT,WMT,PUT,120.0,2026-12-31,1.63,122.19,5.0,6.5
+20261214T1442|stocks|chase_em|NFLX|PUT|59|2026-12-31,2026-12-14T14:42-05:00,stocks,chase_em,NFLX,NFLX,PUT,59.0,2026-12-31,1.79,59.42,5.5,8.0
+20261214T1442|stocks|same_contract_open|UBER|PUT|60|2026-12-31,2026-12-14T14:42-05:00,stocks,same_contract_open,UBER,UBER,PUT,60.0,2026-12-31,1.6,60.73,5.0,7.5
+20261214T1442|stocks|same_contract_open|F|PUT|12.5|2026-12-31,2026-12-14T14:42-05:00,stocks,same_contract_open,F,F,PUT,12.5,2026-12-31,0.95,11.61,3.5,6.9
