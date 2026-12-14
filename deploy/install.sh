@@ -30,6 +30,8 @@ tasty_health|Mon..Fri *-*-* 13..20:07/15:00
 market_read|Mon..Fri *-*-* 14,15:05:00;Mon..Fri *-*-* 17,18:00:00
 market_live|Mon..Fri *-*-* 13..20:00/5:00
 of_rec|Mon..Fri *-*-* 13..20:00/5:00
+v9_tick|Mon..Fri *-*-* 14..20:01/5:00
+v9_tick_report|Mon..Fri *-*-* 21:25:00
 of_eval|Mon..Fri *-*-* 21:20:00
 spy_hist|Mon..Fri *-*-* 21:35:00
 b_exit_shadow|Mon..Fri *-*-* 21:45:00

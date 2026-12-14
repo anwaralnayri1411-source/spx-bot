@@ -351,6 +351,15 @@ main() {
       group=of-rec; envs="TASTY"; long=1   # H-CVDMATAR-FWD: تسجيل شريط صفقات ES من بث Tastytrade إلى SPXBOT_DATA/orderflow_live (لا git)
       cmds=("$py orderflow_live.py --record")
       msg="orderflow record" ;;
+    v9_tick)
+      group=v9-tick; envs="TASTY"; long=1   # H-V9TICK: خروج V9 لحظياً من بث Tastytrade مقابل فحص الدقيقة (ظل، لا رسائل، لا git)
+      cmds=("$py v9_tick.py --watch")
+      msg="v9 tick" ;;
+    v9_tick_report)
+      group=v9-tick; envs=""
+      cmds=("$py v9_tick.py --report")
+      files="research/v9_tick_results.md"
+      msg="v9 tick report" ;;
     b_exit_shadow)
       group=of-rec; envs="ALPACA"   # H-BEXITSHADOW: وقف 20% وهدف 150% على صفقات B الفعلية من 14/12 (قياس فقط)
       cmds=("$py b_tools.py --exit-shadow")
