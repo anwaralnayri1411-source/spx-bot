@@ -633,6 +633,13 @@ def levels_text(ctx):
             L.append(f"السيولة {r['time']}: غاما {r['net_gex_m']}م، الانقلاب {r['flip']}، جدار الكول {r['call_wall']}، جدار البوت {r['put_wall']}")
     except Exception as e:  # noqa: BLE001
         L.append(f"السيولة: تعذرت ({type(e).__name__})")
+    try:                                      # GEXMAP v1 (14/12/2026): خريطة الجاما، معلومة موسومة «غير مختبرة»
+        import gamma_map as gm
+        d = gm.read_latest(ctx["now"].date().isoformat())
+        if d and d.get("line"):
+            L.append(d["line"])
+    except Exception as e:  # noqa: BLE001
+        L.append(f"خريطة الجاما: تعذرت ({type(e).__name__})")
     return "\n".join(L)
 
 

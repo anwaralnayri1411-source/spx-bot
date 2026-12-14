@@ -351,6 +351,10 @@ main() {
       group=of-rec; envs="TASTY"; long=1   # H-CVDMATAR-FWD: تسجيل شريط صفقات ES من بث Tastytrade إلى SPXBOT_DATA/orderflow_live (لا git)
       cmds=("$py orderflow_live.py --record")
       msg="orderflow record" ;;
+    gamma_map)
+      group=gamma-map; envs="TG ALPACA LQ TASTY"   # GEXMAP v1: خريطة الجاما لقناة SPX (قبل الافتتاح وعند تغيّر مستوى مهم) و latest.json للوكلاء
+      cmds=("$py gamma_map.py")
+      msg="gamma map" ;;
     v9_tick)
       group=v9-tick; envs="TASTY"; long=1   # H-V9TICK: خروج V9 لحظياً من بث Tastytrade مقابل فحص الدقيقة (ظل، لا رسائل، لا git)
       cmds=("$py v9_tick.py --watch")

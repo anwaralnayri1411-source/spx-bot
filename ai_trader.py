@@ -669,6 +669,13 @@ def gather(now, max_ask=None):
                      + fl[["time", "spot", "net_gex_m", "flip", "call_wall", "put_wall", "call_prem", "put_prem", "net_delta"]].to_csv(index=False))
     except Exception as e:  # noqa: BLE001
         parts.append(f"## مراقب السيولة: لا بيانات ({type(e).__name__})")
+    try:                                      # GEXMAP v1 (14/12/2026): خريطة الجاما، معلومة موسومة «غير مختبرة»
+        import gamma_map as gm
+        d = gm.read_latest(now.date().isoformat())
+        if d and d.get("line"):
+            parts.append("## " + d["line"])
+    except Exception as e:  # noqa: BLE001
+        parts.append(f"## خريطة الجاما: تعذرت ({type(e).__name__})")
     try:
         import news_watch as nw
         parts.append("## أخبار الليل والصباح\n" + "\n".join(nw.night_context(now.date().isoformat(), None, "CALL", limit=4)))

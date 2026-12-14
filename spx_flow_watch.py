@@ -96,10 +96,10 @@ def summarize(df, prev, S, now):
 
 
 # ====================== الجلب (Tastytrade) ======================
-def fetch(now):
-    """(سعر SPX، جدول عقود SPXW 0DTE ضمن النطاق) أو (None، None)."""
+def fetch(now, S=None):
+    """(سعر SPX، جدول عقود SPXW 0DTE ضمن النطاق) أو (None، None). S: سعر مرجعي بديل (قبل الافتتاح: إغلاق أمس)."""
     import live_quotes as lq
-    S, _ = lq.spot("SPX")
+    S = S or lq.spot("SPX")[0]
     if not S:
         return None, None
     tok = lq._tasty_token()
