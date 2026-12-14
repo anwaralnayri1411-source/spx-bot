@@ -763,15 +763,5 @@
    "on": true
   }
  ],
- "watch_notes": [],
- "trigger": {
-  "side": "PUT",
-  "kind": "break",
-  "low": 7077,
-  "high": 7082,
-  "stop": 7098,
-  "until": "13:00",
-  "note": "الشرط كما هو: إغلاق 5د تحت 7077",
-  "set": "2026-12-14T10:51-05:00"
- }
+ "watch_notes": []
 }
