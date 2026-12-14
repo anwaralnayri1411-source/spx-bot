@@ -55,3 +55,10 @@ def test_agent_line_and_card_html():
     h = gm.card_html(lv, gm.strike_gex(_chain(), 7102.0, T), datetime(2026, 12, 14, 10, 0, tzinfo=NY))
     assert "نقطة الحسم" in h and "SPX" in h and "غير مختبرة" in h
     assert "7,173" not in gm.caption(dict(lv, flip=None), "أول خريطة اليوم")
+
+
+def test_commands_bot_gamma_shortcut():
+    import commands_bot as cb
+    for t in ("الجاما", "/gamma", "جاما", "القاما", "خريطة الجاما"):
+        assert cb.parse(t)[0] == "gamma", t
+    assert any(c == "gamma" for c, _ in cb.MENU) and "الجاما" in cb.KEYBOARD

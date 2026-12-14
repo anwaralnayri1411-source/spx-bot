@@ -233,6 +233,21 @@ def prev_close():
         return None
 
 
+def build(now):
+    """خريطة الآن عند الطلب (أمر «جاما» في بوت الأوامر): (المستويات، PNG، التعليق) أو None. لا يكتب حالة الإرسال."""
+    pre = now.time() < OPEN
+    import cards
+    import live_quotes as lq
+    S = lq.spot("SPX")[0] or prev_close()
+    S, df = fw.fetch(now, S)
+    if df is None or not len(df):
+        return None
+    T = fw.years_left(now)
+    lv = levels(df, S, T)
+    png = cards.render_png(card_html(lv, strike_gex(df, S, T), now, pre))
+    return lv, png, caption(lv, "بطلبك الآن", pre)
+
+
 def run(now, send=True, force=False):
     day = now.date().isoformat()
     if not force and (now.weekday() >= 5 or not PRE_FROM <= now.time() <= CLOSE):

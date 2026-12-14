@@ -36,18 +36,19 @@ ALIASES = {"update": "company", "تحديث": "company", "شركة": "company", 
            "stocksboard": "stocksboard", "شركات": "stocksboard", "لوحة_الشركات": "stocksboard",
            "lab": "lab", "مختبر": "lab", "المختبر": "lab",
            "stockslab": "stockslab", "مختبر_الشركات": "stockslab",
-           "commands": "commands", "الأوامر": "commands", "الاوامر": "commands"}
+           "commands": "commands", "الأوامر": "commands", "الاوامر": "commands",
+           "gamma": "gamma", "جاما": "gamma", "الجاما": "gamma", "قاما": "gamma", "القاما": "gamma", "gex": "gamma"}
 PHRASES = {"لوحة المؤشر": "card", "لوحة الموشر": "card", "مختبر الشركات": "stockslab", "لوحة الشركات": "stocksboard",
-           "لوحة سبكس": "spxboard"}
+           "لوحة سبكس": "spxboard", "خريطة الجاما": "gamma", "خريطة القاما": "gamma"}
 
 
 LOOP_S = 14 * 60       # مدة التشغيل الواحد في وضع --loop (المؤقت كل 15 دقيقة)
 POLL_S = 25            # انتظار تيليجرام الطويل: يرجع فور وصول رسالة
-MENU = [("index", "لوحة المؤشر: قراءة السوق الآن"), ("spxboard", "توصيات SPX اليوم (v9)"),
+MENU = [("index", "لوحة المؤشر: قراءة السوق الآن"), ("gamma", "خريطة الجاما لـSPX الآن"), ("spxboard", "توصيات SPX اليوم (v9)"),
         ("stocksboard", "عقود الشركات المفتوحة بصورة"), ("lab", "لوحة مختبر SPX الآن"), ("stockslab", "لوحة مختبر الشركات الآن"),
         ("status", "العقود المفتوحة"), ("report", "تقرير SPX اليومي"), ("spx", "حالة SPX وآخر إشارة"),
         ("update", "تحليل شركة: /update NVDA"), ("help", "قائمة الأوامر")]
-KEYBOARD = json.dumps({"keyboard": [["المؤشر", "سبكس", "شركات"], ["مختبر", "مختبر الشركات"], ["حالة", "تقرير", "مساعدة"]],
+KEYBOARD = json.dumps({"keyboard": [["المؤشر", "سبكس", "شركات"], ["الجاما", "مختبر", "مختبر الشركات"], ["حالة", "تقرير", "مساعدة"]],
                        "resize_keyboard": True, "is_persistent": True}, ensure_ascii=False)
 TICKER = re.compile(r"^\$?[A-Za-z]{1,5}$")
 
@@ -130,6 +131,7 @@ def help_text():
     return ("🤖 <b>أوامر البوت</b> (اكتبها بشرطة أو بدونها، أو اضغط الأزرار)\n\n"
             "📊 <b>اللوحات</b>\n"
             "• <code>المؤشر</code> لوحة المؤشر: بطاقة قراءة SPX الآن بصورة\n"
+            "• <code>الجاما</code> خريطة الجاما لـSPX الآن بصورة (غير مختبرة)\n"
             "• <code>سبكس</code> توصيات SPX اليوم (v9): المفتوحة والمغلقة وصافي اليوم\n"
             "• <code>شركات</code> عقود الشركات المفتوحة بصورة\n"
             "• <code>مختبر</code> لوحة مختبر SPX الآن (اليوم منفصل عن الإجمالي)\n"
@@ -402,7 +404,27 @@ def card_cmd():
     return ("photo", png, "🧭 <b>قراءة السوق · SPX</b> #قراءة\n🧪 قراءة وليست توصية دخول.")
 
 
+def gamma_cmd():
+    """خريطة الجاما الآن (GEXMAP v1). خارج الجلسة: آخر خريطة محفوظة نصاً."""
+    from datetime import datetime
+    import gamma_map as gm
+    now = datetime.now(gm.NY)
+    try:
+        out = gm.build(now) if now.weekday() < 5 and gm.PRE_FROM <= now.time() <= gm.CLOSE else None
+    except Exception as e:
+        print("تعذرت خريطة الجاما:", e)
+        out = None
+    if out:
+        return ("photo", out[1], out[2])
+    d = gm.read_latest()
+    if d and d.get("line"):
+        return f"🗺️ آخر خريطة جاما محفوظة ({ob.esc(d.get('t', ''))}):\n{ob.esc(d['line'])}\nالخريطة الحية تعمل 9:15–16:00 نيويورك أيام التداول."
+    return "خريطة الجاما متاحة 9:15–16:00 نيويورك أيام التداول."
+
+
 def handle(cmd, arg, n):
+    if cmd == "gamma":
+        return gamma_cmd()
     if cmd == "help":
         return help_text()
     if cmd == "commands":
