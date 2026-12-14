@@ -106,8 +106,9 @@ def agent_line(lv, t=""):
     if not lv:
         return ""
     f = lambda xs: "، ".join(f"{x:,.0f}" for x in xs) or "–"
-    return (f"خريطة الجاما {t} ({TAG}، معلومة لا أمر): المحور {lv['pivot'] or '–'}؛ مقاومات {f(lv['res'])}؛ دعوم {f(lv['sup'])}؛ "
-            f"جدار الكول {lv['call_wall'] or '–'}؛ جدار البوت {lv['put_wall'] or '–'}؛ خط التحول {lv['flip'] or '–'}؛ "
+    n = lambda x: f"{x:,.0f}" if x else "–"
+    return (f"خريطة الجاما {t} ({TAG}، معلومة لا أمر): المحور {n(lv['pivot'])}؛ مقاومات {f(lv['res'])}؛ دعوم {f(lv['sup'])}؛ "
+            f"جدار الكول {n(lv['call_wall'])}؛ جدار البوت {n(lv['put_wall'])}؛ خط التحول {n(lv['flip'])}؛ "
             f"الجاما {lv['regime']} ({lv['net_gex_m']:+,.0f}م).")
 
 
