@@ -180,7 +180,8 @@
    "down 30 is it time to buy the bank of america stock dip",
    "bank of america shares are 30 1 below their re",
    "fed finalizes capital rules can bank of america accelerate buybacks",
-   "bank of america bac what is behind the fresh attention now"
+   "bank of america bac what is behind the fresh attention now",
+   "should bank of america bac investors worry about its bear market warning"
   ],
   "AMZN:CALL": [
    "starting jan 1 2027 amazon seasonal workers get day one health coverage if they work at least 30 hours a week",
@@ -1669,7 +1670,10 @@
    "bofa securities maintains intel intc us with hold rating cuts target price to 60",
    "anthropic initiated costco downgraded wall street s top analyst calls",
    "intc deadline levi korsinsky reminds intel corporation investors of upcoming securities class action deadline",
-   "amd intel arm eye strong cpu shipments in 2027 gf"
+   "amd intel arm eye strong cpu shipments in 2027 gf",
+   "intc shareholder notice intel corporation investors with",
+   "a securities lawsuit alleges intel misrepresent",
+   "micron options price a 12 earnings swing as traders pay for both sides options chatter"
   ],
   "CVX:CALL": [
    "maine gas prices fall below 3 75 per gallon aaa says",
@@ -3039,17 +3043,6 @@
    "bitcoin price prediction can btc recover to 55 000 before christmas"
   ],
   "HOOD:PUT": [
-   "bitcoin ethereum and xrp price crash ahead analyst warns",
-   "bitcoin s crash protection could make its next selloff worse as us inflation data looms",
-   "bit digital sells 29 825 eth to halve galaxy debt",
-   "hyperliquid price prediction hype on track to hit low 50s as top trader exits its platform",
-   "bitcoin price prediction can 58 400 hold after 2 6 billion in etf outflows",
-   "btc price slides again as us pce inflation posts second highest reading since early 2023",
-   "bitcoin price prediction can 58 000 support hold",
-   "it s coming massive ai crash predicted to trigger 25 trillion bitcoin price boom",
-   "bitcoin falls below 58 000 after hot us inflation data",
-   "cleanspark loses 1b in transitional year bitfufu not giving up",
-   "bitcoin is struggling around 60 000 but exchange reserves are telling a different story",
    "gold price prediction as xau usd hits a 15 month low of 3 500 after us pce inflation data",
    "bitcoin price crash btc could hit 48k in the next 7 10 days",
    "bitcoin falls below 60k again amid weak demand and selling pressure from investors",
@@ -3438,7 +3431,18 @@
    "what s next as bitcoin and gold wobble",
    "icp price prediction internet computer eyes 21 as network growth accelerates",
    "1 btc to bio bitcoin to bio protocol live exchange rate",
-   "bitcoin price today btc falls 2 4 to 46 789"
+   "bitcoin price today btc falls 2 4 to 46 789",
+   "bitcoin hashrate trails year ago level for a record 133 days",
+   "bitcoin vs gold forecast rising oil prices put fresh pressure on btc and xau",
+   "fed officials see more hikes as kashkari dismisses crypto",
+   "bitcoin price snaps a record tying 9 week losing streak",
+   "can stablecoins make bitcoin casinos more mainstream",
+   "kraken launches onchain usdc loans backed by bitcoin",
+   "bitcoin is the avengers live with jack mallers",
+   "1 btc to psanta bitcoin to pump santa hat live exchange rate",
+   "bitcoin reels from 30 monthly decline despite etf inflows is a recovery towards 50 000 possible",
+   "1 btc to echo bitcoin to echo live exchange rate",
+   "1 btc to rizzmas bitcoin to rizzmas live exchange rate"
   ],
   "AAPL:CALL": [
    "loop capital lowers apple stock price target on iphone shipment concerns",
@@ -4736,12 +4740,6 @@
    "dow rallies over 1 000 points and nasdaq gains 2 5 as stocks rebound"
   ],
   "CVX:PUT": [
-   "5 reasons why oil prices may stay strong in 2027",
-   "how governor becerra can tackle unfair gas prices without sacrificing environmental progress the equation",
-   "oil prices and uk mortgage costs",
-   "the u s oil sector s role in restraining prices",
-   "midterms fallout sees oil prices face biggest weekly drop since covid",
-   "morning bid oil and the blame game",
    "gas could drop to 3 65 gallon says top oil analyst citing very high political pressure following republican midterm setb",
    "oil prices rebound following historic selloff as markets weigh iran war risks and u s election fallout",
    "oil prices dip after elections",
@@ -5135,7 +5133,13 @@
    "bitcoin vs gold forecast rising oil prices put fresh pressure on btc and xau",
    "what s next as bitcoin and gold wobble",
    "analysts say developments in congress israel contributing to lower gas prices",
-   "gas prices are falling why is airfare still so expensive"
+   "gas prices are falling why is airfare still so expensive",
+   "petrobras revives albacora to boost brazil s offshore oil output",
+   "peoria gas prices drop 11 cents as national average continues to decline",
+   "war on iran threatens global economy with heavy losses in 2026",
+   "despite state national drop in gas prices natrona county s average holds steady",
+   "weekly gas roundup prices drop 2 8 cents in alabama down to 3 08 gallon average",
+   "what do 9 month low gas prices mean for texas"
   ],
   "JPM:CALL": [
    "which profit leader pays the most with yields between 0 31 and 2 32 bank of america nyse bac exxon mobil nyse xom johnso",
@@ -6491,41 +6495,21 @@
    "news:bitcoin back below 47k as rates security jitters persist by investing com",
    "news:bitcoin forecast quantum computing fears drag btc to 50 000",
    "news:experts spot demand for bitcoin has reversed by nearly 40 000 btc",
-   "news:bitcoin price today btc falls 2 4 to 46 789"
-  ],
-  "RIVN:CALL:2026-12-31:12": [
-   "down-0.15",
-   "stock1",
-   "news:rivian rivn unveils d2 robotaxi for uber targeting 2028 driverless launch",
-   "sharp@2026-12-14T11:20-05:00",
-   "stock2"
+   "news:bitcoin price today btc falls 2 4 to 46 789",
+   "news:fed officials see more hikes as kashkari dismisses crypto"
   ],
   "BAC:PUT:2026-12-31:45": [],
-  "CVX:PUT:2026-12-31:195": [],
+  "CVX:PUT:2026-12-31:195": [
+   "news:war on iran threatens global economy with heavy losses in 2026"
+  ],
   "F:PUT:2026-12-31:12.5": []
  },
  "stock_level": {
   "UBER:PUT:2026-12-24:60": 1,
   "HOOD:PUT:2026-12-31:65": 2,
-  "INTC:PUT:2026-12-31:52": 1,
-  "RIVN:CALL:2026-12-31:12": 2
+  "INTC:PUT:2026-12-31:52": 1
  },
  "seen_macro": [
-  "given no choice by trump canada embraces asia to save auto heartland squeezed by u s tariffs",
-  "federal reserve expected to raise interest rates again in 2026",
-  "trump reportedly emailed federal reserve board to push lower interest rates",
-  "with a federal reserve rate hike imminent wall street is betting on a tighten first ease later trajectory amid concerns ",
-  "dow jones opens lower as wall street awaits fed decision nvidia crypto stocks rise",
-  "cost of presidential tariffs on texas since march 2025 hits 47 billion",
-  "these inflation numbers will be key to the fed s interest rate hikes in 2027 here s what to know",
-  "bank of canada hikes to 2 75 as core cpi can miss inflation story mortgage costs to rise in 2027",
-  "trump presses fed for lower rates ahead of expected rate hike",
-  "vietnam concludes us trade talks as hanoi fast tracks a trump tower project",
-  "wall street ticks higher as chip gains offset megacap weakness fed decision awaited",
-  "trump insists there s no inflation as fed considers another rate hike but data says otherwise",
-  "vietnam worried about white house tariffs then it fast tracked a new trump tower plan",
-  "fed might push interest rates to 4 25 today as wall street questions how high borrowing costs go in 2027",
-  "coinbase gives flagship credit card a wall street twist with stock rewards",
   "us fed expected to raise rates despite extraordinary trump pressure",
   "natalie harp helped trump try to bully the federal reserve",
   "buoyant bitcoin tops 50 000 as analysts call fed rate increase a big mistake",
@@ -7110,14 +7094,28 @@
   "markets today u s stocks claw back more of last week s sell off",
   "g20 summit kicks off in miami with a vietnam trade deal expected and another trump xi meeting",
   "these 3 stocks could outperform even wall street s expectations",
-  "gold futures fall nearly 1 pc on stronger dollar fed rate concerns"
+  "gold futures fall nearly 1 pc on stronger dollar fed rate concerns",
+  "trump expects china trade truce extension at g20 as beijing stays silent",
+  "susquehanna s mehdi hosseini cut his micron target to 1 750 today the stock is rising 6 anyway as jpmorgan reportedly se",
+  "white house says there is no active criminal investigation of federal reserve governor lisa cook",
+  "trump opens g20 summit puts trade war and peace on agenda criticises federal reserve",
+  "gold and silver slide as renewed middle east attacks boost oil fuel inflation concerns",
+  "fed s musalem says interest rates need to rise",
+  "november inflation cpi rises to 6 17 wpi ppi moderate",
+  "trump hosting global leaders including xi jinping for g20 summit at his florida resort abc news",
+  "us yield curve at flattest in two years on fed tightening bets",
+  "chinese cars can t cross from canada to u s trump s envoy says",
+  "trump sees trade war and peace on agenda at g20 summit in florida",
+  "trump hosting global leaders including xi jinping for g20 summit at his florida resort",
+  "petrol down rs2 diesel sees rs5 decline per litre",
+  "xi jinping warns g20 against trade restrictions says cooperation key to addressing global trade imbalances",
+  "trump eyes us china oil refining deal says washington may send crude to china"
  ],
  "sharp": {
   "BAC:PUT:2026-12-24:46": 46.915,
   "UBER:PUT:2026-12-24:60": 61.32,
   "UBER:PUT:2026-12-31:60": 61.77,
   "INTC:PUT:2026-12-31:52": 55.285,
-  "HOOD:PUT:2026-12-31:65": 68.27,
-  "RIVN:CALL:2026-12-31:12": 12.05
+  "HOOD:PUT:2026-12-31:65": 68.27
  }
 }
