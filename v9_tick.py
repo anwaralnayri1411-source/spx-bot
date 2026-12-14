@@ -158,6 +158,7 @@ async def _watch(qtok, url, track, day, stop_at, tok):
                     "acceptEventFields": {"Quote": ["eventType", "eventSymbol", "bidPrice", "askPrice", "time"]}})
         last_ka = last_poll = last_beat = 0.0
         nq = nd = 0
+        opened = False                            # الاشتراك قبل فتح القناة يُهمَل بصمت
         while time.time() < stop_at:
             now = time.time()
             if now - last_ka > 30:
@@ -174,15 +175,17 @@ async def _watch(qtok, url, track, day, stop_at, tok):
                 live = {k: tr for k, tr in track.items() if not tr.get("min_done")}
                 want = {}
                 for k, tr in live.items():
-                    tr.setdefault("stream", streamer_symbol(tr["symbol"], tok))
+                    if not tr.get("stream"):
+                        tr["stream"] = streamer_symbol(tr["symbol"], tok)
                     want.setdefault(tr["stream"], []).append(k)
                 add = [s for s in want if s not in sym_of]
                 rem = [s for s in sym_of if s not in want]
-                if add or rem:
+                if opened and (add or rem):
                     await send({"type": "FEED_SUBSCRIPTION", "channel": 3,
                                 "add": [{"type": "Quote", "symbol": s} for s in add],
                                 "remove": [{"type": "Quote", "symbol": s} for s in rem]})
-                sym_of = want
+                if opened:
+                    sym_of = want
                 for tr in live.values():
                     tr["alive"] = now
                 save_track(day, track)
@@ -193,6 +196,8 @@ async def _watch(qtok, url, track, day, stop_at, tok):
                 msg = json.loads(await asyncio.wait_for(ws.recv(), timeout=1))
             except asyncio.TimeoutError:
                 continue
+            if msg.get("type") == "CHANNEL_OPENED" and msg.get("channel") == 3:
+                opened, last_poll = True, 0.0             # اشترك فوراً في الدورة التالية
             if msg.get("type") != "FEED_DATA":
                 if msg.get("type") in ("ERROR", "AUTH_STATE", "CHANNEL_CLOSED"):
                     print("dxlink:", str(msg)[:200], flush=True)
