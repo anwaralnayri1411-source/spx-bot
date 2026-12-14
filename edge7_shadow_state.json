@@ -1,7 +1,68 @@
 {
- "open": [],
+ "open": [
+  {
+   "entry_time": "2026-12-14T12:05-05:00",
+   "side": "PUT",
+   "role": "bot",
+   "contract": "SPXW261215P07045000",
+   "strike": 7045,
+   "exp": "2026-12-15",
+   "edge": 8.1,
+   "bot_sent": 0,
+   "reasons": "⏳ كسر للأسفل وإعادة اختبار ناجحة عند 7,050 ← PUT؛ ",
+   "spot": 7044.74,
+   "entry": 40.38,
+   "entry_src": "alpaca",
+   "val30": ""
+  },
+  {
+   "entry_time": "2026-12-14T12:05-05:00",
+   "side": "CALL",
+   "role": "opp",
+   "contract": "SPXW261215C07045000",
+   "strike": 7045,
+   "exp": "2026-12-15",
+   "edge": 8.1,
+   "bot_sent": 0,
+   "reasons": "⏳ كسر للأسفل وإعادة اختبار ناجحة عند 7,050 ← PUT؛ ",
+   "spot": 7044.74,
+   "entry": 39.87,
+   "entry_src": "alpaca",
+   "val30": ""
+  },
+  {
+   "entry_time": "2026-12-14T12:05-05:00",
+   "side": "PUT",
+   "role": "spy_bot",
+   "contract": "SPY261215P00703000",
+   "strike": 703,
+   "exp": "2026-12-15",
+   "edge": 8.1,
+   "bot_sent": 0,
+   "reasons": "⏳ كسر للأسفل وإعادة اختبار ناجحة عند 7,050 ← PUT؛ ",
+   "spot": 703.47,
+   "entry": 3.76,
+   "entry_src": "alpaca",
+   "val30": ""
+  },
+  {
+   "entry_time": "2026-12-14T12:05-05:00",
+   "side": "CALL",
+   "role": "spy_opp",
+   "contract": "SPY261215C00703000",
+   "strike": 703,
+   "exp": "2026-12-15",
+   "edge": 8.1,
+   "bot_sent": 0,
+   "reasons": "⏳ كسر للأسفل وإعادة اختبار ناجحة عند 7,050 ← PUT؛ ",
+   "spot": 703.47,
+   "entry": 4.26,
+   "entry_src": "alpaca",
+   "val30": ""
+  }
+ ],
  "last": {
   "CALL": "2026-12-01T14:35-05:00",
-  "PUT": "2026-12-10T13:35-05:00"
+  "PUT": "2026-12-14T12:05-05:00"
  }
 }
