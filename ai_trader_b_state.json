@@ -850,15 +850,5 @@
    "on": true
   }
  ],
- "watch_notes": [],
- "trigger": {
-  "side": "PUT",
-  "kind": "zone",
-  "low": 7035,
-  "high": 7045,
-  "stop": 7062,
-  "until": "14:30",
-  "note": "إعادة اختبار المنطقة المكسورة من الأسفل ثم PUT",
-  "set": "2026-12-14T12:26-05:00"
- }
+ "watch_notes": []
 }
