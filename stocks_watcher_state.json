@@ -783,7 +783,8 @@
    "100 of every dollar an av makes leaves the city says jason calacanis robotaxi caps are good news for uber",
    "general mills to report q2 earnings what to expect from the stock",
    "live ventures stock drops 26 2 after reporting loss in fy26",
-   "pepsico stock looks undervalued is it a smart buy or risky bet"
+   "pepsico stock looks undervalued is it a smart buy or risky bet",
+   "rivian rivn unveils d2 robotaxi for uber targeting 2028 driverless launch"
   ],
   "DIS:CALL": [
    "skydance rises 5 as steep post merger slide pauses disney gains 2 netflix slips",
@@ -1657,7 +1658,10 @@
    "ai chips outgrew their own packaging per semianalysis it sees intel s emib t at 17 of 2 5d demand by 2030",
    "lattice semi upgraded by bofa securities",
    "g20 miami the trade war is the cold war",
-   "bank of america has lowered expectations for intel nasdaq intc stock price"
+   "bank of america has lowered expectations for intel nasdaq intc stock price",
+   "intel faces a securities class action alleging",
+   "taiwan semiconductor is down 21 in six months despite a reported 10 price hike plan what will it take to get tsm stock b",
+   "broadcom micron emerge as preferred picks as ai hardware faces risks in 2027 gf"
   ],
   "CVX:CALL": [
    "maine gas prices fall below 3 75 per gallon aaa says",
@@ -3027,12 +3031,6 @@
    "bitcoin price prediction can btc recover to 55 000 before christmas"
   ],
   "HOOD:PUT": [
-   "eth price prediction 70 crash below 1 383",
-   "italy s unicredit launches six year bitcoin certificate with gains capped at 65",
-   "bitcoin holds up better than ether as stocks slide etf outflows hit sixth day",
-   "why is the xrp bottom elusive",
-   "ripple price forecast xrp risks sliding below 0 90 as whales reduce exposure",
-   "how could new u s tariffs on 16 economies affect bitcoin s price",
    "what caused the bitcoin sell off in late 2026 weak demand and liquidations explained",
    "how does a 60 day negative coinbase premium signals weakening us bitcoin demand",
    "bitcoin falls below the rainbow chart s lowest band into fire sale territory",
@@ -3426,7 +3424,13 @@
    "crypto exchange kraken launches onchain usdc loans backed by bitcoin",
    "bitcoin at 45 000 polymarket puts the odds at 72 after a quantum scare and a hawkish fed",
    "strategy buys 500 more bitcoin sells 365 million in stock",
-   "bitcoin back below 47k as rates security jitters persist by investing com"
+   "bitcoin back below 47k as rates security jitters persist by investing com",
+   "bitcoin nears a weekly death cross what happened the last time it flashed",
+   "bitcoin whales add 125 000 btc as extreme fear hits 10 straight days",
+   "bitwise plans to list 10 crypto etps for retail investors on borsa italiana",
+   "bitcoin forecast quantum computing fears drag btc to 50 000",
+   "bitcoin s elliptic curve encryption is secure says michael saylor strategy just rose 3 after raising its preferred buyba",
+   "bitcoin is down roughly 45 this year is now the time to start dollar cost averaging"
   ],
   "AAPL:CALL": [
    "loop capital lowers apple stock price target on iphone shipment concerns",
@@ -4042,7 +4046,8 @@
    "tesla is still down 6 this year but cathie wood is defending it can tsla stock hit 500 by 2027",
    "promising automotive stocks to research december 1st",
    "why you need to pay attention to rivian stock",
-   "rivian s r2 is a hit is that enough to buy the stock before profits arrive"
+   "rivian s r2 is a hit is that enough to buy the stock before profits arrive",
+   "rivian rivn unveils d2 robotaxi for uber targeting 2028 driverless launch"
   ],
   "PFE:CALL": [
    "pfizer q3 preview analysts look to obesity pipeline amid diverging growth expectations pfe nyse",
@@ -4723,7 +4728,6 @@
    "dow rallies over 1 000 points and nasdaq gains 2 5 as stocks rebound"
   ],
   "CVX:PUT": [
-   "brazil biodiesel outlook b16 mandate likely delayed until august 2027 as diesel subsidies and el ni o raise i",
    "oil plunges as election shifts iran outlook",
    "iran reports more tanker fires in strait of hormuz",
    "gasoline prices set for major cut in t rkiye after global oil prices plunge",
@@ -5122,7 +5126,8 @@
    "fed officials consider faster hikes as higher prices seep into broader economy",
    "pm modi says west asia conflict pushed crude oil prices to usd 122 per barrel govt absorbed diesel price burden to prote",
    "bond traders see elliott s citgo deal imperiled by oil windfall",
-   "euro zone bond yields steady as oil prices rise on trump comments"
+   "euro zone bond yields steady as oil prices rise on trump comments",
+   "chattanooga gas prices fall 2 cents"
   ],
   "JPM:CALL": [
    "which profit leader pays the most with yields between 0 31 and 2 32 bank of america nyse bac exxon mobil nyse xom johnso",
@@ -6472,12 +6477,17 @@
    "news:strategy buys 500 bitcoin and raises preferred stock buyback limit to 5 billion",
    "news:bitcoin falls below 47 000 as traders price in more fed rate hikes",
    "news:bitcoin at 45 000 polymarket puts the odds at 72 after a quantum scare and a hawkish fed",
-   "news:bitcoin back below 47k as rates security jitters persist by investing com"
+   "news:bitcoin back below 47k as rates security jitters persist by investing com",
+   "news:bitcoin forecast quantum computing fears drag btc to 50 000"
   ],
   "RIVN:CALL:2026-12-31:12": [
    "down-0.15",
-   "stock1"
-  ]
+   "stock1",
+   "news:rivian rivn unveils d2 robotaxi for uber targeting 2028 driverless launch"
+  ],
+  "BAC:PUT:2026-12-31:45": [],
+  "CVX:PUT:2026-12-31:195": [],
+  "F:PUT:2026-12-31:12.5": []
  },
  "stock_level": {
   "UBER:PUT:2026-12-24:60": 1,
@@ -6486,15 +6496,6 @@
   "RIVN:CALL:2026-12-31:12": 1
  },
  "seen_macro": [
-  "trump pressed federal reserve to cut interest rates in email to board of governors sources say",
-  "trump reportedly emailed demand for interest rate cuts to fed",
-  "trump aide natalie harp urges federal reserve to lower interest rates ahead of policy announcement",
-  "fed broadcom and cpi the 18 hours that could define year end",
-  "us stock market today s p 500 flat nasdaq up 0 11 at the open as wall street awaits the fed",
-  "trump puts pressure on federal reserve ahead of expected interest rate hike",
-  "chipotle stock rallies as wall street sees upside in sauces chili crisp",
-  "fed could trigger gold price rally even if interest rates rise analysts say",
-  "investors expect fed to raise interest rates by 25 basis points reuters",
   "us stock market today s p 500 dow in red on fed jitters nasdaq flat as chip stocks edge higher",
   "global energy markets face heightened geopolitical uncertainty in 2027 rystad energy",
   "the full statement from the december 2026 bank of canada rate decision",
@@ -7085,7 +7086,16 @@
   "kenya cuts fuel prices as global petroleum costs decline",
   "wall st opens muted as ai sector seesaws after losses",
   "a bear sighting on wall street",
-  "us dollar strengthens again on hawkish federal reserve stance"
+  "us dollar strengthens again on hawkish federal reserve stance",
+  "dollar oil rally weigh on gold as 21k gram drops egp 35",
+  "us dollar forecast fed set to deliver a dovish rate hike",
+  "trump threatens presidential veto to thwart congressional restrictions on war against iran",
+  "canadian inflation eases makes case for rate hold in january",
+  "s p 500 could fall to 7 000 in 2027 as stifel warns of fresh fed rate hikes and higher interest rates hindustan times",
+  "interest rates move on central bank words before decisions",
+  "trump says us india nearing trade agreement ahead of g20",
+  "fed rate hikes not over musalem expects tightening to continue into next spring",
+  "what is the purchasing managers index pmi"
  ],
  "sharp": {
   "BAC:PUT:2026-12-24:46": 46.915,
