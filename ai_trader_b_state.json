@@ -974,15 +974,5 @@
    "on": true
   }
  ],
- "watch_notes": [],
- "trigger": {
-  "side": "PUT",
-  "kind": "zone",
-  "low": 6948,
-  "high": 6956,
-  "stop": 6968,
-  "until": "15:00",
-  "note": "أبقيت الشرط نفسه: رفض عند 6948–6956 تحت VWAP؛ لم يتغير.",
-  "set": "2026-12-15T12:23-05:00"
- }
+ "watch_notes": []
 }
