@@ -726,6 +726,14 @@ def gather(now, max_ask=None):
             parts.append("## " + d["line"])
     except Exception as e:  # noqa: BLE001
         parts.append(f"## خريطة الجاما: تعذرت ({type(e).__name__})")
+    try:                                      # 15/12/2026: سطر الآجلة الحي (B كتب «ES +1.5%» من أمس واليوم +0.5%)
+        import news_watch as nw
+        fl = nw.fut_live("ES")
+        if fl:
+            parts.append(f"## العقود الآجلة ES الآن (لحظي من Tastytrade، {now:%H:%M}): {fl[0] * 100:+.2f}% منذ تسوية الجلسة السابقة"
+                         " — استعمل هذا الرقم لا أرقام الأيام السابقة")
+    except Exception as e:  # noqa: BLE001
+        parts.append(f"## العقود الآجلة: تعذرت ({type(e).__name__})")
     try:                                      # H-3ZGAMMA (15/12/2026): مستويات خارجية صباحية، معلومة لا أمر
         import ext_levels as xl
         parts += ["## " + ln for ln in xl.lines(now.date().isoformat())]

@@ -13,3 +13,8 @@ def test_ext_levels_roundtrip(tmp_path, monkeypatch):
     assert ln[0].index("7,100") < ln[0].index("7,000") < ln[0].index("6,900")
     assert "صمد 1/5" in ln[0] and "GEX سالب" in ln[0]
     assert xl.lines("2026-12-16") == []
+
+
+def test_ai_trader_has_live_futures_line():
+    src = open("ai_trader.py", encoding="utf-8").read()
+    assert 'nw.fut_live("ES")' in src and "لا أرقام الأيام السابقة" in src
