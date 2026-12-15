@@ -41,8 +41,8 @@
     "m_breadth": 9
    },
    "entry_live": 2.07,
-   "last_pnl": 0.812,
-   "last_at": "2026-12-15T09:57-05:00",
+   "last_pnl": 0.333,
+   "last_at": "2026-12-15T10:12-05:00",
    "trough": -0.3092,
    "adv_max": 0.00264,
    "runner": {
@@ -207,8 +207,8 @@
     "m_breadth": 5
    },
    "entry_live": 3.63,
-   "last_pnl": -0.986,
-   "last_at": "2026-12-15T09:57-05:00",
+   "last_pnl": -0.983,
+   "last_at": "2026-12-15T10:12-05:00",
    "trough": -0.5639,
    "adv_max": 0.05601,
    "closed": {
@@ -256,8 +256,8 @@
     "m_breadth": 6
    },
    "entry_live": 3.2,
-   "last_pnl": -0.997,
-   "last_at": "2026-12-15T09:57-05:00",
+   "last_pnl": -0.991,
+   "last_at": "2026-12-15T10:12-05:00",
    "trough": -0.2936,
    "adv_max": 0.00911,
    "closed": {
@@ -306,8 +306,8 @@
     "m_breadth": 6
    },
    "entry_live": 2.96,
-   "last_pnl": -0.97,
-   "last_at": "2026-12-15T09:57-05:00",
+   "last_pnl": -0.997,
+   "last_at": "2026-12-15T10:12-05:00",
    "trough": -0.3348,
    "adv_max": 0.0193,
    "closed": {
@@ -357,8 +357,8 @@
     "m_breadth": 6
    },
    "entry_live": 2.08,
-   "last_pnl": 0.562,
-   "last_at": "2026-12-15T09:57-05:00",
+   "last_pnl": -0.038,
+   "last_at": "2026-12-15T10:12-05:00",
    "trough": -0.0865,
    "adv_max": 0.00101,
    "runner": {
@@ -419,8 +419,8 @@
     "m_breadth": 7
    },
    "entry_live": 1.03,
-   "last_pnl": -0.67,
-   "last_at": "2026-12-14T15:57-05:00",
+   "last_pnl": -0.783,
+   "last_at": "2026-12-15T10:12-05:00",
    "trough": -0.1226,
    "adv_max": 0.0084,
    "closed": {
@@ -474,8 +474,8 @@
     "m_driver_al": 1
    },
    "entry_live": 3.38,
-   "last_pnl": -0.997,
-   "last_at": "2026-12-15T09:57-05:00",
+   "last_pnl": -0.991,
+   "last_at": "2026-12-15T10:12-05:00",
    "trough": -0.3497,
    "adv_max": 0.01092,
    "closed": {
@@ -525,8 +525,8 @@
     "m_breadth": 7
    },
    "entry_live": 1.95,
-   "last_pnl": 0.144,
-   "last_at": "2026-12-15T09:57-05:00",
+   "last_pnl": -0.289,
+   "last_at": "2026-12-15T10:12-05:00",
    "trough": -0.1907,
    "adv_max": 0.00193,
    "closed": {
@@ -577,8 +577,8 @@
     "m_breadth": 7
    },
    "entry_live": 1.79,
-   "last_pnl": -0.961,
-   "last_at": "2026-12-15T09:57-05:00",
+   "last_pnl": -0.972,
+   "last_at": "2026-12-15T10:12-05:00",
    "trough": -0.3315,
    "adv_max": 0.01948,
    "closed": {
@@ -830,8 +830,8 @@
     "m_breadth": 7
    },
    "entry_live": 1.2,
-   "last_pnl": -0.967,
-   "last_at": "2026-12-15T09:57-05:00",
+   "last_pnl": -0.992,
+   "last_at": "2026-12-15T10:12-05:00",
    "trough": -0.2833,
    "adv_max": 0.01375,
    "closed": {
@@ -882,8 +882,8 @@
     "m_breadth": 7
    },
    "entry_live": 0.91,
-   "last_pnl": -0.681,
-   "last_at": "2026-12-15T09:57-05:00",
+   "last_pnl": -0.648,
+   "last_at": "2026-12-15T10:12-05:00",
    "trough": -0.2308,
    "adv_max": 0.03833,
    "closed": {
@@ -933,15 +933,17 @@
     "m_breadth": 4
    },
    "entry_live": 1.76,
-   "last_pnl": -0.057,
-   "last_at": "2026-12-15T09:57-05:00",
+   "last_pnl": 0.21,
+   "last_at": "2026-12-15T10:12-05:00",
    "trough": -0.6875,
    "adv_max": 0.0397,
    "closed": {
     "kind": "stop",
     "time": "2026-12-11T12:42-05:00",
     "pnl": -0.6875
-   }
+   },
+   "peak_after": 0.21,
+   "peak_after_at": "2026-12-15T10:12-05:00"
   },
   {
    "id": "BAC:PUT:2026-12-18:48",
@@ -983,8 +985,8 @@
     "m_breadth": 8
    },
    "entry_live": 1.38,
-   "last_pnl": 1.5,
-   "last_at": "2026-12-15T09:57-05:00",
+   "last_pnl": 1.676,
+   "last_at": "2026-12-15T10:12-05:00",
    "trough": -0.1197,
    "adv_max": 0.00094,
    "closed": {
@@ -992,8 +994,8 @@
     "time": "2026-12-11T15:57-05:00",
     "pnl": 0.8521
    },
-   "peak_after": 1.549,
-   "peak_after_at": "2026-12-14T15:57-05:00"
+   "peak_after": 1.676,
+   "peak_after_at": "2026-12-15T10:12-05:00"
   },
   {
    "id": "NFLX:PUT:2026-12-24:59",
@@ -1036,8 +1038,8 @@
     "m_breadth": 7
    },
    "entry_live": 1.93,
-   "last_pnl": -0.211,
-   "last_at": "2026-12-15T09:57-05:00",
+   "last_pnl": -0.077,
+   "last_at": "2026-12-15T10:12-05:00",
    "trough": -0.3763,
    "adv_max": 0.02152,
    "closed": {
@@ -1086,8 +1088,8 @@
     "m_breadth": 4
    },
    "entry_live": 1.07,
-   "last_pnl": 1.495,
-   "last_at": "2026-12-15T09:57-05:00",
+   "last_pnl": 1.72,
+   "last_at": "2026-12-15T10:12-05:00",
    "trough": -0.1682,
    "adv_max": 0.00032,
    "closed": {
@@ -1095,8 +1097,8 @@
     "time": "2026-12-11T15:57-05:00",
     "pnl": 0.6262
    },
-   "peak_after": 1.533,
-   "peak_after_at": "2026-12-14T13:12-05:00"
+   "peak_after": 1.72,
+   "peak_after_at": "2026-12-15T10:12-05:00"
   },
   {
    "id": "RIVN:CALL:2026-12-18:12.5",
@@ -1138,8 +1140,8 @@
     "m_breadth": 7
    },
    "entry_live": 0.91,
-   "last_pnl": -0.868,
-   "last_at": "2026-12-15T09:57-05:00",
+   "last_pnl": -0.879,
+   "last_at": "2026-12-15T10:12-05:00",
    "trough": -0.2308,
    "adv_max": 0.02184,
    "closed": {
@@ -1191,8 +1193,8 @@
     "m_driver_al": 1
    },
    "entry_live": 3.45,
-   "last_pnl": -0.825,
-   "last_at": "2026-12-15T09:57-05:00",
+   "last_pnl": -0.705,
+   "last_at": "2026-12-15T10:12-05:00",
    "trough": -0.2749,
    "adv_max": 0.02107,
    "closed": {
@@ -1240,8 +1242,8 @@
     "m_breadth": 4
    },
    "entry_live": 1.69,
-   "last_pnl": 2.237,
-   "last_at": "2026-12-15T09:57-05:00",
+   "last_pnl": 2.179,
+   "last_at": "2026-12-15T10:12-05:00",
    "trough": -0.0694,
    "adv_max": 0.00068,
    "runner": {
@@ -1301,8 +1303,8 @@
     "m_breadth": 7
    },
    "entry_live": 1.35,
-   "last_pnl": -0.511,
-   "last_at": "2026-12-15T09:57-05:00",
+   "last_pnl": -0.396,
+   "last_at": "2026-12-15T10:12-05:00",
    "trough": -0.554,
    "adv_max": 0.03109,
    "closed": {
@@ -1351,8 +1353,8 @@
     "m_breadth": 7
    },
    "entry_live": 1.54,
-   "last_pnl": 1.825,
-   "last_at": "2026-12-15T09:57-05:00",
+   "last_pnl": 2.117,
+   "last_at": "2026-12-15T10:12-05:00",
    "trough": -0.2792,
    "adv_max": 0.00905,
    "closed": {
@@ -1360,8 +1362,8 @@
     "time": "2026-12-09T12:12-05:00",
     "pnl": 1.1558
    },
-   "peak_after": 1.825,
-   "peak_after_at": "2026-12-15T09:57-05:00"
+   "peak_after": 2.117,
+   "peak_after_at": "2026-12-15T10:12-05:00"
   },
   {
    "id": "SOFI:PUT:2026-12-24:13",
@@ -1405,8 +1407,8 @@
     "m_driver_al": 1
    },
    "entry_live": 0.8,
-   "last_pnl": 0.012,
-   "last_at": "2026-12-15T09:57-05:00",
+   "last_pnl": 0.113,
+   "last_at": "2026-12-15T10:12-05:00",
    "trough": -0.2125,
    "adv_max": 0.01373,
    "closed": {
@@ -1414,8 +1416,8 @@
     "time": "2026-12-08T13:12-05:00",
     "pnl": -0.2125
    },
-   "peak_after": 0.012,
-   "peak_after_at": "2026-12-15T09:57-05:00"
+   "peak_after": 0.113,
+   "peak_after_at": "2026-12-15T10:12-05:00"
   },
   {
    "id": "BAC:PUT:2026-12-24:46",
@@ -1456,8 +1458,8 @@
     "m_breadth": 6
    },
    "entry_live": 0.97,
-   "last_pnl": 0.763,
-   "last_at": "2026-12-15T09:57-05:00",
+   "last_pnl": 0.773,
+   "last_at": "2026-12-15T10:12-05:00",
    "trough": -0.433,
    "adv_max": 0.00547
   },
@@ -1503,8 +1505,8 @@
     "m_driver_al": 1
    },
    "entry_live": 3.25,
-   "last_pnl": -0.305,
-   "last_at": "2026-12-15T09:57-05:00",
+   "last_pnl": -0.07,
+   "last_at": "2026-12-15T10:12-05:00",
    "trough": -0.219,
    "adv_max": 0.01303,
    "closed": {
@@ -1552,8 +1554,8 @@
     "m_breadth": 6
    },
    "entry_live": 3.58,
-   "last_pnl": 2.966,
-   "last_at": "2026-12-15T09:57-05:00",
+   "last_pnl": 3.641,
+   "last_at": "2026-12-15T10:12-05:00",
    "trough": -0.2069,
    "adv_max": 0.00214,
    "runner": {
@@ -1572,8 +1574,8 @@
     "time": "2026-12-08T10:42-05:00",
     "pnl": 0.7571
    },
-   "peak_after": 3.152,
-   "peak_after_at": "2026-12-14T12:27-05:00"
+   "peak_after": 3.641,
+   "peak_after_at": "2026-12-15T10:12-05:00"
   },
   {
    "id": "V:CALL:2026-12-18:450",
@@ -1616,8 +1618,8 @@
     "m_breadth": 6
    },
    "entry_live": 2.59,
-   "last_pnl": -0.961,
-   "last_at": "2026-12-15T09:57-05:00",
+   "last_pnl": -0.969,
+   "last_at": "2026-12-15T10:12-05:00",
    "trough": -0.6654,
    "adv_max": 0.00922,
    "closed": {
@@ -1666,16 +1668,16 @@
     "m_breadth": 9
    },
    "entry_live": 3.15,
-   "last_pnl": 2.782,
-   "last_at": "2026-12-15T09:57-05:00",
+   "last_pnl": 3.199,
+   "last_at": "2026-12-15T10:12-05:00",
    "trough": -0.3045,
    "closed": {
     "kind": "time",
     "time": "2026-12-11T15:57-05:00",
     "pnl": 0.6442
    },
-   "peak_after": 2.942,
-   "peak_after_at": "2026-12-14T12:57-05:00"
+   "peak_after": 3.199,
+   "peak_after_at": "2026-12-15T10:12-05:00"
   },
   {
    "id": "INTC:PUT:2026-12-18:53",
@@ -1717,8 +1719,8 @@
     "m_breadth": 8
    },
    "entry_live": 2.56,
-   "last_pnl": -0.061,
-   "last_at": "2026-12-15T09:57-05:00",
+   "last_pnl": -0.016,
+   "last_at": "2026-12-15T10:12-05:00",
    "trough": -0.3644,
    "adv_max": 0.03195,
    "closed": {
@@ -1773,8 +1775,8 @@
     "m_driver_al": 1
    },
    "entry_live": 3.03,
-   "last_pnl": -0.412,
-   "last_at": "2026-12-15T09:57-05:00",
+   "last_pnl": -0.164,
+   "last_at": "2026-12-15T10:12-05:00",
    "trough": -0.7846,
    "adv_max": 0.13494,
    "closed": {
@@ -1826,15 +1828,17 @@
     "m_driver_al": 1
    },
    "entry_live": 2.85,
-   "last_pnl": -0.232,
-   "last_at": "2026-12-15T09:57-05:00",
+   "last_pnl": 0.028,
+   "last_at": "2026-12-15T10:12-05:00",
    "trough": -0.5404,
    "adv_max": 0.05525,
    "closed": {
     "kind": "stop",
     "time": "2026-12-09T09:57-05:00",
     "pnl": -0.5404
-   }
+   },
+   "peak_after": 0.028,
+   "peak_after_at": "2026-12-15T10:12-05:00"
   },
   {
    "id": "RIVN:PUT:2026-12-24:12",
@@ -1877,8 +1881,8 @@
     "m_breadth": 8
    },
    "entry_live": 1.15,
-   "last_pnl": -0.667,
-   "last_at": "2026-12-15T09:57-05:00",
+   "last_pnl": -0.631,
+   "last_at": "2026-12-15T10:12-05:00",
    "trough": -0.2883,
    "adv_max": 0.02545,
    "closed": {
@@ -1929,8 +1933,8 @@
     "m_breadth": 8
    },
    "entry_live": 2.95,
-   "last_pnl": 1.723,
-   "last_at": "2026-12-15T09:57-05:00",
+   "last_pnl": 2.014,
+   "last_at": "2026-12-15T10:12-05:00",
    "trough": -0.2877,
    "adv_max": 0.00597,
    "closed": {
@@ -1983,8 +1987,8 @@
     "m_breadth": 3
    },
    "entry_live": 1.91,
-   "last_pnl": -0.419,
-   "last_at": "2026-12-15T09:57-05:00",
+   "last_pnl": -0.707,
+   "last_at": "2026-12-15T10:12-05:00",
    "trough": -0.5288,
    "adv_max": 0.00923,
    "closed": {
@@ -2033,8 +2037,8 @@
     "m_breadth": 9
    },
    "entry_live": 2.45,
-   "last_pnl": -0.123,
-   "last_at": "2026-12-15T09:57-05:00",
+   "last_pnl": -0.09,
+   "last_at": "2026-12-15T10:12-05:00",
    "trough": -0.4139,
    "adv_max": 0.04223,
    "closed": {
@@ -2083,15 +2087,17 @@
     "m_breadth": 8
    },
    "entry_live": 2.35,
-   "last_pnl": -0.222,
-   "last_at": "2026-12-15T09:57-05:00",
+   "last_pnl": 0.013,
+   "last_at": "2026-12-15T10:12-05:00",
    "trough": -0.3419,
    "adv_max": 0.0193,
    "closed": {
     "kind": "stop",
     "time": "2026-12-09T09:57-05:00",
     "pnl": -0.3419
-   }
+   },
+   "peak_after": 0.013,
+   "peak_after_at": "2026-12-15T10:12-05:00"
   },
   {
    "id": "MSTR:PUT:2026-12-18:56",
@@ -2136,8 +2142,8 @@
     "m_driver_al": 1
    },
    "entry_live": 3.25,
-   "last_pnl": -0.38,
-   "last_at": "2026-12-15T09:57-05:00",
+   "last_pnl": -0.275,
+   "last_at": "2026-12-15T10:12-05:00",
    "trough": -0.2428,
    "adv_max": 0.02408,
    "closed": {
@@ -2186,8 +2192,8 @@
     "m_breadth": 8
    },
    "entry_live": 1.63,
-   "last_pnl": 1.331,
-   "last_at": "2026-12-15T09:57-05:00",
+   "last_pnl": 1.638,
+   "last_at": "2026-12-15T10:12-05:00",
    "trough": -0.3926,
    "adv_max": 0.01065,
    "closed": {
@@ -2239,8 +2245,8 @@
     "m_breadth": 8
    },
    "entry_live": 3.02,
-   "last_pnl": -0.631,
-   "last_at": "2026-12-15T09:57-05:00",
+   "last_pnl": -0.362,
+   "last_at": "2026-12-15T10:12-05:00",
    "trough": -0.3658,
    "adv_max": 0.02819,
    "closed": {
@@ -2290,8 +2296,8 @@
     "m_breadth": 7
    },
    "entry_live": 1.51,
-   "last_pnl": -0.331,
-   "last_at": "2026-12-15T09:57-05:00",
+   "last_pnl": -0.146,
+   "last_at": "2026-12-15T10:12-05:00",
    "trough": -0.4834,
    "adv_max": 0.02465,
    "closed": {
@@ -2339,8 +2345,8 @@
     "m_breadth": 9
    },
    "entry_live": 2.53,
-   "last_pnl": -0.952,
-   "last_at": "2026-12-15T09:57-05:00",
+   "last_pnl": -0.917,
+   "last_at": "2026-12-15T10:12-05:00",
    "trough": -0.2937,
    "adv_max": 0.01196,
    "closed": {
@@ -2392,8 +2398,8 @@
     "m_breadth": 9
    },
    "entry_live": 3.25,
-   "last_pnl": -0.985,
-   "last_at": "2026-12-15T09:57-05:00",
+   "last_pnl": -0.979,
+   "last_at": "2026-12-15T10:12-05:00",
    "trough": -0.7681,
    "adv_max": 0.01523,
    "closed": {
@@ -2441,8 +2447,8 @@
     "m_breadth": 5
    },
    "entry_live": 1.48,
-   "last_pnl": 0.878,
-   "last_at": "2026-12-15T09:57-05:00",
+   "last_pnl": 1.061,
+   "last_at": "2026-12-15T10:12-05:00",
    "trough": -0.1622,
    "adv_max": 0.00241,
    "closed": {
@@ -2450,8 +2456,8 @@
     "time": "2026-12-11T15:57-05:00",
     "pnl": 0.3851
    },
-   "peak_after": 0.878,
-   "peak_after_at": "2026-12-15T09:57-05:00"
+   "peak_after": 1.061,
+   "peak_after_at": "2026-12-15T10:12-05:00"
   },
   {
    "id": "UBER:PUT:2026-12-24:60",
@@ -2466,7 +2472,7 @@
    "strength": 8.1,
    "earn": "2027-02-03",
    "status": "open",
-   "peak": 0.607,
+   "peak": 0.786,
    "alerts": {
     "warn": "2026-12-14T09:57-05:00"
    },
@@ -2492,8 +2498,8 @@
     "m_breadth": 5
    },
    "entry_live": 1.21,
-   "last_pnl": 0.607,
-   "last_at": "2026-12-15T09:57-05:00",
+   "last_pnl": 0.786,
+   "last_at": "2026-12-15T10:12-05:00",
    "trough": -0.3248,
    "adv_max": 0.00195
   },
@@ -2537,8 +2543,8 @@
     "m_breadth": 6
    },
    "entry_live": 1.51,
-   "last_pnl": 1.42,
-   "last_at": "2026-12-15T09:57-05:00",
+   "last_pnl": 1.739,
+   "last_at": "2026-12-15T10:12-05:00",
    "trough": -0.4268,
    "adv_max": 0.00458,
    "closed": {
@@ -2589,8 +2595,8 @@
     "m_breadth": 9
    },
    "entry_live": 2.49,
-   "last_pnl": 1.289,
-   "last_at": "2026-12-15T09:57-05:00",
+   "last_pnl": 1.59,
+   "last_at": "2026-12-15T10:12-05:00",
    "trough": -0.3855,
    "adv_max": 0.0077,
    "closed": {
@@ -2641,8 +2647,8 @@
     "m_breadth": 9
    },
    "entry_live": 3.09,
-   "last_pnl": 1.994,
-   "last_at": "2026-12-15T09:57-05:00",
+   "last_pnl": 2.819,
+   "last_at": "2026-12-15T10:12-05:00",
    "trough": -0.4498,
    "adv_max": 0.00844,
    "closed": {
@@ -2650,8 +2656,8 @@
     "time": "2026-12-11T15:57-05:00",
     "pnl": 0.2071
    },
-   "peak_after": 2.298,
-   "peak_after_at": "2026-12-14T12:57-05:00"
+   "peak_after": 2.819,
+   "peak_after_at": "2026-12-15T10:12-05:00"
   },
   {
    "id": "NVDA:PUT:2026-12-18:121",
@@ -2693,15 +2699,17 @@
     "m_breadth": 11
    },
    "entry_live": 2.78,
-   "last_pnl": -0.051,
-   "last_at": "2026-12-15T09:57-05:00",
+   "last_pnl": 0.327,
+   "last_at": "2026-12-15T10:12-05:00",
    "trough": -0.2993,
    "adv_max": 0.0023,
    "closed": {
     "kind": "time",
     "time": "2026-12-11T15:57-05:00",
     "pnl": -0.2585
-   }
+   },
+   "peak_after": 0.327,
+   "peak_after_at": "2026-12-15T10:12-05:00"
   },
   {
    "id": "UBER:PUT:2026-12-31:60",
@@ -2716,7 +2724,7 @@
    "strength": 7.3,
    "earn": "2027-02-03",
    "status": "open",
-   "peak": 0.449,
+   "peak": 0.551,
    "alerts": {
     "warn": "2026-12-14T10:12-05:00"
    },
@@ -2742,8 +2750,8 @@
     "m_breadth": 11
    },
    "entry_live": 1.57,
-   "last_pnl": 0.449,
-   "last_at": "2026-12-15T09:57-05:00",
+   "last_pnl": 0.551,
+   "last_at": "2026-12-15T10:12-05:00",
    "trough": -0.2628,
    "adv_max": 0.00768
   },
@@ -2787,8 +2795,8 @@
     "m_breadth": 11
    },
    "entry_live": 3.04,
-   "last_pnl": -0.598,
-   "last_at": "2026-12-15T09:57-05:00",
+   "last_pnl": -0.49,
+   "last_at": "2026-12-15T10:12-05:00",
    "trough": -0.3345,
    "adv_max": 0.0065,
    "closed": {
@@ -2838,8 +2846,8 @@
     "m_breadth": 11
    },
    "entry_live": 0.99,
-   "last_pnl": -0.768,
-   "last_at": "2026-12-15T09:57-05:00",
+   "last_pnl": -0.674,
+   "last_at": "2026-12-15T10:12-05:00",
    "trough": -0.5789,
    "adv_max": 0.0552,
    "closed": {
@@ -2939,8 +2947,8 @@
     "m_breadth": 11
    },
    "entry_live": 1.12,
-   "last_pnl": -0.455,
-   "last_at": "2026-12-15T09:57-05:00",
+   "last_pnl": -0.321,
+   "last_at": "2026-12-15T10:12-05:00",
    "trough": -0.5446,
    "adv_max": 0.01914,
    "closed": {
@@ -2992,8 +3000,8 @@
     "m_breadth": 5
    },
    "entry_live": 2.67,
-   "last_pnl": 0.212,
-   "last_at": "2026-12-15T09:57-05:00",
+   "last_pnl": 0.193,
+   "last_at": "2026-12-15T10:12-05:00",
    "trough": -0.1856,
    "adv_max": 0.00193
   },
@@ -3010,7 +3018,7 @@
    "strength": 7.2,
    "earn": "2027-02-10",
    "status": "open",
-   "peak": 0.009,
+   "peak": 0.026,
    "alerts": {
     "warn": "2026-12-14T09:57-05:00",
     "broken": "2026-12-14T10:27-05:00"
@@ -3046,8 +3054,8 @@
     "m_driver_al": 1
    },
    "entry_live": 3.34,
-   "last_pnl": -0.217,
-   "last_at": "2026-12-15T09:57-05:00",
+   "last_pnl": 0.026,
+   "last_at": "2026-12-15T10:12-05:00",
    "trough": -0.315,
    "adv_max": 0.01777
   },
@@ -3098,8 +3106,8 @@
     "m_breadth": 9
    },
    "entry_live": 0.82,
-   "last_pnl": -0.241,
-   "last_at": "2026-12-15T09:57-05:00",
+   "last_pnl": -0.322,
+   "last_at": "2026-12-15T10:12-05:00",
    "trough": -0.3448,
    "adv_max": 0.02807,
    "closed": {
@@ -3121,7 +3129,7 @@
    "strength": 8.9,
    "earn": "2027-01-15",
    "status": "open",
-   "peak": 0.314,
+   "peak": 0.524,
    "alerts": {},
    "be": 0.3,
    "entry_src": "alpaca",
@@ -3151,8 +3159,8 @@
     "m_breadth": 4
    },
    "entry_live": 1.05,
-   "last_pnl": 0.181,
-   "last_at": "2026-12-15T09:57-05:00",
+   "last_pnl": 0.524,
+   "last_at": "2026-12-15T10:12-05:00",
    "trough": -0.0476
   },
   {
@@ -3168,7 +3176,7 @@
    "strength": 7.0,
    "earn": "2027-01-29",
    "status": "open",
-   "peak": 0.107,
+   "peak": 0.221,
    "alerts": {},
    "be": 0.3,
    "entry_src": "alpaca",
@@ -3201,8 +3209,8 @@
     "m_driver_al": -1
    },
    "entry_live": 3.1,
-   "last_pnl": 0.107,
-   "last_at": "2026-12-15T09:57-05:00",
+   "last_pnl": 0.221,
+   "last_at": "2026-12-15T10:12-05:00",
    "trough": -0.1173,
    "adv_max": 0.00061
   },
@@ -3219,7 +3227,7 @@
    "strength": 6.7,
    "earn": "2027-02-10",
    "status": "open",
-   "peak": 0.141,
+   "peak": 0.176,
    "alerts": {},
    "be": 0.3,
    "entry_src": "alpaca",
@@ -3249,8 +3257,8 @@
     "m_breadth": 6
    },
    "entry_live": 0.89,
-   "last_pnl": 0.129,
-   "last_at": "2026-12-15T09:57-05:00",
+   "last_pnl": 0.176,
+   "last_at": "2026-12-15T10:12-05:00",
    "trough": -0.0824,
    "adv_max": 0.00128
   },
@@ -3302,15 +3310,17 @@
     "m_driver_al": 0
    },
    "entry_live": 0.88,
-   "last_pnl": -0.058,
-   "last_at": "2026-12-15T09:57-05:00",
+   "last_pnl": 0.012,
+   "last_at": "2026-12-15T10:12-05:00",
    "trough": -0.0814,
    "adv_max": 0.00843,
    "closed": {
     "kind": "stop",
     "time": "2026-12-14T13:27-05:00",
     "pnl": -0.0581
-   }
+   },
+   "peak_after": 0.012,
+   "peak_after_at": "2026-12-15T10:12-05:00"
   },
   {
    "id": "MSTR:PUT:2026-12-31:55",
@@ -3360,8 +3370,8 @@
     "m_driver_al": 0
    },
    "entry_live": 3.29,
-   "last_pnl": 0.032,
-   "last_at": "2026-12-15T09:57-05:00",
+   "last_pnl": 0.209,
+   "last_at": "2026-12-15T10:12-05:00",
    "trough": -0.1917,
    "adv_max": 0.01468,
    "closed": {
@@ -3369,8 +3379,8 @@
     "time": "2026-12-14T13:42-05:00",
     "pnl": -0.1917
    },
-   "peak_after": 0.032,
-   "peak_after_at": "2026-12-15T09:57-05:00"
+   "peak_after": 0.209,
+   "peak_after_at": "2026-12-15T10:12-05:00"
   },
   {
    "id": "INTC:PUT:2026-12-31:53",
@@ -3415,8 +3425,8 @@
     "m_breadth": 8
    },
    "entry_live": 3.32,
-   "last_pnl": 0.13,
-   "last_at": "2026-12-15T09:57-05:00",
+   "last_pnl": 0.099,
+   "last_at": "2026-12-15T10:12-05:00",
    "trough": -0.0452,
    "adv_max": 0.00066
   },
@@ -3433,7 +3443,7 @@
    "strength": 7.5,
    "earn": "2027-01-29",
    "status": "open",
-   "peak": 0.041,
+   "peak": 0.115,
    "alerts": {},
    "be": 0.3,
    "entry_src": "alpaca",
@@ -3466,10 +3476,156 @@
     "m_driver_al": -1
    },
    "entry_live": 2.2,
-   "last_pnl": 0.041,
-   "last_at": "2026-12-15T09:57-05:00",
+   "last_pnl": 0.115,
+   "last_at": "2026-12-15T10:12-05:00",
    "trough": -0.1009,
    "adv_max": 7e-05
+  },
+  {
+   "id": "MSTR:PUT:2026-12-24:55",
+   "ticker": "MSTR",
+   "side": "PUT",
+   "exp": "2026-12-24",
+   "strike": 55.0,
+   "entry": 3.25,
+   "time": "2026-12-15T10:12-05:00",
+   "entry_spot": 56.91,
+   "entry_spy": 695.93,
+   "strength": 9.4,
+   "earn": "2027-02-04",
+   "status": "open",
+   "peak": 0.0,
+   "alerts": {},
+   "be": 0.3,
+   "entry_src": "alpaca",
+   "entry_yahoo": 3.2,
+   "stop_frac": 0.0373,
+   "agent": {
+    "verdict": "أعدّل",
+    "why": "الاتجاه هابط (تحت المتوسطين، -11.8% خلال 5 أيام، كسر أدنى 20 يوماً) لكن السهم ممتد 24% تحت متوسط 20 يوماً والدخول بعد هبوط -3.8% اليوم متأخر، ومعه تعادل بعيد 9.1% ودلتا 0.375 فقط.",
+    "change": "انتظار ارتداد نحو 59-59.9 ثم الدخول بوت، أو اختيار سترايك أقرب للسعر (57-58) بدلتا أعلى لتقليل مسافة التعادل، مع وقف فوق 59.9."
+   },
+   "entry_spr": 0.031,
+   "ctx": {
+    "news_b": 0.0,
+    "news_e": 1.0,
+    "flow_b": 0.0,
+    "flow_e": 0.0,
+    "bull": 0.0,
+    "bear": 8.0,
+    "dte": 9,
+    "delta": 0.38,
+    "z": 0.63,
+    "score": 10.0,
+    "earn_in_life": false,
+    "exdiv_in_life": false,
+    "m_lead_val": 0.0029,
+    "m_lead": 0,
+    "m_breadth": 7,
+    "m_driver": "IBIT",
+    "m_driver_move": -0.0389,
+    "m_driver_al": 1
+   },
+   "entry_live": 3.3,
+   "last_pnl": -0.046,
+   "last_at": "2026-12-15T10:12-05:00",
+   "trough": -0.0462
+  },
+  {
+   "id": "INTC:PUT:2026-12-31:51",
+   "ticker": "INTC",
+   "side": "PUT",
+   "exp": "2026-12-31",
+   "strike": 51.0,
+   "entry": 2.88,
+   "time": "2026-12-15T10:12-05:00",
+   "entry_spot": 51.8,
+   "entry_spy": 695.93,
+   "strength": 8.0,
+   "earn": "2027-01-28",
+   "status": "open",
+   "peak": 0.0,
+   "alerts": {},
+   "be": 0.3,
+   "entry_src": "alpaca",
+   "entry_yahoo": 2.88,
+   "stop_frac": 0.036,
+   "agent": {
+    "verdict": "أعدّل",
+    "why": "الاتجاه هابط (تحت المتوسطين، زخم 5 أيام -6.4%، أضعف من السوق بـ2.4%) لكن السعر ممتد 8% تحت متوسط 20 يوماً ويختبر دعم 51، والتعادل يحتاج 7.1% بدلتا 0.42 وتكلفة 288$.",
+    "change": "انتظر كسر دعم 51 بإغلاق واضح أو ارتداداً فاشلاً قرب 52.2–52.9 قبل الدخول، أو اختر سترايك أقرب للسعر (52–53) بدلتا أعلى لتقليل مسافة التعادل، وحدّد الوقف بحسب المستوى لا 53.66 فقط."
+   },
+   "entry_spr": 0.053,
+   "ctx": {
+    "news_b": 0.0,
+    "news_e": 2.0,
+    "flow_b": 0.0,
+    "flow_e": 0.0,
+    "bull": 0.0,
+    "bear": 5.5,
+    "dte": 16,
+    "delta": 0.42,
+    "z": 0.49,
+    "score": 10.0,
+    "earn_in_life": false,
+    "exdiv_in_life": false,
+    "m_lead_val": 0.0029,
+    "m_lead": 0,
+    "m_breadth": 7
+   },
+   "entry_live": 2.83,
+   "last_pnl": -0.059,
+   "last_at": "2026-12-15T10:12-05:00",
+   "trough": -0.059
+  },
+  {
+   "id": "JPM:PUT:2026-12-24:285",
+   "ticker": "JPM",
+   "side": "PUT",
+   "exp": "2026-12-24",
+   "strike": 285.0,
+   "entry": 3.45,
+   "time": "2026-12-15T10:12-05:00",
+   "entry_spot": 290.85,
+   "entry_spy": 695.93,
+   "strength": 7.9,
+   "earn": "2027-01-14",
+   "status": "open",
+   "peak": 0.0,
+   "alerts": {},
+   "be": 0.3,
+   "entry_src": "alpaca",
+   "entry_yahoo": 3.45,
+   "stop_frac": 0.0099,
+   "agent": {
+    "verdict": "أعدّل",
+    "why": "الاتجاه هابط والسوق ضعيف والأخبار سلبية، لكن RSI 22 وهبوط -6.7% في 5 أيام يجعلان الدخول متأخراً، والسعر قريب من السترايك 285 ويحتاج 3.2% للتعادل، وسجل البوت على السهم 0 رابحة من 4.",
+    "change": "انتظر ارتداداً نحو 293–295 (مقاومة الأمس) ثم ادخل بوت، أو اختر عقداً أبعد قليلاً بسترايك أعلى قرب 290 بدلاً من ملاحقة القاع الحالي."
+   },
+   "entry_spr": 0.123,
+   "ctx": {
+    "news_b": 0.0,
+    "news_e": 0.0,
+    "flow_b": 0.0,
+    "flow_e": 1.0,
+    "bull": 0.0,
+    "bear": 7.0,
+    "dte": 9,
+    "delta": 0.32,
+    "z": 0.68,
+    "score": 8.0,
+    "earn_in_life": false,
+    "exdiv": "2027-01-06",
+    "exdiv_in_life": false,
+    "m_lead_val": 0.0029,
+    "m_lead": 0,
+    "m_breadth": 7
+   },
+   "entry_live": 3.45,
+   "last_pnl": -0.116,
+   "last_at": "2026-12-15T10:12-05:00",
+   "trough": -0.1159,
+   "adv_max": 0.00055
   }
  ],
  "summary_date": "2026-12-14"
