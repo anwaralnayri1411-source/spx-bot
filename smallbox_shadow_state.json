@@ -39,8 +39,8 @@
    "capital": 2.29,
    "entry_cash": 0.71,
    "peak": 0.06,
-   "last_pnl": -0.87,
-   "quotes": 64,
+   "last_pnl": -0.71,
+   "quotes": 65,
    "t60_pnl": "",
    "t60_time": "",
    "eod_pnl": "",
@@ -77,8 +77,8 @@
    "capital": 1.4,
    "entry_cash": -1.4,
    "peak": 0.0,
-   "last_pnl": "",
-   "quotes": 0,
+   "last_pnl": -0.3,
+   "quotes": 1,
    "t60_pnl": "",
    "t60_time": "",
    "eod_pnl": "",
@@ -108,6 +108,76 @@
    ],
    "capital": 2.26,
    "entry_cash": -2.26,
+   "peak": 0.09,
+   "last_pnl": 0.09,
+   "quotes": 1,
+   "t60_pnl": "",
+   "t60_time": "",
+   "eod_pnl": "",
+   "eod_time": "",
+   "hold_pnl": "",
+   "hold_time": "",
+   "managed_pnl": "",
+   "managed_out": "",
+   "managed_time": ""
+  },
+  {
+   "id": "20261215T0954|vert|box:2026-12-15|bnc|3|700.45",
+   "kind": "vert",
+   "pos_id": "box:2026-12-15|bnc|3|700.45",
+   "date": "2026-12-15",
+   "side": "CALL",
+   "exp": "2026-12-16",
+   "entry_time": "2026-12-15T09:54-05:00",
+   "entry_spot": 698.96,
+   "legs": [
+    {
+     "occ": "SPY261216C00699000",
+     "strike": 699.0,
+     "side": "CALL",
+     "qty": 1
+    },
+    {
+     "occ": "SPY261216C00702000",
+     "strike": 702.0,
+     "side": "CALL",
+     "qty": -1
+    }
+   ],
+   "capital": 1.71,
+   "entry_cash": -1.71,
+   "peak": 0.0,
+   "last_pnl": "",
+   "quotes": 0,
+   "t60_pnl": "",
+   "t60_time": "",
+   "eod_pnl": "",
+   "eod_time": "",
+   "hold_pnl": "",
+   "hold_time": "",
+   "managed_pnl": "",
+   "managed_out": "",
+   "managed_time": ""
+  },
+  {
+   "id": "20261215T0954|em05|box:2026-12-15|bnc|3|700.45",
+   "kind": "em05",
+   "pos_id": "box:2026-12-15|bnc|3|700.45",
+   "date": "2026-12-15",
+   "side": "CALL",
+   "exp": "2026-12-16",
+   "entry_time": "2026-12-15T09:54-05:00",
+   "entry_spot": 698.96,
+   "legs": [
+    {
+     "occ": "SPY261216C00705000",
+     "strike": 705.0,
+     "side": "CALL",
+     "qty": 1
+    }
+   ],
+   "capital": 1.72,
+   "entry_cash": -1.72,
    "peak": 0.0,
    "last_pnl": "",
    "quotes": 0,
@@ -199,7 +269,8 @@
   "2026-12-14|brk|62|702.53",
   "2026-12-14|bnc|63|701.87",
   "2026-12-14|brk|68|700.42",
-  "2026-12-15|brk|2|700.60"
+  "2026-12-15|brk|2|700.60",
+  "2026-12-15|bnc|3|700.45"
  ],
  "condor_days": [
   "2026-12-08",
