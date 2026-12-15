@@ -216,6 +216,50 @@ def manage(e, p, bid, now):
     return False, ""
 
 
+LV_GAP, LV_TOUCH, LV_BREAK = 5.0, 1.0, 2.0      # H-V93 حياً (s0G)
+
+
+def lq_spot_spx():
+    import live_quotes as lq
+    return lq.spot("SPX")[0]
+
+
+def gamma_levels(lv):
+    """مستويات خريطة الجاما مرتبة: الدعوم والمقاومات والجداران والمحور وخط التحول."""
+    if not lv:
+        return []
+    xs = list(lv.get("res") or []) + list(lv.get("sup") or []) + [lv.get(k) for k in ("call_wall", "put_wall", "pivot", "flip")]
+    return sorted({float(x) for x in xs if x})
+
+
+def level_step(e, S, levels, bucket):
+    """H-V93 (s0G): إدارة بمستويات الخريطة. يُستدعى كل تشغيل بسعر SPX؛ القرار عند تغيّر شمعة 5د (bucket).
+    عند لمس المستوى التالي: إغلاق متجاوز له بنقطتين = اختراق (أرضية وهدف تالٍ)، وإلا رفض فيخرج. بعد الاختراق: عودة خلف الأرضية = خروج.
+    يرجع (أغلق؟، السبب). منطق صافٍ."""
+    if S is None:
+        return False, ""
+    k = 1 if e["side"] == "CALL" else -1
+    if "lv" not in e:
+        ahead = [x for x in levels if k * (x - S) >= LV_GAP]
+        e["lv"] = (min(ahead) if k > 0 else max(ahead)) if ahead else None
+        e["lv_bar"] = bucket
+    lv, fl = e.get("lv"), e.get("lv_floor")
+    if lv is not None and k * (S - lv) >= -LV_TOUCH:
+        e["lv_touch"] = True
+    if bucket == e.get("lv_bar"):
+        return False, ""
+    e["lv_bar"] = bucket
+    if fl is not None and k * (S - fl) < 0:
+        return True, "عودة خلف المستوى"
+    if lv is not None and e.get("lv_touch"):
+        if k * (S - lv) >= LV_BREAK:
+            ahead = [x for x in levels if k * (x - lv) >= LV_GAP]
+            e["lv_floor"], e["lv"], e["lv_touch"] = lv, ((min(ahead) if k > 0 else max(ahead)) if ahead else None), False
+        else:
+            return True, "رفض عند المستوى"
+    return False, ""
+
+
 def manage_late(e, p, bid, expiry):
     """المراحل المتأخرة (H-STOPSTAGES): +100% ← الدخول، +200% ← +50%، +300% ← 60% من القمة؛ ويرتفع الوقف بعد فحصه."""
     E = e["entry"]
@@ -265,7 +309,7 @@ def left_text(v, day):
 # ====================== استراتيجية «استمرار الترند بعد التصحيح» (H-TRENDPB) ======================
 # نسخ ثابتة لا تدخل التطور: كل نسخة تضيف شيئاً واحداً على سابقتها (التسجيل في CLAUDE.md 13/11/2026).
 V9 = {"score": 4, "adx": 15, "price": 5.0, "stop": 0.6, "exit": "tp100", "ladder": 10, "cap": 12, "sess": "rth", "trig": "any"}
-STRAT = [("s0", 0), ("s1", 1), ("s2", 2), ("s3", 3), ("s0b", 0), ("s0f", 0), ("s0v", 0), ("s0q", 0), ("s0j", 0), ("s0x", 0), ("s0h", 0), ("s0d", 0), ("s0r", 0), ("s0k", 0), ("s0p", 0), ("s0w", 0), ("s0i", 0), ("s0e", 0), ("s0o", 0), ("s0L", 0)]   # المستوى: 1 خروج الهيكل، 2 فلتر اليوم، 3 دخول الهيكل
+STRAT = [("s0", 0), ("s1", 1), ("s2", 2), ("s3", 3), ("s0b", 0), ("s0f", 0), ("s0v", 0), ("s0q", 0), ("s0j", 0), ("s0x", 0), ("s0h", 0), ("s0d", 0), ("s0r", 0), ("s0k", 0), ("s0p", 0), ("s0w", 0), ("s0i", 0), ("s0e", 0), ("s0o", 0), ("s0L", 0), ("s0G", 0)]   # المستوى: 1 خروج الهيكل، 2 فلتر اليوم، 3 دخول الهيكل
 STRAT_NAMES = {"s0": "v9 مجمّدة", "s1": "+ خروج يتبع الهيكل", "s2": "+ فلتر نوع اليوم", "s3": "+ دخول الهيكل (MSS ثم FVG)",
                "s0b": "v7g7 مجمّدة (سلّم 5ن×6)", "s0f": "v9 + الانقلاب (إغلاق ثم عكس)",
                "s0v": "v9 + VWAP مُصلَح + الارتداد السريع", "s0q": "v9 على فريمي الدقيقة و5د",
@@ -276,7 +320,7 @@ STRAT_NAMES = {"s0": "v9 مجمّدة", "s1": "+ خروج يتبع الهيكل"
                "s0i": "عكس v9 في أيام الضيق",
                "s0e": "v9 + رفع الوقف إلى الدخول عند +30%",
                "s0o": "v9 القديمة: وقف ثابت −60% (مرجع V9.1)",
-               "s0L": "V9.1 تتوقف بعد أول خسارة في اليوم"}
+               "s0L": "V9.1 تتوقف بعد أول خسارة في اليوم", "s0G": "V9.2 تخرج عند رفض مستوى خريطة الجاما"}
 STRAT_PARAMS = {"s0b": {"ladder": 5, "cap": 6},                    # s0b (24/11/2026): v7g7 بالقيد الشرعي، CLAUDE.md
                 "s0f": {"flip": True},                             # s0f (25/11/2026): H-FLIP، CLAUDE.md
                 "s0v": {"vwap": True, "fastrev": True},            # s0v (30/11/2026): H-FASTREV، CLAUDE.md
@@ -292,7 +336,8 @@ STRAT_PARAMS = {"s0b": {"ladder": 5, "cap": 6},                    # s0b (24/11/
                 "s0i": {"invert": True},                           # s0i (10/12/2026): H-V9FLIP، CLAUDE.md
                 "s0e": {"copy": True, "be": 0.3},                  # s0e (10/12/2026): H-V9BE، CLAUDE.md
                 "s0o": {"copy": True, "trail": None},              # s0o (15/12/2026): V9 قبل V9.1 مرجعاً، CLAUDE.md
-                "s0L": {"copy": True, "sit": True, "trail": "A"}}  # s0L (15/12/2026): H-V9SIT، CLAUDE.md
+                "s0L": {"copy": True, "sit": True, "trail": "A"},
+                "s0G": {"copy": True, "trail": "A", "levels": "gamma"}}  # s0G (15/12/2026): H-V93 حياً، CLAUDE.md  # s0L (15/12/2026): H-V9SIT، CLAUDE.md
 V92 = {"side_cap": 3, "sit": True}   # V9.2 (15/12/2026، قرار المستخدم «طبّق V9.2 الآن»): 3 صفقات لكل جهة يومياً، ولا دخول بعد أول خسارة
 V91_TRAIL = "A"      # V9.1 (15/12/2026، قرار المستخدم): الوقف المتحرك بدرجات على s0 ومرآتيها
 RETIRED = {"s0c"}   # H-CHOP أُلغي قبل أن يتداول (1/12/2026)
@@ -1149,6 +1194,17 @@ def main(argv):
                     closed, why = manage_struct(e, v["params"], q["bid"], now, structure_broken(ctx, e["side"], e["t"]))
                 else:
                     closed, why = manage(e, v["params"], q["bid"], now)
+                    if not closed and v["params"].get("levels") == "gamma":
+                        if "spx_lv" not in locals():
+                            try:
+                                import gamma_map as gm
+                                spx_lv = (lq_spot_spx(), gamma_levels(gm.read_latest(day)))
+                            except Exception as x:  # noqa: BLE001
+                                print("s0G:", type(x).__name__, x)
+                                spx_lv = (None, [])
+                        closed, why = level_step(e, spx_lv[0], spx_lv[1], now.strftime("%H:") + f"{now.minute // 5 * 5:02d}")
+                        if closed:
+                            e["usd"] = round((q["bid"] - e["entry"]) * 100, 2)
                 if closed:
                     e["exit_px"], e["exit_t"] = q["bid"], now.strftime("%H:%M")
                     v["closed"].append(e)

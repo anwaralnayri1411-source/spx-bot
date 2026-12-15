@@ -95,3 +95,31 @@ def test_v92_migration_on_saved_state():
     ml.ensure_strat(st, "2026-12-15")
     p = [v for v in st["strat"] if v["vid"] == "s0"][0]["params"]
     assert p["side_cap"] == 3 and p["sit"] is True and p["v92_from"] == "2026-12-15"
+
+
+def test_s0g_level_step_reject_and_break():
+    import mgt_lab as ml
+    lv = ml.gamma_levels({"res": [6950, 6975], "sup": [6925], "call_wall": 7000, "put_wall": 6900, "pivot": None, "flip": None})
+    assert lv == [6900, 6925, 6950, 6975, 7000]
+    e = {"side": "CALL"}
+    assert ml.level_step(e, 6930, lv, "13:40") == (False, "") and e["lv"] == 6950
+    assert ml.level_step(e, 6949.5, lv, "13:40") == (False, "")          # لمس داخل الشمعة نفسها
+    assert ml.level_step(e, 6946, lv, "13:45") == (True, "رفض عند المستوى")
+    e2 = {"side": "CALL"}
+    ml.level_step(e2, 6930, lv, "13:40")
+    ml.level_step(e2, 6951, lv, "13:40")
+    assert ml.level_step(e2, 6953, lv, "13:45") == (False, "") and e2["lv_floor"] == 6950 and e2["lv"] == 6975
+    assert ml.level_step(e2, 6949, lv, "13:50") == (True, "عودة خلف المستوى")
+    e3 = {"side": "PUT"}
+    ml.level_step(e3, 6945, lv, "14:30")
+    assert e3["lv"] == 6925
+    assert ml.level_step({"side": "CALL"}, None, lv, "x") == (False, "")
+
+
+def test_s0g_registered_as_copy():
+    import mgt_lab as ml
+    assert ml.STRAT_PARAMS["s0G"] == {"copy": True, "trail": "A", "levels": "gamma"}
+    st = {"strat": []}
+    ml.ensure_strat(st, "2026-12-15")
+    g = [v for v in st["strat"] if v["vid"] == "s0G"][0]
+    assert g["params"]["exit"] == "tp100" and g["params"]["levels"] == "gamma"

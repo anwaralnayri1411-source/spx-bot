@@ -155,5 +155,5 @@ def test_s0e_copies_s0_entry_independently():
     e0 = {"t": "2026-12-10T10:00-05:00", "side": "PUT", "entry": 5.0, "peak": 5.0}
     ml.open_copies(st, e0)
     got = {v["vid"]: v["open"] for v in st["strat"] if v["open"]}
-    assert got == {"s0e": [e0], "s0o": [e0], "s0L": [e0]} and got["s0e"][0] is not e0 and got["s0o"][0] is not e0
+    assert got == {"s0e": [e0], "s0o": [e0], "s0L": [e0], "s0G": [e0]} and got["s0e"][0] is not e0 and got["s0o"][0] is not e0
     assert "s0e" in ml.REGIME_SKIP
