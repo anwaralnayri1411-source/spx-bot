@@ -435,3 +435,4 @@ id,project,tag,sym,side,strike,exp,entry_time,entry,edge,strength,out,out_time,o
 20261210T1057|stocks|chase_em|MSTR|PUT|60|2026-12-24,stocks,chase_em,MSTR,PUT,60.0,2026-12-24,2026-12-10T10:57-05:00,3.09,3.5,6.2,tp,2026-12-15T09:37-05:00,0.602,0.602,201
 20261209T1012|stocks|market_against|UBER|PUT|65|2026-12-24,stocks,market_against,UBER,PUT,65.0,2026-12-24,2026-12-09T10:12-05:00,3.42,7.5,9.1,tp,2026-12-15T09:42-05:00,0.506,0.506,283
 20261211T1012|stocks|market_against|BAC|PUT|45|2026-12-31,stocks,market_against,BAC,PUT,45.0,2026-12-31,2026-12-11T10:12-05:00,0.95,4.5,7.2,tp,2026-12-15T09:42-05:00,0.505,0.505,139
+20261214T1012|stocks|market_against|UBER|PUT|60|2026-12-31,stocks,market_against,UBER,PUT,60.0,2026-12-31,2026-12-14T10:12-05:00,1.29,5.0,6.8,tp,2026-12-15T09:47-05:00,0.512,0.512,68
