@@ -11054,3 +11054,16 @@ The U.S. centr",3.09,3.55,0.1489,306.28,0.0224,7,أبقِ,خبر ضد العقد
 2026-12-15T12:40-05:00,NFLX:PUT:2026-12-31:58,NFLX,PUT,macro_quiet,"with/weak/medium: Fed's preferred gauge of inflation climbs ahead of possible rate hike - ABC News - Breaking News, Latest News and Videos",1.6,1.62,0.0125,58.155,0.0302,13,أبقِ,الخبر في صالح العقد
 2026-12-15T12:40-05:00,BAC:PUT:2026-12-31:45,BAC,PUT,macro_quiet,"against/weak/medium: Fed's preferred gauge of inflation climbs ahead of possible rate hike - ABC News - Breaking News, Latest News and Videos",1.05,1.62,0.5429,43.94,-0.0002,13,أبقِ,خبر ضد العقد لكن تأثيره محدود، راقب
 2026-12-15T12:40-05:00,JPM:PUT:2026-12-24:285,JPM,PUT,macro_quiet,"against/weak/medium: Fed's preferred gauge of inflation climbs ahead of possible rate hike - ABC News - Breaking News, Latest News and Videos",3.45,3.15,-0.087,289.75,0.0283,8,أبقِ,خبر ضد العقد لكن تأثيره محدود، راقب
+2026-12-15T12:46-05:00,MSTR:PUT:2026-12-24:55,MSTR,PUT,news,with/medium: MSTR Breaks Below $70.28 Support - Stock Traders Daily,3.25,2.75,-0.1538,57.32,0.0972,8,أبقِ,الخبر في صالح العقد | الفكرة قائمة لكن العقد -15%؛ التزم بالوقف عند −40%
+2026-12-15T13:03-05:00,HOOD:PUT:2026-12-31:65,HOOD,PUT,news,against/medium: JonesTrading Begins Coverage on Robinhood Markets (NASDAQ:HOOD) - MarketBeat,3.46,3.9,0.1272,64.46,0.0453,13,فكّر بالخروج,خبر ضد العقد
+2026-12-15T13:05-05:00,MSTR:PUT:2026-12-24:55,MSTR,PUT,sharp,-0.95% في 15د,3.25,,,57.83,0.1051,8,فكّر بالخروج,السهم يتحرك ضدك
+2026-12-15T13:05-05:00,SOFI:PUT:2026-12-31:13@2026-12-15,SOFI,PUT,sharp,-0.78% في 15د,0.96,,,12.21,0.0139,13,فكّر بالخروج,السهم يتحرك ضدك
+2026-12-15T13:06-05:00,MSTR:PUT:2026-12-24:55,MSTR,PUT,stock,-2.00% منذ الدخول,3.25,,,58.05,0.1085,8,فكّر بالخروج,السهم يتحرك ضدك
+2026-12-15T13:06-05:00,HOOD:PUT:2026-12-24:65@2026-12-15,HOOD,PUT,sharp,-0.82% في 15د,3.01,,,64.82,0.0437,8,فكّر بالخروج,السهم يتحرك ضدك
+2026-12-15T13:07-05:00,MSTR:PUT:2026-12-24:55,MSTR,PUT,sharp,-1.93% في 15د,3.25,,,58.33,0.1128,8,فكّر بالخروج,السهم يتحرك ضدك
+2026-12-15T13:08-05:00,NVDA:PUT:2026-12-31:115,NVDA,PUT,sharp,-1.06% في 15د,3.5,,,122.05,0.0864,13,فكّر بالخروج,السهم يتحرك ضدك
+2026-12-15T13:09-05:00,UBER:PUT:2026-12-24:60,UBER,PUT,news,against/medium: Rivian Targets 10000 D2 Robotaxis for Uber by 2028 - cwibc.co.id,1.17,2.13,0.8205,58.485,-0.0059,8,فكّر بالخروج,احمِ ربحك الحالي | خبر ضد العقد
+2026-12-15T13:09-05:00,INTC:PUT:2026-12-31:52,INTC,PUT,news,"with/medium: After Nvidia, ransomware gang now says it breached Intel - Notebookcheck",2.64,2.75,0.0417,52.615,0.0619,13,أبقِ,الخبر في صالح العقد
+2026-12-15T13:09-05:00,HOOD:PUT:2026-12-31:65,HOOD,PUT,news,"with/medium: Bitcoin price falls 4.7%: Is $39,000 the next bottom? - Crypto News",3.46,3.65,0.0549,65.16,0.0556,13,أبقِ,الخبر في صالح العقد
+2026-12-15T13:09-05:00,MSTR:PUT:2026-12-24:55,MSTR,PUT,driver,البتكوين +2.0%,3.25,2.3,-0.2923,58.41,0.114,8,فكّر بالخروج,البتكوين انقلب ضدك | السهم يتحرك ضدك
+2026-12-15T13:14-05:00,HOOD:PUT:2026-12-31:61,HOOD,PUT,sharp,-0.86% في 15د,2.35,2.0,-0.1489,64.79,0.0948,13,فكّر بالخروج,السهم يتحرك ضدك
