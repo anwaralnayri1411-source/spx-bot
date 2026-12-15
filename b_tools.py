@@ -640,6 +640,11 @@ def levels_text(ctx):
             L.append(d["line"])
     except Exception as e:  # noqa: BLE001
         L.append(f"خريطة الجاما: تعذرت ({type(e).__name__})")
+    try:                                      # H-3ZGAMMA (15/12/2026): مستويات خارجية صباحية، معلومة لا أمر
+        import ext_levels as xl
+        L += xl.lines(ctx["now"].date().isoformat())
+    except Exception as e:  # noqa: BLE001
+        L.append(f"المستويات الخارجية: تعذرت ({type(e).__name__})")
     return "\n".join(L)
 
 

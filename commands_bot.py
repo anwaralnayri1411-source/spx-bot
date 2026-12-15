@@ -414,8 +414,13 @@ def gamma_cmd():
     except Exception as e:
         print("تعذرت خريطة الجاما:", e)
         out = None
+    try:                                      # H-3ZGAMMA: مستويات خارجية مسجلة اليوم، معلومة لا أمر
+        import ext_levels as xl
+        ext = xl.text(now.date().isoformat())
+    except Exception:  # noqa: BLE001
+        ext = ""
     if out:
-        return ("photo", out[1], out[2])
+        return ("photo", out[1], (out[2] + ("\n\n" + ob.esc(ext) if ext else ""))[:1024])   # حد تعليق الصورة في تيليجرام
     d = gm.read_latest()
     if d and d.get("line"):
         return f"🗺️ آخر خريطة جاما محفوظة ({ob.esc(d.get('t', ''))}):\n{ob.esc(d['line'])}\nالخريطة الحية تعمل 9:15–16:00 نيويورك أيام التداول."

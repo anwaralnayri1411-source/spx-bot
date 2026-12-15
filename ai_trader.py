@@ -676,6 +676,11 @@ def gather(now, max_ask=None):
             parts.append("## " + d["line"])
     except Exception as e:  # noqa: BLE001
         parts.append(f"## خريطة الجاما: تعذرت ({type(e).__name__})")
+    try:                                      # H-3ZGAMMA (15/12/2026): مستويات خارجية صباحية، معلومة لا أمر
+        import ext_levels as xl
+        parts += ["## " + ln for ln in xl.lines(now.date().isoformat())]
+    except Exception as e:  # noqa: BLE001
+        parts.append(f"## المستويات الخارجية: تعذرت ({type(e).__name__})")
     try:
         import news_watch as nw
         parts.append("## أخبار الليل والصباح\n" + "\n".join(nw.night_context(now.date().isoformat(), None, "CALL", limit=4)))
