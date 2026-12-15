@@ -346,6 +346,56 @@ def memory_text(mem):
     return "\n".join(L)
 
 
+# H-BPREBUY (15/12/2026، قرار المستخدم «اعرض عليه الدرس قبل الشراء»): مراجعة قصيرة قبل كل شراء لـB. تذكير لا منع.
+PREBUY_SCHEMA = {"type": "object", "additionalProperties": False,
+                 "properties": {"decision": {"type": "string", "enum": ["تأكيد", "إلغاء"]},
+                                "matched_lessons": {"type": "array", "items": {"type": "string"}},
+                                "why": {"type": "string"}},
+                 "required": ["decision", "matched_lessons", "why"]}
+
+
+def prebuy_text(d, mem, st, day):
+    b = d.get("buy") or {}
+    sym = str(b.get("symbol") or "")
+    today = [c for c in st.get("closed", []) if str(c.get("exit_time", ""))[:10] == day]
+    opened = [p for p in st.get("positions", []) if str(p.get("time", ""))[:10] == day]
+    L = ["## مراجعة قبل الشراء (تذكير لا منع؛ القرار لك)",
+         f"الشراء المقترح: {sym} · وقف {b.get('stop_price')} · هدف {b.get('target_price')} · يلغيه: {b.get('invalidation', '')}",
+         f"قراءتك: {d.get('market_read', '')}", "", "## صفقاتك اليوم"]
+    L += [f"- {c.get('time', '')[11:16]} {c.get('side')} {c.get('strike'):g} ← خرجت {c.get('exit_time', '')[11:16]} "
+          f"({c.get('why', '')}) {c.get('pnl', 0):+.0f}$" for c in today] or ["- لا صفقات مغلقة اليوم."]
+    L += [f"- مفتوحة: {p.get('time', '')[11:16]} {p.get('side')} {p.get('strike'):g}" for p in opened]
+    L += ["", memory_text(mem), "",
+          "## المطلوب",
+          "1) اذكر في matched_lessons أرقام الدروس التي يطابق شرطها هذه الصفقة (فارغة إن لم يطابق شيء).",
+          "2) إن خسرت اليوم صفقة بالاتجاه نفسه، فهل هذه تكرار لها؟",
+          "3) في why: لماذا هذه الصفقة مختلفة عن الدرس المطابق، أو لماذا تلغيها. جملتان على الأكثر.",
+          "4) decision: «تأكيد» أو «إلغاء». أنت حر في الحالتين."]
+    return "\n".join(L)
+
+
+def prebuy_review(d, mem, st, day, now, client=None):
+    """يرجع (القرار بعد المراجعة، ملاحظة السجل). أي فشل أو نفاد ميزانية = الشراء كما هو مع ملاحظة."""
+    if spent_today(now) >= B_DAILY_USD - B_RESERVE:
+        return d, "مراجعة الدروس: تُخطيت (الميزانية)"
+    try:
+        if client is None:
+            import anthropic
+            client = anthropic.Anthropic(api_key=(os.getenv("ANTHROPIC_API_KEY") or "").strip(), timeout=120.0)
+        r = client.messages.create(model=B_MODEL, max_tokens=1500, messages=[{"role": "user", "content": prebuy_text(d, mem, st, day)}],
+                                   output_config={"effort": "low", "format": {"type": "json_schema", "schema": PREBUY_SCHEMA}})
+        _agent_log(now, "prebuy", r, B_MODEL)
+        v = json.loads(next(x.text for x in r.content if getattr(x, "type", "") == "text"))
+    except Exception as e:  # noqa: BLE001
+        print("مراجعة الدروس:", type(e).__name__, e)
+        return d, f"مراجعة الدروس: تعذرت ({type(e).__name__})"
+    ids = ", ".join(v.get("matched_lessons") or []) or "لا درس"
+    if v.get("decision") == "إلغاء":
+        return (dict(d, action="انتظار", wait_reason=f"ألغيت الشراء بعد مراجعة الدروس: {v.get('why', '')}"),
+                f"مراجعة الدروس: ألغى ({ids}) {v.get('why', '')}")
+    return d, f"مراجعة الدروس: أكّد ({ids}) {v.get('why', '')}"
+
+
 def mark_used(mem, ids):
     for x in mem["lessons"]:
         if x["id"] in (ids or []):
@@ -1727,6 +1777,9 @@ def run_book(now, force, no_send, no_ai, cache, learner=False):
         if d:
             st["decisions"] = st.get("decisions", 0) + 1
             st["decisions_today"] = st.get("decisions_today", 0) + 1
+            pre_note = ""
+            if learner and d.get("action") == "شراء":
+                d, pre_note = prebuy_review(d, mem, st, day, now)
             own_note = own_update(st, d, now) if not learner else ""
             blocked = own_block(st, day) if not learner and d.get("action") == "شراء" else None
             if blocked:
@@ -1736,6 +1789,8 @@ def run_book(now, force, no_send, no_ai, cache, learner=False):
                                              B_LAST_BUY if learner else None)
             if own_note:
                 note = f"{note} | {own_note}".strip(" |")
+            if pre_note:
+                note = f"{note} | {pre_note}".strip(" |")
             if learner and d.get("lessons_used"):
                 mark_used(mem, d["lessons_used"])
                 save_memory(mem)
