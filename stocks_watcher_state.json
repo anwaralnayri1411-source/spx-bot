@@ -825,7 +825,8 @@
    "there s one bogeyman that could derail wall street s uber bullish forecasts for 2027",
    "mom speaks out as report questions uber safety abc news",
    "uber stock hits 52 week low amid tesla cybercab pricing concerns",
-   "ferrovial n v fer stock price news quote and history"
+   "ferrovial n v fer stock price news quote and history",
+   "axon enterprise inc axon stock price news quote and history"
   ],
   "DIS:CALL": [
    "skydance rises 5 as steep post merger slide pauses disney gains 2 netflix slips",
@@ -1736,7 +1737,8 @@
    "intel intc faces expanded class period in pending securities lawsuit",
    "ai weekly bubble watch financing fears",
    "intel corporation nasdaq intc investors bronstein",
-   "qualcomm stock hits its lowest since july"
+   "qualcomm stock hits its lowest since july",
+   "the s p 500 fell 1 1 monday here s what that cost a retiree with 500 000 in an index fund"
   ],
   "CVX:CALL": [
    "maine gas prices fall below 3 75 per gallon aaa says",
@@ -3109,7 +3111,6 @@
    "bitcoin price prediction can btc recover to 55 000 before christmas"
   ],
   "HOOD:PUT": [
-   "bitcoin price trades near 61 300 as tech stock futures rally",
    "bitcoin surfaces again us markets resume the rise",
    "btc price at 9 am cst on nov 27 2026",
    "binance founder cz speaks about bitcoin s drop is 60 000 still a good price",
@@ -3508,7 +3509,8 @@
    "evening update for bitcoin 15 12 2026",
    "bitcoin price forecast btc usd 45 843 51 800 upside target on fed hike fears and 289m etf outflows",
    "bitcoin is now down 64 from its peak what happens next",
-   "bitcoin price battles to hold 45k as bulls suffer 349 million liquidation blow"
+   "bitcoin price battles to hold 45k as bulls suffer 349 million liquidation blow",
+   "xrp price at dec 15 2026 at 10am est crypto prediction market"
   ],
   "AAPL:CALL": [
    "loop capital lowers apple stock price target on iphone shipment concerns",
@@ -4013,7 +4015,10 @@
    "should nvidia nvda investors worry about control weaknesses and rising competitive pressure",
    "nvidia stock hold your breath and sell the stock could drop to 100",
    "nvidia s historic stock wipeout erases all gains since jensen huang s return as ceo what the nvda crash m",
-   "nvda nvidia stock hits fresh 52 week low as ai fears deepen"
+   "nvda nvidia stock hits fresh 52 week low as ai fears deepen",
+   "why nvidia shares are sliding even as other tech names gain",
+   "bofa sees a durable edge at nvidia nvda what is it",
+   "nvidia stock hits new low on relaxed chip financing"
   ],
   "AMZN:PUT": [
    "amazon com price target lowered to 300 from 325 at scotiabank",
@@ -4371,10 +4376,6 @@
    "ford f recalls over 704 000 vehicles over carbon monoxide leak risk"
   ],
   "XOM:PUT": [
-   "occidental petroleum unveils bold 6 billion debt plan",
-   "eog s 8 dividend raise is a bet on surviving any oil cycle",
-   "midday need to know oil prices rebound chip stocks rally more spy nysearca",
-   "us oil and gas stocks rise as crude prices climb on iran tensions",
    "oil up 2 as iran official says country will keep enriched nuclear material",
    "no magic wand for bringing down energy prices",
    "ethanol group calls governors rfs waiver request absurd urges epa to deny it",
@@ -4770,7 +4771,11 @@
    "washington claimed iran is not selling any oil under its blockade tehran says otherwise",
    "six weeks of double digit declines in benchmark diesel price",
    "gas prices continue to trend lower",
-   "trump defends iran war oil shocks in front of g20 leaders proud of what i did"
+   "trump defends iran war oil shocks in front of g20 leaders proud of what i did",
+   "bp to shrink oil output in chief meg o neill s strategy overhaul",
+   "new bill could lower gas prices in florida",
+   "us gasoline prices fall to lowest since early march as crude oil slides 25 from late october",
+   "oil extends losses as global demand concerns overshadow geopolitical risks"
   ],
   "MSFT:CALL": [
    "forget the 12 month squeeze microsoft is primed for an explosive ai payoff",
@@ -4809,10 +4814,6 @@
    "dow rallies over 1 000 points and nasdaq gains 2 5 as stocks rebound"
   ],
   "CVX:PUT": [
-   "s p 500 futures rise as oil falls nvidia sinks on huang affair",
-   "gold silver rise as iran diplomacy pressures crude dollar weakens kitco am report",
-   "gas is about to drop below 4 for the first time since july",
-   "oil falls on renewed deal hopes 8 key items shaping the stock market monday",
    "brent oil falls 4 percent on iran deal hopes",
    "florida gas prices hit four month low as drivers see relief at the pump aaa says",
    "international oil prices fall together wti drops 3 4 brent down 3 8",
@@ -5208,7 +5209,11 @@
    "washington claimed iran is not selling any oil under its blockade tehran says otherwise",
    "six weeks of double digit declines in benchmark diesel price",
    "gas prices continue to trend lower",
-   "trump defends iran war oil shocks in front of g20 leaders proud of what i did"
+   "trump defends iran war oil shocks in front of g20 leaders proud of what i did",
+   "bp to shrink oil output in chief meg o neill s strategy overhaul",
+   "new bill could lower gas prices in florida",
+   "us gasoline prices fall to lowest since early march as crude oil slides 25 from late october",
+   "oil extends losses as global demand concerns overshadow geopolitical risks"
   ],
   "JPM:CALL": [
    "which profit leader pays the most with yields between 0 31 and 2 32 bank of america nyse bac exxon mobil nyse xom johnso",
@@ -6648,7 +6653,10 @@
    "news:oil prices fall to four month low as demand worries outweigh threats",
    "news:oil falls further as global surplus prospects outweigh hormuz risks",
    "news:wholesale inflation falls on lower gas prices but underlying issues emerge economy u s news",
-   "news:crude prices pressured as oil flows still leaving the middle east"
+   "news:crude prices pressured as oil flows still leaving the middle east",
+   "news:bp to shrink oil output in chief meg o neill s strategy overhaul",
+   "news:us gasoline prices fall to lowest since early march as crude oil slides 25 from late october",
+   "news:oil extends losses as global demand concerns overshadow geopolitical risks"
   ],
   "F:PUT:2026-12-31:12.5": [
    "up0.25"
@@ -6682,7 +6690,9 @@
    "news:oil falls further as global surplus prospects outweigh hormuz risks",
    "news:wholesale inflation falls on lower gas prices but underlying issues emerge economy u s news",
    "news:crude prices pressured as oil flows still leaving the middle east",
-   "news:washington claimed iran is not selling any oil under its blockade tehran says otherwise"
+   "news:washington claimed iran is not selling any oil under its blockade tehran says otherwise",
+   "news:us gasoline prices fall to lowest since early march as crude oil slides 25 from late october",
+   "news:oil extends losses as global demand concerns overshadow geopolitical risks"
   ],
   "MSTR:PUT:2026-12-24:55": [
    "stock1",
@@ -6707,7 +6717,8 @@
   "CVX:PUT:2026-12-31:190": [],
   "NFLX:PUT:2026-12-31:58": [],
   "NVDA:PUT:2026-12-31:115": [
-   "news:nvda nvidia stock hits fresh 52 week low as ai fears deepen"
+   "news:nvda nvidia stock hits fresh 52 week low as ai fears deepen",
+   "news:nvidia stock hits new low on relaxed chip financing"
   ],
   "SOFI:PUT:2026-12-31:13@2026-12-15": []
  },
@@ -6719,12 +6730,6 @@
   "INTC:PUT:2026-12-31:51": 1
  },
  "seen_macro": [
-  "anthropic stock why analysts are betting on another 35 rally",
-  "modi s trade focused tour highlights push to diversify beyond the us amid trump tariffs",
-  "opinion my crops are dying is this trump s golden age for agriculture",
-  "modi begins four country trade blitz as india looks to exploit gaps left by trump",
-  "trump wants the world s lowest interest rates here s how switzerland is staying at zero",
-  "dow s p 500 nasdaq futures signal weak open on dec 10 ahead of us cpi inflation data release key factors in focus",
   "trump blasts federal reserve as interest rates rise again",
   "november cpi forecast shows persistent core inflation",
   "fed raises rates to 4 25 percent as investors await cpi data",
@@ -7318,7 +7323,13 @@
   "inflation rate dips to 13 92 in november nbs",
   "explained trump and xi are meeting for the fourth time this year why is a us china trade deal still elusive",
   "coinbase takes on wall street with 57 us stock perpetuals",
-  "nvidia just introduced buy now pay later to the ai boom that s not a good sign for wall street"
+  "nvidia just introduced buy now pay later to the ai boom that s not a good sign for wall street",
+  "top cd rates today dec 15 2026 lock in up to up to 5 15",
+  "mortgage rates today december 15 2026 30 year refinance rate drops 22 basis points",
+  "fed s preferred gauge of inflation climbs ahead of possible rate hike abc news",
+  "dollar shrugs off hot core ppi sterling looks to cpi as boe decision remains open",
+  "jpmorgan now has wall street s lowest s p 500 target here s what s worrying it",
+  "ons earnings data error does it change the april 2027 state pension rise"
  ],
  "sharp": {
   "UBER:PUT:2026-12-24:60": 61.32,
