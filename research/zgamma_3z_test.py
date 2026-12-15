@@ -6,7 +6,10 @@ import pandas as pd
 import yfinance as yf
 
 DAY = sys.argv[1] if len(sys.argv) > 1 else "2026-12-14"
-LV = {"2026-12-14": [7150, 7125, 7100, 7050, 7030, 7000, 6950]}
+LV = {"2026-12-14": [7150, 7125, 7100, 7050, 7030, 7000, 6950],
+      "2026-12-15": [7125, 7075, 7050, 7025, 7000, 6950, 6900]}      # صورة 3z تحديث 8:10 ص، سُجّلت 8:50
+OURS = {"2026-12-15": [7100, 7050, 7000, 6950, 6900]}            # gamma_map 8:40 ص: المحور، م1–2، د1–2 (الجداران 7100/6900)
+ZG = {"2026-12-14": (7138, 7100, (7075, 7173)), "2026-12-15": (7100, 7000, ())}  # (Zero Gamma، المغناطيس، وصفي)
 R = 10
 x = yf.Ticker("^GSPC").history(start=DAY, end=str((pd.Timestamp(DAY) + pd.Timedelta(days=1)).date()), interval="5m")
 x.index = x.index.tz_convert("America/New_York")
@@ -44,23 +47,28 @@ def score(levels):
 
 
 print(f"{DAY}: افتتاح {g.Open.iloc[0]:.2f} أعلى {g.High.max():.2f} أدنى {g.Low.min():.2f} إغلاق {g.Close.iloc[-1]:.2f}")
-for lv in LV[DAY]:
+for lv in sorted(set(LV[DAY]) | set(OURS.get(DAY, [])), reverse=True):
     r = react(g, lv, lv)
     m = g[(g.Low <= lv + 1) & (g.High >= lv - 1)]
-    print(f"  {lv}: {'صمد' if r == [1] else 'اختُرق' if r == [0] else 'لم يُلمس/لم يُحسم'} | أول لمس {m.index[0].strftime('%H:%M') if len(m) else '-'}")
-h, n = score(LV[DAY])
-random.seed(1); rs = []
-for k in range(300):
-    a, b = score([lv + random.choice([-1, 1]) * random.uniform(8, 30) for lv in LV[DAY]])
-    rs.append(a / b if b else 0)
-rs.sort()
-print(f"3z: صمد {h}/{n} = {h / n:.0%}" if n else "3z: لا مستويات محسومة")
-print(f"العشوائي: متوسط {sum(rs) / len(rs):.0%}، المئين 90 {rs[270]:.0%}، المئين 95 {rs[285]:.0%}")
+    who = "+".join(k for k, v in (("3z", LV[DAY]), ("نحن", OURS.get(DAY, []))) if lv in v)
+    print(f"  {lv} [{who}]: {'صمد' if r == [1] else 'اختُرق' if r == [0] else 'لم يُلمس/لم يُحسم'} | أول لمس {m.index[0].strftime('%H:%M') if len(m) else '-'}")
+for name, L in (("3z", LV[DAY]), ("خريطتنا", OURS.get(DAY))):
+    if not L:
+        continue
+    h, n = score(L)
+    random.seed(1); rs = []
+    for k in range(300):
+        a, b = score([lv + random.choice([-1, 1]) * random.uniform(8, 30) for lv in L])
+        rs.append(a / b if b else 0)
+    rs.sort()
+    print(f"{name}: صمد {h}/{n} = {h / n:.0%}" if n else f"{name}: لا مستويات محسومة")
+    print(f"  العشوائي: متوسط {sum(rs) / len(rs):.0%}، المئين 90 {rs[270]:.0%}، المئين 95 {rs[285]:.0%}")
 # وصفي: عبور 7100، والسرعة تحت/فوق 7138
 c = g.Close
-print("عبورات 7100 (إغلاق 5د):", int(((c > 7100) != (c.shift() > 7100)).iloc[1:].sum()))
+zg, mag, desc = ZG[DAY]
+print(f"عبورات {mag} (إغلاق 5د):", int(((c > mag) != (c.shift() > mag)).iloc[1:].sum()))
 rng = (g.High - g.Low)
-print(f"متوسط مدى الشمعة: تحت 7138 {rng[c < 7138].mean():.2f} ({(c < 7138).sum()} شمعة)، فوقها {rng[c >= 7138].mean() if (c >= 7138).any() else float('nan'):.2f} ({(c >= 7138).sum()})")
-for lv in (7075, 7173):
+print(f"متوسط مدى الشمعة: تحت {zg} {rng[c < zg].mean():.2f} ({(c < zg).sum()} شمعة)، فوقها {rng[c >= zg].mean() if (c >= zg).any() else float('nan'):.2f} ({(c >= zg).sum()})")
+for lv in desc:
     m = g[(g.Low <= lv + 1) & (g.High >= lv - 1)]
     print(f"وصفي {lv}: أول لمس {m.index[0].strftime('%H:%M') if len(m) else '-'}")
