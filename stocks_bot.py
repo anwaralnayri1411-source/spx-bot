@@ -1706,6 +1706,11 @@ def analyze(force):
                             "contracts": contracts})       # يُتابَع بصمت للمقارنة بالمرسل
             continue
         s.update(S=S, contracts=contracts, stop=struct_stop(side, S, s["info"]))
+        try:   # H-STOCKGEX: جاما السهم معلومة في الرسالة (لا شرط)
+            import stock_gamma as sg
+            s["gex"] = sg.read(chains, S)
+        except Exception as e:  # noqa: BLE001
+            print("تعذر حساب جاما السهم:", tk, type(e).__name__, e)
         ideas.append(s)
     ideas.sort(key=lambda x: -x["strength"])
     kept, cnt = [], {"CALL": 0, "PUT": 0}
@@ -1840,7 +1845,7 @@ def idea_caption(i):
     if ed is not None and ed <= date.fromisoformat(k["exp"]):
         flags = " 🚨أرباح"
     lv = [x.replace("├ ", "").replace("└ ", "") for x in stock_levels(i, k)]
-    return "\n".join([
+    out = "\n".join([
         f"🔔 <b>توصية الشركات | {ob.esc(i['ticker'])} {side} {'🟢' if call else '🔴'}</b> | ⭐ {i['strength']:.1f}{flags} #توصية",
     ] + ([f"🔁 <b>{ob.nth_label(i['nth'])}</b> — العقد السابق ({i['prev']['strike']:,.1f}) رابح "
           f"{(i['prev'].get('last_pnl') or 0) * 100:+.0f}%"] if i.get("nth") else []) + [
@@ -1855,6 +1860,21 @@ def idea_caption(i):
         lv[0], lv[1],
         "💰 الوقف على السهم، فالخسارة عنده متغيرة؛ وأقصى خسارة نظرية = سعر العقد",
         "⚠️ <i>تعليمي وليست توصية. لا تلاحق السعر فوق +10%.</i>"])
+    return _with_gex(out, i, k)
+
+
+def _with_gex(cap, i, k):
+    """H-STOCKGEX: يضيف سطر الجاما قبل سطر التحذير الأخير إن بقي التعليق ضمن حد تليجرام (1024)."""
+    try:
+        import stock_gamma as sg
+        gl = sg.line(i.get("gex"), i["side"], k)
+    except Exception:  # noqa: BLE001
+        gl = ""
+    if not gl:
+        return cap
+    head, _, tail = cap.rpartition("\n")
+    new = f"{head}\n{gl}\n{tail}"
+    return new if len(new) <= 1024 else cap
 
 
 def idea_keyboard(i):
@@ -1907,6 +1927,11 @@ def send_ideas(a, ideas):
         if mid:
             ok += 1
             first = first or mid
+        try:   # H-STOCKGEX: سجل القياس لكل توصية مرسلة
+            import stock_gamma as sg
+            sg.log(ob.now_ny().isoformat(timespec="minutes"), i["ticker"], side, i.get("gex"), k)
+        except Exception as e:  # noqa: BLE001
+            print("تعذر تسجيل جاما السهم:", e)
     if ok == 0:
         return ob.send_telegram(signal_message(a, ideas))
     return first
