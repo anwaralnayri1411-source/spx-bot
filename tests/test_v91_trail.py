@@ -69,3 +69,29 @@ def test_sit_copy_stops_after_first_loss():
     assert st["strat"][0]["open"] == []
     ml.open_copies(st, {"tdate": "2026-12-16", "t": "c"})
     assert len(st["strat"][0]["open"]) == 1
+
+
+def test_v92_side_cap_and_stop_after_loss():
+    import mgt_lab as ml
+    v = {"vid": "s0", "open": [], "closed": [], "params": {**ml.V9, **ml.V92}}
+    d = "2026-12-15"
+    for i, S in enumerate((7020, 7010, 7000)):
+        assert ml.can_add(v, "PUT", S, d)
+        v["open"].append({"side": "PUT", "tdate": d, "t": f"{d}T09:3{i}", "S": S})
+    assert not ml.can_add(v, "PUT", 6980, d)            # السقف 3 للجهة
+    v2 = {"vid": "s0", "open": [], "params": {**ml.V9, **ml.V92},
+          "closed": [{"side": "PUT", "tdate": d, "t": f"{d}T09:30", "S": 7020, "usd": -300}]}
+    assert not ml.can_add(v2, "CALL", 7050, d)          # لا دخول بعد أول خسارة اليوم
+    assert ml.can_add(v2, "CALL", 7050, "2026-12-16")   # يوم جديد يبدأ من جديد
+    v3 = {"vid": "x", "open": [], "closed": [], "params": dict(ml.V9)}
+    for i in range(5):                                  # بلا V9.2 يبقى السقف 12
+        v3["open"].append({"side": "PUT", "tdate": d, "t": f"{d}T10:0{i}", "S": 7000 - 10 * i})
+    assert ml.can_add(v3, "PUT", 6940, d)
+
+
+def test_v92_migration_on_saved_state():
+    import mgt_lab as ml
+    st = {"strat": [{"vid": "s0", "open": [], "closed": [], "params": {**ml.V9, "trail": "A"}}]}
+    ml.ensure_strat(st, "2026-12-15")
+    p = [v for v in st["strat"] if v["vid"] == "s0"][0]["params"]
+    assert p["side_cap"] == 3 and p["sit"] is True and p["v92_from"] == "2026-12-15"

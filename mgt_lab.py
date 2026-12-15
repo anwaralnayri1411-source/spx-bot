@@ -157,8 +157,10 @@ def pick(chain, side, S, price):
 
 def can_add(v, side, S, tdate):
     p = v["params"]
+    if p.get("sit") and not p.get("copy") and any(e["tdate"] == tdate and e.get("usd", 0) < 0 for e in v["closed"]):
+        return False                               # V9.2 (H-V9SIT): لا دخول بعد أول خسارة في اليوم
     mine = [e for e in v["open"] + v["closed"] if e["side"] == side and e["tdate"] == tdate]
-    if len(mine) >= p["cap"]:
+    if len(mine) >= min(p["cap"], p.get("side_cap") or p["cap"]):     # V9.2 (H-V9CAP): سقف الجهة يومياً
         return False
     if not mine:
         return True
@@ -291,6 +293,7 @@ STRAT_PARAMS = {"s0b": {"ladder": 5, "cap": 6},                    # s0b (24/11/
                 "s0e": {"copy": True, "be": 0.3},                  # s0e (10/12/2026): H-V9BE، CLAUDE.md
                 "s0o": {"copy": True, "trail": None},              # s0o (15/12/2026): V9 قبل V9.1 مرجعاً، CLAUDE.md
                 "s0L": {"copy": True, "sit": True, "trail": "A"}}  # s0L (15/12/2026): H-V9SIT، CLAUDE.md
+V92 = {"side_cap": 3, "sit": True}   # V9.2 (15/12/2026، قرار المستخدم «طبّق V9.2 الآن»): 3 صفقات لكل جهة يومياً، ولا دخول بعد أول خسارة
 V91_TRAIL = "A"      # V9.1 (15/12/2026، قرار المستخدم): الوقف المتحرك بدرجات على s0 ومرآتيها
 RETIRED = {"s0c"}   # H-CHOP أُلغي قبل أن يتداول (1/12/2026)
 S_FIRST, S_LAST, S_FORCE = ms.dtime(10, 0), ms.dtime(14, 30), ms.dtime(15, 45)
@@ -310,6 +313,8 @@ def ensure_strat(st, day):
     for v in st["strat"]:                          # V9.1: يُضاف للحالة المحفوظة مرة واحدة، دون تصفير العدّ
         if v["vid"] == "s0" and "params" in v and "trail" not in v["params"]:
             v["params"]["trail"], v["params"]["v91_from"] = V91_TRAIL, day
+        if v["vid"] == "s0" and "params" in v and "side_cap" not in v["params"]:
+            v["params"].update(V92, v92_from=day)
     st.pop("chop_hist", None)
 
 
@@ -319,7 +324,7 @@ MIRROR = [("m_spy", "SPY", "SPY", "SPY"), ("m_ndx", "NDX", "NDXP", "NDX")]   # (
 
 def mirror_variants(day):
     return [{"vid": vid, "born": day, "under": u, "root": r, "spot": sp, "pinned": True, "open": [], "closed": [],
-             "params": {**V9, "trail": V91_TRAIL}} for vid, u, r, sp in MIRROR]
+             "params": {**V9, "trail": V91_TRAIL, **V92}} for vid, u, r, sp in MIRROR]
 
 
 def pick_delta(chain, side, S, delta):
@@ -1006,6 +1011,8 @@ def load_state(day):
     st.setdefault("mirror", mirror_variants(day))
     for v in st["mirror"]:                         # V9.1 على المرآتين أيضاً (حالة محفوظة)
         v["params"].setdefault("trail", V91_TRAIL)
+        if "side_cap" not in v["params"]:          # V9.2 على المرآتين
+            v["params"].update(V92, v92_from=day)
     st.setdefault("vp", vp_variants(day))
     ensure_exits(st)
     return st
