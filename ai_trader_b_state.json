@@ -1019,15 +1019,5 @@
    "on": true
   }
  ],
- "watch_notes": [],
- "trigger": {
-  "side": "PUT",
-  "kind": "zone",
-  "low": 6940,
-  "high": 6950,
-  "stop": 6962,
-  "until": "15:00",
-  "note": "إعادة اختبار من الأسفل في يوم هابط",
-  "set": "2026-12-15T13:56-05:00"
- }
+ "watch_notes": []
 }
