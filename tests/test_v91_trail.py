@@ -57,3 +57,15 @@ def test_tick_trail():
     for b in (7.6, 6.2):
         assert not vt.on_quote(tr, b, 1)
     assert vt.on_quote(tr, 5.95, 2) and tr["tick_exit"] == "وقف مرفوع"
+
+
+def test_sit_copy_stops_after_first_loss():
+    st = {"strat": [{"vid": "s0L", "params": {"copy": True, "sit": True}, "open": [], "closed": []}]}
+    e0 = {"tdate": "2026-12-15", "t": "a"}
+    ml.open_copies(st, e0)
+    assert len(st["strat"][0]["open"]) == 1
+    st["strat"][0]["closed"].append(dict(st["strat"][0]["open"].pop(), usd=-200.0))
+    ml.open_copies(st, dict(e0, t="b"))
+    assert st["strat"][0]["open"] == []
+    ml.open_copies(st, {"tdate": "2026-12-16", "t": "c"})
+    assert len(st["strat"][0]["open"]) == 1
