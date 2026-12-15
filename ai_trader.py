@@ -1778,6 +1778,12 @@ def run_book(now, force, no_send, no_ai, cache, learner=False):
                 except Exception as e:  # noqa: BLE001
                     print("عيون B:", type(e).__name__, e)
             ctx = {"now": now, "menu": menu, "spot": spot, "closed": st["closed"], "pb_path": pb_path, "bt_path": bt_path}
+            if b_slot:                                  # H-BAUTO: نتائج الأدوات المجانية في نصه تلقائياً
+                try:
+                    import b_tools as bt_
+                    prompt += "\n\n" + bt_.auto_text(ctx)
+                except Exception as e:  # noqa: BLE001
+                    print("أدوات B التلقائية:", type(e).__name__, e)
             d, trail = (ask_agent(prompt, now, RULES_B + RULES_FREE_B + B_PLAYBOOK + B_KNOWLEDGE + RULES_TRUE + RULES_TOOLS + RULES_SELF, ctx)
                         if b_slot else (None, []))
         else:

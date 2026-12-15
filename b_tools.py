@@ -936,6 +936,26 @@ def exit_shadow(closed, ctx=None, since=EXIT_SHADOW_FROM):
                  f"{float(c.get('pnl') or 0):+.0f}$ | {g:+.0f}% | {usd(c, g):+.0f}$ |")
     return "\n".join(L)
 
+AUTO_TOOLS = (("daytype", "نوع اليوم"), ("levels", "خريطة المستويات"), ("screens", "لوحة الشاشات"), ("orderflow", "الأوردر فلو"),
+              ("library", "فهرس مكتبتك"))
+AUTO_MAX = 1800
+
+
+def auto_text(ctx):
+    """H-BAUTO (15/12/2026، قرار المستخدم «نتائج مجانية تلقائية»): نتائج الأدوات البرمجية المجانية تُحسب وتوضع في نص B
+    عند كل استيقاظ، فلا يحتاج طلبها ولا يدفع جولة. فشل أداة = سطر «تعذرت» ولا يوقف الباقي."""
+    L = ["## نتائج أدواتك المجانية (حُسبت لك تلقائياً الآن؛ لا حاجة لطلبها مرة أخرى. معلومة لا أمر)"]
+    for name, title in AUTO_TOOLS:
+        try:
+            out = str(run(name, {}, ctx) or "لا نتيجة.")
+        except Exception as e:  # noqa: BLE001
+            out = f"تعذرت ({type(e).__name__})"
+        if len(out) > AUTO_MAX:
+            out = out[:AUTO_MAX] + "\n…(مقتطع؛ اطلب الأداة للنص الكامل)"
+        L.append(f"### {title} ({name})\n{out}")
+    return "\n\n".join(L)
+
+
 def run(name, args, ctx):
     """ينفذ أداة ويرجع نصاً. ctx: now، menu (≤5$)، spot، closed، hist (اختياري)، paths."""
     args = args or {}
