@@ -910,3 +910,4 @@ time,kind,model,input,output,usd,status
 2026-12-16T13:31:03-05:00,agent0,claude-sonnet-5-5,39233,1462,0.1127,tool_use
 2026-12-16T13:41:03-05:00,agent0,claude-sonnet-5-5,39129,1143,0.10925,tool_use
 2026-12-16T13:51:04-05:00,agent0,claude-sonnet-5-5,39859,1402,0.11367,tool_use
+2026-12-16T16:01:03-05:00,review,claude-sonnet-5-5,14384,613,0.0349,end_turn
