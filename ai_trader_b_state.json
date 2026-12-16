@@ -947,15 +947,5 @@
    "on": true
   }
  ],
- "watch_notes": [],
- "trigger": {
-  "side": "PUT",
-  "kind": "zone",
-  "low": 6917,
-  "high": 6927,
-  "stop": 6935,
-  "until": "12:00",
-  "note": "PUT عند فشل الارتداد تحت VWAP والمقاومة السابقة",
-  "set": "2026-12-16T10:00-05:00"
- }
+ "watch_notes": []
 }
