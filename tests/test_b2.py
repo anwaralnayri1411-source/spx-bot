@@ -1,0 +1,105 @@
+"""H-B2 (16/12/2026): ورقة القراءة، تصحيح الفرضيات، ومراقبة المركز."""
+import json
+import os
+import sys
+from datetime import datetime
+from zoneinfo import ZoneInfo
+
+import pandas as pd
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+import read_sheet as rs  # noqa: E402
+import ai_trader as at  # noqa: E402
+
+NY = ZoneInfo("America/New_York")
+
+
+def bars(rows, start="2026-12-16 12:00"):
+    idx = pd.date_range(start, periods=len(rows), freq="5min", tz=NY)
+    return pd.DataFrame(rows, columns=["Open", "High", "Low", "Close"], index=idx)
+
+
+# صندوق 16/12: رفض عند 6944 مرتين، وقاع 6932 صمد
+BOX = bars([(6930, 6942.6, 6928, 6942), (6942, 6943.8, 6931.7, 6932.7), (6932.6, 6940.3, 6932.6, 6939.1),
+            (6939, 6939, 6929.7, 6931.3), (6931.2, 6937.2, 6931.2, 6932.8), (6932.6, 6935.7, 6928.4, 6928.5),
+            (6928, 6936.3, 6927.2, 6931.6), (6931.5, 6939.1, 6929.1, 6938.7), (6938.7, 6947.1, 6934.5, 6947.1),
+            (6947, 6953.9, 6946.5, 6948.2)])
+
+
+def test_levels_find_repeated_rejection():
+    lv = rs.levels(BOX.iloc[:5])
+    # كما قرأها المستخدم: 6944 رفض شمعتين، 6940 شمعتين، وقاع 6931–6933 أربع شموع
+    assert any(x["kind"] == "مقاومة" and abs(x["level"] - 6943.2) < 1 and x["touches"] == 2 for x in lv)
+    assert any(x["kind"] == "مقاومة" and abs(x["level"] - 6939.6) < 1 and x["touches"] == 2 for x in lv)
+    assert any(x["kind"] == "دعم" and abs(x["level"] - 6931.3) < 1 and x["touches"] == 4 for x in lv)
+
+
+def test_control_labels():
+    assert rs.control(6894.9, 6900.8, 6885.9, 6900.8).startswith("المشترون")
+    assert "ذيل سفلي" in rs.control(6895, 6901, 6886, 6900.5)
+    assert rs.control(6940, 6941, 6930, 6930.5).startswith("البائعون")
+
+
+def test_box_and_sheet():
+    b = rs.box(BOX.iloc[:6])
+    assert b and b[0] == 6928.0 and b[1] == 6943.8
+    assert rs.box(BOX) is None                      # الاختراق إلى 6953.9 يوسّع المدى
+    now = datetime(2026, 12, 16, 12, 52, tzinfo=NY)
+    txt = rs.sheet(BOX, now, prev=(6893.76, 6955, 6890), br={"SPY": 0.29, "RSP": 0.02})
+    assert "ورقة القراءة" in txt and "فجوة الافتتاح" in txt and "شركات قليلة" in txt
+    assert "توصية" in txt.splitlines()[0]
+
+
+def test_sheet_without_bars():
+    assert "لا شموع" in rs.sheet(None, datetime(2026, 12, 17, 9, 5, tzinfo=NY))
+
+
+def test_grade_target_invalid_and_not_met():
+    h = {"t": "2026-12-16T12:26", "side": "CALL", "kind": "close_above", "level": 6944, "target": 6950, "invalid": 6925}
+    st, txt = rs.grade(h, BOX)
+    assert st == "هدف" and "12:40" in txt
+    h2 = dict(h, side="PUT", kind="close_below", level=6929, target=6910, invalid=6945)
+    assert rs.grade(h2, BOX)[0] == "إلغاء"
+    h3 = dict(h, level=6960, target=6970)
+    assert rs.grade(h3, BOX)[0] == "لم يتحقق"
+
+
+def test_log_grade_and_record(tmp_path):
+    p = str(tmp_path / "reads.jsonl")
+    now = datetime(2026, 12, 16, 12, 26, tzinfo=NY)
+    n = rs.log_reads([{"side": "CALL", "kind": "close_above", "level": 6944, "target": 6950, "invalid": 6925, "note": "صندوق"},
+                      {"side": "X", "level": 1}], now, path=p)
+    assert n == 1
+    open(p, "a", encoding="utf-8").write(json.dumps({"id": "u", "who": "user", "t": "2026-12-16T12:26"}, ensure_ascii=False) + "\n")
+    s = rs.grade_day("2026-12-16", BOX, path=p)
+    assert "هدف 1" in s
+    rows = [json.loads(x) for x in open(p, encoding="utf-8")]
+    assert rows[0]["grade"] == "هدف" and "grade" not in rows[1]          # قراءات المستخدم لا تُمس
+    assert "الهدف أولاً 1 من 1" in rs.record_text("B", path=p)
+
+
+def test_b2_switch_and_text_filter():
+    assert not at.is_b2("2026-12-16") and at.is_b2("2026-12-17")
+    t = "## تحليل البوت (SPX)\nx\n\n## نقاط الاتجاه (العامل)\ny\n\n## خلاصة البوت\nz\n\n## الأسعار الآن: 1"
+    out = at.b2_text(t)
+    assert "نقاط الاتجاه" not in out and "خلاصة البوت" not in out and "الأسعار الآن" in out
+    for k in ("hypotheses", "wake", "watch", "buy", "action"):
+        assert k in at.SCHEMA_B2["required"]
+    assert "lessons_used" not in at.SCHEMA_B2["properties"]
+    assert "lessons_used" not in at.RULES_B2
+
+
+def test_pos_wake_near_target_then_giveback():
+    st = {"positions": [{"symbol": "S", "side": "CALL", "strike": 6960, "entry": 4.8, "target": 9.6}]}
+    assert at.pos_wake(st, {"S": {"bid": 6.0}}) == ""
+    assert "اقترب من هدفه" in at.pos_wake(st, {"S": {"bid": 8.7}})
+    assert at.pos_wake(st, {"S": {"bid": 8.8}}) == ""                    # مرة واحدة
+    assert "أعاد نصف ربحه" in at.pos_wake(st, {"S": {"bid": 6.5}})
+    assert st["positions"][0]["peak"] == 8.8
+
+
+def test_b_wake_due_uses_b2_reason():
+    now = datetime(2026, 12, 17, 11, 0, tzinfo=NY)
+    st = {"wake_day": "2026-12-17", "b2_wake": "مركزك اقترب من هدفه"}
+    due, why = at.b_wake_due(st, now, 6940, None, 10.0, None, [], "2026-12-17")
+    assert due and "اقترب" in why and "b2_wake" not in st

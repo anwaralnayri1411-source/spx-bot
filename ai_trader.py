@@ -223,6 +223,84 @@ RULES_FREE_B = (RULES_FREE.replace(FEAR_LINE, "الدخول بعد اندفاع 
                 .replace("هذا يلغي سقف 30% وحد 3 مراكز المذكورين أعلاه. ", ""))
 
 
+# H-B2 (16/12/2026، قرار المستخدم «نعم، ابنِ B2 بعد الإغلاق»): B بلا حشو. تُرفع الدروس والدفتر والمعرفة والأدوات من مدخلاته،
+# ويرى ورقة قراءة بالأرقام (read_sheet) وسجلّه المقيس، ويكتب فرضياته بشرط وهدف وإلغاء تُصحَّح آلياً بعد الإغلاق.
+B2_FROM = "2026-12-17"
+RULES_B2 = """أنت المتداول B (النسخة B2). محفظة ورقية بعقود SPX وSPY (SPXW). المستخدم متداول يقرأ الشارت، ويدرس طريقة تفكيرك ويقارنها بقراءته.
+قيودك فقط: لا CALL وPUT مفتوحين على الأداة نفسها في وقت واحد (شرط شرعي: بِع أولاً)، سعر طلب العقد ≤ 5$، ميزانيتك اليومية، وأوقات السوق
+(عقد اليوم يُغلق آلياً 15:50). تشتري بسعر الطلب وتبيع بسعر العرض، وتختار الرمز من القائمة كما هو. الحجم والوقف والهدف قرارك.
+كيف يفكر المتداول (طريقة لا قواعد):
+1) الخريطة أولاً: جدران الجاما والمحور والمستويات الخارجية ومواعيد الأخبار.
+2) ورقة القراءة: أين تكرر الرفض وكم مرة، من يسيطر على الشموع، هل السعر في صندوق، هل أُغلقت شمعة عبر مستوى أو استُعيد بعد كسره،
+   واتساع الشركات. الرفض عند دعم يعني أن المشترين يدافعون، وعند مقاومة أن البائعين يدافعون. كسر جدار ثم استعادته يدفع السعر عكس الكسر.
+3) اكتب فرضياتك في hypotheses (واحدة أو اثنتان، ويفضل الجهتان): الشرط = إغلاق شمعة 5د فوق level (close_above) أو تحته (close_below)،
+   والهدف target والإلغاء invalid بمستوى SPX. تُسجَّل قبل النتيجة وتُصحَّح بالشموع بعد الإغلاق، ويصلك سجلّها المقيس كل يوم بدل الدروس. [] إن لم يتغير شيء.
+4) لا تدخل قبل تحقق شرطك، ولا تلاحق بعد اندفاع؛ ادخل عند الشرط أو عند إعادة اختبار المستوى. وبعد الكسر لا تحكم بشمعة واحدة:
+   أكّد بإعادة الاختبار (قاع يبقى فوق المستوى المكسور أو قمة تبقى تحته)، وتدفّق خيارات SPX (علاوة الكول والبوت وصافي الدلتا)،
+   والمسافة إلى المستوى التالي في الخريطة (خط التحول والجدران)، واتساع الشركات.
+5) بعد الدخول: الهدف يُؤخذ لحظة بلوغه، فنافذته قد تكون دقائق، والوقت يأكل عقد اليوم حتى لو بقي السعر مكانه. ضع target_price وstop_price بسعر العقد
+   (يُنفَّذان آلياً). الإدارة تراقب مركزك كل دقيقة بلا تكلفة وتوقظك إن اقترب من هدفه أو أعاد نصف ربحه، والقرار لك.
+وقتك بيدك: wake (minutes أو above/below مستوى SPX؛ 0 = لا) وwatch (عيون مجانية كل دقيقة، مثل c15_above/c15_below وabove/below).
+كل استيقاظ يكلّف من ميزانيتك. اكتب كل النصوص بالعربية. عند عدم الشراء اجعل buy.symbol فارغاً وqty = 0. الثقة رقم من 0 إلى 1."""
+SCHEMA_B2 = copy.deepcopy(SCHEMA)
+SCHEMA_B2["required"] += ["wake", "watch", "hypotheses"]
+SCHEMA_B2["properties"]["wake"] = copy.deepcopy(SCHEMA_B["properties"]["wake"])
+SCHEMA_B2["properties"]["watch"] = __import__("b_eyes").SCHEMA
+SCHEMA_B2["properties"]["hypotheses"] = {"type": "array", "items": {
+    "type": "object", "additionalProperties": False, "required": ["side", "kind", "level", "target", "invalid", "note"],
+    "properties": {"side": {"type": "string", "enum": ["CALL", "PUT"]}, "kind": {"type": "string", "enum": ["close_above", "close_below"]},
+                   "level": {"type": "number"}, "target": {"type": "number"}, "invalid": {"type": "number"}, "note": {"type": "string"}}}}
+B2_SKIP = ("## نقاط الاتجاه", "## خلاصة البوت", "## خطة المستويات", "## توصيات البوت")     # آراء البوت الآلي لا حقائق
+B2_NEAR, B2_GIVE, B2_MIN_GAIN = 0.8, 0.5, 0.3    # إيقاظ: 80% من طريق الهدف، أو إعادة نصف الربح بعد ربح ≥30%
+
+
+def is_b2(day):
+    return str(day) >= B2_FROM
+
+
+def b2_text(text):
+    """مدخلات gather بلا أقسام رأي البوت الآلي."""
+    return "\n\n".join(p for p in text.split("\n\n") if not p.startswith(B2_SKIP))
+
+
+def b2_bars(now, spot):
+    """(شموع SPX 5د لليوم، (إغلاق، قمة، قاع) أمس) أو (None، None)."""
+    try:
+        b = today_bars(now, 5)
+        if b is None or not len(b):
+            return None, None
+        r = b_ratio(spx_ratio(spot))
+        b = b[["Open", "High", "Low", "Close"]].astype(float) * r
+        t = b[b.index.date == now.date()]
+        past = sorted({x for x in b.index.date if x < now.date()})
+        y = b[b.index.date == past[-1]] if past else None
+        prev = (float(y["Close"].iloc[-1]), float(y["High"].max()), float(y["Low"].min())) if y is not None and len(y) else None
+        return t, prev
+    except Exception as e:  # noqa: BLE001
+        print("B2 الشموع:", type(e).__name__, e)
+        return None, None
+
+
+def pos_wake(st, marks):
+    """H-B2: مراقبة المركز كل دقيقة. يحدّث أعلى عرض لكل مركز ويرجع سبب إيقاظ أو "". كل سبب مرة واحدة للمركز."""
+    out = []
+    for p in st.get("positions") or []:
+        q = marks.get(p["symbol"])
+        if not q or not float(q.get("bid") or 0):
+            continue
+        bid, e = float(q["bid"]), float(p["entry"])
+        p["peak"] = max(float(p.get("peak") or 0), bid)
+        done = p.setdefault("woke", [])
+        tg = float(p.get("target") or 0)
+        if tg > e and bid >= e + B2_NEAR * (tg - e) and "near" not in done:
+            done.append("near")
+            out.append(f"مركزك {p['side']} {p['strike']:g} اقترب من هدفه: العرض {bid:.2f} والهدف {tg:.2f} (الدخول {e:.2f})")
+        elif p["peak"] >= e * (1 + B2_MIN_GAIN) and bid <= e + B2_GIVE * (p["peak"] - e) and "give" not in done:
+            done.append("give")
+            out.append(f"مركزك {p['side']} {p['strike']:g} أعاد نصف ربحه: بلغ {p['peak']:.2f} والعرض الآن {bid:.2f} (الدخول {e:.2f})")
+    return "؛ ".join(out)
+
+
 def scenario_note(d):
     s = d.get("scenarios") or {}
     if not s:
@@ -893,7 +971,7 @@ def buy_missing(d):
     return [k for k in ("symbol", "qty") if not b.get(k)] + [k for k in ("stop_price", "target_price") if b.get(k) is None]
 
 
-def ask_agent(prompt, now, system, ctx, schema=None, client=None):
+def ask_agent(prompt, now, system, ctx, schema=None, client=None, tools_on=True):
     """H-BTOOLS: حلقة أدوات تنتهي بأداة decide (مخططها مخطط قرار B). يرجع (القرار أو None، [سجل الأدوات]).
     النموذج يختار أدواته بنفسه (Sonnet 5.5 لا يقبل إلزام الأداة)؛ إن لم يستدعِ decide حتى آخر جولة
     يُطلب القرار مرة أخيرة بمخرج منظم ومعه ما جمعه بأدواته نصاً."""
@@ -912,7 +990,7 @@ def ask_agent(prompt, now, system, ctx, schema=None, client=None):
             return None, trail
         import anthropic
         client = anthropic.Anthropic(api_key=key, timeout=180.0)
-    tools = bt.TOOLS + [{"name": "decide", "description": "قرارك النهائي في هذه الدورة (شراء/بيع/انتظار) بكل تفاصيله. استدعها دائماً لإنهاء الدورة.",
+    tools = (bt.TOOLS if tools_on else []) + [{"name": "decide", "description": "قرارك النهائي في هذه الدورة (شراء/بيع/انتظار) بكل تفاصيله. استدعها دائماً لإنهاء الدورة.",
                          "input_schema": schema, "cache_control": {"type": "ephemeral"}}]
     msgs = [{"role": "user", "content": [{"type": "text", "text": prompt, "cache_control": {"type": "ephemeral"}}]}]
     sysb = [{"type": "text", "text": system, "cache_control": {"type": "ephemeral"}}]
@@ -1497,6 +1575,8 @@ def b_wake_due(st, now, spx_now, bars, ratio, t_status, exits, day):
         return True, "أُغلق مركزك آلياً: " + "، ".join(f"{r.get('side')} {r.get('strike')} ({r.get('why')})" for r in exits)
     if t_status == "hit":
         return True, "تحقق شرطك الملتزم"
+    if st.get("b2_wake"):                               # H-B2: مراقب المركز كل دقيقة
+        return True, st.pop("b2_wake")
     try:                                                # H-BEYES: عيونه المجانية
         import b_eyes as be
         hits = be.check(st.get("watch"), now, b_ratio(ratio), consume=True)
@@ -1697,11 +1777,22 @@ def run_book(now, force, no_send, no_ai, cache, learner=False):
         if "path" not in cache:
             cache["path"] = price_path(now, spot)
         marks.update({m["symbol"]: m for m in menu})
+        b2 = learner and is_b2(day)                    # H-B2: بلا دروس ولا دفتر ولا معرفة ولا أدوات
         mem = load_memory() if learner else None
         if learner:      # H-BTOOLS: B يرى العقود ≤ 5$ فقط ويطلبها بأداته (تضخم العقود يُحسب من القائمة كاملة)
-            text, bmenu = b_menu_text(text, menu)
-        head = text + "\n\n" + cache["path"] + ("\n\n" + memory_text(mem) if learner else "")
-        if learner:                                    # H-BSELF: جلسة أمس دائماً (قبل الافتتاح لا مسار لليوم)
+            text, bmenu = b_menu_text(b2_text(text) if b2 else text, menu)
+        head = text + "\n\n" + cache["path"] + ("\n\n" + memory_text(mem) if learner and not b2 else "")
+        if b2:
+            try:
+                import read_sheet as rs
+                tb, prev = b2_bars(now, spot)
+                if "breadth" not in cache:
+                    cache["breadth"] = rs.breadth()
+                head += "\n\n" + rs.sheet(tb, now, prev, cache["breadth"]) + "\n\n" + rs.record_text("B")
+            except Exception as e:  # noqa: BLE001
+                head += f"\n\n## ورقة القراءة: تعذرت ({type(e).__name__})"
+            menu = bmenu
+        if learner and not b2:                         # H-BSELF: جلسة أمس دائماً (قبل الافتتاح لا مسار لليوم)
             try:
                 if "bars5" not in cache:
                     cache["bars5"] = today_bars(now, 5)
@@ -1710,7 +1801,7 @@ def run_book(now, force, no_send, no_ai, cache, learner=False):
                 head += "\n\n" + dp.yesterday_text(b5[b5.index.date == past[-1]] if past else None, spx_ratio(spot))
             except Exception as e:  # noqa: BLE001
                 head += f"\n\n## جلسة أمس: تعذرت ({type(e).__name__})"
-        if learner:  # عقل المتداول (3/12/2026): الفريمات والبروفايل وتضخم العقود ونوافذ التقويم لـB وحده؛ A يبقى ضابطاً
+        if learner and not b2:  # عقل المتداول (3/12/2026): الفريمات والبروفايل وتضخم العقود ونوافذ التقويم لـB وحده؛ A يبقى ضابطاً
             try:
                 import trader_context as tc
                 head += "\n\n" + tc.build(now, menu, spot)
@@ -1724,10 +1815,11 @@ def run_book(now, force, no_send, no_ai, cache, learner=False):
         try:                                              # H-PREOPEN: الخطة اليومية وحالة سيناريوهاتها
             if "today" not in cache:
                 cache["today"] = today_bars(now)
-            head += "\n\n" + dp.plan_text(day_plan_of(st, day), cache["today"], spx_ratio(spot))
+            if not b2:
+                head += "\n\n" + dp.plan_text(day_plan_of(st, day), cache["today"], spx_ratio(spot))
         except Exception as e:  # noqa: BLE001
             head += f"\n\n## خطتك اليومية: تعذرت ({type(e).__name__})"
-        trig, t_status, t_at = (st.get("trigger") if learner else None), None, None
+        trig, t_status, t_at = (st.get("trigger") if learner and not b2 else None), None, None
         if trig:
             try:
                 import live_bars
@@ -1751,7 +1843,8 @@ def run_book(now, force, no_send, no_ai, cache, learner=False):
         else:
             import b_tools as bt
             pb_path, bt_path = (os.path.join(os.path.dirname(STATE), f) for f in ("ai_trader_b_playbook.json", "ai_trader_b_backtests.jsonl"))
-            head += "\n\n" + bt.playbook_brief(st["closed"], pb_path)
+            if not b2:
+                head += "\n\n" + bt.playbook_brief(st["closed"], pb_path)
         prompt = (head + "\n\n" + own_record(st, now) + "\n\n" + portfolio_text(st, marks, now)
                   + f"\n\nالوقت الآن {now:%H:%M} نيويورك. قرّر.")
         trail = []
@@ -1778,22 +1871,34 @@ def run_book(now, force, no_send, no_ai, cache, learner=False):
                 except Exception as e:  # noqa: BLE001
                     print("عيون B:", type(e).__name__, e)
             ctx = {"now": now, "menu": menu, "spot": spot, "closed": st["closed"], "pb_path": pb_path, "bt_path": bt_path}
-            if b_slot:                                  # H-BAUTO: نتائج الأدوات المجانية في نصه تلقائياً
+            if b_slot and not b2:                       # H-BAUTO: نتائج الأدوات المجانية في نصه تلقائياً
                 try:
                     import b_tools as bt_
                     prompt += "\n\n" + bt_.auto_text(ctx)
                 except Exception as e:  # noqa: BLE001
                     print("أدوات B التلقائية:", type(e).__name__, e)
-            d, trail = (ask_agent(prompt, now, RULES_B + RULES_FREE_B + B_PLAYBOOK + B_KNOWLEDGE + RULES_TRUE + RULES_TOOLS + RULES_SELF, ctx)
-                        if b_slot else (None, []))
+            if not b_slot:
+                d, trail = None, []
+            elif b2:
+                d, trail = ask_agent(prompt, now, RULES_B2, ctx, schema=SCHEMA_B2, tools_on=False)
+            else:
+                d, trail = ask_agent(prompt, now, RULES_B + RULES_FREE_B + B_PLAYBOOK + B_KNOWLEDGE + RULES_TRUE + RULES_TOOLS + RULES_SELF, ctx)
         else:
             d = ask_claude(prompt, now, SCHEMA_A, RULES + RULES_FREE_A + RULES_A_OWN)
         if d:
             st["decisions"] = st.get("decisions", 0) + 1
             st["decisions_today"] = st.get("decisions_today", 0) + 1
             pre_note = ""
-            if learner and d.get("action") == "شراء":
+            if learner and not b2 and d.get("action") == "شراء":
                 d, pre_note = prebuy_review(d, mem, st, day, now)
+            if b2:
+                try:
+                    import read_sheet as rs
+                    n_ = rs.log_reads(d.get("hypotheses"), now)
+                    if n_:
+                        pre_note = f"فرضيات: {n_}"
+                except Exception as e:  # noqa: BLE001
+                    print("فرضيات B2:", type(e).__name__, e)
             own_note = own_update(st, d, now) if not learner else ""
             blocked = own_block(st, day) if not learner and d.get("action") == "شراء" else None
             if blocked:
@@ -1826,7 +1931,15 @@ def run_book(now, force, no_send, no_ai, cache, learner=False):
         recs = today_recs(day)
         record_after(st, day)
         plan_line = plan_score(st, now, day)
-        if learner:
+        if learner and is_b2(day):                     # H-B2: لا دروس ولا مختبر؛ تصحيح الفرضيات بالشموع
+            try:
+                import read_sheet as rs
+                tb, _ = b2_bars(now, {})
+                summary = rs.grade_day(day, tb) or "لا فرضيات اليوم."
+            except Exception as e:  # noqa: BLE001
+                summary = f"تصحيح الفرضيات تعذر ({type(e).__name__})"
+            send(learner_report(st, now, recs, "B2 — " + summary, [], load_memory()) + ("\n\n" + plan_line if plan_line else ""), no_send)
+        elif learner:
             mem = load_memory()
             summary, added = run_review(st, now, LOG, mem)
             pb_path, bt_path = (os.path.join(os.path.dirname(STATE), f) for f in ("ai_trader_b_playbook.json", "ai_trader_b_backtests.jsonl"))
@@ -1900,6 +2013,24 @@ def b_eyes_run(now, no_send, no_ai):
     except Exception as e:  # noqa: BLE001
         print("عيون B: لا حالة", type(e).__name__)
         return
+    if is_b2(now.date().isoformat()) and st.get("positions"):       # H-B2: مراقبة المركز كل دقيقة بلا Claude
+        try:
+            marks = {q["symbol"]: q for q in quotes([p["symbol"] for p in st["positions"]])}
+            why = pos_wake(st, marks)
+            if why:
+                st["b2_wake"] = why
+            json.dump(st, open(b_path(STATE), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+            if why:
+                print("عيون B2:", why)
+                base = STATE, LOG, JOURNAL, USAGE
+                STATE, LOG, JOURNAL, USAGE = (b_path(x) for x in base)
+                try:
+                    run_book(now, False, no_send, no_ai, {}, learner=True)
+                finally:
+                    STATE, LOG, JOURNAL, USAGE = base
+                return
+        except Exception as e:  # noqa: BLE001
+            print("عيون B2:", type(e).__name__, e)
     if st.get("wake_day") != now.date().isoformat() or not any(a.get("on") for a in st.get("watch") or []):
         print("عيون B: لا تنبيهات مفعّلة.")
         return
