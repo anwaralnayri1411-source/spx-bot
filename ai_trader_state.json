@@ -916,10 +916,10 @@
    "after_last": 0.05
   }
  ],
- "decisions": 1095,
+ "decisions": 1096,
  "report_day": "2026-12-15",
  "day": "2026-12-16",
- "decisions_today": 50,
+ "decisions_today": 51,
  "aown_since": "2026-12-04T11:41-05:00",
  "own_limits": {
   "rules": [
