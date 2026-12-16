@@ -11554,3 +11554,12 @@ The U.S. centr",3.09,3.55,0.1489,306.28,0.0224,7,أبقِ,خبر ضد العقد
 2026-12-16T14:41-05:00,BA:PUT:2026-12-24:146,BA,PUT,stock,-1.10% منذ الدخول,2.14,,,150.205,0.0422,7,أبقِ,لا جديد يغيّر فكرة الصفقة
 2026-12-16T14:41-05:00,RIVN:CALL:2026-12-31:11.5,RIVN,CALL,sharp,-1.52% في 15د,0.91,,,11.64,0.0662,12,فكّر بالخروج,السهم يتحرك ضدك
 2026-12-16T14:43-05:00,BA:PUT:2026-12-24:146,BA,PUT,contract,-34%,2.14,1.42,-0.3364,150.345,0.0431,7,فكّر بالخروج,العقد خسر 34% (الوقف عند −40%)
+2026-12-16T15:04-05:00,COIN:PUT:2026-12-24:80,COIN,PUT,sharp,-1.03% في 15د,1.52,,,87.155,0.0995,7,فكّر بالخروج,السهم يتحرك ضدك
+2026-12-16T15:05-05:00,HOOD:PUT:2026-12-31:65,HOOD,PUT,news,with/medium: Bitcoin falls below $43K as US spot ETFs lose $780M in four days - PrimeXBT,3.46,3.65,0.0549,64.54,0.0465,12,أبقِ,الخبر في صالح العقد
+2026-12-16T15:05-05:00,HOOD:PUT:2026-12-31:65,HOOD,PUT,news,with/medium: Bitcoin Price Threatens 2026 Lows As U.S. Dollar Jumps - Investor's Business Daily,3.46,3.65,0.0549,64.54,0.0465,12,أبقِ,الخبر في صالح العقد
+2026-12-16T15:05-05:00,MSTR:PUT:2026-12-24:55,MSTR,PUT,news,with/medium: Bitcoin falls below $43K as US spot ETFs lose $780M in four days - PrimeXBT,3.25,3.9,0.2,53.98,0.0413,7,أبقِ,الخبر في صالح العقد
+2026-12-16T15:05-05:00,MSTR:PUT:2026-12-24:55,MSTR,PUT,news,with/medium: Bitcoin Price Threatens 2026 Lows As U.S. Dollar Jumps - Investor's Business Daily,3.25,3.9,0.2,53.98,0.0413,7,أبقِ,الخبر في صالح العقد
+2026-12-16T15:05-05:00,COIN:PUT:2026-12-24:80,COIN,PUT,news,with/medium: Bitcoin falls below $43K as US spot ETFs lose $780M in four days - PrimeXBT,1.52,1.58,0.0395,87.155,0.0995,7,أبقِ,الخبر في صالح العقد
+2026-12-16T15:05-05:00,COIN:PUT:2026-12-24:80,COIN,PUT,news,with/medium: Bitcoin Price Threatens 2026 Lows As U.S. Dollar Jumps - Investor's Business Daily,1.52,1.58,0.0395,87.155,0.0995,7,أبقِ,الخبر في صالح العقد
+2026-12-16T15:10-05:00,CVX:PUT:2026-12-31:195,CVX,PUT,news,against/medium: Crude Oil Soars As Concerns Of U.S.-Iran Re-escalation Increase - Nasdaq,3.07,4.9,0.5961,192.32,0.002,12,فكّر بالخروج,احمِ ربحك الحالي | خبر ضد العقد
+2026-12-16T15:16-05:00,CVX:PUT:2026-12-31:195,CVX,PUT,news,against/medium: Brent crude jumps nearly 4% as reported tanker incidents fuel supply concerns - Anadolu Ajansı,3.07,5.0,0.6287,192.495,0.0029,12,فكّر بالخروج,احمِ ربحك الحالي | خبر ضد العقد
