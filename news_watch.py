@@ -30,6 +30,7 @@ USAGE = os.path.join(ROOT, "news_watch_usage.csv")
 MODEL = os.getenv("NEWS_WATCH_MODEL", "claude-haiku-5-5")
 DAILY_USD = float(os.getenv("NEWS_WATCH_DAILY_USD", "0.2"))
 MAX_ALERTS = 4               # تنبيهات أخبار في الليلة الواحدة
+EVENT_DAYS = 7               # لا يُعاد التنبيه بحدث نُبِّه عنه خلال هذه الأيام (17/12/2026: خبر الفيدرالي تكرر أسبوعاً)
 ES_LEVELS = (0.01, 0.02)     # حدود تنبيه العقود الآجلة
 FUT_STALE_MIN = 45           # آخر شمعة أقدم من هذا = العقود الآجلة مغلقة (العطلة)
 SUMMARY_WINDOW = ((8, 30), (9, 30))
@@ -183,25 +184,30 @@ def fetch(since, seen, tickers):
     return fresh
 
 
-def prompt(items, tickers):
+def prompt(items, tickers, recent=None):
     import stocks_watcher as sw
     lines = "\n".join(f"{i}. {x['title']}" for i, x in enumerate(items))
     held = ", ".join(sorted(tickers)) or "none"
+    old = ""
+    if recent:
+        old = ("\n\nEvents already alerted in the last days (slug: headline). If a headline is about one of these same events, "
+               "including later coverage, market reaction to it or a recap of it, set new=false and cluster to that exact slug:\n"
+               + "\n".join(f"- {e['cluster']}: {e['title']}" for e in recent))
     return ("You screen headlines published outside US market hours for a trader of SPX 0DTE and single-stock options. "
             "For each numbered headline return: new (true only for an actual new event, not analysis, preview, recap or opinion); "
             "scope ('market' if it can move the whole US index, 'company' if it is about one company, else 'other'); "
             f"ticker (US ticker if scope is company, else ''); held tickers: {held}; importance (low/medium/high); "
             "direction of the expected effect on the index (or on the company if scope is company): up/down/unclear; "
             "topic: 3-8 words in Arabic; cluster: a short English slug naming the underlying event so that several headlines "
-            "about the same event share it (e.g. 'fed-cut-dec', 'china-tariff-hike')." + sw.CALIBRATION + "\n\nHeadlines:\n" + lines)
+            "about the same event share it (e.g. 'fed-cut-dec', 'china-tariff-hike')." + sw.CALIBRATION + old + "\n\nHeadlines:\n" + lines)
 
 
-def classify(items, tickers, now, client=None):
-    """قائمة بنفس الطول (قاموس أو None)."""
+def classify(items, tickers, now, client=None, recent=None):
+    """قائمة بنفس الطول (قاموس أو None). recent: أحداث نُبِّه عنها مؤخراً ليُعطى خبرها اللاحق اسمها نفسه."""
     out = [None] * len(items)
     for s in range(0, len(items), BATCH):
         part = items[s:s + BATCH]
-        res = ask(prompt(part, tickers), now, client)
+        res = ask(prompt(part, tickers, recent), now, client)
         for it in res or []:
             if 0 <= it.get("i", -1) < len(part):
                 out[s + it["i"]] = it
@@ -395,9 +401,18 @@ def run(now, no_send=False, force_summary=False, client=None, fetcher=None, futu
     since = (datetime.fromisoformat(last) - timedelta(minutes=20)) if last else datetime.now(timezone.utc) - timedelta(hours=3)
     items = (fetcher or fetch)(since, seen, tickers)
     print(f"عناوين جديدة: {len(items)}")
-    cls = classify(items, tickers, now, client) if items else []
+    cutoff = (now - timedelta(days=EVENT_DAYS)).isoformat()
+    if "events" not in st:                     # أول تشغيل بعد الإصلاح: تُبذَر الذاكرة من تنبيهات السجل
+        try:
+            lg = pd.read_csv(LOG, dtype=str)
+            lg = lg[lg["alerted"] == "1"]
+            st["events"] = [{"cluster": r.cluster, "title": r.title, "t": r.time_utc} for r in lg.itertuples()]
+        except Exception:  # noqa: BLE001
+            st["events"] = []
+    events = [e for e in st.get("events", []) if e.get("t", "") >= cutoff]
+    cls = classify(items, tickers, now, client, events[-40:]) if items else []
     rows, alerts = [], []
-    alerted = set(st.get("clusters", {}).get(night, []))
+    alerted = set(st.get("clusters", {}).get(night, [])) | {e["cluster"] for e in events}
     n_alerts = st.get("alerts", {}).get(night, 0)
     for x, c in zip(items, cls):
         if c is None:
@@ -408,6 +423,7 @@ def run(now, no_send=False, force_summary=False, client=None, fetcher=None, futu
         if hit:
             alerts.append(x)
             alerted.add(c["cluster"])
+            events.append({"cluster": c["cluster"], "title": x["title"], "t": now.isoformat()})
         rows.append({"time_utc": x["t"].isoformat(), "night": night, "key": x["key"], "query": x["query"], "title": x["title"],
                      "source": x["source"], "new": int(c["new"]), "scope": c["scope"], "ticker": c["ticker"].upper(),
                      "importance": c["importance"], "direction": c["direction"], "topic": c["topic"], "cluster": c["cluster"],
@@ -463,7 +479,8 @@ def run(now, no_send=False, force_summary=False, client=None, fetcher=None, futu
     if not no_send:
         st["seen"] = seen
         st["last_check"] = datetime.now(timezone.utc).isoformat()
-        st.setdefault("clusters", {})[night] = sorted(alerted)
+        st.setdefault("clusters", {})[night] = sorted(set(st.get("clusters", {}).get(night, [])) | {x["c"]["cluster"] for x in alerts})
+        st["events"] = events
         st.setdefault("alerts", {})[night] = n_alerts + len(alerts)
         st.setdefault("es_levels", {})[night] = sorted(lv_done)
         for k in ("clusters", "alerts", "es_levels", "morning_es"):       # آخر 10 ليالٍ تكفي

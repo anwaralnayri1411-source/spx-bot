@@ -207,3 +207,33 @@ def test_night_context_lines(tmp_path, monkeypatch):
     assert "⚠️ عكس التوصية" in L[1] and "الديمقراطيين" in L[1]
     assert nw.night_context("2026-11-04", None, "PUT") == ["📰 أخبار الليل: هبوط العقود مع تقدم الديمقراطيين — متوقع هبوط ✅ مع التوصية"]
     assert nw.night_context("2026-11-05") == []
+
+
+def test_event_not_realerted_on_later_nights(tmp_path, monkeypatch):
+    """17/12/2026: خبر رفع الفيدرالي نُبِّه عنه كل ليلة أسبوعاً. الحدث المنبَّه عنه لا يُعاد خلال EVENT_DAYS،
+    واسمه يُمرَّر للمصنِّف ليعطي التغطية اللاحقة الاسم نفسه."""
+    sent = _paths(tmp_path, monkeypatch)
+    fut = {"ES": _fut(100.2)}
+    nw.run(T("2026-11-01T21:00-05:00"), client=FakeClient([_item(0, cluster="fed-hike-dec")]), fetcher=_fetcher(["Fed raises"]), futures=fut)
+    assert len(sent) == 1
+    sent.clear()
+    seen_prompts = []
+    cl = FakeClient([_item(0, cluster="fed-hike-dec")])
+    orig = cl.create
+    cl.create = lambda **kw: seen_prompts.append(kw["messages"][0]["content"]) or orig(**kw)
+    cl.messages = cl
+    nw.run(T("2026-11-03T21:00-05:00"), client=cl, fetcher=_fetcher(["Stocks sink after Fed hike"]), futures=fut)  # ليلة أخرى
+    assert not sent
+    assert "fed-hike-dec: Fed raises" in seen_prompts[0]
+    # بعد انقضاء المدة يُسمح بالتنبيه من جديد
+    nw.run(T("2026-11-12T21:00-05:00"), client=FakeClient([_item(0, cluster="fed-hike-dec")]), fetcher=_fetcher(["Fed again"]), futures=fut)
+    assert len(sent) == 1
+
+
+def test_events_seeded_from_log(tmp_path, monkeypatch):
+    sent = _paths(tmp_path, monkeypatch)
+    pd.DataFrame([{c: "" for c in nw.LOG_COLS} | {"time_utc": "2026-11-01T10:00:00+00:00", "cluster": "fed-hike-dec",
+                                                     "title": "Fed raises", "alerted": "1"}]).to_csv(nw.LOG, index=False)
+    nw.run(T("2026-11-02T21:00-05:00"), client=FakeClient([_item(0, cluster="fed-hike-dec")]), fetcher=_fetcher(["x"]), futures={"ES": _fut(100.2)})
+    assert not sent
+    assert json.load(open(nw.STATE, encoding="utf-8"))["events"][0]["cluster"] == "fed-hike-dec"
