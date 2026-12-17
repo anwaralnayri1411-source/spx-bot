@@ -6803,7 +6803,9 @@
    "sharp@2026-12-16T10:26-05:00",
    "stock1",
    "stock2",
-   "news:bank of america price target lowered to 56 50 from 59 50 at jpmorgan"
+   "news:bank of america price target lowered to 56 50 from 59 50 at jpmorgan",
+   "sharp@2026-12-17T10:35-05:00",
+   "stock3"
   ],
   "BA:PUT:2026-12-24:150": [
    "news:boeing to cut more than 800 jobs in washington its shares are tumbling further",
@@ -6817,20 +6819,13 @@
    "news:boeing lands ups order for 20 777 and 777 8 freighters",
    "news:ups orders 20 boeing 777 and 777 8 freighters",
    "news:boeing wins order for 20 ups freighters amid air cargo fleet modernization ba"
-  ],
-  "RIVN:CALL:2026-12-31:11": [
-   "down-0.15"
   ]
  },
  "stock_level": {
-  "BAC:PUT:2026-12-31:44": 2,
+  "BAC:PUT:2026-12-31:44": 3,
   "BA:PUT:2026-12-24:150": 1
  },
  "seen_macro": [
-  "global oil prices tumble over 5 dragging down oil stocks",
-  "trump s tariffs undermine us standing in the global south",
-  "president tokayev says cpc transports over 80 of kazakhstan s exported oil",
-  "iea cuts global oil supply estimates amid middle east russia conflicts",
   "stock of the week broadcom has wall street found a new ai bull market favorite",
   "chemicals feedstocks to underpin global oil demand recovery in 2027 iea",
   "fed raises interest rates as inflation persists",
@@ -7426,10 +7421,14 @@
   "in more than 60 categories under cpi retail inflation is higher in rural areas report",
   "ecb raises interest rates for third time in 2026 amid iran war energy inflation",
   "nvidia and other ai stocks lead wall street higher again",
-  "chicago fed president says rate hike size hinges on inflation cooling warns of ai investment overheating"
+  "chicago fed president says rate hike size hinges on inflation cooling warns of ai investment overheating",
+  "stock market rides high as wall street looks to sustain rebound comp ind",
+  "s p 500 rallies 2 as nvidia and other ai stocks lead wall street higher again",
+  "gold rises from two week low as dollar eases fed outlook caps gains",
+  "what rising interest rates mean for 2027 growth plans"
  ],
  "sharp": {
-  "BAC:PUT:2026-12-31:44": 44.385,
+  "BAC:PUT:2026-12-31:44": 45.52,
   "BA:PUT:2026-12-24:150": 151.9
  }
 }
