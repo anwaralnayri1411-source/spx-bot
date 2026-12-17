@@ -158,6 +158,25 @@ def log_reads(items, now, who="B", path=READS):
     return len(rows)
 
 
+# أنواع الشرط (17/12/2026 بطلب المستخدم: الكسر وحده يفوّت الارتداد والرفض بين المستويين)
+TOUCH = 2.0                 # لمس المستوى: الذيل يصل إلى المستوى أو ضمن نقطتين منه
+KIND_AR = {"close_above": "إغلاق فوق", "close_below": "إغلاق تحت",
+           "bounce_up": "ارتداد من دعم (لمس ثم إغلاق فوق)", "reject_down": "رفض عند مقاومة (لمس ثم إغلاق تحت)"}
+
+
+def met(kind, lv, r):
+    """هل حققت الشمعة r شرط النوع عند المستوى lv؟"""
+    if kind == "close_above":
+        return r.Close > lv
+    if kind == "close_below":
+        return r.Close < lv
+    if kind == "bounce_up":
+        return r.Low <= lv + TOUCH and r.Close > lv
+    if kind == "reject_down":
+        return r.High >= lv - TOUCH and r.Close < lv
+    return False
+
+
 def grade(h, bars):
     """يصحّح فرضية على شموع SPX 5د لليوم: (الحالة، النص). الشرط إغلاق شمعة بعد وقت الفرضية فوق/تحت level،
     ثم أيهما يُلمس أولاً: target أم invalid. الحالات: لم يتحقق، هدف، إلغاء، مفتوحة."""
@@ -166,10 +185,10 @@ def grade(h, bars):
         t0 = t0.tz_localize(bars.index.tz) if t0.tzinfo is None else t0.tz_convert(bars.index.tz)
     b = bars[bars.index + pd.Timedelta(minutes=5) > t0]         # الشموع التي أُغلقت بعد الفرضية
     lv, tg, inv = float(h["level"]), float(h.get("target") or 0), float(h.get("invalid") or 0)
-    up = h.get("kind", "close_above" if h["side"] == "CALL" else "close_below") == "close_above"
-    hit = b[b["Close"] > lv] if up else b[b["Close"] < lv]
+    kind = h.get("kind", "close_above" if h["side"] == "CALL" else "close_below")
+    hit = b[[met(kind, lv, r) for r in b.itertuples()]] if len(b) else b
     if not len(hit):
-        return "لم يتحقق", f"الشرط (إغلاق {'فوق' if up else 'تحت'} {_f(lv)}) لم يتحقق"
+        return "لم يتحقق", f"الشرط ({KIND_AR.get(kind, kind)} {_f(lv)}) لم يتحقق"
     after = b[b.index > hit.index[0]]
     bull = h["side"] == "CALL"
     for t, r in after.iterrows():
@@ -241,12 +260,12 @@ def live_status(h, bars):
         t0 = t0.tz_localize(bars.index.tz) if t0.tzinfo is None else t0.tz_convert(bars.index.tz)
     b = bars[bars.index + pd.Timedelta(minutes=5) > t0].astype(float)
     lv, tg, inv = float(h["level"]), float(h.get("target") or 0), float(h.get("invalid") or 0)
-    up = h.get("kind") == "close_above"
+    kind = h.get("kind")
     bull = h["side"] == "CALL"
     hit_t = hit_c = None
     for t, r in b.iterrows():
         if hit_t is None:
-            if (r.Close > lv) if up else (r.Close < lv):
+            if met(kind, lv, r):
                 hit_t, hit_c = t, float(r.Close)
             elif inv and (r.Low <= inv if bull else r.High >= inv):
                 return "ألغيت قبل الشرط", None, None
@@ -262,16 +281,16 @@ def hyp_merge(hyps, new, now):
     """يضيف فرضيات القرار الجديد إلى المفتوحة. فرضية قائمة (تنتظر/تحققت) بالجهة نفسها لا تُستبدل. يرجع (القائمة، ملاحظة)."""
     day = now.date().isoformat()
     hyps = [h for h in hyps or [] if str(h.get("t", ""))[:10] == day]
-    held = {h["side"] for h in hyps if h.get("status", "تنتظر") in LIVE_OPEN}
+    held = {(h["side"], h.get("kind")) for h in hyps if h.get("status", "تنتظر") in LIVE_OPEN}
     added, kept = 0, []
     for x in new or []:
         if not (isinstance(x, dict) and x.get("side") in ("CALL", "PUT") and x.get("level")):
             continue
-        if x["side"] in held:
-            kept.append(x["side"])
+        if (x["side"], x.get("kind")) in held:
+            kept.append(f"{x['side']} {KIND_AR.get(x.get('kind'), x.get('kind'))}")
             continue
         hyps.append(dict(x, t=now.isoformat(timespec="minutes"), status="تنتظر"))
-        held.add(x["side"])
+        held.add((x["side"], x.get("kind")))
         added += 1
     note = f"فرضيات جديدة: {added}" if added else ""
     if kept:
@@ -294,7 +313,7 @@ def hyp_update(hyps, bars):
         if ht is not None:
             h["hit_t"], h["hit_close"] = f"{ht:%H:%M}", round(hc, 1)
         if st == "تحققت":
-            wake.append(f"فرضيتك {h['side']} ({'إغلاق فوق' if h['kind'] == 'close_above' else 'إغلاق تحت'} {_f(h['level'])}) تحققت "
+            wake.append(f"فرضيتك {h['side']} ({KIND_AR.get(h['kind'], h['kind'])} {_f(h['level'])}) تحققت "
                         f"بإغلاق شمعة {ht:%H:%M} عند {_f(hc)}، والإلغاء {_f(float(h.get('invalid') or 0))} لم يُمس. ادخل أو اذكر سبباً محدداً بالأرقام")
     return "؛ ".join(wake)
 
@@ -309,9 +328,9 @@ def hyp_text(hyps):
         extra = f" عند {h['hit_t']} بإغلاق {_f(h['hit_close'])}" if h.get("hit_t") else ""
         if s == "هدف" and not h.get("entered"):
             extra += " — بلغت هدفها وأنت خارجها"
-        lines.append(f"- {h['t'][11:16]} {h['side']} {'فوق' if h['kind'] == 'close_above' else 'تحت'} {_f(h['level'])} "
+        lines.append(f"- {h['t'][11:16]} {h['side']} {KIND_AR.get(h['kind'], h['kind'])} {_f(h['level'])} "
                      f"هدف {_f(float(h.get('target') or 0))} إلغاء {_f(float(h.get('invalid') or 0))}: {s}{extra}" + (" (دخلتها)" if h.get("entered") else ""))
-    return ("## فرضياتك اليوم (التزامك؛ القائمة لا تُستبدل بالجهة نفسها حتى تُلغى أو تبلغ هدفها)\n" + "\n".join(lines))
+    return ("## فرضياتك اليوم (التزامك؛ القائمة لا تُستبدل بالجهة والنوع نفسيهما حتى تُلغى أو تبلغ هدفها)\n" + "\n".join(lines))
 
 
 def hyp_seed(day, who="B", path=READS):

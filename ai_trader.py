@@ -52,6 +52,67 @@ OPEN_WAKES = ((dtime(9, 30), "افتتح السوق الآن: اقرأ الفج�
               (dtime(9, 35, 30), "اكتملت أول شمعة 5د بعد الافتتاح: احكم عليها مقابل خطتك"))
 
 
+# H-B2 (17/12/2026 بطلب المستخدم): السوق نفسه يوقظ B2، لا موعده وحده — الجدران والجاما والدلتا والحركة القوية.
+SHIFT_GEX, SHIFT_PTS, SHIFT_GAP = 0.15, 15.0, timedelta(minutes=5)
+WALLS_AR = {"call_wall": "جدار الكول", "put_wall": "جدار البوت", "vol_call_wall": "جدار الكول بالحجم", "vol_put_wall": "جدار البوت بالحجم"}
+
+
+def market_shift(st, now, path=None):
+    """سبب إيقاظ من تغيّر السوق منذ آخر قرار (سجل تدفق SPX كل 5د)، وإلا "". يحفظ آخر صف رآه كي لا يكرر."""
+    w = st.get("wake") or {}
+    try:
+        set_t = datetime.fromisoformat(w["set"])
+    except Exception:  # noqa: BLE001
+        return ""
+    if now - set_t < SHIFT_GAP - timedelta(seconds=90):
+        return ""
+    try:
+        fl = pd.read_csv(path or os.path.join(ROOT, "spx_flow_log.csv"), dtype={"time": str})
+    except Exception:  # noqa: BLE001
+        return ""
+    fl = fl[fl["date"].astype(str) == now.date().isoformat()]
+    if len(fl) < 2:
+        return ""
+    key = lambda r: str(r["time"])[:5]  # noqa: E731
+    base = fl[fl["time"].str[:5] <= f"{set_t:%H:%M}"]
+    if not len(base):
+        return ""
+    b, last = base.iloc[-1], fl.iloc[-1]
+    if key(last) <= key(b) or key(last) <= str(st.get("shift_seen", "")):
+        return ""
+    why = []
+    for c, ar in WALLS_AR.items():
+        try:
+            if float(last[c]) != float(b[c]):
+                why.append(f"{ar} انتقل من {float(b[c]):,.0f} إلى {float(last[c]):,.0f}")
+        except Exception:  # noqa: BLE001
+            pass
+    try:
+        g0, g1 = float(b["net_gex_m"]), float(last["net_gex_m"])
+        if (g0 > 0) != (g1 > 0) or abs(g1 - g0) >= SHIFT_GEX * abs(g0):
+            why.append(f"صافي الجاما تغيّر من {g0 / 1000:+.1f} إلى {g1 / 1000:+.1f} مليار")
+    except Exception:  # noqa: BLE001
+        pass
+    try:
+        d0 = float(b["net_delta"])
+        tail = [float(x) for x in fl["net_delta"].iloc[-2:]]
+        if d0 and all((x > 0) != (d0 > 0) and x for x in tail) and fl.index[-2] > base.index[-1]:
+            why.append(f"صافي الدلتا انقلب {'موجباً' if tail[-1] > 0 else 'سالباً'} قراءتين متتاليتين ({tail[-1] / 1000:+,.0f} ألف)")
+    except Exception:  # noqa: BLE001
+        pass
+    try:
+        p0 = float(w.get("spx") or b["spot"])
+        mv = float(last["spot"]) - p0
+        if abs(mv) >= SHIFT_PTS:
+            why.append(f"SPX تحرك {mv:+.1f} نقطة منذ آخر قرار (الآن {float(last['spot']):,.1f})")
+    except Exception:  # noqa: BLE001
+        pass
+    if not why:
+        return ""
+    st["shift_seen"] = key(last)
+    return "تغيّر السوق منذ آخر قرار لك: " + "؛ ".join(why)
+
+
 def hyps_init(st, day):
     """فرضيات B2 لليوم؛ أول مرة في اليوم تُبذَر من آخر ما كتبه في سجل القراءات."""
     if st.get("hyps_day") != day:
@@ -255,7 +316,11 @@ RULES_B2 = """أنت المتداول B (النسخة B2). محفظة ورقية
 1) الخريطة أولاً: جدران الجاما والمحور والمستويات الخارجية ومواعيد الأخبار.
 2) ورقة القراءة: أين تكرر الرفض وكم مرة، من يسيطر على الشموع، هل السعر في صندوق، هل أُغلقت شمعة عبر مستوى أو استُعيد بعد كسره،
    واتساع الشركات. الرفض عند دعم يعني أن المشترين يدافعون، وعند مقاومة أن البائعين يدافعون. كسر جدار ثم استعادته يدفع السعر عكس الكسر.
-3) اكتب فرضياتك في hypotheses (واحدة أو اثنتان، ويفضل الجهتان): الشرط = إغلاق شمعة 5د فوق level (close_above) أو تحته (close_below)،
+3) اكتب فرضياتك في hypotheses عند المستويين الأقرب للسعر فوقه وتحته، والجهتان دائماً، بنوعين:
+   الكسر: إغلاق شمعة 5د فوق level (close_above، CALL) أو تحته (close_below، PUT)؛
+   والارتداد/الرفض: لمس الدعم ثم إغلاق فوقه (bounce_up، CALL) أو لمس المقاومة ثم إغلاق تحتها (reject_down، PUT).
+   مثال المستخدم: السعر بين 7138 و7166. إن رُفض عند 7166 ولم يكسرها فهو PUT (reject_down 7166) لا انتظار كسر 7138؛
+   وإن ارتد من 7138 فهو CALL (bounce_up 7138) لا انتظار كسر 7166. وإن كُسر أحدهما فالكسر. هكذا لا يفوتك ما بين المستويين.
    والهدف target والإلغاء invalid بمستوى SPX. تُسجَّل قبل النتيجة وتُصحَّح بالشموع بعد الإغلاق، ويصلك سجلّها المقيس كل يوم بدل الدروس. [] إن لم يتغير شيء.
 4) لا تدخل قبل تحقق شرطك، ولا تلاحق بعد اندفاع؛ ادخل عند الشرط أو عند إعادة اختبار المستوى. وبعد الكسر لا تحكم بشمعة واحدة:
    أكّد بإعادة الاختبار (قاع يبقى فوق المستوى المكسور أو قمة تبقى تحته)، وتدفّق خيارات SPX (علاوة الكول والبوت وصافي الدلتا)،
@@ -265,6 +330,7 @@ RULES_B2 = """أنت المتداول B (النسخة B2). محفظة ورقية
 فرضياتك التزام لا رأي: تبقى قائمة حتى تُلغى أو تبلغ هدفها، ولا تُستبدل بالجهة نفسها (أي فرضية جديدة بجهة لها فرضية قائمة تُهمَل).
 تُفحص كل دقيقة، وتوقَظ لحظة إغلاق الشمعة التي تحقق شرطها. عندها ادخل، أو اكتب في wait_reason سبباً محدداً بالأرقام تغيّر منذ كتبتها
 (مثل تدفق الخيارات انقلب أو الاتساع انهار). «لا أطارد» وحدها ليست سبباً، فالشرط شرطك والدخول عنده ليس مطاردة.
+يوقظك السوق أيضاً بلا طلب منك: انتقال جدار، تغيّر الجاما ≥15% أو انقلابها، انقلاب صافي الدلتا قراءتين، أو حركة ≥15 نقطة منذ قرارك.
 الافتتاح: توقَظ عند 09:30 وبعد اكتمال أول شمعة 5د. عند الافتتاح اقرأ الفجوة عن إغلاق أمس وموقع السعر من قمة أمس وقاعه ومن الخريطة،
 واكتب خطة أول 5 دقائق في hypotheses وwatch (أي مستوى إن كُسر أو رُفض يوقظك). أول شمعة أكثر الشموع تذبذباً وفخاخاً: الانتباه لا يعني الدخول،
 والدخول بشرطك المكتوب فقط. بعد اكتمالها احكم: هل تُملأ الفجوة أم تستمر، ومن سيطر على الشمعة.
@@ -276,7 +342,7 @@ SCHEMA_B2["properties"]["wake"] = copy.deepcopy(SCHEMA_B["properties"]["wake"])
 SCHEMA_B2["properties"]["watch"] = __import__("b_eyes").SCHEMA
 SCHEMA_B2["properties"]["hypotheses"] = {"type": "array", "items": {
     "type": "object", "additionalProperties": False, "required": ["side", "kind", "level", "target", "invalid", "note"],
-    "properties": {"side": {"type": "string", "enum": ["CALL", "PUT"]}, "kind": {"type": "string", "enum": ["close_above", "close_below"]},
+    "properties": {"side": {"type": "string", "enum": ["CALL", "PUT"]}, "kind": {"type": "string", "enum": ["close_above", "close_below", "bounce_up", "reject_down"]},
                    "level": {"type": "number"}, "target": {"type": "number"}, "invalid": {"type": "number"}, "note": {"type": "string"}}}}
 B2_SKIP = ("## نقاط الاتجاه", "## خلاصة البوت", "## خطة المستويات", "## توصيات البوت")     # آراء البوت الآلي لا حقائق
 B2_NEAR, B2_GIVE, B2_MIN_GAIN = 0.8, 0.5, 0.3    # إيقاظ: 80% من طريق الهدف، أو إعادة نصف الربح بعد ربح ≥30%
@@ -2124,7 +2190,12 @@ def b_eyes_run(now, no_send, no_ai):
                     json.dump(st, open(b_path(STATE), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
         except Exception as e:  # noqa: BLE001
             print("فرضيات B2:", type(e).__name__, e)
-    if ow:                                                            # H-B2: الافتتاح وأول شمعة وتحقق فرضية
+    if not ow and is_b2(now.date().isoformat()) and st.get("wake_day") == now.date().isoformat():
+        ow = market_shift(st, now)                                    # H-B2: السوق يوقظه
+        if ow:
+            st["b2_wake"] = ow
+            json.dump(st, open(b_path(STATE), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    if ow:                                                            # H-B2: الافتتاح وأول شمعة وتحقق فرضية وتغيّر السوق
         print("عيون B2:", ow)
         base = STATE, LOG, JOURNAL, USAGE
         STATE, LOG, JOURNAL, USAGE = (b_path(x) for x in base)

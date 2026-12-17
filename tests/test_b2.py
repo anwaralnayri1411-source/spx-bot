@@ -190,3 +190,34 @@ def test_hyp_seed_takes_last_group(tmp_path):
     p.write_text("\n".join(js.dumps(r) for r in rows), encoding="utf-8")
     s = rs.hyp_seed("2026-12-17", path=str(p))
     assert [h["level"] for h in s] == [7142, 7124] and all(h["status"] == "تنتظر" for h in s)
+
+
+def test_bounce_and_reject_kinds():
+    """17/12/2026: الارتداد من 7138 = CALL، والرفض عند 7166 = PUT، لا انتظار كسر المستوى الآخر."""
+    import pandas as pd
+    import read_sheet as rs
+    idx = pd.date_range("2026-12-17 12:00", periods=3, freq="5min", tz=NY)
+    b = pd.DataFrame({"Open": [7150, 7141, 7145], "High": [7152, 7146, 7150], "Low": [7141, 7137.5, 7143], "Close": [7142, 7145, 7149]}, index=idx)
+    h = {"side": "CALL", "kind": "bounce_up", "level": 7138, "target": 7160, "invalid": 7130, "t": "2026-12-17T11:58-05:00"}
+    st_, ht, hc = rs.live_status(h, b)
+    assert st_ == "تحققت" and f"{ht:%H:%M}" == "12:05"          # لمس 7137.5 وأغلق 7145 فوق الدعم
+    b2 = pd.DataFrame({"Open": [7160, 7164], "High": [7165, 7166.5], "Low": [7158, 7158], "Close": [7163, 7159]},
+                      index=pd.date_range("2026-12-17 12:00", periods=2, freq="5min", tz=NY))
+    r = {"side": "PUT", "kind": "reject_down", "level": 7166, "target": 7140, "invalid": 7175, "t": "2026-12-17T11:58-05:00"}
+    assert rs.live_status(r, b2)[0] == "تحققت"                     # الشمعة الأولى لمست 7165 (ضمن نقطتين) وأغلقت تحت
+    hy, note = rs.hyp_merge([], [h, dict(h, kind="close_above", level=7166)], datetime(2026, 12, 17, 11, 58, tzinfo=NY))
+    assert len(hy) == 2                                             # CALL بنوعين مسموح
+
+
+def test_market_shift_wakes(tmp_path):
+    p = tmp_path / "flow.csv"
+    p.write_text("date,time,spot,call_wall,call_wall_oi,put_wall,put_wall_oi,vol_call_wall,vol_put_wall,net_gex_m,flip,call_prem,put_prem,net_delta,contracts\n"
+                 "2026-12-17,11:47,7164.5,7165,1,7100,1,7180,7100,17623.8,,1,1,554644,86\n"
+                 "2026-12-17,11:52,7168.2,7265,1,7100,1,7180,7100,17323.3,,1,1,-520006,86\n", encoding="utf-8")
+    st = {"wake": {"set": "2026-12-17T11:50-05:00", "spx": 7166.0}}
+    now = datetime(2026, 12, 17, 11, 56, tzinfo=NY)
+    why = at.market_shift(st, now, str(p))
+    assert "جدار الكول انتقل من 7,165 إلى 7,265" in why and st["shift_seen"] == "11:52"
+    assert at.market_shift(st, now, str(p)) == ""                     # لا تكرار للصف نفسه
+    st2 = {"wake": {"set": "2026-12-17T11:54-05:00"}}
+    assert at.market_shift(st2, now, str(p)) == ""                    # أقل من 5د منذ قراره
