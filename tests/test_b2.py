@@ -130,3 +130,13 @@ def test_spx_real_bars_uses_yahoo_and_fills_tail():
     assert float(b["High"].max()) == 6978.8
     assert at.spx_real_bars(now, fetch=lambda: ix, build=lambda x, n: (x, {"status": "no_spy"})).index[-1] == idx[-1]
     assert at.spx_real_bars(now, fetch=lambda: pd.DataFrame()) is None
+
+
+def test_b2_wakes_after_first_open_bar():
+    """17/12/2026: B2 حدد قبل الافتتاح موعداً بعد 45د فنام عن حركة الافتتاح. يُوقَظ بعد اكتمال أول شمعة 5د."""
+    st = {"wake_day": "2026-12-17", "wake": {"minutes": 45, "set": "2026-12-17T09:01-05:00", "spx": 7054.0}}
+    assert not at.b_wake_due(dict(st), datetime(2026, 12, 17, 9, 31, tzinfo=NY), 7060, None, 10.0, None, [], "2026-12-17")[0]
+    due, why = at.b_wake_due(dict(st), datetime(2026, 12, 17, 9, 36, tzinfo=NY), 7080, None, 10.0, None, [], "2026-12-17")
+    assert due and "أول شمعة" in why
+    st["wake"]["set"] = "2026-12-17T09:36-05:00"                          # استيقظ بعد الافتتاح: لا تكرار
+    assert not at.b_wake_due(dict(st), datetime(2026, 12, 17, 9, 41, tzinfo=NY), 7080, None, 10.0, None, [], "2026-12-17")[0]

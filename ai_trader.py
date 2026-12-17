@@ -46,6 +46,7 @@ MAX_POS_PCT, MAX_OPEN = 0.30, 3                  # الصقر (falcon) يستع�
 FREE_POS_PCT, FREE_OPEN = 1.0, 99               # A وB بلا سقف حجم ولا عدد مراكز؛ النقد المتاح هو الحد (H-AIFREE 2/12/2026، قرار المستخدم)
 FREE_EVERY_MIN = 5                               # قرار A وB كل 5 دقائق
 OPEN_T, DECIDE_FROM, LAST_DECIDE, LAST_BUY = dtime(9, 30), dtime(9, 45), dtime(15, 45), dtime(15, 15)
+OPEN_FIRST_BAR = dtime(9, 35, 30)     # H-B2: يستيقظ B2 بعد اكتمال أول شمعة 5د مهما كان موعده (طلب المستخدم 17/12/2026)
 CLOSE_TODAY_AT, REPORT_AT, END_T = dtime(15, 50), dtime(16, 0), dtime(16, 10)
 PREP_FROM, OPEN_REVIEW_AT = dtime(9, 0), dtime(9, 35)       # H-PREOPEN: تحضير قبل الافتتاح ومراجعة الافتتاح
 BAND = 0.03
@@ -1603,6 +1604,9 @@ def b_wake_due(st, now, spx_now, bars, ratio, t_status, exits, day):
         return True, "تحقق شرطك الملتزم"
     if st.get("b2_wake"):                               # H-B2: مراقب المركز كل دقيقة
         return True, st.pop("b2_wake")
+    w0 = st.get("wake") or {}
+    if is_b2(day) and now.time() >= OPEN_FIRST_BAR and str(w0.get("set", ""))[:16] < f"{day}T{OPEN_T:%H:%M}":
+        return True, "اكتملت أول شمعة 5د بعد الافتتاح وآخر قرار لك كان قبله"   # 17/12/2026: نام عن حركة الافتتاح
     try:                                                # H-BEYES: عيونه المجانية
         import b_eyes as be
         hits = be.check(st.get("watch"), now, b_ratio(ratio), consume=True)
