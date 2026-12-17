@@ -225,3 +225,104 @@ def record_text(who="B", path=READS, days=10):
     for r in g[-6:]:
         L.append(f"- {r['t'][5:16]} {r['side']} {r.get('kind', '')} {r['level']}: {r['grade']} — {r.get('note', '')[:60]}")
     return "\n".join(L)
+
+
+# ============ H-B2 (17/12/2026 بطلب المستخدم): الفرضية التزام لا رأي يُعاد كتابته ============
+# تحقق شرط CALL فوق 7101 ثم 7113 ثم 7122 ولم يدخل B2، ورفع المستوى كل مرة. الآن: فرضياته المفتوحة محفوظة،
+# تُفحص كل دقيقة بلا تكلفة، ويوقَظ لحظة تحققها ليدخل أو يذكر سبباً بالأرقام، ولا تُستبدل فرضية قائمة بالجهة نفسها.
+LIVE_OPEN = ("تنتظر", "تحققت")
+
+
+def live_status(h, bars):
+    """حالة فرضية لحظياً على الشموع المكتملة: (الحالة، وقت التحقق، إغلاق التحقق).
+    الحالات: تنتظر، ألغيت قبل الشرط، تحققت، هدف، إلغاء."""
+    t0 = pd.Timestamp(h["t"])
+    if bars.index.tz is not None:
+        t0 = t0.tz_localize(bars.index.tz) if t0.tzinfo is None else t0.tz_convert(bars.index.tz)
+    b = bars[bars.index + pd.Timedelta(minutes=5) > t0].astype(float)
+    lv, tg, inv = float(h["level"]), float(h.get("target") or 0), float(h.get("invalid") or 0)
+    up = h.get("kind") == "close_above"
+    bull = h["side"] == "CALL"
+    hit_t = hit_c = None
+    for t, r in b.iterrows():
+        if hit_t is None:
+            if (r.Close > lv) if up else (r.Close < lv):
+                hit_t, hit_c = t, float(r.Close)
+            elif inv and (r.Low <= inv if bull else r.High >= inv):
+                return "ألغيت قبل الشرط", None, None
+            continue
+        if inv and (r.Low <= inv if bull else r.High >= inv):
+            return "إلغاء", hit_t, hit_c
+        if tg and (r.High >= tg if bull else r.Low <= tg):
+            return "هدف", hit_t, hit_c
+    return ("تحققت", hit_t, hit_c) if hit_t is not None else ("تنتظر", None, None)
+
+
+def hyp_merge(hyps, new, now):
+    """يضيف فرضيات القرار الجديد إلى المفتوحة. فرضية قائمة (تنتظر/تحققت) بالجهة نفسها لا تُستبدل. يرجع (القائمة، ملاحظة)."""
+    day = now.date().isoformat()
+    hyps = [h for h in hyps or [] if str(h.get("t", ""))[:10] == day]
+    held = {h["side"] for h in hyps if h.get("status", "تنتظر") in LIVE_OPEN}
+    added, kept = 0, []
+    for x in new or []:
+        if not (isinstance(x, dict) and x.get("side") in ("CALL", "PUT") and x.get("level")):
+            continue
+        if x["side"] in held:
+            kept.append(x["side"])
+            continue
+        hyps.append(dict(x, t=now.isoformat(timespec="minutes"), status="تنتظر"))
+        held.add(x["side"])
+        added += 1
+    note = f"فرضيات جديدة: {added}" if added else ""
+    if kept:
+        note = (note + " | " if note else "") + "بقيت القائمة ولم تُستبدل: " + "، ".join(sorted(set(kept)))
+    return hyps, note
+
+
+def hyp_update(hyps, bars):
+    """يحدّث حالات الفرضيات المفتوحة. يرجع نص الإيقاظ إن تحققت فرضية الآن، وإلا ""."""
+    if bars is None or not len(bars):
+        return ""
+    wake = []
+    for h in hyps or []:
+        if h.get("status") not in LIVE_OPEN:
+            continue
+        st, ht, hc = live_status(h, bars)
+        if st == h.get("status"):
+            continue
+        h["status"] = st
+        if ht is not None:
+            h["hit_t"], h["hit_close"] = f"{ht:%H:%M}", round(hc, 1)
+        if st == "تحققت":
+            wake.append(f"فرضيتك {h['side']} ({'إغلاق فوق' if h['kind'] == 'close_above' else 'إغلاق تحت'} {_f(h['level'])}) تحققت "
+                        f"بإغلاق شمعة {ht:%H:%M} عند {_f(hc)}، والإلغاء {_f(float(h.get('invalid') or 0))} لم يُمس. ادخل أو اذكر سبباً محدداً بالأرقام")
+    return "؛ ".join(wake)
+
+
+def hyp_text(hyps):
+    """قسم «فرضياتك المفتوحة» في نص B2."""
+    if not hyps:
+        return ""
+    lines = []
+    for h in hyps:
+        s = h.get("status", "تنتظر")
+        extra = f" عند {h['hit_t']} بإغلاق {_f(h['hit_close'])}" if h.get("hit_t") else ""
+        if s == "هدف" and not h.get("entered"):
+            extra += " — بلغت هدفها وأنت خارجها"
+        lines.append(f"- {h['t'][11:16]} {h['side']} {'فوق' if h['kind'] == 'close_above' else 'تحت'} {_f(h['level'])} "
+                     f"هدف {_f(float(h.get('target') or 0))} إلغاء {_f(float(h.get('invalid') or 0))}: {s}{extra}" + (" (دخلتها)" if h.get("entered") else ""))
+    return ("## فرضياتك اليوم (التزامك؛ القائمة لا تُستبدل بالجهة نفسها حتى تُلغى أو تبلغ هدفها)\n" + "\n".join(lines))
+
+
+def hyp_seed(day, who="B", path=READS):
+    """أول تشغيل بعد الإصلاح: آخر فرضيات كتبها اليوم من سجل القراءات."""
+    try:
+        rows = [json.loads(x) for x in open(path, encoding="utf-8") if x.strip()]
+    except Exception:  # noqa: BLE001
+        return []
+    mine = [r for r in rows if r.get("who") == who and str(r.get("t", ""))[:10] == day and r.get("level")]
+    if not mine:
+        return []
+    last = max(r["t"] for r in mine)
+    return [{k: r[k] for k in ("side", "kind", "level", "target", "invalid", "note", "t")} | {"status": "تنتظر"}
+            for r in mine if r["t"] == last]

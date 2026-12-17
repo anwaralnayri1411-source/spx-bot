@@ -52,6 +52,13 @@ OPEN_WAKES = ((dtime(9, 30), "افتتح السوق الآن: اقرأ الفج�
               (dtime(9, 35, 30), "اكتملت أول شمعة 5د بعد الافتتاح: احكم عليها مقابل خطتك"))
 
 
+def hyps_init(st, day):
+    """فرضيات B2 لليوم؛ أول مرة في اليوم تُبذَر من آخر ما كتبه في سجل القراءات."""
+    if st.get("hyps_day") != day:
+        import read_sheet as rs
+        st["hyps"], st["hyps_day"] = rs.hyp_seed(day), day
+
+
 def open_wake(st, now, day):
     """سبب إيقاظ الافتتاح إن حان ولم يُتخذ قرار بعده، وإلا ""."""
     if not is_b2(day):
@@ -255,6 +262,9 @@ RULES_B2 = """أنت المتداول B (النسخة B2). محفظة ورقية
    والمسافة إلى المستوى التالي في الخريطة (خط التحول والجدران)، واتساع الشركات.
 5) بعد الدخول: الهدف يُؤخذ لحظة بلوغه، فنافذته قد تكون دقائق، والوقت يأكل عقد اليوم حتى لو بقي السعر مكانه. ضع target_price وstop_price بسعر العقد
    (يُنفَّذان آلياً). الإدارة تراقب مركزك كل دقيقة بلا تكلفة وتوقظك إن اقترب من هدفه أو أعاد نصف ربحه، والقرار لك.
+فرضياتك التزام لا رأي: تبقى قائمة حتى تُلغى أو تبلغ هدفها، ولا تُستبدل بالجهة نفسها (أي فرضية جديدة بجهة لها فرضية قائمة تُهمَل).
+تُفحص كل دقيقة، وتوقَظ لحظة إغلاق الشمعة التي تحقق شرطها. عندها ادخل، أو اكتب في wait_reason سبباً محدداً بالأرقام تغيّر منذ كتبتها
+(مثل تدفق الخيارات انقلب أو الاتساع انهار). «لا أطارد» وحدها ليست سبباً، فالشرط شرطك والدخول عنده ليس مطاردة.
 الافتتاح: توقَظ عند 09:30 وبعد اكتمال أول شمعة 5د. عند الافتتاح اقرأ الفجوة عن إغلاق أمس وموقع السعر من قمة أمس وقاعه ومن الخريطة،
 واكتب خطة أول 5 دقائق في hypotheses وwatch (أي مستوى إن كُسر أو رُفض يوقظك). أول شمعة أكثر الشموع تذبذباً وفخاخاً: الانتباه لا يعني الدخول،
 والدخول بشرطك المكتوب فقط. بعد اكتمالها احكم: هل تُملأ الفجوة أم تستمر، ومن سيطر على الشمعة.
@@ -1925,6 +1935,13 @@ def run_book(now, force, no_send, no_ai, cache, learner=False):
                         prompt += "\nملاحظات عيونك: " + "؛ ".join(st["watch_notes"])
                     on = [be.desc(a) for a in st.get("watch") or [] if a.get("on")]
                     prompt += "\nعيونك المفعّلة الآن: " + ("، ".join(on) if on else "لا شيء")
+                    if b2:                                  # H-B2: فرضياته المفتوحة وحالتها الآن
+                        import read_sheet as rs
+                        hyps_init(st, day)
+                        tb_, _ = b2_bars(now, spot)
+                        rs.hyp_update(st["hyps"], tb_)
+                        if st["hyps"]:
+                            prompt += "\n\n" + rs.hyp_text(st["hyps"])
                 except Exception as e:  # noqa: BLE001
                     print("عيون B:", type(e).__name__, e)
             ctx = {"now": now, "menu": menu, "spot": spot, "closed": st["closed"], "pb_path": pb_path, "bt_path": bt_path}
@@ -1951,9 +1968,9 @@ def run_book(now, force, no_send, no_ai, cache, learner=False):
             if b2:
                 try:
                     import read_sheet as rs
-                    n_ = rs.log_reads(d.get("hypotheses"), now)
-                    if n_:
-                        pre_note = f"فرضيات: {n_}"
+                    old_n = len(st.get("hyps") or [])
+                    st["hyps"], pre_note = rs.hyp_merge(st.get("hyps"), d.get("hypotheses"), now)
+                    rs.log_reads(st["hyps"][old_n:] if len(st["hyps"]) >= old_n else [], now)
                 except Exception as e:  # noqa: BLE001
                     print("فرضيات B2:", type(e).__name__, e)
             own_note = own_update(st, d, now) if not learner else ""
@@ -1963,6 +1980,11 @@ def run_book(now, force, no_send, no_ai, cache, learner=False):
             else:
                 row, qty, ok, note = execute(st, d, menu, marks, now, spot, quiet, FREE_POS_PCT, FREE_OPEN,
                                              B_LAST_BUY if learner else None)
+            if b2 and ok and d.get("action") == "شراء":       # الفرضية التي دخلها
+                side_ = st["positions"][-1].get("side") if st.get("positions") else None
+                for h in st.get("hyps") or []:
+                    if h.get("side") == side_ and h.get("status") in ("تنتظر", "تحققت"):
+                        h["entered"] = True
             if own_note:
                 note = f"{note} | {own_note}".strip(" |")
             if pre_note:
@@ -2089,7 +2111,20 @@ def b_eyes_run(now, no_send, no_ai):
         except Exception as e:  # noqa: BLE001
             print("عيون B2:", type(e).__name__, e)
     ow = open_wake(st, now, now.date().isoformat())
-    if ow:                                                            # H-B2: الافتتاح وأول شمعة
+    if not ow and is_b2(now.date().isoformat()):                     # H-B2: فرضياته تُفحص كل دقيقة بلا Claude
+        try:
+            import read_sheet as rs
+            hyps_init(st, now.date().isoformat())
+            if any(h.get("status") in rs.LIVE_OPEN and not h.get("entered") for h in st["hyps"]):
+                tb_, _ = b2_bars(now, {})
+                ow = rs.hyp_update(st["hyps"], tb_)
+                json.dump(st, open(b_path(STATE), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+                if ow:
+                    st["b2_wake"] = ow
+                    json.dump(st, open(b_path(STATE), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+        except Exception as e:  # noqa: BLE001
+            print("فرضيات B2:", type(e).__name__, e)
+    if ow:                                                            # H-B2: الافتتاح وأول شمعة وتحقق فرضية
         print("عيون B2:", ow)
         base = STATE, LOG, JOURNAL, USAGE
         STATE, LOG, JOURNAL, USAGE = (b_path(x) for x in base)

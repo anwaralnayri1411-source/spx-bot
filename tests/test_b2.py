@@ -149,3 +149,44 @@ def test_b2_wakes_at_open_and_after_first_bar():
     st2 = {"wake_day": d, "wake": {"set": f"{d}T09:01-05:00"}}            # إن فاته الافتتاح كله: إيقاظ واحد لا اثنان
     assert "أول شمعة" in at.open_wake(st2, t(9, 36), d)
     assert at.open_wake({"wake_day": "2026-12-16", "wake": {"set": "2026-12-16T15:00-05:00"}}, t(9, 30, 40), "2026-12-16") == ""   # قبل B2
+
+
+def _bars17():
+    import pandas as pd
+    idx = pd.date_range("2026-12-17 09:40", periods=6, freq="5min", tz=NY)
+    c = [7092.5, 7108.8, 7109.8, 7118.5, 7120.7, 7129.3]
+    return pd.DataFrame({"Open": c, "High": [x + 3 for x in c], "Low": [x - 3 for x in c], "Close": c}, index=idx)
+
+
+def test_hypothesis_commitment_17_12():
+    """17/12/2026: CALL فوق 7101 تحقق بإغلاق 09:45 (7108.8) ولم يدخل B2 ورفع المستوى. الآن يوقَظ بتحققها ولا يُستبدل."""
+    import read_sheet as rs
+    now = datetime(2026, 12, 17, 9, 46, tzinfo=NY)
+    hyps, note = rs.hyp_merge([], [{"side": "CALL", "kind": "close_above", "level": 7101, "target": 7150, "invalid": 7082, "note": ""},
+                                   {"side": "PUT", "kind": "close_below", "level": 7080, "target": 7050, "invalid": 7100, "note": ""}], now)
+    assert len(hyps) == 2 and "2" in note
+    b = _bars17()
+    msg = rs.hyp_update(hyps, b[b.index <= "2026-12-17 09:45-05:00"])
+    assert "CALL" in msg and "09:45" in msg and "7,108.8" in msg and hyps[0]["status"] == "تحققت"
+    assert hyps[1]["status"] == "ألغيت قبل الشرط"                       # PUT: لمس 7100 قبل الشرط
+    assert rs.hyp_update(hyps, b) == ""                                   # لا إيقاظ مكرر
+    later = datetime(2026, 12, 17, 9, 51, tzinfo=NY)
+    hyps, note = rs.hyp_merge(hyps, [{"side": "CALL", "kind": "close_above", "level": 7113, "target": 7148, "invalid": 7092, "note": ""}], later)
+    assert len(hyps) == 2 and "بقيت القائمة" in note                      # لا تحريك للمستوى
+    txt = rs.hyp_text(hyps)
+    assert "تحققت عند 09:45" in txt and "7,101.0" in txt
+    b2 = b.copy(); b2.iloc[-1, b2.columns.get_loc("High")] = 7151
+    rs.hyp_update(hyps, b2)
+    assert hyps[0]["status"] == "هدف" and "وأنت خارجها" in rs.hyp_text(hyps)
+
+
+def test_hyp_seed_takes_last_group(tmp_path):
+    import json as js
+    import read_sheet as rs
+    p = tmp_path / "r.jsonl"
+    rows = [{"side": "CALL", "kind": "close_above", "level": 7101, "target": 7150, "invalid": 7082, "note": "", "who": "B", "t": "2026-12-17T09:46-05:00"},
+            {"side": "CALL", "kind": "close_above", "level": 7142, "target": 7165, "invalid": 7130, "note": "", "who": "B", "t": "2026-12-17T11:11-05:00"},
+            {"side": "PUT", "kind": "close_below", "level": 7124, "target": 7100, "invalid": 7137, "note": "", "who": "B", "t": "2026-12-17T11:11-05:00"}]
+    p.write_text("\n".join(js.dumps(r) for r in rows), encoding="utf-8")
+    s = rs.hyp_seed("2026-12-17", path=str(p))
+    assert [h["level"] for h in s] == [7142, 7124] and all(h["status"] == "تنتظر" for h in s)
