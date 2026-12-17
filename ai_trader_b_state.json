@@ -1033,5 +1033,28 @@
    "on": true
   }
  ],
- "watch_notes": []
+ "watch_notes": [],
+ "hyps": [
+  {
+   "side": "CALL",
+   "kind": "close_above",
+   "level": 7166,
+   "target": 7200,
+   "invalid": 7150,
+   "note": "إغلاق فوق جدار الكول ثم تثبيت",
+   "t": "2026-12-17T11:36-05:00",
+   "status": "تنتظر"
+  },
+  {
+   "side": "PUT",
+   "kind": "close_below",
+   "level": 7138,
+   "target": 7110,
+   "invalid": 7155,
+   "note": "فقدان دعم 7138 يعني فشل الاختراق",
+   "t": "2026-12-17T11:36-05:00",
+   "status": "ألغيت قبل الشرط"
+  }
+ ],
+ "hyps_day": "2026-12-17"
 }
