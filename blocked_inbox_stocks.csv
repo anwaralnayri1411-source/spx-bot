@@ -3751,3 +3751,5 @@ id,time,project,tag,sym,root,side,strike,exp,entry,spot,edge,strength
 20261217T1427|stocks|market_against|PFE|PUT|27|2026-12-31,2026-12-17T14:27-05:00,stocks,market_against,PFE,PFE,PUT,27.0,2026-12-31,1.29,25.88,6.5,8.6
 20261217T1427|stocks|chase_em|PLTR|CALL|205|2026-12-31,2026-12-17T14:27-05:00,stocks,chase_em,PLTR,PLTR,CALL,205.0,2026-12-31,2.84,193.8,6.0,7.8
 20261217T1427|stocks|chase_em|INTC|CALL|59|2026-12-31,2026-12-17T14:27-05:00,stocks,chase_em,INTC,INTC,CALL,59.0,2026-12-31,2.53,57.78,4.5,7.5
+20261217T1442|stocks|market_against|PFE|PUT|27|2026-12-31,2026-12-17T14:42-05:00,stocks,market_against,PFE,PFE,PUT,27.0,2026-12-31,1.35,25.86,6.5,8.3
+20261217T1442|stocks|chase_em|INTC|CALL|59|2026-12-31,2026-12-17T14:42-05:00,stocks,chase_em,INTC,INTC,CALL,59.0,2026-12-31,2.59,57.91,4.5,7.5
