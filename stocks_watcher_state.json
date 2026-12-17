@@ -6797,17 +6797,6 @@
   ]
  },
  "fired": {
-  "BAC:PUT:2026-12-31:44": [
-   "down-0.15",
-   "down-0.3",
-   "sharp@2026-12-16T10:02-05:00",
-   "sharp@2026-12-16T10:26-05:00",
-   "stock1",
-   "stock2",
-   "news:bank of america price target lowered to 56 50 from 59 50 at jpmorgan",
-   "sharp@2026-12-17T10:35-05:00",
-   "stock3"
-  ],
   "BA:PUT:2026-12-24:150": [
    "news:boeing to cut more than 800 jobs in washington its shares are tumbling further",
    "down-0.15",
@@ -6823,16 +6812,9 @@
   ]
  },
  "stock_level": {
-  "BAC:PUT:2026-12-31:44": 3,
   "BA:PUT:2026-12-24:150": 1
  },
  "seen_macro": [
-  "gadi eisenkot s rise in israel reportedly sends oil prices tumbling",
-  "oil prices fall to lowest level in months on middle east optimism",
-  "us oil prices drop below 77 barrel first time since august 7",
-  "us stock futures jump today 5 things to know before wall street opens",
-  "global oil prices fall amid hopes of iran war ending",
-  "crude slides to august lows brent drops nearly 5 on signs of west asia tension easing",
   "principal financial s stock tumbles as wall street wakes up to cyber incident that is locking thousands of employees fro",
   "inflation marches on",
   "cpi november report shows yet another month of rising price inflation",
@@ -7426,10 +7408,15 @@
   "credit risk could force fed rate cuts by spring mcdonald says",
   "nvidia stock could be worth this much if it hits wall street s 725 billion revenue forecast",
   "stock market today dow jones s p 500 nasdaq 100 futures rise as trump expands white house ai accord",
-  "beijing says it s working on extending trade truce with the us"
+  "beijing says it s working on extending trade truce with the us",
+  "oil prices surge 3 as iran escalates attacks on middle east tankers",
+  "president trump s 4 march tariffs against canada mexico and china",
+  "micron downgraded dollar general upgraded wall street s top analyst calls",
+  "fed loosened tremendously the same week it raised rates and inflation is baked in the cake steve hanke",
+  "beijing says it s working on extending trade truce with the us abc news",
+  "fitch sees 55 brent in 2027 if regional conflict ends quickly"
  ],
  "sharp": {
-  "BAC:PUT:2026-12-31:44": 45.52,
   "BA:PUT:2026-12-24:150": 151.9
  }
 }
