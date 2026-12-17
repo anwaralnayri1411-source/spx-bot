@@ -263,14 +263,40 @@ def b2_text(text):
     return "\n\n".join(p for p in text.split("\n\n") if not p.startswith(B2_SKIP))
 
 
-def b2_bars(now, spot):
-    """(شموع SPX 5د لليوم، (إغلاق، قمة، قاع) أمس) أو (None، None)."""
+def spx_real_bars(now, fetch=None, build=None):
+    """شموع SPX 5د الحقيقية (ياهو ^GSPC) لآخر 5 أيام. ذيل ياهو المتأخر (~15د) يُستكمل بـSPY × نسبة التداخل
+    (وسيط آخر 6 شموع مشتركة) عبر live_bars.build كبوت SPX، فلا يبقى من SPY إلا آخر شموع قليلة. None عند التعذر."""
     try:
-        b = today_bars(now, 5)
-        if b is None or not len(b):
-            return None, None
-        r = b_ratio(spx_ratio(spot))
-        b = b[["Open", "High", "Low", "Close"]].astype(float) * r
+        if fetch is None:
+            import yfinance as yf
+            fetch = lambda: yf.Ticker("^GSPC").history(period="5d", interval="5m")  # noqa: E731
+        ix = fetch()
+        if ix is None or ix.empty:
+            return None
+        ix = ix[["Open", "High", "Low", "Close"]].astype(float)
+        ix.index = ix.index.tz_convert(now.tzinfo)
+        if build is None:
+            import live_bars
+            build = live_bars.build
+        ext, info = build(ix, now)
+        if info.get("status") == "ok":
+            ix = ext[["Open", "High", "Low", "Close"]].astype(float)
+        return ix[ix.index <= now - pd.Timedelta(minutes=5)]          # المكتملة فقط
+    except Exception as e:  # noqa: BLE001
+        print("شموع SPX الحقيقية:", type(e).__name__, e)
+        return None
+
+
+def b2_bars(now, spot):
+    """(شموع SPX 5د لليوم، (إغلاق، قمة، قاع) أمس) أو (None، None). المصدر شموع SPX الحقيقية (16/12/2026، طلب المستخدم:
+    SPY × نسبة تنحرف بضع نقاط عن مستويات SPX)؛ وإن تعذرت فـSPY × النسبة كما كان."""
+    try:
+        b = spx_real_bars(now)
+        if b is None or not len(b) or not (b.index.date == now.date()).any():
+            b = today_bars(now, 5)
+            if b is None or not len(b):
+                return None, None
+            b = b[["Open", "High", "Low", "Close"]].astype(float) * b_ratio(spx_ratio(spot))
         t = b[b.index.date == now.date()]
         past = sorted({x for x in b.index.date if x < now.date()})
         y = b[b.index.date == past[-1]] if past else None

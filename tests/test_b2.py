@@ -103,3 +103,30 @@ def test_b_wake_due_uses_b2_reason():
     st = {"wake_day": "2026-12-17", "b2_wake": "مركزك اقترب من هدفه"}
     due, why = at.b_wake_due(st, now, 6940, None, 10.0, None, [], "2026-12-17")
     assert due and "اقترب" in why and "b2_wake" not in st
+
+
+def test_spx_real_bars_uses_yahoo_and_fills_tail():
+    import datetime as dt
+    from zoneinfo import ZoneInfo
+    import pandas as pd
+    import ai_trader as at
+    ny = ZoneInfo("America/New_York")
+    now = dt.datetime(2026, 12, 16, 13, 52, tzinfo=ny)
+    idx = pd.date_range("2026-12-16 13:00", periods=8, freq="5min", tz=ny)          # ياهو حتى 13:35 (متأخر)
+    ix = pd.DataFrame({"Open": 6930.0, "High": 6945.0, "Low": 6925.0, "Close": 6940.0, "Volume": 0}, index=idx)
+    calls = {}
+
+    def build(x, n):
+        calls["n"] = n
+        tail = pd.DataFrame({"Open": [6955.0, 6952.0, 6978.0], "High": [6957.0, 6978.8, 6993.8], "Low": [6951.7, 6951.6, 6975.9],
+                             "Close": [6952.3, 6978.0, 6975.9], "Volume": 0.0},
+                            index=pd.date_range("2026-12-16 13:40", periods=3, freq="5min", tz=ny))
+        return pd.concat([x, tail]), {"status": "ok"}
+
+    b = at.spx_real_bars(now, fetch=lambda: ix, build=build)
+    assert calls["n"] == now
+    assert float(b["Close"].iloc[0]) == 6940.0                                   # الماضي من SPX الحقيقي كما هو
+    assert b.index[-1] == pd.Timestamp("2026-12-16 13:45", tz=ny)                # المكتملة فقط (13:50 جارية)
+    assert float(b["High"].max()) == 6978.8
+    assert at.spx_real_bars(now, fetch=lambda: ix, build=lambda x, n: (x, {"status": "no_spy"})).index[-1] == idx[-1]
+    assert at.spx_real_bars(now, fetch=lambda: pd.DataFrame()) is None
