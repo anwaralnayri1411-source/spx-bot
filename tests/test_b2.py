@@ -132,11 +132,20 @@ def test_spx_real_bars_uses_yahoo_and_fills_tail():
     assert at.spx_real_bars(now, fetch=lambda: pd.DataFrame()) is None
 
 
-def test_b2_wakes_after_first_open_bar():
-    """17/12/2026: B2 حدد قبل الافتتاح موعداً بعد 45د فنام عن حركة الافتتاح. يُوقَظ بعد اكتمال أول شمعة 5د."""
-    st = {"wake_day": "2026-12-17", "wake": {"minutes": 45, "set": "2026-12-17T09:01-05:00", "spx": 7054.0}}
-    assert not at.b_wake_due(dict(st), datetime(2026, 12, 17, 9, 31, tzinfo=NY), 7060, None, 10.0, None, [], "2026-12-17")[0]
-    due, why = at.b_wake_due(dict(st), datetime(2026, 12, 17, 9, 36, tzinfo=NY), 7080, None, 10.0, None, [], "2026-12-17")
-    assert due and "أول شمعة" in why
-    st["wake"]["set"] = "2026-12-17T09:36-05:00"                          # استيقظ بعد الافتتاح: لا تكرار
-    assert not at.b_wake_due(dict(st), datetime(2026, 12, 17, 9, 41, tzinfo=NY), 7080, None, 10.0, None, [], "2026-12-17")[0]
+
+def test_b2_wakes_at_open_and_after_first_bar():
+    """17/12/2026 بطلب المستخدم: B2 يستيقظ مع الافتتاح وبعد اكتمال أول شمعة 5د مهما كان موعده، مرة واحدة لكل منهما."""
+    d = "2026-12-17"
+    t = lambda h, m, s=0: datetime(2026, 12, 17, h, m, s, tzinfo=NY)  # noqa: E731
+    st = {"wake_day": d, "wake": {"minutes": 45, "set": f"{d}T09:01-05:00", "spx": 7054.0}}
+    assert not at.b_wake_due(dict(st), t(9, 29), 7050, None, 10.0, None, [], d)[0]
+    due, why = at.b_wake_due(dict(st), t(9, 30, 40), 7060, None, 10.0, None, [], d)
+    assert due and "افتتح" in why
+    st["wake"]["set"] = f"{d}T09:30-05:00"
+    assert at.open_wake(st, t(9, 33), d) == ""                          # لا تكرار داخل أول 5 دقائق
+    assert "أول شمعة" in at.open_wake(st, t(9, 35, 40), d)
+    st["wake"]["set"] = f"{d}T09:35-05:00"
+    assert at.open_wake(st, t(9, 40), d) == ""
+    st2 = {"wake_day": d, "wake": {"set": f"{d}T09:01-05:00"}}            # إن فاته الافتتاح كله: إيقاظ واحد لا اثنان
+    assert "أول شمعة" in at.open_wake(st2, t(9, 36), d)
+    assert at.open_wake({"wake_day": "2026-12-16", "wake": {"set": "2026-12-16T15:00-05:00"}}, t(9, 30, 40), "2026-12-16") == ""   # قبل B2

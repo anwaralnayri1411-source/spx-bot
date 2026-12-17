@@ -46,7 +46,21 @@ MAX_POS_PCT, MAX_OPEN = 0.30, 3                  # الصقر (falcon) يستع�
 FREE_POS_PCT, FREE_OPEN = 1.0, 99               # A وB بلا سقف حجم ولا عدد مراكز؛ النقد المتاح هو الحد (H-AIFREE 2/12/2026، قرار المستخدم)
 FREE_EVERY_MIN = 5                               # قرار A وB كل 5 دقائق
 OPEN_T, DECIDE_FROM, LAST_DECIDE, LAST_BUY = dtime(9, 30), dtime(9, 45), dtime(15, 45), dtime(15, 15)
-OPEN_FIRST_BAR = dtime(9, 35, 30)     # H-B2: يستيقظ B2 بعد اكتمال أول شمعة 5د مهما كان موعده (طلب المستخدم 17/12/2026)
+# H-B2 (طلب المستخدم 17/12/2026): B2 مستيقظ مع الافتتاح ويراقب أول 5 دقائق؛ يوقَظ عند الافتتاح وبعد اكتمال أول شمعة 5د
+# مهما كان موعده، وعيونه المجانية تراقب كل دقيقة بينهما.
+OPEN_WAKES = ((dtime(9, 30), "افتتح السوق الآن: اقرأ الفجوة وموقع الافتتاح من الخريطة واكتب خطة أول 5 دقائق وعيونها"),
+              (dtime(9, 35, 30), "اكتملت أول شمعة 5د بعد الافتتاح: احكم عليها مقابل خطتك"))
+
+
+def open_wake(st, now, day):
+    """سبب إيقاظ الافتتاح إن حان ولم يُتخذ قرار بعده، وإلا ""."""
+    if not is_b2(day):
+        return ""
+    set_ = str((st.get("wake") or {}).get("set", ""))[:16] if st.get("wake_day") == day else ""
+    for t, why in reversed(OPEN_WAKES):
+        if now.time() >= t:
+            return why if set_ < f"{day}T{t:%H:%M}" else ""
+    return ""
 CLOSE_TODAY_AT, REPORT_AT, END_T = dtime(15, 50), dtime(16, 0), dtime(16, 10)
 PREP_FROM, OPEN_REVIEW_AT = dtime(9, 0), dtime(9, 35)       # H-PREOPEN: تحضير قبل الافتتاح ومراجعة الافتتاح
 BAND = 0.03
@@ -241,6 +255,9 @@ RULES_B2 = """أنت المتداول B (النسخة B2). محفظة ورقية
    والمسافة إلى المستوى التالي في الخريطة (خط التحول والجدران)، واتساع الشركات.
 5) بعد الدخول: الهدف يُؤخذ لحظة بلوغه، فنافذته قد تكون دقائق، والوقت يأكل عقد اليوم حتى لو بقي السعر مكانه. ضع target_price وstop_price بسعر العقد
    (يُنفَّذان آلياً). الإدارة تراقب مركزك كل دقيقة بلا تكلفة وتوقظك إن اقترب من هدفه أو أعاد نصف ربحه، والقرار لك.
+الافتتاح: توقَظ عند 09:30 وبعد اكتمال أول شمعة 5د. عند الافتتاح اقرأ الفجوة عن إغلاق أمس وموقع السعر من قمة أمس وقاعه ومن الخريطة،
+واكتب خطة أول 5 دقائق في hypotheses وwatch (أي مستوى إن كُسر أو رُفض يوقظك). أول شمعة أكثر الشموع تذبذباً وفخاخاً: الانتباه لا يعني الدخول،
+والدخول بشرطك المكتوب فقط. بعد اكتمالها احكم: هل تُملأ الفجوة أم تستمر، ومن سيطر على الشمعة.
 وقتك بيدك: wake (minutes أو above/below مستوى SPX؛ 0 = لا) وwatch (عيون مجانية كل دقيقة، مثل c15_above/c15_below وabove/below).
 كل استيقاظ يكلّف من ميزانيتك. اكتب كل النصوص بالعربية. عند عدم الشراء اجعل buy.symbol فارغاً وqty = 0. الثقة رقم من 0 إلى 1."""
 SCHEMA_B2 = copy.deepcopy(SCHEMA)
@@ -1604,9 +1621,9 @@ def b_wake_due(st, now, spx_now, bars, ratio, t_status, exits, day):
         return True, "تحقق شرطك الملتزم"
     if st.get("b2_wake"):                               # H-B2: مراقب المركز كل دقيقة
         return True, st.pop("b2_wake")
-    w0 = st.get("wake") or {}
-    if is_b2(day) and now.time() >= OPEN_FIRST_BAR and str(w0.get("set", ""))[:16] < f"{day}T{OPEN_T:%H:%M}":
-        return True, "اكتملت أول شمعة 5د بعد الافتتاح وآخر قرار لك كان قبله"   # 17/12/2026: نام عن حركة الافتتاح
+    ow = open_wake(st, now, day)
+    if ow:
+        return True, ow
     try:                                                # H-BEYES: عيونه المجانية
         import b_eyes as be
         hits = be.check(st.get("watch"), now, b_ratio(ratio), consume=True)
@@ -1885,7 +1902,17 @@ def run_book(now, force, no_send, no_ai, cache, learner=False):
             if b_slot:
                 spent = spent_today(now)
                 j = (st.get("b_journal_day") or {}).get("items", []) if (st.get("b_journal_day") or {}).get("day") == day else []
-                prompt += (f"\n\n## لماذا استيقظت الآن\n{why or 'تشغيل يدوي'}." + (" السوق لم يفتح بعد (يفتح 09:30)." if now.time() < OPEN_T else "")
+                pre = ""
+                if now.time() < OPEN_T and b2:              # 17/12/2026: SPX الرسمي قبل الافتتاح متوقف عند إغلاق أمس
+                    try:
+                        import b_eyes as be
+                        sp_ = be.snapshots(["SPY"]).get("SPY") or {}
+                        if sp_.get("px"):
+                            pre = (f" SPX الرسمي متوقف عند إغلاق أمس ولا يتحرك قبل الافتتاح؛ التقدير الآن من SPY {sp_['px']:.2f} × النسبة "
+                                   f"{b_ratio(spx_ratio(spot)):.4f} ≈ {sp_['px'] * b_ratio(spx_ratio(spot)):,.0f}. أي رقم SPX آخر في النص قديم.")
+                    except Exception as e:  # noqa: BLE001
+                        print("تقدير ما قبل الافتتاح:", type(e).__name__, e)
+                prompt += (f"\n\n## لماذا استيقظت الآن\n{why or 'تشغيل يدوي'}." + (" السوق لم يفتح بعد (يفتح 09:30)." + pre if now.time() < OPEN_T else "")
                            + f"\n## ميزانيتك اليوم\nصرفت {spent:.2f}$ من {B_DAILY_USD:g}$؛ يبقى للجلسة {max(B_DAILY_USD - B_RESERVE - spent, 0):.2f}$ "
                            f"و{B_RESERVE:g}$ محجوزة لمختبر المساء."
                            + ("\n## استيقاظاتك السابقة اليوم\n" + "\n".join(f"- {t}: {x}" for t, x in j[-8:]) if j else ""))
@@ -2061,6 +2088,16 @@ def b_eyes_run(now, no_send, no_ai):
                 return
         except Exception as e:  # noqa: BLE001
             print("عيون B2:", type(e).__name__, e)
+    ow = open_wake(st, now, now.date().isoformat())
+    if ow:                                                            # H-B2: الافتتاح وأول شمعة
+        print("عيون B2:", ow)
+        base = STATE, LOG, JOURNAL, USAGE
+        STATE, LOG, JOURNAL, USAGE = (b_path(x) for x in base)
+        try:
+            run_book(now, False, no_send, no_ai, {}, learner=True)
+        finally:
+            STATE, LOG, JOURNAL, USAGE = base
+        return
     if st.get("wake_day") != now.date().isoformat() or not any(a.get("on") for a in st.get("watch") or []):
         print("عيون B: لا تنبيهات مفعّلة.")
         return
