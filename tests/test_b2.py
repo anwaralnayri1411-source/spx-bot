@@ -221,3 +221,35 @@ def test_market_shift_wakes(tmp_path):
     assert at.market_shift(st, now, str(p)) == ""                     # لا تكرار للصف نفسه
     st2 = {"wake": {"set": "2026-12-17T11:54-05:00"}}
     assert at.market_shift(st2, now, str(p)) == ""                    # أقل من 5د منذ قراره
+
+
+def test_bar_wake_each_5m_close(monkeypatch):
+    monkeypatch.setattr(at, "spent_today", lambda now: 0.5)
+    d = "2026-12-17"
+    st = {"wake_day": d, "wake": {"set": f"{d}T13:01-05:00"}}
+    assert "12:" not in at.bar_wake(st, datetime(2026, 12, 17, 13, 5, 40, tzinfo=NY), d)
+    assert "13:00" in at.bar_wake(st, datetime(2026, 12, 17, 13, 5, 40, tzinfo=NY), d)
+    st["wake"]["set"] = f"{d}T13:05-05:00"
+    assert at.bar_wake(st, datetime(2026, 12, 17, 13, 6, 40, tzinfo=NY), d) == ""          # قرر بعد الإغلاق
+    assert at.bar_wake(st, datetime(2026, 12, 17, 13, 8, 40, tzinfo=NY), d) == ""          # خارج نافذة الدقيقتين
+    monkeypatch.setattr(at, "spent_today", lambda now: 2.95)
+    assert at.bar_wake({"wake_day": d, "wake": {"set": f"{d}T13:01-05:00"}}, datetime(2026, 12, 17, 13, 10, 40, tzinfo=NY), d) == ""   # الميزانية
+
+
+def test_autobuy_and_spx_exits():
+    now = datetime(2026, 12, 17, 12, 50, 40, tzinfo=NY)
+    st = {"cash": 1085.0, "positions": [], "closed": []}
+    h = {"side": "CALL", "kind": "close_above", "level": 7174, "target": 7185, "invalid": 7166, "t": "2026-12-17T12:40-05:00",
+         "status": "تحققت", "hit_t": "12:45", "symbol": "SPY   261217C00718000", "qty": 3}
+    txt = at.hyp_autobuy(st, [h], now, quote=lambda s: {"ask": 1.2, "bid": 1.18})
+    assert "اشتريت آلياً 3" in txt and h["entered"] and len(st["positions"]) == 1
+    p = st["positions"][0]
+    assert p["under"] == "SPY" and p["strike"] == 718 and p["expiry"] == "2026-12-17" and p["spx_target"] == 7185
+    assert at.hyp_autobuy(st, [h], now, quote=lambda s: {"ask": 1.2}) == ""                  # مرة واحدة
+    h2 = dict(h, side="PUT", symbol="SPY   261217P00716000", entered=False, auto_done=False)
+    assert "شرط شرعي" in at.hyp_autobuy(st, [h2], now, quote=lambda s: {"ask": 1.0})
+    marks = {p["symbol"]: {"bid": 1.9}}
+    assert at.spx_exits(st, marks, 7180.0, now) == []
+    ex = at.spx_exits(st, marks, 7185.2, now)
+    assert ex and ex[0]["pnl"] == round((1.9 - 1.2) * 300, 2) and not st["positions"]
+    assert at.parse_occ("SPXW  261217P07150000") == ("SPXW", "PUT", 7150.0, "2026-12-17")

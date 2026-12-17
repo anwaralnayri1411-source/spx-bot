@@ -113,6 +113,83 @@ def market_shift(st, now, path=None):
     return "تغيّر السوق منذ آخر قرار لك: " + "؛ ".join(why)
 
 
+def bar_wake(st, now, day):
+    """H-B2: إيقاظ إلزامي عند إغلاق كل شمعة 5د (≈78 في اليوم ≈ 2.6$ ضمن السقف)، وإلا ""."""
+    if not is_b2(day) or not (OPEN_T <= now.time() < CLOSE_TODAY_AT):
+        return ""
+    bc = now.replace(minute=now.minute - now.minute % 5, second=0, microsecond=0)
+    if now - bc > timedelta(minutes=2) or bc.time() <= OPEN_T:
+        return ""
+    set_ = str((st.get("wake") or {}).get("set", ""))[:16] if st.get("wake_day") == day else ""
+    if set_ >= f"{day}T{bc:%H:%M}":
+        return ""
+    try:
+        if spent_today(now) >= B_DAILY_USD - B_RESERVE:
+            return ""
+    except Exception:  # noqa: BLE001
+        pass
+    return f"أُغلقت شمعة {bc - timedelta(minutes=5):%H:%M}: راجع شروطك واكتبها بالأرقام"
+
+
+def parse_occ(sym):
+    """'SPY   261217C00715000' → (الأداة، الجهة، السترايك، الانتهاء)."""
+    s = sym.replace(" ", "")
+    i = next(k for k, c in enumerate(s) if c.isdigit())
+    und, rest = s[:i], s[i:]
+    return und, "CALL" if rest[6] == "C" else "PUT", int(rest[7:]) / 1000, f"20{rest[:2]}-{rest[2:4]}-{rest[4:6]}"
+
+
+def hyp_autobuy(st, hyps, now, quote=None):
+    """H-B2: يشتري آلياً عقد كل فرضية تحققت للتو ولم تُدخل. يرجع نص ما حدث."""
+    out = []
+    for h in hyps or []:
+        if h.get("status") != "تحققت" or h.get("entered") or h.get("auto_done") or not h.get("symbol") or int(h.get("qty") or 0) <= 0:
+            continue
+        h["auto_done"] = True
+        try:
+            und, side, strike, exp = parse_occ(h["symbol"])
+            if any(p.get("side") != side and p.get("under") == und for p in st["positions"]):
+                out.append(f"لم أشترِ {h['symbol']}: مركز عكسي مفتوح على {und} (شرط شرعي)")
+                continue
+            q = (quote or (lambda x: (quotes([x]) or [{}])[0]))(h["symbol"])
+            ask = float(q.get("ask") or 0)
+            qty = int(h["qty"])
+            if not 0 < ask <= 5.0:
+                out.append(f"لم أشترِ {h['symbol']}: الطلب {ask:.2f} خارج 0–5$")
+                continue
+            qty = min(qty, int(st["cash"] // (ask * 100)))
+            if qty <= 0:
+                out.append(f"لم أشترِ {h['symbol']}: النقد لا يكفي")
+                continue
+            row = {"symbol": h["symbol"], "side": side, "strike": strike, "expiry": exp, "under": und, "ask": ask}
+            p = open_position(st, row, qty, {"invalidation": f"SPX {h.get('invalid')}"}, now)
+            p.update(spx_target=float(h.get("target") or 0), spx_invalid=float(h.get("invalid") or 0), hyp=h.get("t"))
+            h["entered"] = True
+            out.append(f"اشتريت آلياً {qty} × {h['symbol']} بـ{ask:.2f} لتحقق فرضيتك {side} عند {h.get('hit_t')}؛ "
+                       f"الخروج عند SPX {h.get('target')} (هدف) أو {h.get('invalid')} (إلغاء)")
+        except Exception as e:  # noqa: BLE001
+            out.append(f"تعذر الشراء الآلي {h.get('symbol')}: {type(e).__name__}")
+    return "؛ ".join(out)
+
+
+def spx_exits(st, marks, spx, now):
+    """H-B2: خروج آلي حين يلمس SPX هدف الفرضية أو إلغاءها. يرجع الصفقات المغلقة."""
+    out = []
+    if not spx:
+        return out
+    for p in list(st["positions"]):
+        tg, inv = float(p.get("spx_target") or 0), float(p.get("spx_invalid") or 0)
+        q = marks.get(p["symbol"])
+        if not q or not (tg or inv):
+            continue
+        bull = p["side"] == "CALL"
+        if tg and (spx >= tg if bull else spx <= tg):
+            out.append(close_position(st, p, q.get("bid", 0), now, f"لمس SPX هدف الفرضية {tg:,.1f}"))
+        elif inv and (spx <= inv if bull else spx >= inv):
+            out.append(close_position(st, p, q.get("bid", 0), now, f"لمس SPX إلغاء الفرضية {inv:,.1f}"))
+    return out
+
+
 def hyps_init(st, day):
     """فرضيات B2 لليوم؛ أول مرة في اليوم تُبذَر من آخر ما كتبه في سجل القراءات."""
     if st.get("hyps_day") != day:
@@ -327,6 +404,9 @@ RULES_B2 = """أنت المتداول B (النسخة B2). محفظة ورقية
    والمسافة إلى المستوى التالي في الخريطة (خط التحول والجدران)، واتساع الشركات.
 5) بعد الدخول: الهدف يُؤخذ لحظة بلوغه، فنافذته قد تكون دقائق، والوقت يأكل عقد اليوم حتى لو بقي السعر مكانه. ضع target_price وstop_price بسعر العقد
    (يُنفَّذان آلياً). الإدارة تراقب مركزك كل دقيقة بلا تكلفة وتوقظك إن اقترب من هدفه أو أعاد نصف ربحه، والقرار لك.
+التنفيذ آلي (17/12/2026 بطلب المستخدم): مع كل فرضية اكتب symbol (العقد من القائمة كما هو، طلبه ≤ 5$) وqty. حين يتحقق شرطها
+يشتري الكود العقد فوراً بلا سؤالك، ويبيعه فوراً حين يلمس SPX هدفها target أو إلغاءها invalid. فاكتب الفرضية التي تقبل تنفيذها،
+وإن تغيّر رأيك قبل تحققها فاكتب بدلها أو اتركها تُلغى؛ symbol فارغ = فرضية للقياس بلا تنفيذ. توقَظ عند إغلاق كل شمعة 5د لتراجع شروطك.
 فرضياتك التزام لا رأي: تبقى قائمة حتى تُلغى أو تبلغ هدفها، ولا تُستبدل بالجهة نفسها (أي فرضية جديدة بجهة لها فرضية قائمة تُهمَل).
 تُفحص كل دقيقة، وتوقَظ لحظة إغلاق الشمعة التي تحقق شرطها. عندها ادخل، أو اكتب في wait_reason سبباً محدداً بالأرقام تغيّر منذ كتبتها
 (مثل تدفق الخيارات انقلب أو الاتساع انهار). «لا أطارد» وحدها ليست سبباً، فالشرط شرطك والدخول عنده ليس مطاردة.
@@ -343,7 +423,9 @@ SCHEMA_B2["properties"]["watch"] = __import__("b_eyes").SCHEMA
 SCHEMA_B2["properties"]["hypotheses"] = {"type": "array", "items": {
     "type": "object", "additionalProperties": False, "required": ["side", "kind", "level", "target", "invalid", "note"],
     "properties": {"side": {"type": "string", "enum": ["CALL", "PUT"]}, "kind": {"type": "string", "enum": ["close_above", "close_below", "bounce_up", "reject_down"]},
-                   "level": {"type": "number"}, "target": {"type": "number"}, "invalid": {"type": "number"}, "note": {"type": "string"}}}}
+                   "level": {"type": "number"}, "target": {"type": "number"}, "invalid": {"type": "number"}, "note": {"type": "string"},
+                   "symbol": {"type": "string"}, "qty": {"type": "integer"}}}}
+SCHEMA_B2["properties"]["hypotheses"]["items"]["required"] += ["symbol", "qty"]
 B2_SKIP = ("## نقاط الاتجاه", "## خلاصة البوت", "## خطة المستويات", "## توصيات البوت")     # آراء البوت الآلي لا حقائق
 B2_NEAR, B2_GIVE, B2_MIN_GAIN = 0.8, 0.5, 0.3    # إيقاظ: 80% من طريق الهدف، أو إعادة نصف الربح بعد ربح ≥30%
 
@@ -1697,7 +1779,7 @@ def b_wake_due(st, now, spx_now, bars, ratio, t_status, exits, day):
         return True, "تحقق شرطك الملتزم"
     if st.get("b2_wake"):                               # H-B2: مراقب المركز كل دقيقة
         return True, st.pop("b2_wake")
-    ow = open_wake(st, now, day)
+    ow = open_wake(st, now, day) or bar_wake(st, now, day)
     if ow:
         return True, ow
     try:                                                # H-BEYES: عيونه المجانية
@@ -2161,7 +2243,14 @@ def b_eyes_run(now, no_send, no_ai):
     if is_b2(now.date().isoformat()) and st.get("positions"):       # H-B2: مراقبة المركز كل دقيقة بلا Claude
         try:
             marks = {q["symbol"]: q for q in quotes([p["symbol"] for p in st["positions"]])}
-            why = pos_wake(st, marks)
+            try:                                                  # الخروج الآلي بمستويات SPX للفرضية
+                import live_quotes as lq
+                ex = spx_exits(st, marks, lq.spot("SPX")[0], now)
+            except Exception as e:  # noqa: BLE001
+                ex = []
+                print("خروج B2:", type(e).__name__, e)
+            why = ("خرجتُ آلياً: " + "؛ ".join(f"{r['side']} {r['strike']:g} بـ{r['exit']:.2f} ({r['why']}) ربح {r['pnl']:+.0f}$" for r in ex)
+                   if ex else pos_wake(st, marks))
             if why:
                 st["b2_wake"] = why
             json.dump(st, open(b_path(STATE), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
@@ -2184,6 +2273,9 @@ def b_eyes_run(now, no_send, no_ai):
             if any(h.get("status") in rs.LIVE_OPEN and not h.get("entered") for h in st["hyps"]):
                 tb_, _ = b2_bars(now, {})
                 ow = rs.hyp_update(st["hyps"], tb_)
+                bought = hyp_autobuy(st, st["hyps"], now)            # التنفيذ الآلي لما تحقق
+                if bought:
+                    ow = (ow + " | " if ow else "") + bought
                 json.dump(st, open(b_path(STATE), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
                 if ow:
                     st["b2_wake"] = ow
@@ -2195,6 +2287,8 @@ def b_eyes_run(now, no_send, no_ai):
         if ow:
             st["b2_wake"] = ow
             json.dump(st, open(b_path(STATE), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    if not ow:
+        ow = bar_wake(st, now, now.date().isoformat())                # H-B2: عند إغلاق كل شمعة 5د
     if ow:                                                            # H-B2: الافتتاح وأول شمعة وتحقق فرضية وتغيّر السوق
         print("عيون B2:", ow)
         base = STATE, LOG, JOURNAL, USAGE
