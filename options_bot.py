@@ -539,7 +539,12 @@ def direction_points(c):
     gex = c["map"]["gex"] if c["map"] else 0
     mult = 1.25 if gex < 0 else (0.75 if gex > 0 else 1.0)
 
-    if c["S"] > c["sma50"] and c["sma20"] > c["sma50"]:
+    td = next((sd for sd in ("CALL", "PUT") if trend_day(c, sd)), None) if TREND_DAY_LIVE else None
+    if td and ((td == "CALL" and c["S"] < c["sma50"] and c["sma20"] < c["sma50"])
+               or (td == "PUT" and c["S"] > c["sma50"] and c["sma20"] > c["sma50"])):
+        # H-TRENDDAY: يوم اتجاه واضح عكس المتوسطات اليومية؛ حركة اليوم تتقدّم فلا نعدّ المتوسطات ضدها
+        rows.append(("الاتجاه اليومي", 0, 0, f"محايد: يوم اتجاه {'صاعد' if td == 'CALL' else 'هابط'} يتقدّم على المتوسطات"))
+    elif c["S"] > c["sma50"] and c["sma20"] > c["sma50"]:
         rows.append(("الاتجاه اليومي", 1, 0, "صاعد (فوق المتوسطات)"))
     elif c["S"] < c["sma50"] and c["sma20"] < c["sma50"]:
         rows.append(("الاتجاه اليومي", 0, 1, "هابط (تحت المتوسطات)"))
@@ -1215,6 +1220,7 @@ def analyze(force):
     em_b = em_block(c, side, bh_evt)
     if em_b:
         reasons.append(em_b)
+    trend_shadow_log(c, side, bh_evt, em_b)
     if bh_mode and bh_vote:
         rr_v = bv.rr(S, bh_evt["level"], bv.nearest_opp(side, S, bh_vote["opp_cands"]))
         bh_vote["rr"] = rr_v
@@ -1285,12 +1291,62 @@ def apply_live_walls(c, n, S, df=None):
     c["map"] = m
 
 
+TREND_MOVE, TREND_BODY = 0.005, 0.60   # H-TRENDDAY (18/12/2026): قطع ≥0.5% من الافتتاح وجسم ≥60% من مدى اليوم
+TREND_PULLBACK, TREND_EMA_NEAR, TREND_EXHAUST = 0.15, 0.0005, 2.0
+# ظلي فقط: إعادة تشغيل 60 يوماً (27 يوم اتجاه) أعطت نتيجة كالعملة (الإغلاق موجب 33%، متوسط −1.6 نقطة)،
+# فلا يغيّر التوصيات؛ يسجّل ما كان سيفعله في trend_day_shadow.csv. يُفعَّل بـ TREND_DAY_LIVE = True بعد الحكم.
+TREND_DAY_LIVE = False
+
+
+def trend_day(c, side):
+    """H-TRENDDAY: يوم اتجاه في جهة side: حركة من الافتتاح ≥0.5% بجسم ≥60% من المدى، فوق/تحت VWAP، والمتوسط السريع معه."""
+    o, hl = c.get("day_open"), c.get("day_hl")
+    if not o or not hl or c.get("ema9") is None or c.get("ema21") is None:
+        return False
+    sg = 1 if side == "CALL" else -1
+    mv, rng = (c["S"] - o) * sg, hl[0] - hl[1]
+    if rng <= 0 or mv < TREND_MOVE * o or mv / rng < TREND_BODY:
+        return False
+    return bool(c.get("above_vwap", True) if sg > 0 else not c.get("above_vwap", True)) and (c["ema9"] - c["ema21"]) * sg > 0
+
+
+def trend_shadow_log(c, side, evt, em_b):
+    """H-TRENDDAY ظلي: في يوم الاتجاه يسجّل قرار الفلتر الحالي وما كان التعديل سيقرره؛ لا يغيّر شيئاً."""
+    try:
+        if TREND_DAY_LIVE or not trend_day(c, side):
+            return
+        new = em_block(dict(c, _trend_probe=True), side, evt)
+        import csv
+        path = os.path.join(os.environ.get("SPXBOT_DATA", "."), "trend_day_shadow.csv")
+        first = not os.path.exists(path)
+        with open(path, "a", newline="", encoding="utf-8") as f:
+            w = csv.writer(f)
+            if first:
+                w.writerow(["time", "side", "S", "day_open", "high", "low", "ema9", "em", "old_block", "new_allow", "new_reason"])
+            hl, em = c["day_hl"], c.get("em")
+            w.writerow([c["n"].isoformat(timespec="minutes"), side, round(c["S"], 2), round(c["day_open"], 2), round(hl[0], 2), round(hl[1], 2),
+                        round(c["ema9"], 2), em[1] if em else "", bool(em_b), new is None, new or ""])
+    except Exception as ex:  # noqa: BLE001
+        data_gaps.note("spx", "trend_shadow", ex)
+
+
 def em_block(c, side, evt=None):
     """سبب منع الملاحقة إن قطع السعر ≥ EM_CHASE من النطاق المتوقع في جهة التوصية (إلا إعادة الاختبار)، وإلا None."""
     em, o = c.get("em"), c.get("day_open")
     if not em or not o or (evt and evt["kind"].startswith("retest")):
         return None
     mv = (c["S"] - o) * (1 if side == "CALL" else -1)
+    if mv >= EM_CHASE * em[1] and trend_day(c, side) and (TREND_DAY_LIVE or c.get("_trend_probe")):
+        # H-TRENDDAY: في يوم الاتجاه لا نمنع كلياً؛ ندخل عند أول ارتداد (لا عند القمة) ما لم تُستنزف الحركة
+        if mv >= TREND_EXHAUST * em[1]:
+            return (f"ملاحقة: يوم اتجاه لكن السعر قطع {mv / em[1] * 100:.0f}% من النطاق المتوقع (±{em[1]:,.0f})؛ "
+                    "الحركة مستنزفة.")
+        hi, lo = c["day_hl"]
+        back = (hi - c["S"]) if side == "CALL" else (c["S"] - lo)
+        if back >= TREND_PULLBACK * em[1] or abs(c["S"] - c["ema9"]) / c["S"] <= TREND_EMA_NEAR:
+            return None
+        return (f"يوم اتجاه {'صاعد' if side == 'CALL' else 'هابط'}: ننتظر أول ارتداد (تراجع {TREND_PULLBACK * em[1]:,.0f} نقطة "
+                f"عن {'القمة' if side == 'CALL' else 'القاع'} أو لمس المتوسط السريع {c['ema9']:,.0f}) بدل الدخول عند {'القمة' if side == 'CALL' else 'القاع'}.")
     if mv >= EM_CHASE * em[1]:
         return (f"ملاحقة: السعر قطع {mv / em[1] * 100:.0f}% من النطاق المتوقع لليوم (±{em[1]:,.0f} نقطة) في جهة {side}؛ "
                 "المساحة الباقية قليلة، ننتظر ارتداداً أو إعادة اختبار.")
