@@ -991,3 +991,5 @@ time,kind,model,input,output,usd,status
 2026-12-18T10:31:06-05:00,agent0,claude-sonnet-5-5,25899,1310,0.05158,tool_use
 2026-12-18T10:32:10-05:00,agent0,claude-sonnet-5-5,25792,1060,0.04881,tool_use
 2026-12-18T10:40:44-05:00,agent0,claude-sonnet-5-5,25879,1134,0.07604,tool_use
+2026-12-18T10:46:03-05:00,agent0,claude-sonnet-5-5,25964,373,0.06864,tool_use
+2026-12-18T10:46:03-05:00,agent1,claude-sonnet-5-5,26929,1436,0.02149,tool_use
