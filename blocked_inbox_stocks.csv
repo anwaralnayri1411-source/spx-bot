@@ -3773,3 +3773,5 @@ id,time,project,tag,sym,root,side,strike,exp,entry,spot,edge,strength
 20261218T1142|stocks|chase_em|BAC|CALL|47|2027-01-08,2026-12-18T11:42-05:00,stocks,chase_em,BAC,BAC,CALL,47.0,2027-01-08,1.13,46.86,5.0,7.8
 20261218T1157|stocks|chase_em|BAC|CALL|47|2027-01-08,2026-12-18T11:57-05:00,stocks,chase_em,BAC,BAC,CALL,47.0,2027-01-08,1.09,46.84,5.0,7.8
 20261218T1212|stocks|chase_em|BAC|CALL|47|2027-01-08,2026-12-18T12:12-05:00,stocks,chase_em,BAC,BAC,CALL,47.0,2027-01-08,1.02,46.86,5.0,7.8
+20261218T1227|stocks|chase_em|BAC|CALL|47|2027-01-08,2026-12-18T12:27-05:00,stocks,chase_em,BAC,BAC,CALL,47.0,2027-01-08,1.0,46.86,5.0,7.8
+20261218T1227|stocks|same_contract_open|INTC|CALL|60|2027-01-08,2026-12-18T12:27-05:00,stocks,same_contract_open,INTC,INTC,CALL,60.0,2027-01-08,2.75,58.14,3.5,6.7
