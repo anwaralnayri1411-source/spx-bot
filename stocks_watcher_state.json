@@ -6802,15 +6802,20 @@
   "WMT:PUT": [
    "symbotic is 57 below its january high a director who joined in august just bought 3 2 million of stock"
   ],
-  "NVDA:CALL": []
+  "NVDA:CALL": [
+   "nvidia reportedly puts finishing touches on chip rental plan nvda stock falls after secretary lutnick testimony micron r",
+   "nvidia joins an unwelcome club of fallen s p 500 leaders nvda",
+   "nvidia tells congress it had to reinstate ceo huang amid interactions with trump administration report"
+  ]
  },
  "fired": {
   "INTC:CALL:2027-01-08:60": [],
-  "NVDA:CALL:2027-01-08:150": []
+  "NVDA:CALL:2027-01-08:150": [
+   "news:nvidia reportedly puts finishing touches on chip rental plan nvda stock falls after secretary lutnick testimony micron r"
+  ]
  },
  "stock_level": {},
  "seen_macro": [
-  "jefferies brent thill just named anthropic a top pick with a 165 target today the stock is sliding 4 ahead of a 303 mill",
   "stock market today dow s p 500 and nasdaq in focus at the opening bell",
   "russell 2000 today what small cap investors need to know before the opening bell",
   "editorial credit fed chair kevin warsh for defying donald trump s interest rate bluster",
@@ -7409,7 +7414,8 @@
   "china reacts cautiously to india s trade pacts with us eu and canada stresses multilateralism",
   "us stock market today s p nasdaq slip as micron drags chipmakers yet weekly gains intact",
   "bill ackman says stocks are stupid cheap wall street s ai panic has created the best buying opportunity in 6 years",
-  "economy outran forecasts in 2026 as inflation rates defied expectations"
+  "economy outran forecasts in 2026 as inflation rates defied expectations",
+  "micron s monster quarter came with a nasty surprise for ai investors"
  ],
  "sharp": {}
 }
