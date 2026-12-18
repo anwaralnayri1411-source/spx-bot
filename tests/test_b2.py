@@ -79,7 +79,7 @@ def test_log_grade_and_record(tmp_path):
 
 
 def test_b2_switch_and_text_filter():
-    assert not at.is_b2("2026-12-16") and at.is_b2("2026-12-17")
+    assert not at.is_b2("2026-12-16") and at.is_b2("2026-12-17") and not at.is_b2("2026-12-18")
     t = "## تحليل البوت (SPX)\nx\n\n## نقاط الاتجاه (العامل)\ny\n\n## خلاصة البوت\nz\n\n## الأسعار الآن: 1"
     out = at.b2_text(t)
     assert "نقاط الاتجاه" not in out and "خلاصة البوت" not in out and "الأسعار الآن" in out
