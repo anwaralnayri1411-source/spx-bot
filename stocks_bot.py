@@ -68,6 +68,43 @@ MIN_FALLBACK_DTE = 8                # H-PRO2: العقود الاحتياطية 
 MKT_AGAINST_SECTORS = 8             # H-PRO2: 8 قطاعات من 11 ضد العقد + القيادة ضده = حجب
 TIME_STOP_DAYS = 7
 BE_TRIGGER = 0.30                   # H-SBE30 (10/12/2026، قرار المستخدم): بعد +30% يصير الوقف سعر الدخول
+TRAIL_GAP = 0.30                    # H-STRAIL (18/12/2026، قرار المستخدم): بعدها يلاحق الوقف أعلى ربح على بعد 30 نقطة
+FLOW_TURN = 0.20                    # H-SFLOW: انقلاب نسبة الكول/البوت ≥20% ضد العقد قراءتين متتاليتين
+FLOW_CONFIRM = 0.10                 # ويؤكده السعر: السهم ضدك منذ التوصية أو العقد نزل ≥10 نقاط عن قمته
+
+
+def trail_floor(peak):
+    """الوقف الملاحق: أعلى ربح ناقص 30 نقطة؛ أقل من +5% يُعدّ سعر الدخول."""
+    f = peak - TRAIL_GAP
+    return f if f >= 0.05 else 0.0
+
+
+def flow_against(p, n, path=None):
+    """H-SFLOW: نص السبب إن انقلبت نسبة حجم الكول/البوت لسهم العقد ضده في آخر قراءتين اليوم، وإلا None.
+    المرجع: آخر قراءة قبل الدخول إن دخل اليوم، وإلا ثالث قراءة اليوم (النسبة تراكمية يومية فأولها ضجيج)."""
+    import csv
+    day = n.date().isoformat()
+    try:
+        with open(path or FLOW_FILE, encoding="utf-8") as f:
+            rows = [r for r in csv.DictReader(f) if r["ticker"] == p["ticker"] and r["time"][:10] == day]
+    except Exception:
+        return None
+    rows = [r for r in rows if r["time"] <= n.isoformat()]
+    if p["time"][:10] == day:
+        before = [r for r in rows if r["time"] <= p["time"]]
+        if not before:
+            return None
+        ref, after = before[-1], [r for r in rows if r["time"] > p["time"]]
+    else:
+        if len(rows) < 5:
+            return None
+        ref, after = rows[2], rows[3:]
+    if len(after) < 2:
+        return None
+    r0 = float(ref["ratio"])
+    tail = [float(r["ratio"]) for r in after[-2:]]
+    bad = all(x <= r0 * (1 - FLOW_TURN) for x in tail) if p["side"] == "CALL" else all(x >= r0 * (1 + FLOW_TURN) for x in tail)
+    return f"نسبة الكول/البوت على {p['ticker']} انقلبت ضدك ({r0:.2f} ← {tail[-1]:.2f})" if bad else None
 TIME_STOP_AT = (15, 45)
 WINDOW_START = (10, 0)      # بتوقيت نيويورك
 WINDOW_END = (15, 30)
@@ -1068,11 +1105,18 @@ def evaluate(p, n, q, spot, spy_spot):
             p["status"] = "stopped"
             p["closed"] = {"kind": "stop", "time": n.isoformat(timespec="minutes"), "pnl": round(pnl, 4)}
             changed = True
-        elif p.get("be") and p.get("peak", 0.0) >= p["be"] and pnl <= 0:     # H-SBE30
-            fire("stop", f"وقف عند سعر الدخول: بلغ العقد {p['peak'] * 100:+.0f}% ثم عاد إلى سعر الدخول. "
-                         f"اخرج الآن؛ قيمة العقد ≈ ${val * 100:,.0f} ({pnl * 100:+.0f}%). القاعدة تحمي الصفقة من التحول إلى خسارة.")
+        elif p.get("be") and p.get("peak", 0.0) >= p["be"] and pnl <= trail_floor(p["peak"]):   # H-SBE30 + H-STRAIL
+            floor = trail_floor(p["peak"])
+            fire("stop", (f"وقف ملاحق: بلغ العقد {p['peak'] * 100:+.0f}% والوقف صار {floor * 100:+.0f}%، وعاد إليه. " if floor > 0 else
+                          f"وقف عند سعر الدخول: بلغ العقد {p['peak'] * 100:+.0f}% ثم عاد إلى سعر الدخول. ")
+                 + f"اخرج الآن؛ قيمة العقد ≈ ${val * 100:,.0f} ({pnl * 100:+.0f}%).")
             p["status"] = "stopped"
-            p["closed"] = {"kind": "stop", "why": "be", "time": n.isoformat(timespec="minutes"), "pnl": round(pnl, 4)}
+            p["closed"] = {"kind": "stop", "why": "trail" if floor > 0 else "be", "time": n.isoformat(timespec="minutes"), "pnl": round(pnl, 4)}
+            changed = True
+        elif (fa := flow_against(p, n)) and ((mv is not None and mv < 0) or pnl <= p.get("peak", 0.0) - FLOW_CONFIRM):  # H-SFLOW
+            fire("stop", f"خروج بالتدفق: {fa}، وأكدها السعر. اخرج الآن؛ قيمة العقد ≈ ${val * 100:,.0f} ({pnl * 100:+.0f}%).")
+            p["status"] = "stopped"
+            p["closed"] = {"kind": "stop", "why": "flow", "time": n.isoformat(timespec="minutes"), "pnl": round(pnl, 4)}
             changed = True
         elif pnl <= -WARN_LOSS:
             fire("warn", f"العقد نزل {abs(pnl) * 100:.0f}%. الوقف على السهم: الخروج إن تحرك {(p.get('stop_frac') or STOCK_STOP) * 100:.1f}% ضدك منذ التوصية.")
@@ -2006,7 +2050,7 @@ def details_message(a, ideas, log_line):
     L += ["", "🛠️ <b>إدارة الصفقة (اقتراح)</b>",
           "• عقد واحد لكل فكرة، وأقصى خسارة = سعر العقد",
           f"• جني الربح +{EXIT_TP * 100:.0f}%، ووقف إن تحرك السهم {STOCK_STOP * 100:.1f}% ضدك، والخروج قبل الانتهاء بأسبوع",
-          f"• إذا ارتفع العقد +{BE_TRIGGER * 100:.0f}% يصير الوقف سعر الدخول",
+          f"• إذا ارتفع العقد +{BE_TRIGGER * 100:.0f}% يصير الوقف سعر الدخول، ثم يلاحق أعلى ربح على بعد {TRAIL_GAP * 100:.0f} نقطة",
           "• لا تدخل قبل إعلان أرباح إلا إذا كنت تقبل الخسارة الكاملة",
           "", f"📒 <b>السجل</b>: {ob.esc(log_line)}", "",
           "⚠️ <i>الأخبار والتدفق مقاييس تقريبية من بيانات مجانية متأخرة. أسهم الشركات قد تتحرك بخبر مفاجئ ضد توقعك، "
