@@ -30,6 +30,7 @@ MAX_SPREAD, MIN_OI = 0.30, 100
 MAX_PER_DAY = 3
 TP2, SL, QTY = 1.00, -0.40, 2
 HALT_USD, HALT_STREAK = -500.0, 5
+HALT_FROM = "2026-12-18"   # H-RESUME (18/12/2026، قرار المستخدم): عدّ جديد للإيقاف؛ خسارة NVDA وDIS (11/2026) لا تُحسب
 SCAN_FROM, END = dtime(10, 30), dtime(16, 0)
 EXIT_AT = dtime(15, 30)
 COLS = ["id", "date", "time", "ticker", "earn_ts", "exit_day", "d0", "exp", "strike", "occ", "entry", "spot", "delta", "status",
@@ -94,6 +95,8 @@ def pick_call(calls, S, T):
 
 def halted(log):
     done = log[log["status"].isin(DONE)]
+    if "date" in done.columns:
+        done = done[done["date"].astype(str) >= HALT_FROM]
     pnl = pd.to_numeric(done["pnl_usd"], errors="coerce").dropna()
     if pnl.sum() <= HALT_USD:
         return True
@@ -243,6 +246,9 @@ def main(argv):
         return
     st, log = load_state(), read_log().reindex(columns=COLS, fill_value="")
     log = track(n, log, no_send)
+    if st.get("halted") and st.get("resumed") != HALT_FROM and not halted(log):
+        st["halted"], st["resumed"] = False, HALT_FROM
+        print("استئناف بعد الإيقاف (H-RESUME):", HALT_FROM)
     if not st.get("halted") and halted(log):
         st["halted"] = True
         send("⏸️ **توقفت فرص ما قبل الأرباح** (H-PAPER: صافٍ −500$ أو 5 خسائر متتالية). لا توصيات جديدة حتى تقرر.", no_send)

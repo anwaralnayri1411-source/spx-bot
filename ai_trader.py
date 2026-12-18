@@ -285,6 +285,24 @@ SCHEMA_B["properties"]["trigger"] = {       # H-COMMIT (4/12/2026): الشرط �
     "properties": {"side": {"type": "string", "enum": ["CALL", "PUT", ""]}, "kind": {"type": "string", "enum": ["zone", "break"]},
                    "low": {"type": "number"}, "high": {"type": "number"},
                    "stop": {"type": "number"}, "until": {"type": "string"}, "note": {"type": "string"}}}
+# H-ACOMMIT (18/12/2026، قرار المستخدم «الأول»: A بلا صفقة منذ 2/12 رغم سيناريوهات مكتوبة): شرط A الملتزم كـB
+A_COMMIT_FROM = "2026-12-18"
+
+
+def is_acommit(day):
+    return str(day) >= A_COMMIT_FROM
+
+
+SCHEMA_A_COMMIT = copy.deepcopy(SCHEMA_A)
+SCHEMA_A_COMMIT["required"].append("trigger")
+SCHEMA_A_COMMIT["properties"]["trigger"] = copy.deepcopy(SCHEMA_B["properties"]["trigger"])
+RULES_A_COMMIT = """
+## شرطك الملتزم (H-ACOMMIT)
+عند «انتظار» اكتب في trigger شرط دخولك القادم بمستوى SPX بدل أن تكتبه نصاً فقط: الجهة، kind="zone" (لمس المنطقة low–high،
+إعادة اختبار) أو kind="break" (إغلاق شمعة 5د فوق high لـCALL أو تحت low لـPUT)، ووقف SPX الذي يلغي الفكرة، وحتى أي ساعة
+(HH:MM نيويورك)، وملاحظة قصيرة. بلا شرط: side فارغ وأصفار. شرط «zone» يُلغى إذا ابتعد السعر 15 نقطة في اتجاه فكرتك دون لمسها.
+إذا ظهر «⚡ شرطك تحقق» والوقف لم يُكسر فادخل الآن بالعقد المناسب؛ لا تنتظر تأكيداً إضافياً لم تكتبه في شرطك.
+لا تتركه إلا إذا تغيّر شيء جوهري بعد وضعه (خبر، أو كسر عكسي واضح)، واذكره في wait_reason. وإن غيّرت شرطاً قائماً فاذكر السبب في trigger.note."""
 # H-BUNBOUND (9/12/2026، قرار المستخدم «لم أضع له قيوداً… يتداول بنفسه»): نص B الأساسي بلا بقايا القيود القديمة
 RULES_B_BASE = (RULES
                 .replace("العقد الواحد ≤ 30% من قيمة المحفظة؛ ≤ 3 مراكز مفتوحة.", "الحجم وعدد المراكز قرارك.")
@@ -2152,7 +2170,7 @@ def run_book(now, force, no_send, no_ai, cache, learner=False):
                 head += "\n\n" + dp.plan_text(day_plan_of(st, day), cache["today"], spx_ratio(spot))
         except Exception as e:  # noqa: BLE001
             head += f"\n\n## خطتك اليومية: تعذرت ({type(e).__name__})"
-        trig, t_status, t_at = (st.get("trigger") if learner and not b2 else None), None, None
+        trig, t_status, t_at = (st.get("trigger") if (learner and not b2) or (not learner and is_acommit(day)) else None), None, None
         if trig:
             try:
                 import live_bars
@@ -2237,7 +2255,10 @@ def run_book(now, force, no_send, no_ai, cache, learner=False):
                 else:
                     d, trail = ask_agent(prompt, now, RULES_B + RULES_FREE_B + B_PLAYBOOK + B_KNOWLEDGE + RULES_TRUE + RULES_TOOLS + RULES_SELF, ctx)
         else:
-            d = ask_claude(prompt, now, SCHEMA_A, RULES + RULES_FREE_A + RULES_A_OWN)
+            if is_acommit(day):
+                d = ask_claude(prompt, now, SCHEMA_A_COMMIT, RULES + RULES_FREE_A + RULES_A_OWN + RULES_A_COMMIT)
+            else:
+                d = ask_claude(prompt, now, SCHEMA_A, RULES + RULES_FREE_A + RULES_A_OWN)
         if d:
             st["decisions"] = st.get("decisions", 0) + 1
             st["decisions_today"] = st.get("decisions_today", 0) + 1
@@ -2285,6 +2306,8 @@ def run_book(now, force, no_send, no_ai, cache, learner=False):
                 sn = scenario_note(d)
                 if sn:
                     note = f"{note} | {sn}".strip(" |")
+            if not learner and is_acommit(day):
+                note = commit_update(st, d, ok, now, trig, t_status, t_at, note)
             log_row(now, spot, d, row, qty, ok, note)
             journal(now, spot, d, "نُفّذ" if ok else "لم يُنفَّذ", note)
     if now.time() >= REPORT_AT and st.get("report_day") != day:

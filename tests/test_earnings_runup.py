@@ -65,3 +65,12 @@ def test_entry_message_text():
          "exp": "2026-11-13", "delta": "0.45", "entry": "4.00"}
     m = er.entry_message(r)
     assert "📅" in m and "$800" in m and "+100%" in m and "مال السوق" in m and "تجريبية" in m and "2026-11-12" in m
+
+
+def test_halt_counts_only_from_resume_date():
+    import pandas as pd
+    import earnings_runup as er
+    old = pd.DataFrame({"date": ["2026-11-04", "2026-11-04"], "status": ["وقف", "وقف"], "pnl_usd": ["-420", "-280"]})
+    assert not er.halted(old)
+    new = pd.DataFrame({"date": ["2026-12-21", "2026-12-22"], "status": ["وقف", "وقف"], "pnl_usd": ["-300", "-250"]})
+    assert er.halted(new)
