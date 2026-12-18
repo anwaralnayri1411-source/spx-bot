@@ -487,3 +487,4 @@ id,project,tag,sym,side,strike,exp,entry_time,entry,edge,strength,out,out_time,o
 20261217T1057|stocks|market_against|WMT|PUT|118|2026-12-31,stocks,market_against,WMT,PUT,118.0,2026-12-31,2026-12-17T10:57-05:00,1.72,4.0,6.5,stop,2026-12-18T09:32-05:00,-0.657,0.0,56
 20261216T1342|stocks|market_against|WMT|PUT|120|2026-12-31,stocks,market_against,WMT,PUT,120.0,2026-12-31,2026-12-16T13:42-05:00,2.36,5.0,7.5,stop,2026-12-18T09:37-05:00,-0.403,0.157,99
 20261217T1012|stocks|market_against|DIS|PUT|125|2026-12-31,stocks,market_against,DIS,PUT,125.0,2026-12-31,2026-12-17T10:12-05:00,1.91,4.5,7.2,stop,2026-12-18T09:57-05:00,-0.419,0.052,70
+20261217T1012|stocks|chase_em|INTC|CALL|59|2026-12-31,stocks,chase_em,INTC,CALL,59.0,2026-12-31,2026-12-17T10:12-05:00,2.66,3.5,6.4,stop,2026-12-18T10:07-05:00,-0.451,0.083,71
