@@ -3770,3 +3770,4 @@ id,time,project,tag,sym,root,side,strike,exp,entry,spot,edge,strength
 20261218T1112|stocks|chase_em|RIVN|CALL|12|2027-01-08,2026-12-18T11:12-05:00,stocks,chase_em,RIVN,RIVN,CALL,12.0,2027-01-08,0.87,12.29,4.5,7.5
 20261218T1127|stocks|market_against|JPM|PUT|300|2026-12-31,2026-12-18T11:27-05:00,stocks,market_against,JPM,JPM,PUT,300.0,2026-12-31,3.05,305.44,4.5,7.0
 20261218T1127|stocks|chase_em|RIVN|CALL|12|2027-01-08,2026-12-18T11:27-05:00,stocks,chase_em,RIVN,RIVN,CALL,12.0,2027-01-08,0.83,12.29,4.5,7.5
+20261218T1142|stocks|chase_em|BAC|CALL|47|2027-01-08,2026-12-18T11:42-05:00,stocks,chase_em,BAC,BAC,CALL,47.0,2027-01-08,1.13,46.86,5.0,7.8
