@@ -6802,28 +6802,8 @@
    "symbotic is 57 below its january high a director who joined in august just bought 3 2 million of stock"
   ]
  },
- "fired": {
-  "BA:PUT:2026-12-24:150": [
-   "news:boeing to cut more than 800 jobs in washington its shares are tumbling further",
-   "down-0.15",
-   "news:morgan stanley issues pessimistic forecast for boeing nyse ba stock price",
-   "news:ba price target lowered to 185 by morgan stanley",
-   "news:boeing is down 33 6 in 2026 now ge s 777x engine fix has failed its test",
-   "down-0.3",
-   "stock1",
-   "sharp@2026-12-17T09:45-05:00",
-   "news:boeing lands ups order for 20 777 and 777 8 freighters",
-   "news:ups orders 20 boeing 777 and 777 8 freighters",
-   "news:boeing wins order for 20 ups freighters amid air cargo fleet modernization ba",
-   "news:boeing lands ups freighter order boosting 777 8f firm orders past 100",
-   "news:boeing stock nyse ba gains amid new sale to ups",
-   "news:boeing nears its worst losing streak in over 50 years boeing nyse ba",
-   "news:boeing co faces worst losing streak in over 50 years as shares slide"
-  ]
- },
- "stock_level": {
-  "BA:PUT:2026-12-24:150": 1
- },
+ "fired": {},
+ "stock_level": {},
  "seen_macro": [
   "video federal reserve raises interest rates ratcheting up inflation fight abc news",
   "fed rate hike will hit those with credit card debt hardest",
@@ -7426,7 +7406,5 @@
   "takeaways from lutnick testimony economic warning signs on wall street",
   "fed official signals extended rate hikes impact on banking and insurance sectors"
  ],
- "sharp": {
-  "BA:PUT:2026-12-24:150": 151.9
- }
+ "sharp": {}
 }
