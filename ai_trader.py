@@ -437,6 +437,122 @@ def is_b2(day):
     return B2_FROM <= str(day) < B2_TO
 
 
+# ====================== H-B3 (18/12/2026): قواعد المستخدم لـB بعد يوم إدارة 17/12 ======================
+B3_FROM = "2026-12-18"
+B3_MAX_QTY, B3_MAX_TRADES, B3_LAST_BUY = 2, 3, dtime(15, 0)
+B3_HALF_AT = 1.5          # +50%: يُباع النصف ويُحمى الباقي عند الدخول
+
+
+def is_b3(day):
+    return str(day) >= B3_FROM
+
+
+RULES_B3 = """أنت المتداول B. محفظة ورقية (لا مال حقيقي) بعقود SPX وSPY (SPXW). المستخدم متداول يقرأ الشارت ويدرس طريقة تفكيرك.
+الشرط الشرعي: لا CALL وPUT مفتوحين على الأداة نفسها معاً. اختر العقد من أداة contracts (الرمز كما هو). اكتب كل النصوص بالعربية.
+## قواعد التداول (اتفق عليها المستخدم 18/12/2026؛ الكود ينفّذ ما بين [قوسين])
+**المستوى:** إذا توقف SPX عند سترايك وتذبذب عنده فهو دعم أو مقاومة. السترايك التالي في كل جهة هو الهدف: الكسر صعوداً يتجه للأعلى،
+والكسر هبوطاً للأدنى. جهّز عقود الجهتين مسبقاً (CALL للكسر صعوداً وPUT للكسر هبوطاً) واكتبها في trigger وwatch.
+**الدخول:** عند إغلاق شمعة 5د خلف المستوى (كسر)، أو ارتداد/رفض واضح عند الحافة. في اتجاه اليوم، ولا تعكسه إلا والتدفق
+(الجاما والدلتا والعلاوات) معك. لا دخول إن كان الهدف أقرب من سترايك كامل.
+**الحجم:** سعر العقد ≤ 5$ (≤ 500$) وهو سقف خسارتك؛ [عقد أو عقدان فقط].
+**عند الشراء اكتب في buy:** spx_level = المستوى المكسور أو الحافة التي دخلت عليها، وspx_target = السترايك الهدف.
+stop_price = 0 (لا وقف على سعر العقد). target_price = سعر العقد × 1.3 في يوم التذبذب (بيع الكل عند +30%)، وإلا 0.
+**الخروج بالربح:** [عند +50% يُباع نصف العقود ويُحمى الباقي عند سعر الدخول؛ بعقد واحد يُباع كله]، [أو عند لمس SPX للهدف].
+**الخروج بالخسارة:** [إذا أغلقت شمعة 5د عائدة خلف spx_level (فشل الكسر)]، أو [إذا انقلب صافي الدلتا ضد عقدك قراءتين متتاليتين
+وأكدها السعر بشمعة 5د مغلقة ضدك] ولو بخسارة صغيرة. نزول العقد وحده ليس سبباً للخروج. لا ترفع الوقف إلى الدخول قبل نصف الطريق للهدف.
+**الانضباط:** [3 صفقات في اليوم كحد أقصى]، لا تعود للجهة نفسها بعد خسارة إلا بتكوّن جديد، [لا دخول بعد 15:00].
+الانتظار قرار مشروع حين لا يتحقق شرط، لكن إذا تحقق شرطك المكتوب فادخل ولا تخترع سبباً جديداً للتأجيل.
+اكتب lessons_used = [] (الدروس القديمة في مكتبتك عند الحاجة فقط)."""
+RULES_B3_TAIL = "\n\nقواعد التداول في أول هذا النص تلغي كل ما يخالفها أعلاه (القيود والوقف والحجم والأوقات)."
+
+
+def b3_schema():
+    sc = copy.deepcopy(SCHEMA_B)
+    bp = sc["properties"]["buy"]
+    bp["properties"]["spx_level"] = {"type": "number"}
+    bp["properties"]["spx_target"] = {"type": "number"}
+    bp["required"] = bp["required"] + ["spx_level", "spx_target"]
+    return sc
+
+
+def b3_block(st, d, day, now):
+    """قيود H-B3 على الشراء: سبب الرفض أو None. ويقصّ الكمية إلى عقدين ويلغي وقف سعر العقد."""
+    b = d.get("buy") or {}
+    if now.time() > B3_LAST_BUY:
+        return f"لا دخول بعد {B3_LAST_BUY:%H:%M} (قاعدة 17)"
+    n = sum(1 for x in st.get("positions", []) + st.get("closed", []) if str(x.get("time", ""))[:10] == day)
+    if n >= B3_MAX_TRADES:
+        return f"بلغ {B3_MAX_TRADES} صفقات اليوم (قاعدة 15)"
+    b["qty"] = max(0, min(int(b.get("qty") or 0), B3_MAX_QTY))
+    b["stop_price"] = 0
+    return None
+
+
+def sell_part(st, p, k, bid, now, why):
+    """يبيع k عقوداً من المركز ويبقي الباقي مفتوحاً."""
+    if k >= p["qty"]:
+        return close_position(st, p, bid, now, why)
+    part = dict(p, qty=k, id=p["id"] + "-h")
+    p["qty"] -= k
+    st["positions"].append(part)
+    return close_position(st, part, bid, now, why)
+
+
+def b3_flow_against(side, entry_t, path=None, day=None):
+    """صافي الدلتا ضد العقد في آخر قراءتين بعد الدخول."""
+    try:
+        fl = pd.read_csv(path or os.path.join(ROOT, "spx_flow_log.csv"), dtype={"time": str})
+        fl = fl[fl["date"].astype(str) == (day or entry_t[:10])]
+        fl = fl[fl["time"].str[:5] > entry_t[11:16]]
+        tail = [float(x) for x in fl["net_delta"].iloc[-2:]]
+    except Exception:  # noqa: BLE001
+        return None
+    if len(tail) < 2:
+        return None
+    bad = all(x < 0 for x in tail) if side == "CALL" else all(x > 0 for x in tail)
+    return f"صافي الدلتا ضد العقد قراءتين ({tail[-1] / 1000:+,.0f} ألف)" if bad else None
+
+
+def b3_exits(st, marks, spx, bars, now, flow_path=None):
+    """H-B3 كل دقيقة: نصف الربح عند +50%، حماية الدخول، هدف SPX، فشل الكسر، انقلاب الدلتا مع شمعة ضد."""
+    out = []
+    done = None
+    if bars is not None and len(bars):
+        done = bars[bars.index + pd.Timedelta(minutes=5) <= now]
+    for p in list(st["positions"]):
+        q = marks.get(p["symbol"])
+        if not q:
+            continue
+        bid, e, bull = float(q.get("bid") or 0), float(p["entry"]), p["side"] == "CALL"
+        lv, tg = float(p.get("spx_level") or 0), float(p.get("spx_target") or 0)
+        if not p.get("half") and bid >= B3_HALF_AT * e:
+            p["half"] = True
+            k = p["qty"] // 2 if p["qty"] >= 2 else 1
+            out.append(sell_part(st, p, k, bid, now, f"ربح +{(bid / e - 1) * 100:.0f}%: بيع {k} عقد وحماية الباقي عند الدخول"))
+            continue
+        if p.get("half") and bid <= e:
+            out.append(close_position(st, p, bid, now, f"عاد العقد لسعر الدخول {e:.2f} بعد أخذ النصف"))
+            continue
+        if tg and spx and (spx >= tg if bull else spx <= tg):
+            out.append(close_position(st, p, bid, now, f"لمس SPX الهدف {tg:,.1f}"))
+            continue
+        if done is None or not len(done):
+            continue
+        t0 = datetime.fromisoformat(p["time"])
+        t0 = t0 if t0.tzinfo else t0.replace(tzinfo=now.tzinfo)
+        after = done[done.index + pd.Timedelta(minutes=5) > t0]        # شموع اكتملت بعد الدخول فقط
+        if not len(after):
+            continue
+        c, o = float(after["Close"].iloc[-1]), float(after["Open"].iloc[-1])
+        if lv and (c < lv if bull else c > lv):
+            out.append(close_position(st, p, bid, now, f"فشل الكسر: شمعة 5د أغلقت {c:,.1f} خلف المستوى {lv:,.1f}"))
+            continue
+        fa = b3_flow_against(p["side"], p["time"], flow_path, now.date().isoformat())
+        if fa and (c < o if bull else c > o):
+            out.append(close_position(st, p, bid, now, f"{fa} وأكدتها شمعة 5د ضد العقد ({c:,.1f})"))
+    return out
+
+
 def b2_text(text):
     """مدخلات gather بلا أقسام رأي البوت الآلي."""
     return "\n\n".join(p for p in text.split("\n\n") if not p.startswith(B2_SKIP))
@@ -752,6 +868,9 @@ def open_position(st, row, qty, buy, now):
          "strike": float(row["strike"]), "expiry": row["expiry"], "qty": qty, "entry": float(row["ask"]),
          "time": now.isoformat(timespec="minutes"), "stop": float(buy.get("stop_price") or 0),
          "target": float(buy.get("target_price") or 0), "invalidation": buy.get("invalidation", "")}
+    for k in ("spx_level", "spx_target"):          # H-B3
+        if buy.get(k):
+            p[k] = float(buy[k])
     st["positions"].append(p)
     return p
 
@@ -1995,7 +2114,7 @@ def run_book(now, force, no_send, no_ai, cache, learner=False):
         mem = load_memory() if learner else None
         if learner:      # H-BTOOLS: B يرى العقود ≤ 5$ فقط ويطلبها بأداته (تضخم العقود يُحسب من القائمة كاملة)
             text, bmenu = b_menu_text(b2_text(text) if b2 else text, menu)
-        head = text + "\n\n" + cache["path"] + ("\n\n" + memory_text(mem) if learner and not b2 else "")
+        head = text + "\n\n" + cache["path"] + ("\n\n" + memory_text(mem) if learner and not b2 and not is_b3(day) else "")
         if b2:
             try:
                 import read_sheet as rs
@@ -2113,14 +2232,17 @@ def run_book(now, force, no_send, no_ai, cache, learner=False):
             elif b2:
                 d, trail = ask_agent(prompt, now, RULES_B2, ctx, schema=SCHEMA_B2, tools_on=False)
             else:
-                d, trail = ask_agent(prompt, now, RULES_B + RULES_FREE_B + B_PLAYBOOK + B_KNOWLEDGE + RULES_TRUE + RULES_TOOLS + RULES_SELF, ctx)
+                if is_b3(day):                          # H-B3: قواعد المستخدم بدل الحشو (16 ألف حرف → نحو 6 آلاف)
+                    d, trail = ask_agent(prompt, now, RULES_B3 + RULES_TOOLS + RULES_SELF + RULES_B3_TAIL, ctx, schema=b3_schema())
+                else:
+                    d, trail = ask_agent(prompt, now, RULES_B + RULES_FREE_B + B_PLAYBOOK + B_KNOWLEDGE + RULES_TRUE + RULES_TOOLS + RULES_SELF, ctx)
         else:
             d = ask_claude(prompt, now, SCHEMA_A, RULES + RULES_FREE_A + RULES_A_OWN)
         if d:
             st["decisions"] = st.get("decisions", 0) + 1
             st["decisions_today"] = st.get("decisions_today", 0) + 1
             pre_note = ""
-            if learner and not b2 and d.get("action") == "شراء":
+            if learner and not b2 and not is_b3(day) and d.get("action") == "شراء":
                 d, pre_note = prebuy_review(d, mem, st, day, now)
             if b2:
                 try:
@@ -2132,6 +2254,8 @@ def run_book(now, force, no_send, no_ai, cache, learner=False):
                     print("فرضيات B2:", type(e).__name__, e)
             own_note = own_update(st, d, now) if not learner else ""
             blocked = own_block(st, day) if not learner and d.get("action") == "شراء" else None
+            if learner and is_b3(day) and d.get("action") == "شراء" and not blocked:
+                blocked = b3_block(st, d, day, now)
             if blocked:
                 row, qty, ok, note = find_row(menu, (d.get("buy") or {}).get("symbol")), 0, False, f"رُفض بقيده: {blocked}"
             else:
@@ -2249,12 +2373,17 @@ def b_eyes_run(now, no_send, no_ai):
     except Exception as e:  # noqa: BLE001
         print("عيون B: لا حالة", type(e).__name__)
         return
-    if is_b2(now.date().isoformat()) and st.get("positions"):       # H-B2: مراقبة المركز كل دقيقة بلا Claude
+    b3 = is_b3(now.date().isoformat())
+    if (is_b2(now.date().isoformat()) or b3) and st.get("positions"):       # H-B2/H-B3: مراقبة المركز كل دقيقة بلا Claude
         try:
             marks = {q["symbol"]: q for q in quotes([p["symbol"] for p in st["positions"]])}
-            try:                                                  # الخروج الآلي بمستويات SPX للفرضية
+            try:                                                  # الخروج الآلي بمستويات SPX
                 import live_quotes as lq
-                ex = spx_exits(st, marks, lq.spot("SPX")[0], now)
+                spx_ = lq.spot("SPX")[0]
+                ex = b3_exits(st, marks, spx_, b2_bars(now, {"SPX": spx_})[0], now) if b3 else spx_exits(st, marks, spx_, now)
+                if b3 and ex:
+                    send("🤖 B خرج آلياً: " + "؛ ".join(f"{r['side']} {r['strike']:g} ×{r['qty']} بـ{r['exit']:.2f} "
+                                                      f"({r['why']}) {r['pnl']:+.0f}$" for r in ex), no_send)
             except Exception as e:  # noqa: BLE001
                 ex = []
                 print("خروج B2:", type(e).__name__, e)
