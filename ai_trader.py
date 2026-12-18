@@ -276,15 +276,24 @@ SCHEMA_A["properties"]["own_limits"] = {
     "properties": {"rules": {"type": "array", "items": {"type": "string"}}, "max_loss_day": {"type": "number"},
                    "max_trades_day": {"type": "integer"}, "change_reason": {"type": "string"}}}
 
+AUTO_RULE = """
+## الشراء الآلي عند تحقق الشرط (H-AUTOTRIG)
+أنت لا تراقب السعر كل دقيقة، لذلك اكتب مع الشرط العقد الذي يُشترى: trigger.symbol (الرمز كما في قائمة العقود، لجهة الشرط)،
+وtrigger.qty، وtrigger.max_ask (أقصى سعر طلب تقبله)، وtrigger.target (مستوى SPX الهدف، أو 0). فور تحقق الشرط والوقف سليم
+يشتريه الكود بسعر الطلب دون انتظارك، ثم تديره أنت. ويُغلق آلياً إن عاد SPX إلى وقف الشرط. بلا عقد (symbol فارغ) يبقى التنبيه فقط."""
 SCHEMA_B = copy.deepcopy(SCHEMA)
 SCHEMA_B["required"].append("lessons_used")
 SCHEMA_B["properties"]["lessons_used"] = {"type": "array", "items": {"type": "string"}}
 SCHEMA_B["required"].append("trigger")
 SCHEMA_B["properties"]["trigger"] = {       # H-COMMIT (4/12/2026): الشرط الملتزم
-    "type": "object", "additionalProperties": False, "required": ["side", "kind", "low", "high", "stop", "until", "note"],
+    "type": "object", "additionalProperties": False,
+    "required": ["side", "kind", "low", "high", "stop", "until", "note", "symbol", "qty", "max_ask", "target"],
     "properties": {"side": {"type": "string", "enum": ["CALL", "PUT", ""]}, "kind": {"type": "string", "enum": ["zone", "break"]},
                    "low": {"type": "number"}, "high": {"type": "number"},
-                   "stop": {"type": "number"}, "until": {"type": "string"}, "note": {"type": "string"}}}
+                   "stop": {"type": "number"}, "until": {"type": "string"}, "note": {"type": "string"},
+                   # H-AUTOTRIG (19/12/2026، قرار المستخدم «إذا تحقق الكسر يتم شراء العقد المحدد»): يُشترى آلياً فور التحقق
+                   "symbol": {"type": "string"}, "qty": {"type": "integer"}, "max_ask": {"type": "number"},
+                   "target": {"type": "number"}}}
 # H-ACOMMIT (18/12/2026، قرار المستخدم «الأول»: A بلا صفقة منذ 2/12 رغم سيناريوهات مكتوبة): شرط A الملتزم كـB
 A_COMMIT_FROM = "2026-12-18"
 
@@ -302,7 +311,7 @@ RULES_A_COMMIT = """
 إعادة اختبار) أو kind="break" (إغلاق شمعة 5د فوق high لـCALL أو تحت low لـPUT)، ووقف SPX الذي يلغي الفكرة، وحتى أي ساعة
 (HH:MM نيويورك)، وملاحظة قصيرة. بلا شرط: side فارغ وأصفار. شرط «zone» يُلغى إذا ابتعد السعر 15 نقطة في اتجاه فكرتك دون لمسها.
 إذا ظهر «⚡ شرطك تحقق» والوقف لم يُكسر فادخل الآن بالعقد المناسب؛ لا تنتظر تأكيداً إضافياً لم تكتبه في شرطك.
-لا تتركه إلا إذا تغيّر شيء جوهري بعد وضعه (خبر، أو كسر عكسي واضح)، واذكره في wait_reason. وإن غيّرت شرطاً قائماً فاذكر السبب في trigger.note."""
+لا تتركه إلا إذا تغيّر شيء جوهري بعد وضعه (خبر، أو كسر عكسي واضح)، واذكره في wait_reason. وإن غيّرت شرطاً قائماً فاذكر السبب في trigger.note.""" + AUTO_RULE
 # H-BUNBOUND (9/12/2026، قرار المستخدم «لم أضع له قيوداً… يتداول بنفسه»): نص B الأساسي بلا بقايا القيود القديمة
 RULES_B_BASE = (RULES
                 .replace("العقد الواحد ≤ 30% من قيمة المحفظة؛ ≤ 3 مراكز مفتوحة.", "الحجم وعدد المراكز قرارك.")
@@ -480,7 +489,7 @@ stop_price = 0 (لا وقف على سعر العقد). target_price = سعر ا�
 وأكدها السعر بشمعة 5د مغلقة ضدك] ولو بخسارة صغيرة. نزول العقد وحده ليس سبباً للخروج. لا ترفع الوقف إلى الدخول قبل نصف الطريق للهدف.
 **الانضباط:** [3 صفقات في اليوم كحد أقصى]، لا تعود للجهة نفسها بعد خسارة إلا بتكوّن جديد، [لا دخول بعد 15:00].
 الانتظار قرار مشروع حين لا يتحقق شرط، لكن إذا تحقق شرطك المكتوب فادخل ولا تخترع سبباً جديداً للتأجيل.
-اكتب lessons_used = [] (الدروس القديمة في مكتبتك عند الحاجة فقط)."""
+اكتب lessons_used = [] (الدروس القديمة في مكتبتك عند الحاجة فقط).""" + AUTO_RULE
 RULES_B3_TAIL = "\n\nقواعد التداول في أول هذا النص تلغي كل ما يخالفها أعلاه (القيود والوقف والحجم والأوقات)."
 
 
@@ -1761,6 +1770,67 @@ def trigger_check(trig, bars, spx_now, ratio, now):
     return "wait", None
 
 
+def trigger_autobuy(st, trig, now, spx_now, learner, day, quote=None):
+    """H-AUTOTRIG: يشتري عقد الشرط المتحقق فوراً دون انتظار الوكيل. يرجع (اشترى؟، نص)."""
+    sym, want = (trig.get("symbol") or "").strip(), int(trig.get("qty") or 0)
+    if not sym or want <= 0 or trig.get("auto_done"):
+        return False, ""
+    trig["auto_done"] = True
+    side, up = trig["side"], trig["side"] == "CALL"
+    lvl = float(trig["high"] if up else trig["low"])
+    stop = float(trig.get("stop") or 0)
+    key = f"{day}|{side}|{lvl:.1f}"
+    if key in (st.get("auto_bought") or []):
+        return False, f"لم أشترِ {sym}: الشرط نفسه ({side} {lvl:g}) نُفّذ آلياً اليوم"
+    try:
+        und, oside, strike, exp = parse_occ(sym)
+        und = "SPX" if und.startswith("SPX") else und          # SPXW في الرمز، وSPX في المراكز والقائمة
+    except Exception:  # noqa: BLE001
+        return False, f"لم أشترِ {sym}: رمز غير صالح"
+    if oside != side:
+        return False, f"لم أشترِ {sym}: العقد {oside} والشرط {side}"
+    if spx_now and stop and ((up and spx_now <= stop) or (not up and spx_now >= stop)):
+        return False, f"لم أشترِ {sym}: SPX {spx_now:,.1f} كسر وقف الشرط {stop:g}"
+    b3 = learner and is_b3(day)
+    last = B3_LAST_BUY if b3 else (B_LAST_BUY if learner else LAST_BUY)
+    if not OPEN_T <= now.time() <= last:
+        return False, f"لم أشترِ {sym}: خارج وقت الشراء (حتى {last:%H:%M})"
+    if b3 and sum(1 for x in st.get("positions", []) + st.get("closed", []) if str(x.get("time", ""))[:10] == day) >= B3_MAX_TRADES:
+        return False, f"لم أشترِ {sym}: بلغ {B3_MAX_TRADES} صفقات اليوم"
+    if any(p.get("side") != side and p.get("under") == und for p in st["positions"]):
+        return False, f"لم أشترِ {sym}: مركز عكسي مفتوح على {und} (الشرط الشرعي)"
+    q = (quote or (lambda x: (quotes([x]) or [{}])[0]))(sym)
+    ask = float(q.get("ask") or 0)
+    cap = float(trig.get("max_ask") or 0) or (B_MAX_ASK if learner else 0)
+    if learner:
+        cap = min(cap, B_MAX_ASK)
+    if ask <= 0 or (cap and ask > cap):
+        return False, f"لم أشترِ {sym}: الطلب {ask:.2f} فوق الحد {cap:g}" if ask > 0 else f"لم أشترِ {sym}: لا سعر طلب"
+    qty = min(want, B3_MAX_QTY if b3 else want, int(st["cash"] // (ask * 100)))
+    if qty <= 0:
+        return False, f"لم أشترِ {sym}: النقد لا يكفي"
+    row = {"symbol": sym, "side": side, "strike": strike, "expiry": exp, "under": und, "ask": ask}
+    tg = float(trig.get("target") or 0)
+    p = open_position(st, row, qty, {"invalidation": f"SPX {stop:g} (وقف الشرط)", "spx_level": lvl, "spx_target": tg}, now)
+    p.update(spx_invalid=stop, auto_trigger=True, why=f"شراء آلي: تحقق شرط {trig.get('kind')} {side} {lvl:g} ({trig.get('note', '')})")
+    st.setdefault("auto_bought", []).append(key)
+    st["auto_bought"] = [k for k in st["auto_bought"] if k.startswith(day)]
+    return True, (f"⚡ اشتريتُ آلياً {qty} × {sym} بسعر {ask:.2f} لأن شرطك تحقق ({side} {'فوق' if up else 'تحت'} SPX {lvl:g})؛ "
+                  f"الوقف عند عودة SPX إلى {stop:g}" + (f"، والهدف {tg:g}" if tg else "") + ". أنت تديره الآن.")
+
+
+def stop_exits(st, marks, spx, now):
+    """H-AUTOTRIG: إغلاق المراكز المشتراة آلياً إن عاد SPX إلى وقف الشرط."""
+    out = []
+    for p in list(st["positions"]):
+        inv, q = float(p.get("spx_invalid") or 0), marks.get(p["symbol"])
+        if not (p.get("auto_trigger") and inv and spx and q):
+            continue
+        if (spx <= inv) if p["side"] == "CALL" else (spx >= inv):
+            out.append(close_position(st, p, q.get("bid", 0), now, f"عاد SPX إلى وقف الشرط {inv:g}"))
+    return out
+
+
 def trigger_text(trig, status, at):
     if trig.get("kind") == "break":
         lvl = trig["high"] if trig["side"] == "CALL" else trig["low"]
@@ -2181,13 +2251,28 @@ def run_book(now, force, no_send, no_ai, cache, learner=False):
             ratio = (float(spot["SPX"]) / float(spot["SPY"])) if isinstance(spot, dict) and spot.get("SPX") and spot.get("SPY") else 1.0
             spx_now = float(spot["SPX"]) if isinstance(spot, dict) and spot.get("SPX") else None
             t_status, t_at = trigger_check(trig, tb, spx_now, ratio, now)
+            if t_status == "hit" and (trig.get("symbol") or "").strip():      # H-AUTOTRIG: الشراء فوراً لا بعد قرار الوكيل
+                ok_, msg_ = trigger_autobuy(st, trig, now, spx_now, learner, day)
+                if msg_:
+                    send(("🤖 B: " if learner else "🤖 A: ") + msg_, no_send)
+                    head += "\n\n## الشراء الآلي لشرطك (" + (t_at or "") + ")\n" + msg_
+                if ok_:
+                    st.pop("trigger", None)
+                    trig, t_status = None, "bought"
+                    marks.update({q["symbol"]: q for q in quotes([st["positions"][-1]["symbol"]])})
             if t_status in ("void", "stale"):
                 if t_status == "stale":     # H-COMMIT2: يُقال لـB إن فكرته تحققت بدونه
                     head += "\n\n" + trigger_text(trig, t_status, t_at)
                 st.pop("trigger", None)
                 trig = None
-            else:
+            elif trig:
                 head += "\n\n" + trigger_text(trig, t_status, t_at)
+        try:                                              # H-AUTOTRIG: وقف SPX للمراكز المشتراة آلياً
+            spx_s = float(spot["SPX"]) if isinstance(spot, dict) and spot.get("SPX") else None
+            for rec in stop_exits(st, marks, spx_s, now):
+                send(sell_message(rec, rec["why"]), no_send)
+        except Exception as e:  # noqa: BLE001
+            print("وقف الشرط:", type(e).__name__, e)
         if not learner:
             st.setdefault("aown_since", now.isoformat(timespec="minutes"))
             head += "\n\n" + own_text(st, day)
@@ -2404,6 +2489,8 @@ def b_eyes_run(now, no_send, no_ai):
                 import live_quotes as lq
                 spx_ = lq.spot("SPX")[0]
                 ex = b3_exits(st, marks, spx_, b2_bars(now, {"SPX": spx_})[0], now) if b3 else spx_exits(st, marks, spx_, now)
+                if b3:
+                    ex += stop_exits(st, marks, spx_, now)          # H-AUTOTRIG
                 if b3 and ex:
                     send("🤖 B خرج آلياً: " + "؛ ".join(f"{r['side']} {r['strike']:g} ×{r['qty']} بـ{r['exit']:.2f} "
                                                       f"({r['why']}) {r['pnl']:+.0f}$" for r in ex), no_send)
@@ -2426,7 +2513,27 @@ def b_eyes_run(now, no_send, no_ai):
                 return
         except Exception as e:  # noqa: BLE001
             print("عيون B2:", type(e).__name__, e)
-    ow = open_wake(st, now, now.date().isoformat())
+    trg, auto_msg = st.get("trigger"), ""
+    if trg and (trg.get("symbol") or "").strip() and not is_b2(now.date().isoformat()):   # H-AUTOTRIG: شرط B يُفحص كل دقيقة
+        try:
+            import live_quotes as lq
+            spx_ = lq.spot("SPX")[0]
+            bars_, _ = b2_bars(now, {"SPX": spx_})
+            stt, at_ = trigger_check(trg, bars_, spx_, 1.0, now)
+            if stt in ("void", "stale"):
+                st.pop("trigger", None)
+            elif stt == "hit":
+                ok_, msg_ = trigger_autobuy(st, trg, now, spx_, True, now.date().isoformat())
+                if msg_:
+                    send("🤖 B: " + msg_, no_send)
+                    st["b2_wake"] = msg_                       # يوقَظ B ليدير المركز
+                if ok_:
+                    st.pop("trigger", None)
+                    auto_msg = msg_
+            json.dump(st, open(b_path(STATE), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+        except Exception as e:  # noqa: BLE001
+            print("شرط B الآلي:", type(e).__name__, e)
+    ow = open_wake(st, now, now.date().isoformat()) or auto_msg
     if not ow and is_b2(now.date().isoformat()):                     # H-B2: فرضياته تُفحص كل دقيقة بلا Claude
         try:
             import read_sheet as rs
