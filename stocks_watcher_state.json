@@ -6801,23 +6801,15 @@
   ],
   "WMT:PUT": [
    "symbotic is 57 below its january high a director who joined in august just bought 3 2 million of stock"
-  ]
+  ],
+  "NVDA:CALL": []
  },
  "fired": {
-  "INTC:CALL:2027-01-08:60": []
+  "INTC:CALL:2027-01-08:60": [],
+  "NVDA:CALL:2027-01-08:150": []
  },
  "stock_level": {},
  "seen_macro": [
-  "egypt steps up drive to boost energy security",
-  "pakistan interest rate decision today markets expect sbp to hold policy rate at 12",
-  "canadian stocks extend losses as oil price rout and stalled u s trade talks weigh on markets",
-  "us stock market today s p 500 futures rise as bond yield relief builds",
-  "canadian stock market today tsx futures edge up as traders focus on cpi trends",
-  "us stock market today s p 500 futures edge up as bond yield pressure eases",
-  "the fed just hiked rates again how many more hikes are in store",
-  "gold prices fall 1 2 to 3 684 as oil surge fuels inflation fears and raises expectations of fed rate hikes hindustan tim",
-  "stock market today dow jones s p 500 nasdaq 100 futures rise as trump hints at renewed us offensive ag",
-  "saudi arabia s crude output drops 12 amid iranian tanker attacks",
   "energy outlook 2027 growth against all odds",
   "fed s musalem us economy strong enough for higher interest rates",
   "fed s musalem says a few more rate hikes needed to tame prices",
@@ -7407,7 +7399,17 @@
   "what wall street tells us about the year in plastics",
   "new york fed chief warns ai spending risks higher rates",
   "gold price set for second weekly fall as hawkish fed keeps investors wary",
-  "trump lashes out at his hand picked fed chair kevin warsh and fumes over interest rate hikes i m very disappointed"
+  "trump lashes out at his hand picked fed chair kevin warsh and fumes over interest rate hikes i m very disappointed",
+  "the fed s dot plot muddles the message on inflation",
+  "trump lower interest rates could help pay down debt",
+  "sensex gains 68 points nifty ends near 25 730 amid sectoral buying news mobile",
+  "sensex nifty end marginally higher psu bank pharma stocks lead sectoral gains",
+  "brent crude may remain at 80 90 a barrel through 2027 fall below 80 only in q4 icici report",
+  "micron stock slumps as wall street says some guidance was underwhelming",
+  "gold prices fall below 1 lakh will us fed interest rate decision trigger a further decline",
+  "fed s williams says markets are not signaling recession risks expects ai investment to be very strong in 2027",
+  "wall street stocks rally rolls on",
+  "behind closed doors 70 of top ceos and leaders are worried about a recession next year they re looking at the data"
  ],
  "sharp": {}
 }
