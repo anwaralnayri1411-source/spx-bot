@@ -708,7 +708,13 @@ def equity(st, marks):
 def find_row(menu, sym):
     """صف العقد من القائمة مع تجاهل المسافات: رموز Tastytrade محشوة (SPY   261130C…) والنموذج قد يكتبها بمسافة واحدة."""
     k = (sym or "").replace(" ", "").upper()
-    return next((r for r in menu if r["symbol"].replace(" ", "").upper() == k), None) if k else None
+    if not k:
+        return None
+    row = next((r for r in menu if r["symbol"].replace(" ", "").upper() == k), None)
+    if row is None and len(k) >= 15:          # 18/12/2026: كتب الرمز بلا الأداة (261216C00692000) فرُفض 3 مرات
+        tail = [r for r in menu if r["symbol"].replace(" ", "").upper().endswith(k)]
+        row = tail[0] if len(tail) == 1 else None
+    return row
 
 
 def validate_buy(st, menu, buy, now, marks, pct=None, max_open=None, last_buy=None):

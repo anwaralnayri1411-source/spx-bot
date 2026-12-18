@@ -253,3 +253,10 @@ def test_autobuy_and_spx_exits():
     ex = at.spx_exits(st, marks, 7185.2, now)
     assert ex and ex[0]["pnl"] == round((1.9 - 1.2) * 300, 2) and not st["positions"]
     assert at.parse_occ("SPXW  261217P07150000") == ("SPXW", "PUT", 7150.0, "2026-12-17")
+
+
+def test_find_row_without_root():
+    menu = [{"symbol": "SPY   261216C00692000"}, {"symbol": "SPXW  261216C06920000"}]
+    assert at.find_row(menu, "261216C00692000")["symbol"].startswith("SPY")
+    assert at.find_row(menu, "SPY 261216C00692000")["symbol"].startswith("SPY")
+    assert at.find_row(menu, "C00692000") is None                       # قصير جداً: لا تخمين
