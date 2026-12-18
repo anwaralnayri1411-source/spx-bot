@@ -32,11 +32,11 @@ def test_picks_delta_closest_to_045_under_the_price_cap():
 
 
 def test_moves_further_out_when_near_contracts_cost_too_much_and_stops_at_delta_030():
-    df = chain([(700, 4.9, 5.0), (701, 4.4, 4.5), (702, 3.4, 3.5), (705, 2.4, 2.5)])     # 700 و701 فوق 400$
+    df = chain([(700, 5.9, 6.0), (701, 5.4, 5.5), (702, 3.4, 3.5), (705, 2.4, 2.5)])     # 700 و701 فوق السقف 500$
     assert delta(702) >= 0.30 > delta(705)
     out = ob.choose_spy("CALL", df, S, T, 18)
     assert [k["strike"] for k in out] == [702]
-    far = chain([(700, 4.9, 5.0), (720, 1.4, 1.5)])                                    # الوحيد ضمن السعر دلتاه < 0.30
+    far = chain([(700, 5.9, 6.0), (720, 1.4, 1.5)])                                    # الوحيد ضمن السعر دلتاه < 0.30
     assert ob.choose_spy("CALL", far, S, T, 18) == []
 
 

@@ -133,7 +133,7 @@ def test_ndx_price_band_only_for_ndxp():
     out = ob.pick_contracts("CALL", df, 28500.0, 0.01, 18.0, ob.NDX_MIN_OI, ob.NDX_MIN_VOL, ob.NDX_MAX_SPREAD,
                             usd=(ob.NDX_MIN_USD, ob.NDX_MAX_USD))
     assert out and out[0]["cost"] == 890.0
-    assert (ob.CONTRACT_MIN_USD, ob.CONTRACT_MAX_USD) == (100, 400)      # SPX/SPY بلا تغيير
+    assert (ob.CONTRACT_MIN_USD, ob.CONTRACT_MAX_USD) == (100, 500)      # H-CAP500 (18/12)
 
 
 def test_put_side_picks_strikes_below_spot():
