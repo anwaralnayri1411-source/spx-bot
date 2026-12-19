@@ -312,6 +312,94 @@ RULES_A_COMMIT = """
 (HH:MM نيويورك)، وملاحظة قصيرة. بلا شرط: side فارغ وأصفار. شرط «zone» يُلغى إذا ابتعد السعر 15 نقطة في اتجاه فكرتك دون لمسها.
 إذا ظهر «⚡ شرطك تحقق» والوقف لم يُكسر فادخل الآن بالعقد المناسب؛ لا تنتظر تأكيداً إضافياً لم تكتبه في شرطك.
 لا تتركه إلا إذا تغيّر شيء جوهري بعد وضعه (خبر، أو كسر عكسي واضح)، واذكره في wait_reason. وإن غيّرت شرطاً قائماً فاذكر السبب في trigger.note.""" + AUTO_RULE
+# H-ADIR (19/12/2026، قرار المستخدم بعد مراجعة 13 جلسة: A قرأ الاتجاه ثم منعه خوف الملاحقة، وسجّل الخوف «هبوط/قوي» والسوق صاعد؛
+# 11 جلسة بلا شراء): الاتجاه يُحكم عليه وحده أولاً، والخوف يغيّر الكمية أو مكان الدخول فقط، وبعد قراءتين يلزم شرط وعقد
+A_DIR_FROM = "2026-12-21"
+FEAR_WORDS = ("مطارد", "أطارد", "ملاحق", "ألاحق", "القمة", "القاع", "منتصف النطاق", "وسط النطاق")
+
+
+def is_adir(day):
+    return str(day) >= A_DIR_FROM
+
+
+SCHEMA_A_DIR = copy.deepcopy(SCHEMA_A_COMMIT)
+SCHEMA_A_DIR["required"] = ["market_view"] + SCHEMA_A_DIR["required"]
+SCHEMA_A_DIR["properties"] = {                # أولاً في الترتيب: يحكم على الاتجاه قبل أن يفكر في الدخول
+    "market_view": {"type": "object", "additionalProperties": False, "required": ["direction", "evidence", "entry_risk"],
+                    "properties": {"direction": {"type": "string", "enum": ["صعود", "هبوط", "محايد"]},
+                                   "evidence": {"type": "string"}, "entry_risk": {"type": "string"}}},
+    **SCHEMA_A_DIR["properties"]}
+RULES_A_DIR = """
+## الاتجاه أولاً ثم الدخول (H-ADIR، يتقدّم على ما سبق وعلى قواعدك الشخصية)
+مراجعة 13 جلسة لك: قرأت الاتجاه ثم منعك خوف الملاحقة، فمرّت 11 جلسة بلا شراء، منها يوم كتبت فيه «اتجاه صاعد» مبكراً وصعد السوق بعده.
+1. market_view.direction: احكم على اتجاه اليوم من حركة السوق وحدها، قبل التفكير في الدخول. الدليل: السعر مقابل VWAP والمتوسطات اللحظية،
+   وتتابع القمم والقيعان منذ الافتتاح، وعقود ES. اكتبه في evidence. الاتجاه اليومي متأخر، والأخبار الليلية لم تميّز أيام الصعود من الهبوط: لا تبنِ عليهما وحدهما.
+2. قرب القمة، والاندفاع، والملاحقة، ومنتصف النطاق، والجدار، وسجلك السابق: مخاطر دخول، وليست دليل اتجاه. اكتبها في entry_risk فقط،
+   وإن ذكرتها في factors فاتجاهها «محايد». لا تقل «هبوط» لأن السعر صعد كثيراً، ولا «صعود» لأنه هبط كثيراً.
+3. مخاطر الدخول تغيّر الكمية (أقل) أو المكان (ارتداد بدل كسر)، ولا تلغي الصفقة.
+4. إذا ظهر «اتجاهك المؤكد» فلا يكفي «أنتظر»: ادخل الآن، أو اكتب trigger كاملاً في جهته مع العقد (symbol وqty وmax_ask وtarget).
+   اختر ارتداداً (zone) إلى مستوى قريب يُحتمل لمسه، أو كسراً (break) لأقرب مستوى. لا ترفع مستوى الكسر كلما اقترب منه السعر.
+   لتغيير الرأي غيّر market_view.direction بدليل من حركة السوق.
+5. لا تكتب في own_limits قاعدة تمنع الدخول بسبب المكان (قمة، قاع، منتصف، ملاحقة). حدودك الرقمية وقواعد الوقف والخسارة تبقى لك."""
+
+
+def fear_rule(r):
+    return any(w in str(r) for w in FEAR_WORDS)
+
+
+def dir_update(st, d, now, spx=None):
+    """H-ADIR: يتأكد الاتجاه بقراءتين متتاليتين، ويبقى حتى قراءة عكسية أو قراءتين محايدتين. يرجع CALL/PUT المؤكد أو ""."""
+    day = now.date().isoformat()
+    new = {"صعود": "CALL", "هبوط": "PUT"}.get((d.get("market_view") or {}).get("direction"), "")
+    v = st.get("a_dir") or {}
+    if v.get("day") != day:
+        v = {"day": day, "last": "", "n": 0, "side": "", "since": "", "spx": None}
+    v["n"] = v["n"] + 1 if new == v["last"] else 1
+    v["last"] = new
+    if v["side"] and new != v["side"] and (new or v["n"] >= 2):
+        v.update(side="", since="", spx=None)
+    if new and v["n"] >= 2 and not v["side"]:
+        v.update(side=new, since=now.strftime("%H:%M"), spx=spx)
+    st["a_dir"] = v
+    return v["side"]
+
+
+def dir_text(st, day):
+    v = st.get("a_dir") or {}
+    if v.get("day") != day or not v.get("side"):
+        return ""
+    return (f"## اتجاهك المؤكد: {'صعود' if v['side'] == 'CALL' else 'هبوط'} (منذ {v['since']}"
+            + (f" عند SPX {v['spx']:,.1f}" if v.get("spx") else "") + f")\nقرأته مرتين متتاليتين. ادخل {v['side']} الآن أو اكتب trigger {v['side']} كاملاً مع العقد.")
+
+
+def trig_ready(t, side, menu=None):
+    """هل الشرط كامل وقابل للشراء الآلي في جهة side؟ يرجع "" أو النقص."""
+    t = t or {}
+    if t.get("side") != side:
+        return f"trigger ليس {side}"
+    lo, hi, stop = (float(t.get(k) or 0) for k in ("low", "high", "stop"))
+    if min(lo, hi) <= 0 or stop <= 0 or (stop >= max(lo, hi) if side == "CALL" else stop <= min(lo, hi)):
+        return "مستويات الشرط أو وقفه غير صحيحة"
+    if int(t.get("qty") or 0) <= 0:
+        return "qty صفر"
+    if menu is None:
+        return "" if (t.get("symbol") or "").strip() else "بلا عقد"
+    row = find_row(menu, t.get("symbol"))
+    if not row or row.get("side") != side:
+        return f"symbol ليس عقد {side} من القائمة"
+    return ""
+
+
+def dir_missing(st, d, side, menu, now, day):
+    """H-ADIR: ما الذي ينقص قرار «انتظار» بعد اتجاه مؤكد، أو "" إن لم يلزم شيء."""
+    if not side or d.get("action") != "انتظار" or not OPEN_T <= now.time() < LAST_BUY or own_block(st, day) or st.get("positions"):
+        return ""
+    new = d.get("trigger") or {}
+    if new.get("side"):
+        return trig_ready(new, side, menu)
+    return trig_ready(st.get("trigger"), side) if st.get("trigger") else "لا trigger"
+
+
 # H-BUNBOUND (9/12/2026، قرار المستخدم «لم أضع له قيوداً… يتداول بنفسه»): نص B الأساسي بلا بقايا القيود القديمة
 RULES_B_BASE = (RULES
                 .replace("العقد الواحد ≤ 30% من قيمة المحفظة؛ ≤ 3 مراكز مفتوحة.", "الحجم وعدد المراكز قرارك.")
@@ -1791,6 +1879,9 @@ def trigger_autobuy(st, trig, now, spx_now, learner, day, quote=None):
         return False, f"لم أشترِ {sym}: العقد {oside} والشرط {side}"
     if spx_now and stop and ((up and spx_now <= stop) or (not up and spx_now >= stop)):
         return False, f"لم أشترِ {sym}: SPX {spx_now:,.1f} كسر وقف الشرط {stop:g}"
+    lim_ = None if learner else own_block(st, day)        # قيود A الرقمية تسري على الشراء الآلي أيضاً
+    if lim_:
+        return False, f"لم أشترِ {sym}: {lim_}"
     b3 = learner and is_b3(day)
     last = B3_LAST_BUY if b3 else (B_LAST_BUY if learner else LAST_BUY)
     if not OPEN_T <= now.time() <= last:
@@ -1896,7 +1987,7 @@ def own_text(st, day):
     pnl, n = own_day(st, day)
     if not lim:
         return f"## قيودك التي وضعتها لنفسك\nلم تضع قيوداً بعد. اليوم: {n} صفقة، محقق {pnl:+,.0f}$."
-    rules = "\n".join(f"- {r}" for r in lim.get("rules") or []) or "- لا قواعد نصية"
+    rules = "\n".join(f"- {r}" for r in lim.get("rules") or [] if not (is_adir(day) and fear_rule(r))) or "- لا قواعد نصية"
     return (f"## قيودك التي وضعتها لنفسك (منذ {str(lim.get('set', ''))[11:16]})\n{rules}\n"
             f"حد خسارة اليوم: {float(lim.get('max_loss_day') or 0):,.0f}$ (0 = بلا حد) | أقصى صفقات اليوم: {int(lim.get('max_trades_day') or 0)} (0 = بلا حد)\n"
             f"اليوم حتى الآن: {n} صفقة، محقق {pnl:+,.0f}$.")
@@ -1908,6 +1999,8 @@ def own_update(st, d, now):
     if not isinstance(new, dict):
         return ""
     keep = {k: new.get(k) for k in ("rules", "max_loss_day", "max_trades_day")}
+    if is_adir(now.date().isoformat()):               # H-ADIR: لا قاعدة تمنع الدخول بسبب المكان
+        keep["rules"] = [r for r in keep["rules"] or [] if not fear_rule(r)]
     old = st.get("own_limits") or {}
     if {k: old.get(k) for k in keep} == keep:
         return ""
@@ -2276,6 +2369,8 @@ def run_book(now, force, no_send, no_ai, cache, learner=False):
         if not learner:
             st.setdefault("aown_since", now.isoformat(timespec="minutes"))
             head += "\n\n" + own_text(st, day)
+            if is_adir(day) and dir_text(st, day):
+                head += "\n\n" + dir_text(st, day)
         else:
             import b_tools as bt
             pb_path, bt_path = (os.path.join(os.path.dirname(STATE), f) for f in ("ai_trader_b_playbook.json", "ai_trader_b_backtests.jsonl"))
@@ -2283,7 +2378,7 @@ def run_book(now, force, no_send, no_ai, cache, learner=False):
                 head += "\n\n" + bt.playbook_brief(st["closed"], pb_path)
         prompt = (head + "\n\n" + own_record(st, now) + "\n\n" + portfolio_text(st, marks, now)
                   + f"\n\nالوقت الآن {now:%H:%M} نيويورك. قرّر.")
-        trail = []
+        trail, dir_note = [], ""
         if learner:                       # H-BSELF: يوقَظ في موعده هو، لا كل 10د
             spx_now = float(spot["SPX"]) if isinstance(spot, dict) and spot.get("SPX") else None
             due, why = b_wake_due(st, now, spx_now, cache.get("today"), spx_ratio(spot), t_status, exits, day)
@@ -2340,7 +2435,24 @@ def run_book(now, force, no_send, no_ai, cache, learner=False):
                 else:
                     d, trail = ask_agent(prompt, now, RULES_B + RULES_FREE_B + B_PLAYBOOK + B_KNOWLEDGE + RULES_TRUE + RULES_TOOLS + RULES_SELF, ctx)
         else:
-            if is_acommit(day):
+            if is_adir(day):
+                rules_ = RULES + RULES_FREE_A + RULES_A_OWN + RULES_A_COMMIT + RULES_A_DIR
+                d = ask_claude(prompt, now, SCHEMA_A_DIR, rules_)
+                if d:
+                    side_ = dir_update(st, d, now, float(spot["SPX"]) if isinstance(spot, dict) and spot.get("SPX") else None)
+                    miss = dir_missing(st, d, side_, menu, now, day)
+                    if miss:                            # مرة واحدة فقط؛ يبقى القرار الأول إن فشلت
+                        d2 = ask_claude(prompt + f"\n\n## قرارك الأول ناقص\nاتجاهك المؤكد {side_} ({d['market_view']['evidence']})، وقررت الانتظار "
+                                        f"والنقص: {miss}. سبب انتظارك: {d.get('wait_reason', '')}\nأعد القرار: ادخل {side_}، أو اكتب trigger {side_} كاملاً "
+                                        "بعقد من القائمة. خطر الدخول يقلل الكمية أو يغيّر المكان ولا يلغي الشرط.", now, SCHEMA_A_DIR, rules_, kind="decide2")
+                        if d2:
+                            d2["market_view"] = d["market_view"]          # الإعادة للدخول لا لتغيير الاتجاه
+                            d = d2
+                        left = dir_missing(st, d, side_, menu, now, day)
+                        dir_note = f"اتجاه مؤكد {side_}: أُعيد السؤال ({miss}) ← {'بقي ناقصاً: ' + left if left else 'اكتمل'}"
+                    elif side_:
+                        dir_note = f"اتجاه مؤكد {side_}"
+            elif is_acommit(day):
                 d = ask_claude(prompt, now, SCHEMA_A_COMMIT, RULES + RULES_FREE_A + RULES_A_OWN + RULES_A_COMMIT)
             else:
                 d = ask_claude(prompt, now, SCHEMA_A, RULES + RULES_FREE_A + RULES_A_OWN)
@@ -2348,6 +2460,9 @@ def run_book(now, force, no_send, no_ai, cache, learner=False):
             st["decisions"] = st.get("decisions", 0) + 1
             st["decisions_today"] = st.get("decisions_today", 0) + 1
             pre_note = ""
+            row_ = find_row(menu, (d.get("trigger") or {}).get("symbol"))      # الرمز كما في السلسلة حتى يجد الشراء الآلي سعره
+            if row_:
+                d["trigger"]["symbol"] = row_["symbol"]
             if learner and not b2 and not is_b3(day) and d.get("action") == "شراء":
                 d, pre_note = prebuy_review(d, mem, st, day, now)
             if b2:
@@ -2374,6 +2489,9 @@ def run_book(now, force, no_send, no_ai, cache, learner=False):
                         h["entered"] = True
             if own_note:
                 note = f"{note} | {own_note}".strip(" |")
+            if dir_note:
+                mv = d.get("market_view") or {}
+                note = f"{note} | {dir_note} | رأيه: {mv.get('direction', '')} ({short(mv.get('evidence', ''), 80)})".strip(" |")
             if pre_note:
                 note = f"{note} | {pre_note}".strip(" |")
             if learner and d.get("lessons_used"):
