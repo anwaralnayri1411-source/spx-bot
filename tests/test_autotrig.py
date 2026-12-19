@@ -50,9 +50,10 @@ def test_refusals():
 
 def test_b_capped_by_b3_rules():
     st = _st()
+    st["b_dir"] = {"day": DAY, "side": "CALL"}             # H-BDIR
     ok, _ = a.trigger_autobuy(st, _trig(qty=5, max_ask=0), NOW, 7292.0, True, DAY, quote=q(3.0))
     assert ok and st["positions"][0]["qty"] == a.B3_MAX_QTY
-    assert "فوق الحد" in a.trigger_autobuy(_st(), _trig(max_ask=0), NOW, 7292.0, True, DAY, quote=q(5.5))[1]
+    assert "فوق الحد" in a.trigger_autobuy(dict(_st(), b_dir=st["b_dir"]), _trig(max_ask=0), NOW, 7292.0, True, DAY, quote=q(5.5))[1]
 
 
 def test_stop_exit_on_spx_return():

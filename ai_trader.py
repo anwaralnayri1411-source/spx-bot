@@ -347,20 +347,23 @@ def fear_rule(r):
     return any(w in str(r) for w in FEAR_WORDS)
 
 
-def dir_update(st, d, now, spx=None):
-    """H-ADIR: يتأكد الاتجاه بقراءتين متتاليتين، ويبقى حتى قراءة عكسية أو قراءتين محايدتين. يرجع CALL/PUT المؤكد أو ""."""
+def dir_update(st, d, now, spx=None, key="a_dir", gap=0):
+    """H-ADIR: يتأكد الاتجاه بقراءتين متتاليتين، ويبقى حتى قراءة عكسية أو قراءتين محايدتين. يرجع CALL/PUT المؤكد أو "".
+    gap: أقل دقائق بين قراءتين متشابهتين حتى تُحسب الثانية (B يستيقظ أحياناً كل دقيقة)."""
     day = now.date().isoformat()
     new = {"صعود": "CALL", "هبوط": "PUT"}.get((d.get("market_view") or {}).get("direction"), "")
-    v = st.get("a_dir") or {}
+    v = st.get(key) or {}
     if v.get("day") != day:
         v = {"day": day, "last": "", "n": 0, "side": "", "since": "", "spx": None}
+    if gap and v["n"] and new == v["last"] and now - datetime.fromisoformat(v["t"]) < timedelta(minutes=gap) - timedelta(seconds=60):
+        return v["side"]
     v["n"] = v["n"] + 1 if new == v["last"] else 1
-    v["last"] = new
+    v["last"], v["t"] = new, now.isoformat(timespec="seconds")
     if v["side"] and new != v["side"] and (new or v["n"] >= 2):
         v.update(side="", since="", spx=None)
     if new and v["n"] >= 2 and not v["side"]:
         v.update(side=new, since=now.strftime("%H:%M"), spx=spx)
-    st["a_dir"] = v
+    st[key] = v
     return v["side"]
 
 
@@ -437,7 +440,8 @@ SCHEMA_B["properties"]["playbook_used"] = {"type": "string"}     # H-BTOOLS: ا�
 # المخرج المنظم له حد حجم: إضافات H-BSELF جعلت الخادم يرفض المخطط (400 grammar too large) فتوقف الصقر من 8/12.
 # SCHEMA_B الكامل لأداة decide فقط؛ وكل طلب بمخرج منظم (الصقر والقرار الاحتياطي) يستعمل هذا.
 SCHEMA_B_CORE = copy.deepcopy(SCHEMA_B)
-for _k in ("wake", "plan", "requests", "watch"):
+B_BIG = ("wake", "plan", "requests", "watch")
+for _k in B_BIG:
     SCHEMA_B_CORE["required"].remove(_k)
     del SCHEMA_B_CORE["properties"][_k]
 RULES_TOOLS = """
@@ -581,8 +585,11 @@ stop_price = 0 (لا وقف على سعر العقد). target_price = سعر ا�
 RULES_B3_TAIL = "\n\nقواعد التداول في أول هذا النص تلغي كل ما يخالفها أعلاه (القيود والوقف والحجم والأوقات)."
 
 
-def b3_schema():
+def b3_schema(day=""):
     sc = copy.deepcopy(SCHEMA_B)
+    if is_bdir(day):                             # الاتجاه أولاً في الترتيب
+        sc["required"] = ["market_view"] + sc["required"]
+        sc["properties"] = {"market_view": copy.deepcopy(SCHEMA_A_DIR["properties"]["market_view"]), **sc["properties"]}
     bp = sc["properties"]["buy"]
     bp["properties"]["spx_level"] = {"type": "number"}
     bp["properties"]["spx_target"] = {"type": "number"}
@@ -601,6 +608,136 @@ def b3_block(st, d, day, now):
     b["qty"] = max(0, min(int(b.get("qty") or 0), B3_MAX_QTY))
     b["stop_price"] = 0
     return None
+
+
+# H-BDIR (19/12/2026، قرار المستخدم «نعم» بعد مراجعة 37 صفقة: أول صفقة في اليوم ربحت 1 من 8، وتداول الجهتين في 6 من 8 أيام):
+# لا دخول لـB إلا في اتجاه قرأه هو مرتين متتاليتين بينهما 5 دقائق، ولا عكس للجهة إلا بتأكيد جديد. الخروج كما هو.
+B_DIR_FROM, B_DIR_GAP = "2026-12-21", 5
+SIDE_AR = {"CALL": "صعود", "PUT": "هبوط"}
+
+
+def is_bdir(day):
+    return str(day) >= B_DIR_FROM
+
+
+RULES_B_DIR = """
+## الاتجاه المؤكد (H-BDIR، اتفق عليه المستخدم 19/12/2026، ويتقدّم على ما سبق)
+مراجعة 37 صفقة لك: أول صفقة في اليوم ربحت 1 من 8، واشتريت الجهتين في 6 من 8 أيام. المشكلة دخول قبل وضوح الاتجاه ثم عكسه.
+- market_view.direction في كل قرار: اتجاه اليوم من حركة السوق وحدها (السعر مقابل VWAP والمتوسطات اللحظية، تتابع القمم والقيعان
+  منذ الافتتاح، عقود ES)، والدليل في evidence. «محايد» إن لم يتضح. قرب القمة أو القاع والملاحقة مخاطر دخول تُكتب في entry_risk، وليست دليل اتجاه.
+- [يتأكد اتجاهك بقراءتين متتاليتين منك بعد الافتتاح بينهما 5 دقائق على الأقل، ولا شراء ولا شراء آلي إلا في جهته.]
+  [بعد أول قراءة لاتجاه جديد توقَظ خلال 5 دقائق لتقرأ ثانية.] احكم في الثانية من جديد على ما تراه، ولا تكررها لتفتح الدخول.
+- [لا تعكس الجهة إلا بقراءتين متتاليتين للاتجاه الجديد.] قراءة عكسية واحدة تلغي التأكيد القديم وتوقف الدخول.
+- اكتب trigger في جهة الاتجاه الذي تقرؤه."""
+
+
+def b_dir_side(st, day):
+    v = st.get("b_dir") or {}
+    return v.get("side", "") if v.get("day") == day else ""
+
+
+def b_dir_block(st, side, day):
+    """H-BDIR: سبب منع الشراء في جهة side، أو ""."""
+    if not is_bdir(day) or side == b_dir_side(st, day):
+        return ""
+    have = b_dir_side(st, day)
+    return f"اتجاهك المؤكد {SIDE_AR[have]} والعقد {side}" if have else f"لا اتجاه مؤكد بعد لشراء {side} (يلزم قراءتان متتاليتان)"
+
+
+def b_dir_read(st, d, now, spx=None):
+    """يسجل قراءة B بعد الافتتاح ويضبط استيقاظ القراءة الثانية. يرجع ملاحظة السجل."""
+    mv, day = d.get("market_view"), now.date().isoformat()
+    if now.time() < OPEN_T:
+        return ""
+    if not isinstance(mv, dict) or mv.get("direction") not in ("صعود", "هبوط", "محايد"):
+        return "بلا قراءة اتجاه"                       # قراءة ناقصة لا تؤكد ولا تلغي
+    side = dir_update(st, d, now, spx, "b_dir", B_DIR_GAP)
+    note = f"رأيه: {mv['direction']} ({short(mv.get('evidence', ''), 80)})، المؤكد: {SIDE_AR.get(side, 'لا شيء')}"
+    if not side and mv["direction"] != "محايد" and now.time() < B3_LAST_BUY:
+        w = d["wake"] if isinstance(d.get("wake"), dict) else {}
+        w["minutes"] = min(int(w.get("minutes") or 0) or B_DIR_GAP, B_DIR_GAP)
+        d["wake"] = w
+    return note
+
+
+def b_dir_text(st, day):
+    v = st.get("b_dir") or {}
+    if v.get("day") != day or not v.get("n"):
+        return "## اتجاهك المؤكد\nلا قراءة بعد الافتتاح اليوم. لا شراء قبل قراءتين متتاليتين."
+    if v["side"]:
+        return (f"## اتجاهك المؤكد: {SIDE_AR[v['side']]} (منذ {v['since']}" + (f" عند SPX {v['spx']:,.1f}" if v.get("spx") else "")
+                + f")\nالشراء {v['side']} فقط حتى تغيّر قراءتك مرتين.")
+    last = SIDE_AR.get(v["last"], "محايد")
+    return f"## اتجاهك المؤكد: لا شيء\nآخر قراءة لك {last} ({v['t'][11:16]}). لا شراء قبل قراءتين متتاليتين بينهما {B_DIR_GAP} دقائق."
+
+
+# ظل الوقف: كل صفقة لـB تُدار أيضاً على الورق بالخروج نفسه، لكن الخسارة تُقطع بإغلاق شمعة 5د بعد 8 نقاط SPX ضد الدخول
+# بدل فشل الكسر وانقلاب الدلتا ووقف الشرط. للقياس فقط؛ لا يراه B ولا يغيّر محفظته.
+SH8_PTS = 8.0
+
+
+def sh8_path():
+    return os.path.join(os.path.dirname(STATE), "ai_trader_b_shadow8.json")
+
+
+def sh8_load():
+    if not os.path.exists(sh8_path()):
+        return {"cash": 0.0, "positions": [], "closed": [], "seen": [], "lost": []}
+    return json.load(open(sh8_path(), encoding="utf-8"))
+
+
+def _base_id(p):
+    return str(p["id"]).removesuffix("-h")
+
+
+def sh8_run(st, now, get_quotes=None, spx=None, bars=None):
+    """يضيف صفقات B الجديدة إلى الظل ويديرها. يُستدعى كل دقيقة، ويعمل بعد إغلاق الصفقة الحقيقية أيضاً."""
+    day = now.date().isoformat()
+    sh, real = sh8_load(), {}
+    n0 = (len(sh["seen"]), len(sh["closed"]), len(sh["lost"]))
+    for p in st.get("positions", []) + st.get("closed", []):
+        if str(p.get("time", ""))[:10] == day and is_bdir(day):
+            real.setdefault(_base_id(p), []).append(p)
+    for i, ps in real.items():
+        if i in sh["seen"] or not ps[0].get("spx_entry"):
+            continue
+        sh["seen"].append(i)
+        q = {k: ps[0][k] for k in ("symbol", "under", "side", "strike", "expiry", "entry", "time")}
+        q.update(id=i, qty=sum(x["qty"] for x in ps), stop=0.0, target=float(ps[0].get("target") or 0),
+                 spx_target=float(ps[0].get("spx_target") or 0), spx0=float(ps[0]["spx_entry"]))
+        sh["positions"].append(q)
+    for p in [x for x in sh["positions"] if x["expiry"] < day]:      # انتهى بلا سعر: خارج المقارنة
+        sh["positions"].remove(p)
+        sh["lost"].append(_base_id(p))
+    half0 = [bool(p.get("half")) for p in sh["positions"]]
+    if sh["positions"]:
+        marks = {x["symbol"]: x for x in (get_quotes or quotes)(sorted({p["symbol"] for p in sh["positions"]}))}
+        if spx is None:
+            import live_quotes as lq
+            spx = lq.spot("SPX")[0]
+        if bars is None:
+            bars = b2_bars(now, {"SPX": spx})[0]
+        auto_exits(sh, marks, now)
+        b3_exits(sh, marks, spx, bars, now)
+    if n0 != (len(sh["seen"]), len(sh["closed"]), len(sh["lost"])) or half0 != [bool(p.get("half")) for p in sh["positions"]]:
+        json.dump(sh, open(sh8_path(), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    return sh
+
+
+def sh8_text(st, day):
+    """سطر التقرير: الخروج الحقيقي مقابل الظل للصفقات المغلقة في الطرفين."""
+    sh = sh8_load()
+    still = {_base_id(p) for p in sh["positions"] + st.get("positions", [])} | set(sh["lost"])
+    a, b = {}, {}
+    for src, out in ((st.get("closed", []), a), (sh["closed"], b)):
+        for p in src:
+            out[_base_id(p)] = out.get(_base_id(p), 0.0) + float(p["pnl"])
+    ids = [i for i in b if i in a and i not in still]
+    if not ids:
+        return ""
+    today = [i for i in ids if any(_base_id(p) == i and str(p["time"])[:10] == day for p in sh["closed"])]
+    line = lambda xs: f"{len(xs)} صفقة: الفعلي {sum(a[i] for i in xs):+,.0f}$، الظل {sum(b[i] for i in xs):+,.0f}$"  # noqa: E731
+    return f"🧪 ظل وقف 8 نقاط SPX | اليوم {line(today)} | منذ {B_DIR_FROM} {line(ids)}"
 
 
 def sell_part(st, p, k, bid, now, why):
@@ -659,6 +796,10 @@ def b3_exits(st, marks, spx, bars, now, flow_path=None):
         if not len(after):
             continue
         c, o = float(after["Close"].iloc[-1]), float(after["Open"].iloc[-1])
+        if p.get("spx0"):                          # ظل H-BDIR فقط: 8 نقاط SPX بدل فشل الكسر والدلتا
+            if (c <= p["spx0"] - SH8_PTS if bull else c >= p["spx0"] + SH8_PTS):
+                out.append(close_position(st, p, bid, now, f"ظل: شمعة 5د أغلقت {c:,.1f}، ضد الدخول {p['spx0']:,.1f} بـ{SH8_PTS:g} نقاط أو أكثر"))
+            continue
         if lv and (c < lv if bull else c > lv):
             out.append(close_position(st, p, bid, now, f"فشل الكسر: شمعة 5د أغلقت {c:,.1f} خلف المستوى {lv:,.1f}"))
             continue
@@ -1483,11 +1624,13 @@ def ask_agent(prompt, now, system, ctx, schema=None, client=None, tools_on=True)
         if spent >= B_DAILY_USD - B_RESERVE / 2:
             break
     # احتياط: قرار بمخرج منظم من المدخلات وما جمعه بأدواته
+    core = schema if lab else dict(schema, required=[k for k in schema["required"] if k not in B_BIG],
+                                   properties={k: v for k, v in schema["properties"].items() if k not in B_BIG})
     try:
         r = client.messages.create(model=B_MODEL, max_tokens=8000, system=system,
                                    messages=[{"role": "user", "content": prompt + "\n\n## ما جمعته بأدواتك في هذه الدورة\n"
                                               + ("\n\n".join(notes) or "لا شيء") + "\n\nقرّر الآن."}],
-                                   output_config={"effort": "medium", "format": {"type": "json_schema", "schema": SCHEMA_B_CORE if schema is SCHEMA_B else schema}})
+                                   output_config={"effort": "medium", "format": {"type": "json_schema", "schema": core}})
         _agent_log(now, "agent_final", r, B_MODEL)
         if r.stop_reason != "end_turn":
             return None, trail
@@ -1879,7 +2022,7 @@ def trigger_autobuy(st, trig, now, spx_now, learner, day, quote=None):
         return False, f"لم أشترِ {sym}: العقد {oside} والشرط {side}"
     if spx_now and stop and ((up and spx_now <= stop) or (not up and spx_now >= stop)):
         return False, f"لم أشترِ {sym}: SPX {spx_now:,.1f} كسر وقف الشرط {stop:g}"
-    lim_ = None if learner else own_block(st, day)        # قيود A الرقمية تسري على الشراء الآلي أيضاً
+    lim_ = b_dir_block(st, side, day) if learner else own_block(st, day)   # اتجاه B المؤكد، وقيود A الرقمية، تسري على الشراء الآلي أيضاً
     if lim_:
         return False, f"لم أشترِ {sym}: {lim_}"
     b3 = learner and is_b3(day)
@@ -1903,7 +2046,7 @@ def trigger_autobuy(st, trig, now, spx_now, learner, day, quote=None):
     row = {"symbol": sym, "side": side, "strike": strike, "expiry": exp, "under": und, "ask": ask}
     tg = float(trig.get("target") or 0)
     p = open_position(st, row, qty, {"invalidation": f"SPX {stop:g} (وقف الشرط)", "spx_level": lvl, "spx_target": tg}, now)
-    p.update(spx_invalid=stop, auto_trigger=True, why=f"شراء آلي: تحقق شرط {trig.get('kind')} {side} {lvl:g} ({trig.get('note', '')})")
+    p.update(spx_invalid=stop, auto_trigger=True, spx_entry=spx_now, why=f"شراء آلي: تحقق شرط {trig.get('kind')} {side} {lvl:g} ({trig.get('note', '')})")
     st.setdefault("auto_bought", []).append(key)
     st["auto_bought"] = [k for k in st["auto_bought"] if k.startswith(day)]
     return True, (f"⚡ اشتريتُ آلياً {qty} × {sym} بسعر {ask:.2f} لأن شرطك تحقق ({side} {'فوق' if up else 'تحت'} SPX {lvl:g})؛ "
@@ -2376,6 +2519,8 @@ def run_book(now, force, no_send, no_ai, cache, learner=False):
             pb_path, bt_path = (os.path.join(os.path.dirname(STATE), f) for f in ("ai_trader_b_playbook.json", "ai_trader_b_backtests.jsonl"))
             if not b2:
                 head += "\n\n" + bt.playbook_brief(st["closed"], pb_path)
+            if is_bdir(day):
+                head += "\n\n" + b_dir_text(st, day)
         prompt = (head + "\n\n" + own_record(st, now) + "\n\n" + portfolio_text(st, marks, now)
                   + f"\n\nالوقت الآن {now:%H:%M} نيويورك. قرّر.")
         trail, dir_note = [], ""
@@ -2431,7 +2576,10 @@ def run_book(now, force, no_send, no_ai, cache, learner=False):
                 d, trail = ask_agent(prompt, now, RULES_B2, ctx, schema=SCHEMA_B2, tools_on=False)
             else:
                 if is_b3(day):                          # H-B3: قواعد المستخدم بدل الحشو (16 ألف حرف → نحو 6 آلاف)
-                    d, trail = ask_agent(prompt, now, RULES_B3 + RULES_TOOLS + RULES_SELF + RULES_B3_TAIL, ctx, schema=b3_schema())
+                    d, trail = ask_agent(prompt, now, RULES_B3 + RULES_TOOLS + RULES_SELF + RULES_B3_TAIL + (RULES_B_DIR if is_bdir(day) else ""),
+                                         ctx, schema=b3_schema(day))
+                    if d and is_bdir(day):
+                        dir_note = b_dir_read(st, d, now, spx_now)
                 else:
                     d, trail = ask_agent(prompt, now, RULES_B + RULES_FREE_B + B_PLAYBOOK + B_KNOWLEDGE + RULES_TRUE + RULES_TOOLS + RULES_SELF, ctx)
         else:
@@ -2476,7 +2624,8 @@ def run_book(now, force, no_send, no_ai, cache, learner=False):
             own_note = own_update(st, d, now) if not learner else ""
             blocked = own_block(st, day) if not learner and d.get("action") == "شراء" else None
             if learner and is_b3(day) and d.get("action") == "شراء" and not blocked:
-                blocked = b3_block(st, d, day, now)
+                brow = find_row(menu, (d.get("buy") or {}).get("symbol"))
+                blocked = (b_dir_block(st, brow["side"], day) if brow else "") or b3_block(st, d, day, now)
             if blocked:
                 row, qty, ok, note = find_row(menu, (d.get("buy") or {}).get("symbol")), 0, False, f"رُفض بقيده: {blocked}"
             else:
@@ -2487,9 +2636,13 @@ def run_book(now, force, no_send, no_ai, cache, learner=False):
                 for h in st.get("hyps") or []:
                     if h.get("side") == side_ and h.get("status") in ("تنتظر", "تحققت"):
                         h["entered"] = True
+            if learner and ok and d.get("action") == "شراء":
+                st["positions"][-1]["spx_entry"] = spx_now           # مرجع ظل الوقف
             if own_note:
                 note = f"{note} | {own_note}".strip(" |")
-            if dir_note:
+            if dir_note and learner:
+                note = f"{note} | {dir_note}".strip(" |")
+            elif dir_note:
                 mv = d.get("market_view") or {}
                 note = f"{note} | {dir_note} | رأيه: {mv.get('direction', '')} ({short(mv.get('evidence', ''), 80)})".strip(" |")
             if pre_note:
@@ -2534,8 +2687,12 @@ def run_book(now, force, no_send, no_ai, cache, learner=False):
                                                        "pb_path": pb_path, "bt_path": bt_path}) if not no_ai else ""
             except Exception as e:  # noqa: BLE001
                 lab = f"\n🧪 المختبر: تعذر ({type(e).__name__})"
+            try:
+                sh_line = sh8_text(st, day)
+            except Exception as e:  # noqa: BLE001
+                sh_line = f"🧪 ظل الوقف: تعذر ({type(e).__name__})"
             send(learner_report(st, now, recs, summary, added, mem) + ("\n\n" + plan_line if plan_line else "")
-                 + ("\n" + lab if lab else ""), no_send)
+                 + ("\n\n" + sh_line if sh_line else "") + ("\n" + lab if lab else ""), no_send)
         else:
             send(day_report(st, now, recs) + ("\n\n" + plan_line if plan_line else ""), no_send)
         st["report_day"] = day
@@ -2600,6 +2757,11 @@ def b_eyes_run(now, no_send, no_ai):
         print("عيون B: لا حالة", type(e).__name__)
         return
     b3 = is_b3(now.date().isoformat())
+    if is_bdir(now.date().isoformat()):
+        try:
+            sh8_run(st, now)
+        except Exception as e:  # noqa: BLE001
+            print("ظل الوقف:", type(e).__name__, e)
     if (is_b2(now.date().isoformat()) or b3) and st.get("positions"):       # H-B2/H-B3: مراقبة المركز كل دقيقة بلا Claude
         try:
             marks = {q["symbol"]: q for q in quotes([p["symbol"] for p in st["positions"]])}
@@ -2647,6 +2809,8 @@ def b_eyes_run(now, no_send, no_ai):
                     st["b2_wake"] = msg_                       # يوقَظ B ليدير المركز
                 if ok_:
                     st.pop("trigger", None)
+                    auto_msg = msg_
+                elif msg_ and b_dir_block(st, trg["side"], now.date().isoformat()):   # H-BDIR: تحقق شرطه والاتجاه غير مؤكد: يقرأ الآن
                     auto_msg = msg_
             json.dump(st, open(b_path(STATE), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
         except Exception as e:  # noqa: BLE001
