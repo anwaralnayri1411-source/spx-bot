@@ -42,7 +42,7 @@ def test_refusals():
     assert "كسر وقف" in a.trigger_autobuy(_st(), _trig(), NOW, 7270.0, False, DAY, quote=q(4.5))[1]
     assert "فوق الحد" in a.trigger_autobuy(_st(), _trig(), NOW, 7292.0, False, DAY, quote=q(7.0))[1]
     put_open = _st(positions=[{"id": "x", "under": "SPX", "side": "PUT", "symbol": "s", "qty": 1, "entry": 1}])
-    assert "الشرط الشرعي" in a.trigger_autobuy(put_open, _trig(), NOW, 7292.0, False, DAY, quote=q(4.5))[1]
+    assert a.trigger_autobuy(put_open, _trig(), NOW, 7292.0, False, DAY, quote=q(4.5))[0]      # H-OPPFREE: المركز العكسي لا يمنع
     late = NOW.replace(hour=15, minute=40)
     assert "خارج وقت" in a.trigger_autobuy(_st(), _trig(), late, 7292.0, False, DAY, quote=q(4.5))[1]
     assert a.trigger_autobuy(_st(), _trig(symbol=""), NOW, 7292.0, False, DAY, quote=q(4.5)) == (False, "")

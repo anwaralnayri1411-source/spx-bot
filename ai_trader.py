@@ -1089,7 +1089,33 @@ def find_row(menu, sym):
     return row
 
 
-def validate_buy(st, menu, buy, now, marks, pct=None, max_open=None, last_buy=None):
+# H-OPPFREE (20/12/2026، قرار المستخدم «لنوقف الشرط الشرعي الآن… وقت التداول الحقيقي سوف ألتزم بهذا الشرط»): المركز المفتوح
+# لا يمنع A وB من دخول الجهة الأخرى على الأداة نفسها. ورقي فقط؛ الصقر وV9 كما هما. عند ربط حساب حقيقي يُعاد الشرط.
+OPP_FREE_FROM = "2026-12-21"
+OPP_NEW = ("يجوز أن يكون CALL وPUT مفتوحين على الأداة نفسها معاً: مركزك القديم لا يمنعك من دخول الجهة الجديدة حين يتحقق شرطها، "
+           "ولك أن تبيعه أو تتركه لقواعد خروجه.")
+OPP_SWAPS = (("لا تجمع CALL وPUT مفتوحين على الأداة نفسها في وقت واحد (شرط شرعي): لتغيير الاتجاه عليها بِع المركز أولاً.", OPP_NEW),
+             ("الشرط الشرعي: لا CALL وPUT مفتوحين على الأداة نفسها معاً.", OPP_NEW),
+             ("الشرط الشرعي، ", ""))
+
+
+def opp_free(day):
+    return str(day) >= OPP_FREE_FROM
+
+
+def opp_own(r):
+    """قاعدة كتبها A لنفسه تمنع الجهتين معاً."""
+    return "CALL" in str(r) and "PUT" in str(r) and "معا" in str(r)
+
+
+def opp_rules(text, day):
+    """تعليمات A وB بلا الشرط من تاريخ H-OPPFREE."""
+    for a, b in OPP_SWAPS if opp_free(day) else ():
+        text = text.replace(a, b)
+    return text
+
+
+def validate_buy(st, menu, buy, now, marks, pct=None, max_open=None, last_buy=None, opp_ok=False):
     """(None، كمية) إن صح الشراء، أو (سبب الرفض، 0)."""
     pct = MAX_POS_PCT if pct is None else pct
     max_open = MAX_OPEN if max_open is None else max_open
@@ -1104,7 +1130,7 @@ def validate_buy(st, menu, buy, now, marks, pct=None, max_open=None, last_buy=No
         return f"لا شراء بعد {last_buy:%H:%M}", 0
     if len(st["positions"]) >= max_open:
         return f"بلغ حد {max_open} مراكز", 0
-    if any(p["side"] != row["side"] and p.get("under", "SPY") == row.get("under", "SPY") for p in st["positions"]):
+    if not opp_ok and any(p["side"] != row["side"] and p.get("under", "SPY") == row.get("under", "SPY") for p in st["positions"]):
         return "مركز معاكس مفتوح (الشرط الشرعي)", 0
     ask = float(row["ask"] or 0)
     if ask <= 0:
@@ -1700,7 +1726,7 @@ def send(text, no_send):
         an.send(text, "ai_trader")
 
 
-def execute(st, d, menu, marks, now, spot, no_send, pct=None, max_open=None, last_buy=None):
+def execute(st, d, menu, marks, now, spot, no_send, pct=None, max_open=None, last_buy=None, opp_ok=False):
     """ينفّذ قرار Claude ضمن القيود. يرجع (الصف، الكمية، منفَّذ؟، ملاحظة)."""
     row, qty, note = None, 0, ""
     if d["action"] == "بيع":
@@ -1714,7 +1740,7 @@ def execute(st, d, menu, marks, now, spot, no_send, pct=None, max_open=None, las
         return None, 0, bool(done), ("باع " + ", ".join(done)) if done else "لا مركز مطابق للبيع"
     if d["action"] == "شراء":
         row = find_row(menu, d["buy"].get("symbol"))
-        why, qty = validate_buy(st, menu, d["buy"], now, marks, pct, max_open, last_buy)
+        why, qty = validate_buy(st, menu, d["buy"], now, marks, pct, max_open, last_buy, opp_ok)
         if why:
             send(f"🤖 المتداول الذكي أراد الشراء ({d['buy'].get('symbol')}) لكن الكود رفض: {why}", no_send)
             return row, 0, False, f"رُفض: {why}"
@@ -2031,7 +2057,7 @@ def trigger_autobuy(st, trig, now, spx_now, learner, day, quote=None):
         return False, f"لم أشترِ {sym}: خارج وقت الشراء (حتى {last:%H:%M})"
     if b3 and sum(1 for x in st.get("positions", []) + st.get("closed", []) if str(x.get("time", ""))[:10] == day) >= B3_MAX_TRADES:
         return False, f"لم أشترِ {sym}: بلغ {B3_MAX_TRADES} صفقات اليوم"
-    if any(p.get("side") != side and p.get("under") == und for p in st["positions"]):
+    if not opp_free(day) and any(p.get("side") != side and p.get("under") == und for p in st["positions"]):
         return False, f"لم أشترِ {sym}: مركز عكسي مفتوح على {und} (الشرط الشرعي)"
     q = (quote or (lambda x: (quotes([x]) or [{}])[0]))(sym)
     ask = float(q.get("ask") or 0)
@@ -2130,7 +2156,7 @@ def own_text(st, day):
     pnl, n = own_day(st, day)
     if not lim:
         return f"## قيودك التي وضعتها لنفسك\nلم تضع قيوداً بعد. اليوم: {n} صفقة، محقق {pnl:+,.0f}$."
-    rules = "\n".join(f"- {r}" for r in lim.get("rules") or [] if not (is_adir(day) and fear_rule(r))) or "- لا قواعد نصية"
+    rules = "\n".join(f"- {r}" for r in lim.get("rules") or [] if not (is_adir(day) and fear_rule(r) or opp_free(day) and opp_own(r))) or "- لا قواعد نصية"
     return (f"## قيودك التي وضعتها لنفسك (منذ {str(lim.get('set', ''))[11:16]})\n{rules}\n"
             f"حد خسارة اليوم: {float(lim.get('max_loss_day') or 0):,.0f}$ (0 = بلا حد) | أقصى صفقات اليوم: {int(lim.get('max_trades_day') or 0)} (0 = بلا حد)\n"
             f"اليوم حتى الآن: {n} صفقة، محقق {pnl:+,.0f}$.")
@@ -2143,7 +2169,7 @@ def own_update(st, d, now):
         return ""
     keep = {k: new.get(k) for k in ("rules", "max_loss_day", "max_trades_day")}
     if is_adir(now.date().isoformat()):               # H-ADIR: لا قاعدة تمنع الدخول بسبب المكان
-        keep["rules"] = [r for r in keep["rules"] or [] if not fear_rule(r)]
+        keep["rules"] = [r for r in keep["rules"] or [] if not fear_rule(r) and not opp_own(r)]
     old = st.get("own_limits") or {}
     if {k: old.get(k) for k in keep} == keep:
         return ""
@@ -2375,7 +2401,7 @@ def run_plan(now, phase, no_ai, cache, learner=False):
         d, trail = ask_agent(prompt, now, RULES_B_BASE + B_KNOWLEDGE + RULES_TRUE + RULES_TOOLS + rules
                              + "\nأنهِ باستدعاء decide وفيه خطتك كاملة.", ctx, schema=schema)
     else:
-        d, trail = ask_claude(prompt, now, schema, RULES + rules, kind=phase), []
+        d, trail = ask_claude(prompt, now, schema, opp_rules(RULES, now.date().isoformat()) + rules, kind=phase), []
     if not d:
         return None
     p = dp.clean(d, schema)
@@ -2576,7 +2602,7 @@ def run_book(now, force, no_send, no_ai, cache, learner=False):
                 d, trail = ask_agent(prompt, now, RULES_B2, ctx, schema=SCHEMA_B2, tools_on=False)
             else:
                 if is_b3(day):                          # H-B3: قواعد المستخدم بدل الحشو (16 ألف حرف → نحو 6 آلاف)
-                    d, trail = ask_agent(prompt, now, RULES_B3 + RULES_TOOLS + RULES_SELF + RULES_B3_TAIL + (RULES_B_DIR if is_bdir(day) else ""),
+                    d, trail = ask_agent(prompt, now, opp_rules(RULES_B3 + RULES_TOOLS + RULES_SELF + RULES_B3_TAIL, day) + (RULES_B_DIR if is_bdir(day) else ""),
                                          ctx, schema=b3_schema(day))
                     if d and is_bdir(day):
                         dir_note = b_dir_read(st, d, now, spx_now)
@@ -2584,7 +2610,7 @@ def run_book(now, force, no_send, no_ai, cache, learner=False):
                     d, trail = ask_agent(prompt, now, RULES_B + RULES_FREE_B + B_PLAYBOOK + B_KNOWLEDGE + RULES_TRUE + RULES_TOOLS + RULES_SELF, ctx)
         else:
             if is_adir(day):
-                rules_ = RULES + RULES_FREE_A + RULES_A_OWN + RULES_A_COMMIT + RULES_A_DIR
+                rules_ = opp_rules(RULES + RULES_FREE_A + RULES_A_OWN + RULES_A_COMMIT + RULES_A_DIR, day)
                 d = ask_claude(prompt, now, SCHEMA_A_DIR, rules_)
                 if d:
                     side_ = dir_update(st, d, now, float(spot["SPX"]) if isinstance(spot, dict) and spot.get("SPX") else None)
@@ -2630,7 +2656,7 @@ def run_book(now, force, no_send, no_ai, cache, learner=False):
                 row, qty, ok, note = find_row(menu, (d.get("buy") or {}).get("symbol")), 0, False, f"رُفض بقيده: {blocked}"
             else:
                 row, qty, ok, note = execute(st, d, menu, marks, now, spot, quiet, FREE_POS_PCT, FREE_OPEN,
-                                             B_LAST_BUY if learner else None)
+                                             B_LAST_BUY if learner else None, opp_free(day))
             if b2 and ok and d.get("action") == "شراء":       # الفرضية التي دخلها
                 side_ = st["positions"][-1].get("side") if st.get("positions") else None
                 for h in st.get("hyps") or []:
