@@ -6289,7 +6289,9 @@
    "overbought conditions cap broadcom shares as consolidation risk grows weekly forecast",
    "broadcom stock wavers after report reveals deeper financial ties to openai",
    "as nvidia goes goes the market says suze orman nvda stock surged 11 last week as bernstein touted its chip rental plan",
-   "broadcom is reportedly co signing openai s chip bill"
+   "broadcom is reportedly co signing openai s chip bill",
+   "broadcom price extends gains forecast today 21 12 2026",
+   "oracle stock rises on ai trade optimism us government data initiative"
   ],
   "MSFT:PUT": [
    "why is microsoft stock sliding today",
@@ -6433,7 +6435,9 @@
    "stock futures rise to start a holiday shortened week after a three day rally",
    "chip stocks fall broadly ahead of house vote as nvidia rises 2",
    "why investors are buying nvidia",
-   "intel s volatility tests retirees who bought it for the dividends"
+   "intel s volatility tests retirees who bought it for the dividends",
+   "intel s 23 billion august share sale turns sour 95 subscription price now down 38 cramer admits mistake and rotates into",
+   "nvidia moved this tiny stock 180 with one announcement"
   ],
   "RIVN:PUT": [
    "ubs thinks rivian stock can hit 17 is it a buy",
@@ -6850,16 +6854,31 @@
    "nvidia shareholders reportedly push for easier director removal greater lobbying disclosure amid board scrutiny",
    "washington tightens the chip rules again nvidia can still grow because demand exceeds its ability to supply per raymond ",
    "nvidia tops 140 in three day rally as resistance structure signals further 20 gain",
-   "nvda nvidia seeks eu review of hugging face acquisition"
+   "nvda nvidia seeks eu review of hugging face acquisition",
+   "ai giants recruit energy specialists as data centers strain power supply nvda",
+   "chip stocks fall broadly ahead of house vote as nvidia rises 2",
+   "as nvidia goes goes the market says suze orman nvda stock surged 11 last week as bernstein touted its chip rental plan",
+   "nvda stock forecast as nvidia is accused of lax oversight in its china chip sales",
+   "nvidia stock s biggest risk in 2027 its top customers are building their own ai chips",
+   "nvidia moved this tiny stock 180 with one announcement",
+   "why are nvda shares rising today nvidia stock rebounds 23 in six days adds 700 billion in market value"
   ]
  },
  "fired": {
-  "INTC:CALL:2027-01-08:60": [],
+  "INTC:CALL:2027-01-08:60": [
+   "stock1",
+   "down-0.15",
+   "sharp@2026-12-21T09:45-05:00",
+   "stock2",
+   "down-0.3"
+  ],
   "NVDA:CALL:2027-01-08:150": [
    "news:nvidia reportedly puts finishing touches on chip rental plan nvda stock falls after secretary lutnick testimony micron r",
    "up0.25",
    "news:why nvidia stock is rising after senate passes chip export curbs",
-   "news:nvidia nvda stock edges higher as senate passes china chip curbs"
+   "news:nvidia nvda stock edges higher as senate passes china chip curbs",
+   "sharp@2026-12-21T09:45-05:00",
+   "news:why are nvda shares rising today nvidia stock rebounds 23 in six days adds 700 billion in market value"
   ],
   "AVGO:CALL:2026-12-31:415": [
    "down-0.15",
@@ -6867,43 +6886,15 @@
    "news:why broadcom is stepping in as lenders tighten the leash on openai",
    "news:orcl amzn stocks in focus as lenders reportedly impose terms on openai broadcom agrees to backstop jalapeno chip deploym",
    "news:broadcom stock wavers after report reveals deeper financial ties to openai",
-   "news:broadcom is reportedly co signing openai s chip bill"
+   "news:broadcom is reportedly co signing openai s chip bill",
+   "sharp@2026-12-21T09:47-05:00",
+   "sharp@2026-12-21T09:57-05:00"
   ]
  },
- "stock_level": {},
+ "stock_level": {
+  "INTC:CALL:2027-01-08:60": 2
+ },
  "seen_macro": [
-  "kenya cuts fuel prices as global petroleum costs decline",
-  "wall st opens muted as ai sector seesaws after losses",
-  "a bear sighting on wall street",
-  "us dollar strengthens again on hawkish federal reserve stance",
-  "dollar oil rally weigh on gold as 21k gram drops egp 35",
-  "us dollar forecast fed set to deliver a dovish rate hike",
-  "trump threatens presidential veto to thwart congressional restrictions on war against iran",
-  "canadian inflation eases makes case for rate hold in january",
-  "s p 500 could fall to 7 000 in 2027 as stifel warns of fresh fed rate hikes and higher interest rates hindustan times",
-  "interest rates move on central bank words before decisions",
-  "trump says us india nearing trade agreement ahead of g20",
-  "fed rate hikes not over musalem expects tightening to continue into next spring",
-  "what is the purchasing managers index pmi",
-  "carney won t get a trade deal at the g20 but he will want to get close",
-  "why us stocks are up today us stocks open muted as ai sector seesaws after losses",
-  "credit fed chair kevin warsh for defying donald trump s interest rate bluster chicago tribune",
-  "fed s musalem says a few more rate hikes needed",
-  "opec data russia oil output fell 218 000 bpd in nov",
-  "sticky inflation interest rate divergence heighten global currency volatility inp",
-  "offers fresh opportunities cii hails india canada free trade agreement",
-  "us stock market today nasdaq spikes on tech rebound s p dow see muted gains after rough week",
-  "markets today u s stocks claw back more of last week s sell off",
-  "g20 summit kicks off in miami with a vietnam trade deal expected and another trump xi meeting",
-  "these 3 stocks could outperform even wall street s expectations",
-  "gold futures fall nearly 1 pc on stronger dollar fed rate concerns",
-  "trump expects china trade truce extension at g20 as beijing stays silent",
-  "susquehanna s mehdi hosseini cut his micron target to 1 750 today the stock is rising 6 anyway as jpmorgan reportedly se",
-  "white house says there is no active criminal investigation of federal reserve governor lisa cook",
-  "trump opens g20 summit puts trade war and peace on agenda criticises federal reserve",
-  "gold and silver slide as renewed middle east attacks boost oil fuel inflation concerns",
-  "fed s musalem says interest rates need to rise",
-  "november inflation cpi rises to 6 17 wpi ppi moderate",
   "trump hosting global leaders including xi jinping for g20 summit at his florida resort abc news",
   "us yield curve at flattest in two years on fed tightening bets",
   "chinese cars can t cross from canada to u s trump s envoy says",
@@ -7471,7 +7462,43 @@
   "january and march rate hikes expected from federal reserve td securities",
   "rs 8 lakh crore wiped from indian markets as iran us tensions and surging oil prices trigger broad sell off",
   "how trump used tariffs to pull india away from russian oil us india interim trade deal",
-  "us china trade breakthrough unlikely despite g20 meeting between xi and trump companies say"
+  "us china trade breakthrough unlikely despite g20 meeting between xi and trump companies say",
+  "share market today nifty 50 bank nifty dec 21 2026",
+  "oil futures brent steadies near 90 b as mideast tensions eyed",
+  "they are big boys prof ram charan says nvidia investors must own the risk of trump s intervention",
+  "oil prices rise amid middle east supply concerns",
+  "top 20 news stories on just style in 2026",
+  "west asia oil shock burnt rs 88 153 cr hole in omcs pockets in 1st 8 months of fy27 govt tells rs",
+  "small businesses are paying for trump s tariffs top economist sounds alarm as weak sales concerns hit five year high",
+  "gold silver price outlook us inflation data and fed signals to drive bullion prices next week key factors to watch",
+  "fate of fed s rate projection chart uncertain as warsh retools public communications",
+  "can wall street sustain its buying momentum dow s p 500 nasdaq futures hint at a gap up open on dec 21 here s why",
+  "wall street s santa claus rally faces inflation test bitcoin trails stocks ant shares join nasdaq 100 3 charts to watch ",
+  "when does the 23 hour stock market close for christmas here are wall street s holiday hours",
+  "stock market today s p 500 nasdaq 100 dow futures rise ahead of shortened christmas trading week",
+  "us stock market today live december 21 dow nasdaq s p 500 futures rally on monday key factors to watch",
+  "stocks post gains as investors weigh ai inflation risks",
+  "us stocks to watch today december 21 wall street eyes fourth day of gains as dow s p 500 and nasdaq fut",
+  "9am markets update",
+  "dow futures jump 180 points 5 things to know before wall street opens",
+  "us stock market today s p 500 futures edge higher on fed path and inflation test",
+  "canadian stock market today tsx futures edge up as high us yields test optimism",
+  "gold falls on hawkish fed rate outlook ahead of us inflation data",
+  "asian stocks advance after wall street tech rally markets wrap",
+  "applovin suffered a 29 downturn in 2026 two wall street analysts predict 22 returns for investors who buy in today",
+  "stock market today trump demands rate cuts but fed isn t in the mood",
+  "wall street s christmas week brings early closes and key data",
+  "market minute why is the public so dour on the economy look at real wages",
+  "s p 500 set for longest winning run since october markets wrap",
+  "us stock market today nasdaq spikes 1 dow jumps 300 points as tech rebound extends",
+  "monday s biggest dividend stock calls from wall street nike darden dollar general and more",
+  "wall st opens higher as megacaps boost year end rally hopes",
+  "us stocks extend gains as tech shares lift markets on december 21",
+  "oil futures brent climbs above 90 b as mideast tensions eyed"
  ],
- "sharp": {}
+ "sharp": {
+  "INTC:CALL:2027-01-08:60": 56.855,
+  "NVDA:CALL:2027-01-08:150": 142.045,
+  "AVGO:CALL:2026-12-31:415": 393.755
+ }
 }
