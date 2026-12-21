@@ -1493,7 +1493,8 @@
    "palantir technologies nasdaq pltr trades at a 103 forward p e as investors bet on explosive growth",
    "palantir pltr stock forecast price prediction for 2026 2027 2028 2030 2040 and beyond",
    "palantir founding employee sold 31 8m of pltr stock in 2026",
-   "palantir shares technical analysis upward move continues toward 220 69 resistance"
+   "palantir shares technical analysis upward move continues toward 220 69 resistance",
+   "is palantir stock overvalued"
   ],
   "GOOGL:PUT": [
    "wall street continues to systematically undervalue alphabet so i continue to buy",
@@ -4599,7 +4600,8 @@
    "ford quits germany another crisis point for europe s auto sector",
    "ford f recalls over 704 000 vehicles over carbon monoxide leak risk",
    "this hellcat powered ford f 100 makes more power than a raptor r",
-   "toyota motor corp stock tm moved up by 4 11 on dec 21 key drivers unveiled"
+   "toyota motor corp stock tm moved up by 4 11 on dec 21 key drivers unveiled",
+   "ford motor company shares rise amid shifting automotive trade dynamics"
   ],
   "XOM:PUT": [
    "natural gas wti oil brent oil forecasts oil rebounds as iran intensifies attacks in hormuz",
@@ -6303,7 +6305,12 @@
    "broadcom nasdaq avgo reportedly backs openai chips",
    "these 3 stocks could be bigger winners than investors expect",
    "cantor fitzgerald picks amd broadcom micron as top 2027 chip stocks calls sell off mid cycle",
-   "here s how much 1 000 invested in broadcom 5 years ago would be worth today"
+   "here s how much 1 000 invested in broadcom 5 years ago would be worth today",
+   "chip stocks already trading on ai spending forecasts for 2028",
+   "best growth stocks",
+   "oracle shares rise over 1 amid ai developments",
+   "broadcom to backstop bulk of openai s custom ai chip financing report",
+   "oracle stock climbs as ai infrastructure optimism builds broadcom funding report boosts sentiment"
   ],
   "MSFT:PUT": [
    "why is microsoft stock sliding today",
@@ -6452,7 +6459,8 @@
    "nvidia moved this tiny stock 180 with one announcement",
    "why is intel stock sliding today by investing com",
    "intel shares retreat amid growing semiconductor industry caution",
-   "intel an awkward 2027 before a strong 2028 nasdaq intc"
+   "intel an awkward 2027 before a strong 2028 nasdaq intc",
+   "marvell s acquisitions from cavium to its planned lumentum deal"
   ],
   "RIVN:PUT": [
    "ubs thinks rivian stock can hit 17 is it a buy",
@@ -6724,7 +6732,9 @@
    "us carrier joint venture taps ast spacemobile for direct to device service vz",
    "why is ast spacemobile asts stock rallying today",
    "ast spacemobile stock surges on deal with at t verizon and t mobile venture",
-   "ast spacemobile surges on satellite partnership with major u s wireless carriers asts"
+   "ast spacemobile surges on satellite partnership with major u s wireless carriers asts",
+   "asts stock jumps 25 today after at t verizon and t mobile pick ast spacemobile how the satellite stock staged a 53 rebou",
+   "ast spacemobile stock surges 24 after at t verizon and t mobile deal"
   ],
   "BA:CALL": [
    "boeing stock price today ba rises to 172 76",
@@ -6890,7 +6900,10 @@
    "what s going on with nvidia stock monday",
    "nvidia stock faces another test as senate passes chip export curbs"
   ],
-  "BAC:CALL": []
+  "BAC:CALL": [
+   "str er se co kgaa reports bank of america s 5 05 position",
+   "bank of america nyse bac redeems notes early as its dividend payday arrives"
+  ]
  },
  "fired": {
   "INTC:CALL:2027-01-08:60": [
@@ -6925,29 +6938,15 @@
    "down-0.15",
    "sharp@2026-12-21T10:32-05:00"
   ],
-  "T:CALL:2027-01-08:23": [
-   "down-0.15",
-   "news:ast spacemobile stock surges on deal with at t verizon and t mobile venture"
+  "DIS:CALL:2027-01-08:131": [
+   "up0.25"
   ],
-  "F:CALL:2027-01-08:11": [
-   "down-0.15"
-  ],
-  "DIS:CALL:2027-01-08:131": [],
   "BAC:CALL:2027-01-08:47": []
  },
  "stock_level": {
   "INTC:CALL:2027-01-08:60": 2
  },
  "seen_macro": [
-  "india canada trade pact to boost electronics and it exports industry body",
-  "has trump found his legacy tariff",
-  "wall st up as megacaps chip stocks recoup losses",
-  "trump opens g20 florida summit with trade push tensions over ukraine",
-  "oil futures crude off lows as mideast tensions continue",
-  "at the g20 xi criticizes trade protectionism moments after trump promotes tariff plan",
-  "trump offers china us oil deal xi fires back at his tariff policy at g20",
-  "markets await wholesale inflation report",
-  "bitcoin falls below 47 000 as traders price in more fed rate hikes",
   "provincial economic forecast",
   "gold falls on dollar strength higher energy prices stir hawkish fed bets",
   "g20 summit xi takes swipe at trump s tariffs calls for us china cooperation top developments",
@@ -7538,7 +7537,16 @@
   "sony defeats consumer lawsuit that sought share of trump tariff refunds",
   "trump says he does not care about usmca as us canada plan trade talks",
   "nasdaq rally faces pressure from rising rate expectations",
-  "674 companies delisted india s trade resilient amid tensions"
+  "674 companies delisted india s trade resilient amid tensions",
+  "nasdaq faces rate pressure after strong three day rally",
+  "fewer tariffs more quotas the case of cars american enterprise institute",
+  "stock market today dow jones s p 500 futures rise after trump calls for 3 point fed rate cut nvda an",
+  "us stocks tick higher as wall street heads for a 4th straight gain",
+  "the year ahead 2027 business",
+  "middle east tensions push oil prices higher amid fears of supply disruptions",
+  "brent crude oil surpasses 90 as supply disruption fears intensify",
+  "anthropic stockholders circle january 5 if you own ant stock",
+  "oil prices rise as middle east tensions renew supply concerns"
  ],
  "sharp": {
   "INTC:CALL:2027-01-08:60": 56.855,
