@@ -6315,7 +6315,9 @@
    "oracle stock climbs as ai infrastructure optimism builds broadcom funding report boosts sentiment",
    "jpmorgan names top 7 semiconductor stocks for 2027",
    "broadcom nasdaq avgo hands a virtual machine toolkit to the open source world",
-   "the knives are going to be sharper says dan ives of nvidia s washington fight the stock is up 11 in a week here s what i"
+   "the knives are going to be sharper says dan ives of nvidia s washington fight the stock is up 11 in a week here s what i",
+   "broadcom in spotlight as morgan stanley sees positive indications for jalape o chip avgo",
+   "6 big funds bought semtech last quarter it s down 33 since time to buy"
   ],
   "MSFT:PUT": [
    "why is microsoft stock sliding today",
@@ -6467,7 +6469,9 @@
    "intel an awkward 2027 before a strong 2028 nasdaq intc",
    "marvell s acquisitions from cavium to its planned lumentum deal",
    "osg corporation stock price prediction today tomorrow next week 6136 jpy",
-   "can tsm s texas investment boost its global chip industry position"
+   "can tsm s texas investment boost its global chip industry position",
+   "tan files a third buy before intel s january print",
+   "u s chess champion eyeing up future festive boost for investment portfolio"
   ],
   "RIVN:PUT": [
    "ubs thinks rivian stock can hit 17 is it a buy",
@@ -6835,7 +6839,10 @@
    "snap begins shipping specs ar glasses at 2 195 by investing com",
    "snap starts shipments of specs augmented reality glasses",
    "snap dec 2026 4 000 put snap261231p00004000 stock price news quote and history",
-   "senate nearing passage of 5 year farm bill to bolster food and agriculture support"
+   "senate nearing passage of 5 year farm bill to bolster food and agriculture support",
+   "reddit trades at a premium valuation buy sell or hold the stock",
+   "nasdaq 100 index ndx stock price today quotes news",
+   "hims hers near a 2 year low can new treatments revive the stock"
   ],
   "MA:CALL": [
    "what mastercard doubters got wrong",
@@ -6909,11 +6916,16 @@
    "nvidia corporation nvda stock price news quote history",
    "nvidia stock fell 50 in 10 weeks here s how long it could take to recover according to history",
    "nvidia could make twice as much money renting its ai chips here s why",
-   "the knives are going to be sharper says dan ives of nvidia s washington fight the stock is up 11 in a week here s what i"
+   "the knives are going to be sharper says dan ives of nvidia s washington fight the stock is up 11 in a week here s what i",
+   "medicalgorithmics sa b8e mu latest stock news and headlines",
+   "nvidia stock faces a lot of headwinds heading into 2027 tech investor dan niles says"
   ],
   "BAC:CALL": [
    "str er se co kgaa reports bank of america s 5 05 position",
-   "bank of america nyse bac redeems notes early as its dividend payday arrives"
+   "bank of america nyse bac redeems notes early as its dividend payday arrives",
+   "str er se co kgaa bank of america reports 6 04 voting rights position",
+   "form 4 ishares s p 500 growth etf for 21 december by investing com",
+   "bank stocks to follow now december 21st"
   ]
  },
  "fired": {
@@ -6943,7 +6955,9 @@
    "news:broadcom is reportedly co signing openai s chip bill",
    "sharp@2026-12-21T09:47-05:00",
    "sharp@2026-12-21T09:57-05:00",
-   "news:broadcom nasdaq avgo reportedly backs openai chips"
+   "news:broadcom nasdaq avgo reportedly backs openai chips",
+   "news:broadcom in spotlight as morgan stanley sees positive indications for jalape o chip avgo",
+   "down-0.3"
   ],
   "PLTR:CALL:2026-12-31:212.5": [
    "down-0.15",
@@ -6955,7 +6969,8 @@
   ],
   "BAC:CALL:2027-01-08:47": [],
   "SNAP:CALL:2027-01-08:5@2026-12-21": [
-   "down-0.15"
+   "down-0.15",
+   "sharp@2026-12-21T12:15-05:00"
   ],
   "NFLX:CALL:2027-01-08:63": []
  },
@@ -6963,17 +6978,6 @@
   "INTC:CALL:2027-01-08:60": 2
  },
  "seen_macro": [
-  "wall street wobbles as bank stocks fall and tech stocks swing",
-  "stock market rally by christmas why the s p 500 faces more risks",
-  "bank of canada has clear signal to pause rate hikes as inflation cools to 2 4 economists say",
-  "food inflation surges to 9 04 in november",
-  "stock market today s p 500 nasdaq recover as ant and orcl stocks jump",
-  "trump touts tariffs xi jinping pushes back on the spot protectionism cannot nurture new industries",
-  "why nvidia stock suddenly dropped today and what wall street sees next",
-  "the us federal reserve is defying trump the rba should take notes",
-  "wall st erases gains as ai fears resurface chips slide",
-  "wall street s cybersecurity worries are spreading to main street no room for complacency",
-  "federal reserve rate hikes seen in january and march deutsche bank",
   "january and march deutsche bank expects federal reserve rate hikes",
   "u s stocks remain relatively steady following last week s sell off",
   "nasdaq s p 500 dow jones struggle as ai stock sell off and fed rate hike fears weigh on wall street hindustan times",
@@ -7562,12 +7566,24 @@
   "analysis trump and xi s stalemate summit was a glitzy gift to china",
   "71 of the most stupid things donald trump has ever said",
   "wall street just cut asml s target but i m buying at 1 400 because they re missing the 58 upside call still buried insid",
-  "guilty until proven innocent says dan ives of memory stocks sandisk is sliding 4 today denting its 199 rally this year"
+  "guilty until proven innocent says dan ives of memory stocks sandisk is sliding 4 today denting its 199 rally this year",
+  "oklo is up 8 today extending a rebound sparked by its lightbridge fuel deal but still down 67 this year what will it tak",
+  "these 3 stocks could be bigger winners than investors expect",
+  "drjaguar8 breaking news wall street s ai paradox nvidia rallies despite regulatory threats while anthropic faces its nas",
+  "goldman sachs explains why trump s tariffs may be coming back without bringing inflation along for the ride",
+  "cars will probably get more expensive next year as automakers stop paying billions for tariffs",
+  "top cd rates monday date lock in up to up to top apy",
+  "carney warns 50 auto tariff would hurt u s",
+  "gold slips to near three week low as rate hike bets lift yields",
+  "spacex stock fell 22 in its first month in the nasdaq 100 now it s anthropic s turn",
+  "why higher rates might pack less punch for corporate america",
+  "border states supply chain update december 2026"
  ],
  "sharp": {
   "INTC:CALL:2027-01-08:60": 56.855,
   "NVDA:CALL:2027-01-08:150": 142.045,
   "AVGO:CALL:2026-12-31:415": 393.755,
-  "PLTR:CALL:2026-12-31:212.5": 205.82
+  "PLTR:CALL:2026-12-31:212.5": 205.82,
+  "SNAP:CALL:2027-01-08:5@2026-12-21": 5.77
  }
 }
