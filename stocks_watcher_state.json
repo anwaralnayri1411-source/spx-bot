@@ -6317,7 +6317,8 @@
    "broadcom nasdaq avgo hands a virtual machine toolkit to the open source world",
    "the knives are going to be sharper says dan ives of nvidia s washington fight the stock is up 11 in a week here s what i",
    "broadcom in spotlight as morgan stanley sees positive indications for jalape o chip avgo",
-   "6 big funds bought semtech last quarter it s down 33 since time to buy"
+   "6 big funds bought semtech last quarter it s down 33 since time to buy",
+   "broadcom avgo owners voted against pay what happened next"
   ],
   "MSFT:PUT": [
    "why is microsoft stock sliding today",
@@ -6471,7 +6472,8 @@
    "osg corporation stock price prediction today tomorrow next week 6136 jpy",
    "can tsm s texas investment boost its global chip industry position",
    "tan files a third buy before intel s january print",
-   "u s chess champion eyeing up future festive boost for investment portfolio"
+   "u s chess champion eyeing up future festive boost for investment portfolio",
+   "intel faces a securities class action alleging its disclosures omitted pc inventory and substrate supply problems"
   ],
   "RIVN:PUT": [
    "ubs thinks rivian stock can hit 17 is it a buy",
@@ -6968,10 +6970,6 @@
    "up0.25"
   ],
   "BAC:CALL:2027-01-08:47": [],
-  "SNAP:CALL:2027-01-08:5@2026-12-21": [
-   "down-0.15",
-   "sharp@2026-12-21T12:15-05:00"
-  ],
   "NFLX:CALL:2027-01-08:63": []
  },
  "stock_level": {
@@ -7583,7 +7581,6 @@
   "INTC:CALL:2027-01-08:60": 56.855,
   "NVDA:CALL:2027-01-08:150": 142.045,
   "AVGO:CALL:2026-12-31:415": 393.755,
-  "PLTR:CALL:2026-12-31:212.5": 205.82,
-  "SNAP:CALL:2027-01-08:5@2026-12-21": 5.77
+  "PLTR:CALL:2026-12-31:212.5": 205.82
  }
 }
