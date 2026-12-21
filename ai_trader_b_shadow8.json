@@ -1,6 +1,7 @@
 {
- "cash": 0.0,
- "positions": [
+ "cash": 690.0,
+ "positions": [],
+ "closed": [
   {
    "symbol": "SPXW  261221C07365000",
    "under": "SPX",
@@ -14,10 +15,13 @@
    "stop": 0.0,
    "target": 5.7,
    "spx_target": 7367.0,
-   "spx0": 7342.33
+   "spx0": 7342.33,
+   "exit": 6.9,
+   "exit_time": "2026-12-21T10:48-05:00",
+   "why": "بلغ الهدف الذي حدده (5.70)",
+   "pnl": 250.0
   }
  ],
- "closed": [],
  "seen": [
   "1221-1035-SPX-CALL-7365"
  ],
