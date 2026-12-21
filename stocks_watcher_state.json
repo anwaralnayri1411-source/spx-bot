@@ -1504,7 +1504,10 @@
    "why palantir stock climbed today",
    "palantir cto sankar sold 217m of pltr shares now worth 289m",
    "databricks is now worth 236 billion should you buy palantir or snowflake before its ipo",
-   "palantir s stephen cohen sold 87m of pltr same shares now 132m"
+   "palantir s stephen cohen sold 87m of pltr same shares now 132m",
+   "palantir vs snowflake the rare phenomenon that revenue trends reveal to investors about these ai data companies",
+   "alex karp bets on shorter contracts as palantir stock tops 500 billion",
+   "palantir stock gains as ceo karp signals ai growth without hiring"
   ],
   "GOOGL:PUT": [
    "wall street continues to systematically undervalue alphabet so i continue to buy",
@@ -6328,7 +6331,9 @@
    "6 big funds bought semtech last quarter it s down 33 since time to buy",
    "broadcom avgo owners voted against pay what happened next",
    "nvidia vs broadcom which is the better ai chip stock for 2027",
-   "broadcom is taking on more financial risk to help fund openai s chip expansion"
+   "broadcom is taking on more financial risk to help fund openai s chip expansion",
+   "broadcom stock rises as ft says it will backstop openai s jalapeno chip loans",
+   "broadcom a wonderful company at a fair price nasdaq avgo"
   ],
   "MSFT:PUT": [
    "why is microsoft stock sliding today",
@@ -6490,7 +6495,8 @@
    "coke is crushing pepsi in 2026 which stock should you own in 2027",
    "what does intel intc need to prove after its lawsuit and fab 28 disruption",
    "a 78 billion hedge fund bought these 3 stocks last quarter",
-   "most active s p 500 stocks nvidia leads dec 21 2026 session"
+   "most active s p 500 stocks nvidia leads dec 21 2026 session",
+   "intel shareholders have until jan 12 2027 to"
   ],
   "RIVN:PUT": [
    "ubs thinks rivian stock can hit 17 is it a buy",
@@ -6846,7 +6852,8 @@
    "netflix nasdaq nflx launches separate film label under former warner bros chiefs abdy and de luca",
    "avengers doomsday got marvel s worst reviews and hollywood s biggest opening weekend ever time to buy disney",
    "tom gardner thinks anthropic stock can top 250 within 5 years",
-   "netflix stock analysis 42 percent below record free cash flow of 12 billion is the pullback exaggerated or justified"
+   "netflix stock analysis 42 percent below record free cash flow of 12 billion is the pullback exaggerated or justified",
+   "netflix tokenized stock backpack securities price today"
   ],
   "SNAP:CALL": [
    "usda snap rule change could cut benefits for 6 3 million americans by 2029 who stands to lose food assist",
@@ -6986,7 +6993,8 @@
    "sharp@2026-12-21T09:57-05:00",
    "news:broadcom nasdaq avgo reportedly backs openai chips",
    "news:broadcom in spotlight as morgan stanley sees positive indications for jalape o chip avgo",
-   "down-0.3"
+   "down-0.3",
+   "news:broadcom stock rises as ft says it will backstop openai s jalapeno chip loans"
   ],
   "PLTR:CALL:2026-12-31:212.5": [
    "down-0.15",
@@ -7004,10 +7012,6 @@
   "INTC:CALL:2027-01-08:60": 2
  },
  "seen_macro": [
-  "india gold prices fall dec 14 24 karat rate at rs 12 846",
-  "gulf stocks fall as iran conflict raises tensions",
-  "xi trump split on tariffs ahead of trade talks at g20",
-  "xi and trump split on tariffs ahead of g20 trade talks",
   "wall street falls as ai concerns pressure global markets",
   "applied digital stock drops amid ai funding worries and delays",
   "federal reserve interest rates now at 4 4 25 after the december hike",
@@ -7603,7 +7607,11 @@
   "eur usd forecast oversold bounce but fed tightening bets keep dollar underpinned",
   "indian equities projected to return 10 12 in 2027 report says",
   "10 year treasury yield tops 5 amid inflation outlook us",
-  "bitcoin falls toward 45k amid iran us tensions"
+  "bitcoin falls toward 45k amid iran us tensions",
+  "costco ceo says company is passing tariff refunds to customers here are some discounted products",
+  "the s p 500 fell nearly 12 from its october record then rebounded",
+  "wall st eyes fourth day of gains as megacaps rally offset chip weakness",
+  "wall street higher as investors eye ai inflation risks"
  ],
  "sharp": {
   "INTC:CALL:2027-01-08:60": 56.855,
