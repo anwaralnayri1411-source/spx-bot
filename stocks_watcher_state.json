@@ -1502,7 +1502,9 @@
    "top bank picks palantir microsoft and other 3 as ai winners for 2027",
    "faa singles out palantir as stock nears 52 week high",
    "why palantir stock climbed today",
-   "palantir cto sankar sold 217m of pltr shares now worth 289m"
+   "palantir cto sankar sold 217m of pltr shares now worth 289m",
+   "databricks is now worth 236 billion should you buy palantir or snowflake before its ipo",
+   "palantir s stephen cohen sold 87m of pltr same shares now 132m"
   ],
   "GOOGL:PUT": [
    "wall street continues to systematically undervalue alphabet so i continue to buy",
@@ -6486,7 +6488,9 @@
    "intc deadline rosen nationally regarded investor counsel",
    "why are intel and amd stocks falling today",
    "coke is crushing pepsi in 2026 which stock should you own in 2027",
-   "what does intel intc need to prove after its lawsuit and fab 28 disruption"
+   "what does intel intc need to prove after its lawsuit and fab 28 disruption",
+   "a 78 billion hedge fund bought these 3 stocks last quarter",
+   "most active s p 500 stocks nvidia leads dec 21 2026 session"
   ],
   "RIVN:PUT": [
    "ubs thinks rivian stock can hit 17 is it a buy",
@@ -6841,7 +6845,8 @@
    "netflix nflx hires pamela abdy and michael de luca for new film label",
    "netflix nasdaq nflx launches separate film label under former warner bros chiefs abdy and de luca",
    "avengers doomsday got marvel s worst reviews and hollywood s biggest opening weekend ever time to buy disney",
-   "tom gardner thinks anthropic stock can top 250 within 5 years"
+   "tom gardner thinks anthropic stock can top 250 within 5 years",
+   "netflix stock analysis 42 percent below record free cash flow of 12 billion is the pullback exaggerated or justified"
   ],
   "SNAP:CALL": [
    "usda snap rule change could cut benefits for 6 3 million americans by 2029 who stands to lose food assist",
@@ -6936,7 +6941,8 @@
    "the knives are going to be sharper says dan ives of nvidia s washington fight the stock is up 11 in a week here s what i",
    "medicalgorithmics sa b8e mu latest stock news and headlines",
    "nvidia stock faces a lot of headwinds heading into 2027 tech investor dan niles says",
-   "nvidia vs broadcom which is the better ai chip stock for 2027"
+   "nvidia vs broadcom which is the better ai chip stock for 2027",
+   "nvidia s huang tells staff i let you down vows tighter controls report nvda"
   ],
   "BAC:CALL": [
    "str er se co kgaa reports bank of america s 5 05 position",
@@ -6945,7 +6951,8 @@
    "form 4 ishares s p 500 growth etf for 21 december by investing com",
    "bank stocks to follow now december 21st",
    "trump the fed has the inflation yips bank of america s slide shows who s paying",
-   "pershing square ord shs stock ps moved up by 8 09 on dec 21 key drivers unveiled"
+   "pershing square ord shs stock ps moved up by 8 09 on dec 21 key drivers unveiled",
+   "bofa s subramanian says the s p 500 s passive buying wave may fade"
   ]
  },
  "fired": {
@@ -6965,7 +6972,8 @@
    "sharp@2026-12-21T09:45-05:00",
    "news:why are nvda shares rising today nvidia stock rebounds 23 in six days adds 700 billion in market value",
    "news:cathie wood sells 48 9 million in nvidia stock bets on biotech",
-   "news:nvidia stock faces another test as senate passes chip export curbs"
+   "news:nvidia stock faces another test as senate passes chip export curbs",
+   "down-0.15"
   ],
   "AVGO:CALL:2026-12-31:415": [
    "down-0.15",
@@ -6988,18 +6996,14 @@
   "DIS:CALL:2027-01-08:131": [
    "up0.25"
   ],
-  "BAC:CALL:2027-01-08:47": [],
   "NFLX:CALL:2027-01-08:63": [],
-  "DIS:CALL:2026-12-31:131": []
+  "DIS:CALL:2026-12-31:131": [],
+  "PLTR:CALL:2027-01-08:220": []
  },
  "stock_level": {
   "INTC:CALL:2027-01-08:60": 2
  },
  "seen_macro": [
-  "wall street regulator warns broker dealers of microcap ipos",
-  "gold price can fall further on back of us fed rate hikes former miif ceo warns",
-  "vanguard refused to join wall street s new 23 hour stock trading and schwab fenced it off retirement savers should thank",
-  "gold edges lower as investors await us interest rate decision",
   "india gold prices fall dec 14 24 karat rate at rs 12 846",
   "gulf stocks fall as iran conflict raises tensions",
   "xi trump split on tariffs ahead of trade talks at g20",
@@ -7595,7 +7599,11 @@
   "rivian is up 8 today extending a month long rebound but still down 31 this year what will it take to get rivn stock back",
   "asx set to edge up wall street on track to extend winning streak",
   "news by cnbc tv18 on tradingview 2026 12 21 cnbctv 5145d41da094b 0",
-  "dow and s p 500 rise as christmas trading week begins"
+  "dow and s p 500 rise as christmas trading week begins",
+  "eur usd forecast oversold bounce but fed tightening bets keep dollar underpinned",
+  "indian equities projected to return 10 12 in 2027 report says",
+  "10 year treasury yield tops 5 amid inflation outlook us",
+  "bitcoin falls toward 45k amid iran us tensions"
  ],
  "sharp": {
   "INTC:CALL:2027-01-08:60": 56.855,
