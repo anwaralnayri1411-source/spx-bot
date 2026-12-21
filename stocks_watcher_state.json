@@ -978,7 +978,8 @@
    "disney nyse dis reaches new high as market confidence strengthens",
    "disney is near its high bank of america sees another 50",
    "investors buy high volume of walt disney call options nyse dis",
-   "walt disney"
+   "walt disney",
+   "is the walt disney company nyse dis assembling its next big rally"
   ],
   "NFLX:PUT": [
    "djt stock plummets to new lows trump appeal fades as 2026 midterms draw closer",
@@ -1490,7 +1491,8 @@
    "why does the mormon church own 305 million of palantir",
    "michael burry calls palantir a bubble stock with a cult following and is betting against it shares have climbed 44 in si",
    "palantir technologies nasdaq pltr trades at a 103 forward p e as investors bet on explosive growth",
-   "palantir pltr stock forecast price prediction for 2026 2027 2028 2030 2040 and beyond"
+   "palantir pltr stock forecast price prediction for 2026 2027 2028 2030 2040 and beyond",
+   "palantir founding employee sold 31 8m of pltr stock in 2026"
   ],
   "GOOGL:PUT": [
    "wall street continues to systematically undervalue alphabet so i continue to buy",
@@ -4594,7 +4596,9 @@
    "crdo stock gets hit with price target cuts jpmorgan says execution is now clearly in question",
    "amzn stock rises pre market rosenblatt sees aws margins nearing 40 by 2028 encouraged by trainium progress",
    "ford quits germany another crisis point for europe s auto sector",
-   "ford f recalls over 704 000 vehicles over carbon monoxide leak risk"
+   "ford f recalls over 704 000 vehicles over carbon monoxide leak risk",
+   "this hellcat powered ford f 100 makes more power than a raptor r",
+   "toyota motor corp stock tm moved up by 4 11 on dec 21 key drivers unveiled"
   ],
   "XOM:PUT": [
    "natural gas wti oil brent oil forecasts oil rebounds as iran intensifies attacks in hormuz",
@@ -6291,7 +6295,12 @@
    "as nvidia goes goes the market says suze orman nvda stock surged 11 last week as bernstein touted its chip rental plan",
    "broadcom is reportedly co signing openai s chip bill",
    "broadcom price extends gains forecast today 21 12 2026",
-   "oracle stock rises on ai trade optimism us government data initiative"
+   "oracle stock rises on ai trade optimism us government data initiative",
+   "what s going on with broadcom stock monday broadcom nasdaq avgo",
+   "cantor fitzgerald names top 3 chip stocks for 2027 amid mid cycle sell off",
+   "oracle joins white house ai workforce hub as stock rallies on ai trade optimism",
+   "broadcom nasdaq avgo reportedly backs openai chips",
+   "these 3 stocks could be bigger winners than investors expect"
   ],
   "MSFT:PUT": [
    "why is microsoft stock sliding today",
@@ -6437,7 +6446,8 @@
    "why investors are buying nvidia",
    "intel s volatility tests retirees who bought it for the dividends",
    "intel s 23 billion august share sale turns sour 95 subscription price now down 38 cramer admits mistake and rotates into",
-   "nvidia moved this tiny stock 180 with one announcement"
+   "nvidia moved this tiny stock 180 with one announcement",
+   "why is intel stock sliding today by investing com"
   ],
   "RIVN:PUT": [
    "ubs thinks rivian stock can hit 17 is it a buy",
@@ -6703,7 +6713,8 @@
    "telecom stocks to add to your watchlist december 4th",
    "what at t t s free cash flow strength means for shareholders",
    "most active s p 500 stocks in dec 4 2026 session",
-   "at t questions spacex s 8bn mobile spectrum deal carrier tells fcc that elon musk s 800 mhz plans are a risk that could "
+   "at t questions spacex s 8bn mobile spectrum deal carrier tells fcc that elon musk s 800 mhz plans are a risk that could ",
+   "why ast spacemobile asts stock is soaring today carrier jv picks it as partner"
   ],
   "BA:CALL": [
    "boeing stock price today ba rises to 172 76",
@@ -6861,7 +6872,11 @@
    "nvda stock forecast as nvidia is accused of lax oversight in its china chip sales",
    "nvidia stock s biggest risk in 2027 its top customers are building their own ai chips",
    "nvidia moved this tiny stock 180 with one announcement",
-   "why are nvda shares rising today nvidia stock rebounds 23 in six days adds 700 billion in market value"
+   "why are nvda shares rising today nvidia stock rebounds 23 in six days adds 700 billion in market value",
+   "cathie wood sells 48 9 million in nvidia stock bets on biotech",
+   "is nvidia stock heading below 100 here s my honest answer",
+   "why investors are buying nvidia",
+   "nvidia s 952 billion day leads the year that rewrote the record book for one day stock swings chart of the day"
   ]
  },
  "fired": {
@@ -6878,7 +6893,8 @@
    "news:why nvidia stock is rising after senate passes chip export curbs",
    "news:nvidia nvda stock edges higher as senate passes china chip curbs",
    "sharp@2026-12-21T09:45-05:00",
-   "news:why are nvda shares rising today nvidia stock rebounds 23 in six days adds 700 billion in market value"
+   "news:why are nvda shares rising today nvidia stock rebounds 23 in six days adds 700 billion in market value",
+   "news:cathie wood sells 48 9 million in nvidia stock bets on biotech"
   ],
   "AVGO:CALL:2026-12-31:415": [
    "down-0.15",
@@ -6888,22 +6904,25 @@
    "news:broadcom stock wavers after report reveals deeper financial ties to openai",
    "news:broadcom is reportedly co signing openai s chip bill",
    "sharp@2026-12-21T09:47-05:00",
-   "sharp@2026-12-21T09:57-05:00"
-  ]
+   "sharp@2026-12-21T09:57-05:00",
+   "news:broadcom nasdaq avgo reportedly backs openai chips"
+  ],
+  "PLTR:CALL:2026-12-31:212.5": [
+   "down-0.15",
+   "sharp@2026-12-21T10:32-05:00"
+  ],
+  "T:CALL:2027-01-08:23": [
+   "down-0.15"
+  ],
+  "F:CALL:2027-01-08:11": [
+   "down-0.15"
+  ],
+  "DIS:CALL:2027-01-08:131": []
  },
  "stock_level": {
   "INTC:CALL:2027-01-08:60": 2
  },
  "seen_macro": [
-  "trump hosting global leaders including xi jinping for g20 summit at his florida resort abc news",
-  "us yield curve at flattest in two years on fed tightening bets",
-  "chinese cars can t cross from canada to u s trump s envoy says",
-  "trump sees trade war and peace on agenda at g20 summit in florida",
-  "trump hosting global leaders including xi jinping for g20 summit at his florida resort",
-  "petrol down rs2 diesel sees rs5 decline per litre",
-  "xi jinping warns g20 against trade restrictions says cooperation key to addressing global trade imbalances",
-  "trump eyes us china oil refining deal says washington may send crude to china",
-  "wall street sees 193 upside for d wave quantum stock after defense deal",
   "fed officials call for more rate hikes as kashkari says crypto has no actual use case",
   "cooling inflation gives bank of canada clear signal to pause rate hikes in 2027 economists say",
   "a year end economic snapshot",
@@ -7494,11 +7513,21 @@
   "monday s biggest dividend stock calls from wall street nike darden dollar general and more",
   "wall st opens higher as megacaps boost year end rally hopes",
   "us stocks extend gains as tech shares lift markets on december 21",
-  "oil futures brent climbs above 90 b as mideast tensions eyed"
+  "oil futures brent climbs above 90 b as mideast tensions eyed",
+  "wall street inches higher as holiday shortened week begins dji",
+  "oil brent hovers around 90 amid middle east tensions and 2027 surplus risk",
+  "a senate gift to china hawks",
+  "trump tariffs now rest on four trade laws after court ruling",
+  "washington and beijing already have an energy deal that works",
+  "nike downgraded dollar general upgraded wall street s top analyst calls",
+  "capital economics expects fed rate cuts to begin in november 2027",
+  "gold falls as yields climb on rate hike bets us inflation data awaited",
+  "eu and uk agree to suspend tariffs on each other s ev exports"
  ],
  "sharp": {
   "INTC:CALL:2027-01-08:60": 56.855,
   "NVDA:CALL:2027-01-08:150": 142.045,
-  "AVGO:CALL:2026-12-31:415": 393.755
+  "AVGO:CALL:2026-12-31:415": 393.755,
+  "PLTR:CALL:2026-12-31:212.5": 205.82
  }
 }
