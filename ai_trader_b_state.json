@@ -16,7 +16,9 @@
    "invalidation": "إغلاق شمعة 5د تحت 7342 (فشل الكسر)",
    "spx_level": 7342.0,
    "spx_target": 7367.0,
-   "spx_entry": 7342.33
+   "spx_entry": 7342.33,
+   "peak": 5.1,
+   "woke": []
   }
  ],
  "closed": [
