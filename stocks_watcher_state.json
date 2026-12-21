@@ -1492,7 +1492,8 @@
    "michael burry calls palantir a bubble stock with a cult following and is betting against it shares have climbed 44 in si",
    "palantir technologies nasdaq pltr trades at a 103 forward p e as investors bet on explosive growth",
    "palantir pltr stock forecast price prediction for 2026 2027 2028 2030 2040 and beyond",
-   "palantir founding employee sold 31 8m of pltr stock in 2026"
+   "palantir founding employee sold 31 8m of pltr stock in 2026",
+   "palantir shares technical analysis upward move continues toward 220 69 resistance"
   ],
   "GOOGL:PUT": [
    "wall street continues to systematically undervalue alphabet so i continue to buy",
@@ -6300,7 +6301,9 @@
    "cantor fitzgerald names top 3 chip stocks for 2027 amid mid cycle sell off",
    "oracle joins white house ai workforce hub as stock rallies on ai trade optimism",
    "broadcom nasdaq avgo reportedly backs openai chips",
-   "these 3 stocks could be bigger winners than investors expect"
+   "these 3 stocks could be bigger winners than investors expect",
+   "cantor fitzgerald picks amd broadcom micron as top 2027 chip stocks calls sell off mid cycle",
+   "here s how much 1 000 invested in broadcom 5 years ago would be worth today"
   ],
   "MSFT:PUT": [
    "why is microsoft stock sliding today",
@@ -6447,7 +6450,9 @@
    "intel s volatility tests retirees who bought it for the dividends",
    "intel s 23 billion august share sale turns sour 95 subscription price now down 38 cramer admits mistake and rotates into",
    "nvidia moved this tiny stock 180 with one announcement",
-   "why is intel stock sliding today by investing com"
+   "why is intel stock sliding today by investing com",
+   "intel shares retreat amid growing semiconductor industry caution",
+   "intel an awkward 2027 before a strong 2028 nasdaq intc"
   ],
   "RIVN:PUT": [
    "ubs thinks rivian stock can hit 17 is it a buy",
@@ -6714,7 +6719,12 @@
    "what at t t s free cash flow strength means for shareholders",
    "most active s p 500 stocks in dec 4 2026 session",
    "at t questions spacex s 8bn mobile spectrum deal carrier tells fcc that elon musk s 800 mhz plans are a risk that could ",
-   "why ast spacemobile asts stock is soaring today carrier jv picks it as partner"
+   "why ast spacemobile asts stock is soaring today carrier jv picks it as partner",
+   "ast spacemobile stock soars monday here s why",
+   "us carrier joint venture taps ast spacemobile for direct to device service vz",
+   "why is ast spacemobile asts stock rallying today",
+   "ast spacemobile stock surges on deal with at t verizon and t mobile venture",
+   "ast spacemobile surges on satellite partnership with major u s wireless carriers asts"
   ],
   "BA:CALL": [
    "boeing stock price today ba rises to 172 76",
@@ -6876,8 +6886,11 @@
    "cathie wood sells 48 9 million in nvidia stock bets on biotech",
    "is nvidia stock heading below 100 here s my honest answer",
    "why investors are buying nvidia",
-   "nvidia s 952 billion day leads the year that rewrote the record book for one day stock swings chart of the day"
-  ]
+   "nvidia s 952 billion day leads the year that rewrote the record book for one day stock swings chart of the day",
+   "what s going on with nvidia stock monday",
+   "nvidia stock faces another test as senate passes chip export curbs"
+  ],
+  "BAC:CALL": []
  },
  "fired": {
   "INTC:CALL:2027-01-08:60": [
@@ -6894,7 +6907,8 @@
    "news:nvidia nvda stock edges higher as senate passes china chip curbs",
    "sharp@2026-12-21T09:45-05:00",
    "news:why are nvda shares rising today nvidia stock rebounds 23 in six days adds 700 billion in market value",
-   "news:cathie wood sells 48 9 million in nvidia stock bets on biotech"
+   "news:cathie wood sells 48 9 million in nvidia stock bets on biotech",
+   "news:nvidia stock faces another test as senate passes chip export curbs"
   ],
   "AVGO:CALL:2026-12-31:415": [
    "down-0.15",
@@ -6912,24 +6926,19 @@
    "sharp@2026-12-21T10:32-05:00"
   ],
   "T:CALL:2027-01-08:23": [
-   "down-0.15"
+   "down-0.15",
+   "news:ast spacemobile stock surges on deal with at t verizon and t mobile venture"
   ],
   "F:CALL:2027-01-08:11": [
    "down-0.15"
   ],
-  "DIS:CALL:2027-01-08:131": []
+  "DIS:CALL:2027-01-08:131": [],
+  "BAC:CALL:2027-01-08:47": []
  },
  "stock_level": {
   "INTC:CALL:2027-01-08:60": 2
  },
  "seen_macro": [
-  "fed officials call for more rate hikes as kashkari says crypto has no actual use case",
-  "cooling inflation gives bank of canada clear signal to pause rate hikes in 2027 economists say",
-  "a year end economic snapshot",
-  "fed s lisa cook faces hearing as doj says no active criminal probe",
-  "amazon stock forecast 2027 why one wall street bank sees big gains as aws ai growth accelerates",
-  "anduril reshapes oc s job market",
-  "fed s musalem sees a few more rate hikes coming to tame inflation",
   "india canada trade pact to boost electronics and it exports industry body",
   "has trump found his legacy tariff",
   "wall st up as megacaps chip stocks recoup losses",
@@ -7522,7 +7531,14 @@
   "nike downgraded dollar general upgraded wall street s top analyst calls",
   "capital economics expects fed rate cuts to begin in november 2027",
   "gold falls as yields climb on rate hike bets us inflation data awaited",
-  "eu and uk agree to suspend tariffs on each other s ev exports"
+  "eu and uk agree to suspend tariffs on each other s ev exports",
+  "nvidia s 952 billion day leads the year that rewrote the record book for one day stock swings chart of the day",
+  "wall street rises toward a 4th straight gain",
+  "sensex falls 377 points nifty drops 166 as crude oil tops 90",
+  "sony defeats consumer lawsuit that sought share of trump tariff refunds",
+  "trump says he does not care about usmca as us canada plan trade talks",
+  "nasdaq rally faces pressure from rising rate expectations",
+  "674 companies delisted india s trade resilient amid tensions"
  ],
  "sharp": {
   "INTC:CALL:2027-01-08:60": 56.855,
