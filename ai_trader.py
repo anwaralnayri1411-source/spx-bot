@@ -39,6 +39,7 @@ DAILY_USD = 1.0
 B_MODEL = os.getenv("AI_TRADER_B_MODEL", "claude-sonnet-5-5")
 B_DAILY_USD, B_RESERVE = 3.0, 0.15        # الاحتياط لمراجعة نهاية الجلسة
 B_EVERY_MIN, B_MAX_ASK, B_TOOL_TURNS = 10, 5.0, 8          # H-BSELF: 8 جولات؛ B_EVERY_MIN لم يعد يُستعمل لـB
+A_AUTO_MAX_ASK = 5.0                                         # H-ACAP 22/12/2026 بطلب المستخدم: عقد A الآلي ≤ 500$
 B_WAKE_DEFAULT, B_LAST_BUY = 60, dtime(15, 59)               # H-BSELF: يوقَظ بعد 60د إن لم يحدد؛ يشتري حتى إغلاق السوق
 RATIO_FILE = os.path.join(ROOT, "spx_ratio.json")
 START_CASH = 2000.0
@@ -280,7 +281,8 @@ AUTO_RULE = """
 ## الشراء الآلي عند تحقق الشرط (H-AUTOTRIG)
 أنت لا تراقب السعر كل دقيقة، لذلك اكتب مع الشرط العقد الذي يُشترى: trigger.symbol (الرمز كما في قائمة العقود، لجهة الشرط)،
 وtrigger.qty، وtrigger.max_ask (أقصى سعر طلب تقبله)، وtrigger.target (مستوى SPX الهدف، أو 0). فور تحقق الشرط والوقف سليم
-يشتريه الكود بسعر الطلب دون انتظارك، ثم تديره أنت. ويُغلق آلياً إن عاد SPX إلى وقف الشرط. بلا عقد (symbol فارغ) يبقى التنبيه فقط."""
+يشتريه الكود بسعر الطلب دون انتظارك، ثم تديره أنت. ويُغلق آلياً إن عاد SPX إلى وقف الشرط. بلا عقد (symbol فارغ) يبقى التنبيه فقط.
+سقف الشراء الآلي: سعر طلب العقد ≤ 5$ (500$ للعقد)؛ عقد أغلى لا يُشترى، فاختر عقداً أبعد عن السعر في حدود السقف."""
 SCHEMA_B = copy.deepcopy(SCHEMA)
 SCHEMA_B["required"].append("lessons_used")
 SCHEMA_B["properties"]["lessons_used"] = {"type": "array", "items": {"type": "string"}}
@@ -2061,9 +2063,8 @@ def trigger_autobuy(st, trig, now, spx_now, learner, day, quote=None):
         return False, f"لم أشترِ {sym}: مركز عكسي مفتوح على {und} (الشرط الشرعي)"
     q = (quote or (lambda x: (quotes([x]) or [{}])[0]))(sym)
     ask = float(q.get("ask") or 0)
-    cap = float(trig.get("max_ask") or 0) or (B_MAX_ASK if learner else 0)
-    if learner:
-        cap = min(cap, B_MAX_ASK)
+    lim_ask = B_MAX_ASK if learner else A_AUTO_MAX_ASK          # H-ACAP 22/12: سقف 500$ لعقد الشراء الآلي لـA أيضاً
+    cap = min(float(trig.get("max_ask") or 0) or lim_ask, lim_ask)
     if ask <= 0 or (cap and ask > cap):
         return False, f"لم أشترِ {sym}: الطلب {ask:.2f} فوق الحد {cap:g}" if ask > 0 else f"لم أشترِ {sym}: لا سعر طلب"
     qty = min(want, B3_MAX_QTY if b3 else want, int(st["cash"] // (ask * 100)))

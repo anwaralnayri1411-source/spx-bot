@@ -70,3 +70,8 @@ def test_schema_has_contract_fields():
         t = sc["properties"]["trigger"]
         assert {"symbol", "qty", "max_ask", "target"} <= set(t["required"])
     assert "H-AUTOTRIG" in a.RULES_A_COMMIT and "H-AUTOTRIG" in a.RULES_B3
+
+def test_a_capped_500():   # H-ACAP: عقد A الآلي ≤ 5$ حتى لو كتب max_ask أعلى
+    assert "فوق الحد 5" in a.trigger_autobuy(_st(), _trig(max_ask=25.0), NOW, 7292.0, False, DAY, quote=q(20.7))[1]
+    assert a.trigger_autobuy(_st(), _trig(max_ask=25.0), NOW, 7292.0, False, DAY, quote=q(4.9))[0]
+    assert a.trigger_autobuy(_st(), _trig(max_ask=0), NOW, 7292.0, False, DAY, quote=q(4.9))[0]
