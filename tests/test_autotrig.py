@@ -75,3 +75,19 @@ def test_a_capped_500():   # H-ACAP: عقد A الآلي ≤ 5$ حتى لو كت
     assert "فوق الحد 5" in a.trigger_autobuy(_st(), _trig(max_ask=25.0), NOW, 7292.0, False, DAY, quote=q(20.7))[1]
     assert a.trigger_autobuy(_st(), _trig(max_ask=25.0), NOW, 7292.0, False, DAY, quote=q(4.9))[0]
     assert a.trigger_autobuy(_st(), _trig(max_ask=0), NOW, 7292.0, False, DAY, quote=q(4.9))[0]
+
+def test_steps_to_cheaper_strike():   # H-STEP: عقد أبعد حتى 3 سترايكات إن غلا المكتوب
+    px = {7300: 5.7, 7305: 5.2, 7310: 4.6, 7315: 4.0}
+    lad = lambda sym: {"symbol": sym, "ask": px.get(int(sym[-8:]) // 1000, 0), "bid": 0}
+    st = _st()
+    ok, msg = a.trigger_autobuy(st, _trig(max_ask=4.8), NOW, 7292.0, False, DAY, quote=lad)
+    assert ok and st["positions"][0]["symbol"] == "SPXW  261221C07310000" and st["positions"][0]["entry"] == 4.6
+    assert "بدل SPXW  261221C07300000" in msg
+    put = dict(_trig(), side="PUT", low=7300, high=7305, stop=7312, symbol="SPXW  261221P07270000", max_ask=4.8)
+    pp = {7270: 5.7, 7265: 4.9, 7260: 4.3}
+    lp = lambda sym: {"symbol": sym, "ask": pp.get(int(sym[-8:]) // 1000, 0), "bid": 0}
+    st2 = _st(); assert a.trigger_autobuy(st2, put, NOW, 7298.0, False, DAY, quote=lp)[0]
+    assert st2["positions"][0]["strike"] == 7260
+    far = {7300: 9.0, 7305: 8.0, 7310: 7.0, 7315: 6.0, 7320: 4.0}   # الرابع لا يُجرَّب
+    lf = lambda sym: {"symbol": sym, "ask": far.get(int(sym[-8:]) // 1000, 0), "bid": 0}
+    assert "فوق الحد" in a.trigger_autobuy(_st(), _trig(), NOW, 7292.0, False, DAY, quote=lf)[1]

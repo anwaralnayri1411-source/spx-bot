@@ -39,6 +39,7 @@ DAILY_USD = 1.0
 B_MODEL = os.getenv("AI_TRADER_B_MODEL", "claude-sonnet-5-5")
 B_DAILY_USD, B_RESERVE = 3.0, 0.15        # الاحتياط لمراجعة نهاية الجلسة
 B_EVERY_MIN, B_MAX_ASK, B_TOOL_TURNS = 10, 5.0, 8          # H-BSELF: 8 جولات؛ B_EVERY_MIN لم يعد يُستعمل لـB
+STEP_MAX, STEP_PTS = 3, 5                                   # H-STEP 22/12/2026 بطلب المستخدم: عقد أبعد حتى 3 سترايكات إن غلا المكتوب
 A_AUTO_MAX_ASK = 5.0                                         # H-ACAP 22/12/2026 بطلب المستخدم: عقد A الآلي ≤ 500$
 B_WAKE_DEFAULT, B_LAST_BUY = 60, dtime(15, 59)               # H-BSELF: يوقَظ بعد 60د إن لم يحدد؛ يشتري حتى إغلاق السوق
 RATIO_FILE = os.path.join(ROOT, "spx_ratio.json")
@@ -2061,10 +2062,21 @@ def trigger_autobuy(st, trig, now, spx_now, learner, day, quote=None):
         return False, f"لم أشترِ {sym}: بلغ {B3_MAX_TRADES} صفقات اليوم"
     if not opp_free(day) and any(p.get("side") != side and p.get("under") == und for p in st["positions"]):
         return False, f"لم أشترِ {sym}: مركز عكسي مفتوح على {und} (الشرط الشرعي)"
-    q = (quote or (lambda x: (quotes([x]) or [{}])[0]))(sym)
+    qf = quote or (lambda x: (quotes([x]) or [{}])[0])
+    q = qf(sym)
     ask = float(q.get("ask") or 0)
     lim_ask = B_MAX_ASK if learner else A_AUTO_MAX_ASK          # H-ACAP 22/12: سقف 500$ لعقد الشراء الآلي لـA أيضاً
     cap = min(float(trig.get("max_ask") or 0) or lim_ask, lim_ask)
+    stepped = ""
+    if ask > cap:                                                # H-STEP 22/12: ينزل حتى 3 سترايكات أبعد في الجهة نفسها
+        sym0, ask0, root = sym, ask, "".join(c for c in sym.replace(" ", "").split("2", 1)[0] if c.isalpha())
+        for k in range(1, STEP_MAX + 1):
+            s2 = strike + (STEP_PTS * k if up else -STEP_PTS * k)
+            cand = f"{root:<6}{exp[2:4]}{exp[5:7]}{exp[8:10]}{'C' if up else 'P'}{int(round(s2 * 1000)):08d}"
+            a2 = float((qf(cand) or {}).get("ask") or 0)
+            if 0 < a2 <= cap:
+                sym, ask, strike, stepped = cand, a2, s2, f" (بدل {sym0} بطلب {ask0:.2f} فوق الحد {cap:g})"
+                break
     if ask <= 0 or (cap and ask > cap):
         return False, f"لم أشترِ {sym}: الطلب {ask:.2f} فوق الحد {cap:g}" if ask > 0 else f"لم أشترِ {sym}: لا سعر طلب"
     qty = min(want, B3_MAX_QTY if b3 else want, int(st["cash"] // (ask * 100)))
@@ -2077,7 +2089,7 @@ def trigger_autobuy(st, trig, now, spx_now, learner, day, quote=None):
     st.setdefault("auto_bought", []).append(key)
     st["auto_bought"] = [k for k in st["auto_bought"] if k.startswith(day)]
     return True, (f"⚡ اشتريتُ آلياً {qty} × {sym} بسعر {ask:.2f} لأن شرطك تحقق ({side} {'فوق' if up else 'تحت'} SPX {lvl:g})؛ "
-                  f"الوقف عند عودة SPX إلى {stop:g}" + (f"، والهدف {tg:g}" if tg else "") + ". أنت تديره الآن.")
+                  f"الوقف عند عودة SPX إلى {stop:g}" + (f"، والهدف {tg:g}" if tg else "") + f".{stepped} أنت تديره الآن.")
 
 
 def stop_exits(st, marks, spx, now):
