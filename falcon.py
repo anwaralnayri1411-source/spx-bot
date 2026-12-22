@@ -14,6 +14,7 @@ from datetime import datetime, time as dtime
 import pandas as pd
 
 import ai_trader as at
+import market_calendar as mc
 import mgt_lab as ml
 import mgt_shadow as ms
 import screens as scr
@@ -210,7 +211,10 @@ def report(st, now, no_send):
 def main(argv):
     now = datetime.now(NY)
     force, no_send = "--force" in argv, "--no-send" in argv
-    if not force and (now.weekday() >= 5 or not at.OPEN_T <= now.time() <= END_T):
+    at.early_close_adjust(now)
+    ml.early_close_adjust(now)
+    mc.shift_close_times(globals(), ("END_T",), now)
+    if not force and (not mc.market_day(now) or not at.OPEN_T <= now.time() <= END_T):
         return
     use_paths()
     st = load_state()

@@ -16,6 +16,7 @@ from datetime import date, datetime, timedelta
 
 import pandas as pd
 
+import market_calendar as mc
 import mgt_shadow as ms
 import smc
 import vpflow as vf
@@ -1156,9 +1157,17 @@ def read_engine(now, sess, last_bar):
     return {"S": S, "total": total, "det": det, "new_bar": new_bar, "bar": bar, "hit": hit, "m1": m1, "so": so, "vw": vw}
 
 
+def early_close_adjust(now):
+    """H-MKTCAL: يوم الإغلاق المبكر تتقدم مواعيد الإغلاق القسري وآخر الدخول 3 ساعات (هنا وفي ms وvf)."""
+    ms.early_close_adjust(now)
+    mc.shift_close_times(vars(vf), ("RTH_END",), now)
+    return mc.shift_close_times(globals(), ("CLOSE_AT", "S_LAST", "S_FORCE", "VP_LAST"), now)
+
+
 def main(argv):
     now = datetime.now(NY)
     force, no_send = "--force" in argv, "--no-send" in argv
+    early_close_adjust(now)
     day = now.date().isoformat()
     st = load_state(day)
     # 1) إدارة المفتوح لكل النسخ
@@ -1214,7 +1223,7 @@ def main(argv):
             v["open"] = keep
         track_after(st, qs, now)
     # 2) التطور والتقرير بعد الجلسة
-    if now.weekday() < 5 and now.time() >= ms.REPORT_AT and st.get("evolve_day") != day and \
+    if mc.market_day(now) and now.time() >= ms.REPORT_AT and st.get("evolve_day") != day and \
             any(c["tdate"] == day for v in all_variants(st) for c in v["closed"]):
         board = leaderboard(st, day)
         os.makedirs(DIR, exist_ok=True)

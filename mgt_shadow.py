@@ -19,6 +19,7 @@ from zoneinfo import ZoneInfo
 import numpy as np
 import pandas as pd
 
+import market_calendar as mc
 import mgt_agent as ag
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
@@ -44,9 +45,10 @@ def session(now):
     """'rth' أو 'gth' أو None. الليلية من الأحد 20:15 حتى الجمعة 09:15."""
     t, wd = now.time(), now.weekday()
     if wd < 5 and RTH_START <= t < RTH_END:
-        return "rth"
+        return "rth" if mc.market_day(now) else None
     if (t >= GTH_START and wd in (6, 0, 1, 2, 3)) or (t < GTH_END and wd in (0, 1, 2, 3, 4)):
-        return "gth"
+        td = now.date() + timedelta(days=1) if t >= GTH_START else now.date()   # H-MKTCAL: لا جلسة ليلية لعقد يوم عطلة
+        return "gth" if mc.market_day(td) else None
     return None
 
 
@@ -55,8 +57,8 @@ def trade_date(now):
     d = now.date()
     if now.time() >= dtime(16, 15) or now.weekday() >= 5:
         d += timedelta(days=1)
-        while d.weekday() >= 5:
-            d += timedelta(days=1)
+    while not mc.market_day(d):
+        d += timedelta(days=1)
     return d
 
 
@@ -460,6 +462,11 @@ def report(st, day):
     return "\n".join(L)
 
 
+def early_close_adjust(now):
+    """H-MKTCAL: يوم الإغلاق المبكر تتقدم نهاية الجلسة وآخر دخول والتقرير 3 ساعات."""
+    return mc.shift_close_times(globals(), ("FADE_TO", "RTH_LAST_ENTRY", "RTH_END", "REPORT_AT"), now)
+
+
 def main(argv):
     now = datetime.now(NY)
     force, no_send = "--force" in argv, "--no-send" in argv
@@ -469,6 +476,7 @@ def main(argv):
         v3 = [e for e in st["open"] + st["closed"] if e["tdate"] == day and e.get("version") == 3]
         print(agent_report(v3, day).replace("**", ""))
         return
+    early_close_adjust(now)
     sess = session(now)
     tdate = trade_date(now).isoformat()
     # 1) متابعة المفتوح
@@ -497,7 +505,7 @@ def main(argv):
         st["open"] = keep
     # 2) تقرير نهاية الجلسة
     today = now.date().isoformat()
-    if now.weekday() < 5 and now.time() >= REPORT_AT and st.get("report_day") != today and \
+    if mc.market_day(now) and now.time() >= REPORT_AT and st.get("report_day") != today and \
             (any(e["tdate"] == today for e in st["open"] + st["closed"]) or st.get("agent_day") == today):
         txt = report(st, today)
         os.makedirs(DIR, exist_ok=True)

@@ -206,6 +206,8 @@ def step(st, v, day, send, after_summary=False, mirrors=()):
 
 def main(argv):
     now = datetime.now(NY)
+    ml.early_close_adjust(now)   # H-MKTCAL
+    ml.mc.shift_close_times(globals(), ("SUMMARY_AT",), now)
     day = now.date().isoformat()
     try:
         lab = json.load(open(ml.STATE, encoding="utf-8"))

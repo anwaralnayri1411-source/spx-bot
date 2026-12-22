@@ -22,6 +22,7 @@ from zoneinfo import ZoneInfo
 import pandas as pd
 
 import day_plan as dp
+import market_calendar as mc
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 NY = ZoneInfo("America/New_York")
@@ -2749,6 +2750,14 @@ def start_learner(a_state):
         json.dump(st, open(b_path(a_state), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 
 
+EARLY_NAMES = ("B_LAST_BUY", "LAST_DECIDE", "LAST_BUY", "CLOSE_TODAY_AT", "REPORT_AT", "END_T", "B3_LAST_BUY")
+
+
+def early_close_adjust(now):
+    """H-MKTCAL: يوم الإغلاق المبكر (13:00) تتقدم مواعيد آخر الجلسة 3 ساعات."""
+    return mc.shift_close_times(globals(), EARLY_NAMES, now)
+
+
 def main(argv):
     global STATE, LOG, JOURNAL, USAGE
     now = datetime.now(NY)
@@ -2758,8 +2767,9 @@ def main(argv):
         t = datetime.fromisoformat(day + "T16:20:00").replace(tzinfo=NY)
         print(run_review(load_state(), t, LOG))
         return
+    early_close_adjust(now)
     t = now.time()
-    if not force and (now.weekday() >= 5 or not PREP_FROM <= t <= END_T):
+    if not force and (not mc.market_day(now) or not PREP_FROM <= t <= END_T):
         print("خارج الجلسة.")
         return
     if "--b-eyes" in argv:                       # H-BEYES: فحص مجاني كل دقيقة؛ Claude فقط إن تحقق تنبيه

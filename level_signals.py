@@ -20,6 +20,8 @@ from zoneinfo import ZoneInfo
 import numpy as np
 import pandas as pd
 
+import market_calendar as mc
+
 ROOT = os.path.dirname(os.path.abspath(__file__))
 NY = ZoneInfo("America/New_York")
 LOG = os.path.join(ROOT, "level_signals_log.csv")
@@ -308,7 +310,8 @@ def scan(n, st, log, no_send):
 def main(argv):
     n = datetime.now(NY)
     no_send = "--no-send" in argv
-    if "--force" not in argv and (n.weekday() >= 5 or not START <= n.time() <= END):
+    mc.shift_close_times(globals(), ("LAST_ENTRY", "CLOSE_AT", "END"), n)   # H-MKTCAL
+    if "--force" not in argv and (not mc.market_day(n) or not START <= n.time() <= END):
         print("خارج النافذة.")
         return
     day = n.date().isoformat()
