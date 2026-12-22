@@ -1,6 +1,22 @@
 {
  "cash": 690.0,
- "positions": [],
+ "positions": [
+  {
+   "symbol": "SPXW  261222P07255000",
+   "under": "SPX",
+   "side": "PUT",
+   "strike": 7255.0,
+   "expiry": "2026-12-22",
+   "entry": 4.6,
+   "time": "2026-12-22T10:05-05:00",
+   "id": "1222-1005-SPX-PUT-7255",
+   "qty": 1,
+   "stop": 0.0,
+   "target": 0.0,
+   "spx_target": 7285.0,
+   "spx0": 7293.43
+  }
+ ],
  "closed": [
   {
    "symbol": "SPXW  261221C07365000",
@@ -23,7 +39,8 @@
   }
  ],
  "seen": [
-  "1221-1035-SPX-CALL-7365"
+  "1221-1035-SPX-CALL-7365",
+  "1222-1005-SPX-PUT-7255"
  ],
  "lost": []
 }
