@@ -7050,25 +7050,18 @@
    "up0.25"
   ],
   "AMZN:CALL:2026-12-31:275": [],
-  "F:CALL:2027-01-08:11.5": [
+  "NFLX:CALL:2027-01-08:64": [],
+  "GOOGL:CALL:2026-12-31:295": [
    "down-0.15"
   ],
-  "NFLX:CALL:2027-01-08:64": [],
-  "GOOGL:CALL:2026-12-31:295": [],
   "TSLA:CALL:2026-12-31:405": [
    "down-0.15"
   ],
   "AMZN:CALL:2027-01-08:280": [
    "down-0.15"
-  ],
-  "NFLX:CALL:2027-01-08:65": [
-   "down-0.15",
-   "stock1"
   ]
  },
- "stock_level": {
-  "NFLX:CALL:2027-01-08:65": 1
- },
+ "stock_level": {},
  "seen_macro": [
   "us wholesale inflation falls in november but could rising core prices force another fed rate hike in janu",
   "gold price outlook 2027 kotak neo sees yellow metal rising to 4 450 what its 3 scenarios mean for investors",
