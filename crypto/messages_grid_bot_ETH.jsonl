@@ -353,3 +353,4 @@
 {"t": "2026-12-22T04:43:04+00:00", "text": "🕸 شبكة ETH · 🧪 تجريبي\n⚠️ خطأ: OKX /api/v5/trade/order: 50001 Service temporarily unavailable. Please try again later."}
 {"t": "2026-12-22T06:13:06+00:00", "text": "🕸 شبكة ETH · 🧪 تجريبي\n⚠️ خطأ: OKX /api/v5/trade/order: 50001 Service temporarily unavailable. Please try again later."}
 {"t": "2026-12-22T09:18:06+00:00", "text": "🕸 شبكة ETH · 🧪 تجريبي\n⚠️ خطأ: OKX /api/v5/trade/order: 50001 Service temporarily unavailable. Please try again later."}
+{"t": "2026-12-22T13:13:29+00:00", "text": "🕸 شبكة ETH · 🧪 تجريبي\n⚠️ خطأ: HTTPSConnectionPool(host='www.okx.com', port=443): Read timed out. (read timeout=20)"}
