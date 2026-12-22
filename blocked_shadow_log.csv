@@ -513,3 +513,4 @@ id,project,tag,sym,side,strike,exp,entry_time,entry,edge,strength,out,out_time,o
 20261221T1012|stocks|chase_em|SNAP|CALL|5|2027-01-08,stocks,chase_em,SNAP,CALL,5.0,2027-01-08,2026-12-21T10:12-05:00,0.86,7.0,8.4,stop,2026-12-22T09:32-05:00,-0.5,0.0,65
 20261221T1057|stocks|same_contract_open|NVDA|CALL|150|2027-01-08,stocks,same_contract_open,NVDA,CALL,150.0,2027-01-08,2026-12-21T10:57-05:00,3.4,5.0,7.8,stop,2026-12-22T09:32-05:00,-0.632,0.0,56
 20261221T1242|stocks|chase_em|PLTR|CALL|215|2026-12-31,stocks,chase_em,PLTR,CALL,215.0,2026-12-31,2026-12-21T12:42-05:00,3.3,9.0,9.9,stop,2026-12-22T09:32-05:00,-0.448,0.0,37
+20261221T1412|stocks|chase_em|CVX|CALL|210|2026-12-31,stocks,chase_em,CVX,CALL,210.0,2026-12-31,2026-12-21T14:12-05:00,0.85,5.5,6.8,tp,2026-12-22T09:37-05:00,0.906,0.906,22
