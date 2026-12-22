@@ -984,7 +984,8 @@
    "disney stock at 129 parks bet not marvel",
    "seagate vs netlist which data storage stock is the smarter buy now",
    "are options traders betting on a big move in the clorox company stock",
-   "are options traders betting on a big move in everus construction stock"
+   "are options traders betting on a big move in everus construction stock",
+   "walt disney dis crossed above the 20 day moving average what that means for investors"
   ],
   "NFLX:PUT": [
    "djt stock plummets to new lows trump appeal fades as 2026 midterms draw closer",
@@ -6372,7 +6373,9 @@
    "broadcom one of the best picks for 2027 nasdaq avgo",
    "tsmc vs broadcom stock setup analysis heading into 2027 by investing com",
    "broadcom stock the spacex rumor is out the ai story is not",
-   "lenders press openai harder broadcom is the real loser as it reportedly backstops the chip financing"
+   "lenders press openai harder broadcom is the real loser as it reportedly backstops the chip financing",
+   "tsmc vs broadcom stock setup analysis heading into 2027",
+   "broadcom stock analysis trades at 383 61 down 4 05"
   ],
   "MSFT:PUT": [
    "why is microsoft stock sliding today",
@@ -6917,7 +6920,9 @@
    "which of the three battered growth names holds the strongest rebound case netflix nasdaq nflx coinbase nasdaq coin or as",
    "which of these three beaten down growth stocks has the best rebound case netflix nasdaq nflx coinbase nasdaq coin or ast",
    "is netflix nasdaq nflx regaining footing after its steep fall from the peak",
-   "netflix nflx could bring the n back to faang"
+   "netflix nflx could bring the n back to faang",
+   "netflix nflx recently broke out above the 50 day moving average",
+   "3 questions netflix must answer on jan 21"
   ],
   "SNAP:CALL": [
    "usda snap rule change could cut benefits for 6 3 million americans by 2029 who stands to lose food assist",
@@ -7034,26 +7039,6 @@
   ]
  },
  "fired": {
-  "AVGO:CALL:2026-12-31:415": [
-   "down-0.15",
-   "news:openai faces tighter financing conditions reports say broadcom avgo us pledges guarantees for tens of billions in custom",
-   "news:why broadcom is stepping in as lenders tighten the leash on openai",
-   "news:orcl amzn stocks in focus as lenders reportedly impose terms on openai broadcom agrees to backstop jalapeno chip deploym",
-   "news:broadcom stock wavers after report reveals deeper financial ties to openai",
-   "news:broadcom is reportedly co signing openai s chip bill",
-   "sharp@2026-12-21T09:47-05:00",
-   "sharp@2026-12-21T09:57-05:00",
-   "news:broadcom nasdaq avgo reportedly backs openai chips",
-   "news:broadcom in spotlight as morgan stanley sees positive indications for jalape o chip avgo",
-   "down-0.3",
-   "news:broadcom stock rises as ft says it will backstop openai s jalapeno chip loans",
-   "stock1",
-   "news:broadcom stock falls about 4 after 331 0 house vote on china chip curbs what s going on",
-   "news:broadcom inc nasdaq avgo ai mix pressures gross margin as 3 premium leaves downside despite 100 growth guidance",
-   "sharp@2026-12-22T09:51-05:00",
-   "stock2",
-   "sharp@2026-12-22T10:01-05:00"
-  ],
   "DIS:CALL:2027-01-08:131": [
    "up0.25"
   ],
@@ -7063,26 +7048,18 @@
   ],
   "DIS:CALL:2026-12-31:131": [
    "up0.25"
-  ]
+  ],
+  "AMZN:CALL:2026-12-31:275": [],
+  "T:CALL:2027-01-08:23@2026-12-22": [],
+  "F:CALL:2027-01-08:11.5": [
+   "down-0.15"
+  ],
+  "NFLX:CALL:2027-01-08:64": [],
+  "GOOGL:CALL:2026-12-31:295": [],
+  "TSLA:CALL:2026-12-31:405": []
  },
- "stock_level": {
-  "AVGO:CALL:2026-12-31:415": 2
- },
+ "stock_level": {},
  "seen_macro": [
-  "trump s push for rate cuts falls flat fed hikes 25 basis points in unanimous vote as cook removal hearing convened same ",
-  "trump and xi jinping hold crucial talks after g20 as trade truce ends",
-  "wall street s new problem is too much stock",
-  "gold pares gains as inflation fears keep fed hike bets alive",
-  "stock market today qqq rises 0 77 as stocks open higher",
-  "stock market today oracle rally dec 15 10 30 am et",
-  "stock market today dow jones s p 500 nasdaq 100 futures rise as trump mulls sending american crude to",
-  "nvidia stock forecast 2027 wall street cuts targets as nvda hits new lows",
-  "gold rebounds after a volatile year as central banks continue to accumulate reserves avangard gold analysis",
-  "the fed s money printer is back in business nysearca spy",
-  "why did canadian natural resources tsx cnq edge up 0 141 on december 14 2026",
-  "david tepper bought 1 25 million oracle shares in the third quarter today the stock is climbing 5 after cloud revenue ju",
-  "s p 500 wobbles as bank healthcare losses offset ai gains oracle up",
-  "sebi rationalises amc remuneration disclosures removes individual salary details",
   "us wholesale inflation falls in november but could rising core prices force another fed rate hike in janu",
   "gold price outlook 2027 kotak neo sees yellow metal rising to 4 450 what its 3 scenarios mean for investors",
   "wholesale prices fell 0 1 in november but core excluding food and energy rose 0 4",
@@ -7668,10 +7645,23 @@
   "the fed just gave investors 2 dirt cheap buying opportunities gushing cash",
   "costco s 489 million tariff refund follows a supreme court ruling",
   "kevin warsh has staked the fed s reputation on inflation at 2 wall street knows it may be impossible but fears scrapping",
-  "nasdaq opens lower as us chip export curbs hit ai stocks and revive trade concerns"
+  "nasdaq opens lower as us chip export curbs hit ai stocks and revive trade concerns",
+  "gold remains under pressure amid hawkish fed outlook",
+  "ionq stock needs even wall street s bullish forecasts to be wrong",
+  "is nike stock a buy wall street s mixed ratings leave nke wobbling",
+  "drops for nvidia and other chip stocks threaten wall street s 4 day winning streak",
+  "rate hikes ai funding doubts put volatility in focus",
+  "the canada u s tariff row is the canadian press news story of the year",
+  "u s raises the great wall of silicon",
+  "us stock market today s p 500 futures slip on china chip export crackdown",
+  "dollar stabilizes around 21 month peak ahead of u s inflation data",
+  "cantor fitzgerald downgrades 4 ai stocks but wall street still sees triple digit upside",
+  "wall street is piling into alphabet stock up 10 5 in 4 days on gemini helium",
+  "the next stop for uber stock could surprise wall street",
+  "arm holdings is building toward its next big stock market moment",
+  "is the us economy slowing 4 3 in q3 1 5 tracked in q4"
  ],
  "sharp": {
-  "AVGO:CALL:2026-12-31:415": 380.58,
   "NFLX:CALL:2027-01-08:63": 63.41
  }
 }
