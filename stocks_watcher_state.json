@@ -982,7 +982,9 @@
    "is the walt disney company nyse dis assembling its next big rally",
    "avengers doomsday got marvel s worst reviews and hollywood s biggest opening weekend ever time to buy disney",
    "disney stock at 129 parks bet not marvel",
-   "seagate vs netlist which data storage stock is the smarter buy now"
+   "seagate vs netlist which data storage stock is the smarter buy now",
+   "are options traders betting on a big move in the clorox company stock",
+   "are options traders betting on a big move in everus construction stock"
   ],
   "NFLX:PUT": [
    "djt stock plummets to new lows trump appeal fades as 2026 midterms draw closer",
@@ -6364,7 +6366,13 @@
    "form 144 broadcom inc for 22 december by investing com",
    "broadcom inc nasdaq avgo ai mix pressures gross margin as 3 premium leaves downside despite 100 growth guidance",
    "amd stock falls what s at stake as ai chip export bill reaches trump s desk",
-   "jim cramer oracle s climb will force the hand of the bears broadcom s openai backstop adds fuel"
+   "jim cramer oracle s climb will force the hand of the bears broadcom s openai backstop adds fuel",
+   "nvidia asml broadcom amd anthropic and more stocks that explain today s market",
+   "how broadcom stacks up against nvidia and micron technology",
+   "broadcom one of the best picks for 2027 nasdaq avgo",
+   "tsmc vs broadcom stock setup analysis heading into 2027 by investing com",
+   "broadcom stock the spacex rumor is out the ai story is not",
+   "lenders press openai harder broadcom is the real loser as it reportedly backstops the chip financing"
   ],
   "MSFT:PUT": [
    "why is microsoft stock sliding today",
@@ -6541,7 +6549,8 @@
    "4 stocks to watch on tuesday intc meta pfe and azn",
    "intel shares fall 4 in premarket trading as nasdaq futures weaken",
    "intel corporation nasdaq intc shareholder alert",
-   "nvidia s china troubles could hand intel a 22 billion opportunity trump could still stand in its way"
+   "nvidia s china troubles could hand intel a 22 billion opportunity trump could still stand in its way",
+   "intel shares technical analysis support pressure builds near 55 46"
   ],
   "RIVN:PUT": [
    "ubs thinks rivian stock can hit 17 is it a buy",
@@ -6905,7 +6914,10 @@
    "which of these five consumer names shows the firmest holiday season momentum amc entertainment nyse amc roblox nyse rblx",
    "here s how much a 1000 investment in netflix made 10 years ago would be worth today",
    "netflix earns more so why did its stock fall",
-   "which of the three battered growth names holds the strongest rebound case netflix nasdaq nflx coinbase nasdaq coin or as"
+   "which of the three battered growth names holds the strongest rebound case netflix nasdaq nflx coinbase nasdaq coin or as",
+   "which of these three beaten down growth stocks has the best rebound case netflix nasdaq nflx coinbase nasdaq coin or ast",
+   "is netflix nasdaq nflx regaining footing after its steep fall from the peak",
+   "netflix nflx could bring the n back to faang"
   ],
   "SNAP:CALL": [
    "usda snap rule change could cut benefits for 6 3 million americans by 2029 who stands to lose food assist",
@@ -7022,32 +7034,6 @@
   ]
  },
  "fired": {
-  "INTC:CALL:2027-01-08:60": [
-   "stock1",
-   "down-0.15",
-   "sharp@2026-12-21T09:45-05:00",
-   "stock2",
-   "down-0.3",
-   "news:why are intel and amd stocks falling today",
-   "stock3",
-   "news:intel wins china purchase commitments for ai chips worth up to 22b report intc",
-   "news:intel shares fall 4 in premarket trading as nasdaq futures weaken"
-  ],
-  "NVDA:CALL:2027-01-08:150": [
-   "news:nvidia reportedly puts finishing touches on chip rental plan nvda stock falls after secretary lutnick testimony micron r",
-   "up0.25",
-   "news:why nvidia stock is rising after senate passes chip export curbs",
-   "news:nvidia nvda stock edges higher as senate passes china chip curbs",
-   "sharp@2026-12-21T09:45-05:00",
-   "news:why are nvda shares rising today nvidia stock rebounds 23 in six days adds 700 billion in market value",
-   "news:cathie wood sells 48 9 million in nvidia stock bets on biotech",
-   "news:nvidia stock faces another test as senate passes chip export curbs",
-   "down-0.15",
-   "news:cathie wood dumps nearly 50 million worth of nvidia stock",
-   "stock3",
-   "down-0.3",
-   "news:nvidia and asml stock slip as congress passes ai chip export controls"
-  ],
   "AVGO:CALL:2026-12-31:415": [
    "down-0.15",
    "news:openai faces tighter financing conditions reports say broadcom avgo us pledges guarantees for tens of billions in custom",
@@ -7063,61 +7049,26 @@
    "news:broadcom stock rises as ft says it will backstop openai s jalapeno chip loans",
    "stock1",
    "news:broadcom stock falls about 4 after 331 0 house vote on china chip curbs what s going on",
-   "news:broadcom inc nasdaq avgo ai mix pressures gross margin as 3 premium leaves downside despite 100 growth guidance"
-  ],
-  "PLTR:CALL:2026-12-31:212.5": [
-   "down-0.15",
-   "sharp@2026-12-21T10:32-05:00",
-   "down-0.3",
-   "news:palantir nears 52 week high on faa contract and ai demand",
-   "stock1"
+   "news:broadcom inc nasdaq avgo ai mix pressures gross margin as 3 premium leaves downside despite 100 growth guidance",
+   "sharp@2026-12-22T09:51-05:00",
+   "stock2",
+   "sharp@2026-12-22T10:01-05:00"
   ],
   "DIS:CALL:2027-01-08:131": [
    "up0.25"
   ],
   "NFLX:CALL:2027-01-08:63": [
-   "up0.25"
+   "up0.25",
+   "sharp@2026-12-22T09:45-05:00"
   ],
-  "DIS:CALL:2026-12-31:131": [],
-  "PLTR:CALL:2027-01-08:220": [
-   "down-0.15",
-   "stock1",
-   "down-0.3"
+  "DIS:CALL:2026-12-31:131": [
+   "up0.25"
   ]
  },
  "stock_level": {
-  "INTC:CALL:2027-01-08:60": 3,
-  "NVDA:CALL:2027-01-08:150": 3,
-  "AVGO:CALL:2026-12-31:415": 1,
-  "PLTR:CALL:2026-12-31:212.5": 1,
-  "PLTR:CALL:2027-01-08:220": 1
+  "AVGO:CALL:2026-12-31:415": 2
  },
  "seen_macro": [
-  "tracker the federal reserve s balance sheet assets",
-  "cheryl venable submitted fomc s sole 2027 rate cut forecast",
-  "the federal reserve s december interest rate hike is bad news for this popular vanguard etf",
-  "federal reserve independence triumphs over donald trump",
-  "fed rate hike casts a shadow on commodities what it means for commodities in 2027",
-  "farm debt in 2027 75 of agricultural lenders expect more loan restructuring",
-  "vix today what wall street s fear gauge is telling investors at the opening bell",
-  "s p 500 today what investors need to know as the stock market opens",
-  "crude oil forecast wti threatens trend break amid 2027 surplus fears technical tuesday",
-  "why us 10 year treasury yields retreat after nearing 4 90 as global bond markets shift what it means for",
-  "trump takes another shot at federal reserve as world leaders gather in florida",
-  "south african inflation hits 5 4 much higher than the reserve bank target of 3",
-  "preview riksbank policy announcement on 16th december 2026",
-  "fed balance sheet reaches 6 743 trillion as assets rise 204 billion",
-  "kevin warsh s interest rate hikes just pushed wall street s most famous recession indicator to a 2 year extreme",
-  "india s unemployment rate falls to 4 7 in november",
-  "why wall street etfs may rise in 2027 despite growing market fears",
-  "canadian stock market today tsx futures edge up on softer cpi and hawkish fed",
-  "why did imperial oil tsx imo rise 0 134 on december 14 2026",
-  "americans headed into retirement are loaded with stocks and rethinking the risks",
-  "stocks rise as big tech rebounds lifting wall street after monday s slide",
-  "us rates dominate the 2027 market outlook",
-  "fed interest rate forecast for 2027 two or three more hikes expected",
-  "stocks waver on wall street as big tech remains unsteady following monday s slide",
-  "uk pay growth slows as unemployment rises",
   "trump s push for rate cuts falls flat fed hikes 25 basis points in unanimous vote as cook removal hearing convened same ",
   "trump and xi jinping hold crucial talks after g20 as trade truce ends",
   "wall street s new problem is too much stock",
@@ -7692,12 +7643,35 @@
   "the stock market rally is a false dawn",
   "stock market today dow s p 500 and nasdaq in focus at the opening bell",
   "russell 2000 today what small cap investors need to know before the opening bell",
-  "wall street is betting on a january fed rate hike moody s warns americans financial resilience is not infinite"
+  "wall street is betting on a january fed rate hike moody s warns americans financial resilience is not infinite",
+  "top cd rates today dec 22 2026 lock in up to up to 5 20",
+  "federal reserve raises interest rates citing persistent inflation",
+  "gold prices fall as dollar steadies ahead of u s inflation data",
+  "wall street enters christmas week after four straight gains as shopper mood hiring and 20 year bond demand take center s",
+  "high inflation shifts balance in global markets toward bonds",
+  "gold slips below 3 600 as rising oil prices elevated us yields weigh",
+  "trump signals the us china trade deal expiring jan 10 could be extended that lifts a risk off alibaba and pdd",
+  "nasdaq 100 futures plunge 290 points 5 things to know before wall street opens",
+  "canada diversifies trade in tariff free sectors while manufacturers struggle",
+  "oil prices rise as middle east shipping risks offset supply increase",
+  "euro struggles for direction ahead of us inflation data",
+  "asml warns us chip restrictions could accelerate china s push for alternatives",
+  "gold drops below 3 600 as silver slides on us interest rate concerns",
+  "gold is trapped says robin brooks why an s p 500 melt up could cap upside in 2027",
+  "trump calls taiwan s chips made in china tsmc s 288 billion us build is its answer",
+  "trump sets anthracite tariffs at 100 for china 15 for south korea and japan",
+  "gold price drops 30 is this the right time to invest in gold",
+  "update on gasoline and oil prices on december 22nd strong fluctuations",
+  "wall street flashes a warning not seen since 1987",
+  "kevin warsh may kill the fed s dot plot it was badly wrong in 6 of 14 years",
+  "top 10 surprises of 2027 that upend market consensus",
+  "the fed just gave investors 2 dirt cheap buying opportunities gushing cash",
+  "costco s 489 million tariff refund follows a supreme court ruling",
+  "kevin warsh has staked the fed s reputation on inflation at 2 wall street knows it may be impossible but fears scrapping",
+  "nasdaq opens lower as us chip export curbs hit ai stocks and revive trade concerns"
  ],
  "sharp": {
-  "INTC:CALL:2027-01-08:60": 56.855,
-  "NVDA:CALL:2027-01-08:150": 142.045,
-  "AVGO:CALL:2026-12-31:415": 393.755,
-  "PLTR:CALL:2026-12-31:212.5": 205.82
+  "AVGO:CALL:2026-12-31:415": 380.58,
+  "NFLX:CALL:2027-01-08:63": 63.41
  }
 }
