@@ -4144,3 +4144,7 @@ id,time,project,tag,sym,root,side,strike,exp,entry,spot,edge,strength
 20261224T1012|stocks|chase_em|MSTR|CALL|70|2027-01-08,2026-12-24T10:12-05:00,stocks,chase_em,MSTR,MSTR,CALL,70.0,2027-01-08,3.2,66.01,5.0,7.2
 20261224T1012|stocks|open_same_dir|HOOD|CALL|80|2027-01-08,2026-12-24T10:12-05:00,stocks,open_same_dir,HOOD,HOOD,CALL,80.0,2027-01-08,2.39,77.44,8.0,9.4
 20261224T1012|stocks|same_contract_open|SOFI|CALL|12.5|2027-01-08,2026-12-24T10:12-05:00,stocks,same_contract_open,SOFI,SOFI,CALL,12.5,2027-01-08,1.18,13.46,4.5,7.5
+20261224T1027|stocks|chase_em|MSTR|CALL|70|2027-01-08,2026-12-24T10:27-05:00,stocks,chase_em,MSTR,MSTR,CALL,70.0,2027-01-08,2.66,65.12,5.0,7.2
+20261224T1027|stocks|open_same_dir|HOOD|CALL|80|2027-01-08,2026-12-24T10:27-05:00,stocks,open_same_dir,HOOD,HOOD,CALL,80.0,2027-01-08,2.18,76.72,8.0,9.4
+20261224T1027|stocks|open_same_dir|PLTR|CALL|215|2027-01-08,2026-12-24T10:27-05:00,stocks,open_same_dir,PLTR,PLTR,CALL,215.0,2027-01-08,3.5,208.21,5.0,7.5
+20261224T1027|stocks|same_contract_open|SOFI|CALL|12.5|2027-01-08,2026-12-24T10:27-05:00,stocks,same_contract_open,SOFI,SOFI,CALL,12.5,2027-01-08,1.08,13.43,4.5,7.5
