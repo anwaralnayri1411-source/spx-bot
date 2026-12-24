@@ -23,8 +23,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
 def holidays():
-    """عطل السوق من options_bot.HOLIDAYS (قراءة نصية، بلا استيراد البوت وتبعياته)."""
-    txt = open(os.path.join(ROOT, "options_bot.py"), encoding="utf-8").read()
+    """عطل السوق من market_calendar.HOLIDAYS (قراءة نصية، بلا استيراد)."""
+    txt = open(os.path.join(ROOT, "market_calendar.py"), encoding="utf-8").read()
     m = re.search(r"^HOLIDAYS = \{(.*?)\}", txt, re.S | re.M)
     return set(re.findall(r'"(\d{4}-\d{2}-\d{2})"', m.group(1))) if m else set()
 

@@ -16,11 +16,12 @@ import sys
 from datetime import date, datetime, timedelta
 from zoneinfo import ZoneInfo
 
+import market_calendar as _mc
+
 ROOT = os.path.dirname(os.path.abspath(__file__))
 NY = ZoneInfo("America/New_York")
 LOG = os.path.join(ROOT, "calendar_watch_log.csv")
-HOLIDAYS = {"2026-11-26", "2026-12-25", "2027-01-01", "2027-01-18", "2027-02-15", "2027-03-26", "2027-05-31",
-            "2027-06-18", "2027-07-05", "2027-09-06", "2027-11-25", "2027-12-24"}
+HOLIDAYS = _mc.HOLIDAYS          # H-MKTCAL: من market_calendar.py
 FOMC = {"2026-12-09"}          # قرارات الفيدرالي المعروفة؛ تُحدَّث عند نشر جدول 2027
 FOMC_KNOWN_UNTIL = "2026-12-31"
 NAMES = {"C1": "بداية الشهر", "C2": "قبل العطلة", "C3": "بعد 3 إغلاقات هابطة", "C4": "يوم الفيدرالي"}
