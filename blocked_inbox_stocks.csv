@@ -4158,3 +4158,10 @@ id,time,project,tag,sym,root,side,strike,exp,entry,spot,edge,strength
 20261224T1057|stocks|same_contract_open|AMZN|CALL|280|2027-01-08,2026-12-24T10:57-05:00,stocks,same_contract_open,AMZN,AMZN,CALL,280.0,2027-01-08,2.97,273.94,6.5,7.8
 20261224T1057|stocks|open_same_dir|PLTR|CALL|215|2027-01-08,2026-12-24T10:57-05:00,stocks,open_same_dir,PLTR,PLTR,CALL,215.0,2027-01-08,3.4,208.0,5.5,7.8
 20261224T1057|stocks|same_contract_open|SOFI|CALL|12.5|2027-01-08,2026-12-24T10:57-05:00,stocks,same_contract_open,SOFI,SOFI,CALL,12.5,2027-01-08,1.05,13.41,4.5,7.5
+20261224T1112|stocks|chase_em|NFLX|CALL|66|2027-01-08,2026-12-24T11:12-05:00,stocks,chase_em,NFLX,NFLX,CALL,66.0,2027-01-08,1.39,65.71,5.0,7.8
+20261224T1112|stocks|chase_em|MSTR|CALL|70|2027-01-08,2026-12-24T11:12-05:00,stocks,chase_em,MSTR,MSTR,CALL,70.0,2027-01-08,2.79,65.48,5.0,7.5
+20261224T1112|stocks|same_contract_open|F|CALL|12|2027-01-08,2026-12-24T11:12-05:00,stocks,same_contract_open,F,F,CALL,12.0,2027-01-08,0.89,12.78,8.0,9.4
+20261224T1112|stocks|same_contract_open|T|CALL|23.5|2027-01-08,2026-12-24T11:12-05:00,stocks,same_contract_open,T,T,CALL,23.5,2027-01-08,1.11,24.41,8.0,9.4
+20261224T1112|stocks|open_same_dir|HOOD|CALL|79|2027-01-08,2026-12-24T11:12-05:00,stocks,open_same_dir,HOOD,HOOD,CALL,79.0,2027-01-08,2.34,76.43,8.0,9.2
+20261224T1112|stocks|same_contract_open|SOFI|CALL|12.5|2027-01-08,2026-12-24T11:12-05:00,stocks,same_contract_open,SOFI,SOFI,CALL,12.5,2027-01-08,1.04,13.39,4.5,7.5
+20261224T1112|stocks|open_same_dir|PLTR|CALL|215|2027-01-08,2026-12-24T11:12-05:00,stocks,open_same_dir,PLTR,PLTR,CALL,215.0,2027-01-08,3.4,208.0,5.5,7.3
