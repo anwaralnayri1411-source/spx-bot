@@ -45,3 +45,4 @@ time,kind,model,input,output,usd,status
 2026-12-22T16:50:05-05:00,daily,claude-haiku-5-5,,,,error
 2026-12-23T16:50:06-05:00,daily,claude-haiku-5-5,,,,error
 2026-12-24T16:50:06-05:00,daily,claude-haiku-5-5,,,,error
+2026-12-26T04:40:04-05:00,weekly,claude-sonnet-5-5,,,,error
