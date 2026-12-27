@@ -718,7 +718,7 @@ def sh8_run(st, now, get_quotes=None, spx=None, bars=None):
         marks = {x["symbol"]: x for x in (get_quotes or quotes)(sorted({p["symbol"] for p in sh["positions"]}))}
         if spx is None:
             import live_quotes as lq
-            spx = lq.spot("SPX")[0]
+            spx = spx_spot()
         if bars is None:
             bars = b2_bars(now, {"SPX": spx})[0]
         auto_exits(sh, marks, now)
@@ -1204,7 +1204,7 @@ def fmt_factors(fs, used_only=True):
 def spot_text(spot):
     """spot: رقم (SPY) أو {أداة: سعر}."""
     if isinstance(spot, dict):
-        return " · ".join(f"{k} {v:,.2f}" + (" (تقديري من SPY قبل الافتتاح)" if k == "SPX" and spot.get("_est") else "")
+        return " · ".join(f"{k} {v:,.2f}" + (" (تقديري من SPY)" if k == "SPX" and spot.get("_est") else "")
                           for k, v in spot.items() if v and not str(k).startswith("_"))
     return f"SPY {spot:,.2f}"
 
@@ -1215,26 +1215,36 @@ def fix_spot(spot, now):
     if not isinstance(spot, dict) or not spot.get("SPY"):
         return spot
     if spot.get("SPX"):
-        if OPEN_T <= now.time() <= REPORT_AT:
+        if OPEN_T <= now.time() <= REPORT_AT and not spot.get("_est"):
             try:
                 json.dump({"ratio": float(spot["SPX"]) / float(spot["SPY"]), "at": now.isoformat(timespec="minutes")},
                           open(RATIO_FILE, "w", encoding="utf-8"))
             except Exception:  # noqa: BLE001
                 pass
         return spot
-    r = None
-    try:
-        r = float(json.load(open(RATIO_FILE, encoding="utf-8"))["ratio"])
-    except Exception:  # noqa: BLE001
-        try:
-            import yfinance as yf
-            d = yf.download(["^GSPC", "SPY"], period="5d", interval="1d", progress=False)["Close"].dropna()
-            r = float(d["^GSPC"].iloc[-1] / d["SPY"].iloc[-1])
-        except Exception:  # noqa: BLE001
-            r = None
-    if r and 9.0 < r < 11.0:
+    r = last_ratio()
+    if r:
         return dict(spot, SPX=round(float(spot["SPY"]) * r, 2), _est=True)
     return spot
+
+
+_RATIO = {}
+
+
+def last_ratio():
+    """نسبة SPX/SPY: آخر نسبة حقيقية محفوظة، وإلا من إغلاق ياهو (مرة لكل تشغيل). None إن تعذرت أو شذّت."""
+    if RATIO_FILE not in _RATIO:                        # مفتاح المسار: لا يتسرب بين المجلدات/الاختبارات
+        try:
+            r = float(json.load(open(RATIO_FILE, encoding="utf-8"))["ratio"])
+        except Exception:  # noqa: BLE001
+            try:
+                import yfinance as yf
+                d = yf.download(["^GSPC", "SPY"], period="5d", interval="1d", progress=False)["Close"].dropna()
+                r = float(d["^GSPC"].iloc[-1] / d["SPY"].iloc[-1])
+            except Exception:  # noqa: BLE001
+                r = None
+        _RATIO[RATIO_FILE] = r if r and 9.0 < r < 11.0 else None
+    return _RATIO[RATIO_FILE]
 
 
 def spot_num(spot):
@@ -1339,8 +1349,13 @@ def tasty_menu(now):
     """عقود SPY وSPXW لأقرب انتهاءين ضمن ±BAND من سعر كل أداة:
     ({أداة: سعر}، [{symbol, under, side, strike, expiry, bid, ask, delta, iv, volume, oi}])."""
     import live_quotes as lq
-    tok = lq._tasty_token()
     spots, menu = {}, []
+    try:
+        tok = lq._tasty_token()
+    except Exception as e:  # noqa: BLE001  H-FEEDBACKUP: Tastytrade معطّل كلياً (23/12) → Alpaca
+        print(f"Tastytrade: تعذر الدخول ({type(e).__name__}) — قائمة العقود من Alpaca")
+        return alpaca_menu(now)
+    failed = set()
     for under, chain, root in UNDERS:
         try:
             S, _ = lq.spot(under)
@@ -1362,14 +1377,123 @@ def tasty_menu(now):
             spots[under] = S
             menu += quotes(list(meta), meta)
         except Exception as e:  # noqa: BLE001
-            print(f"قائمة {under}: تعذرت ({type(e).__name__})")
+            print(f"قائمة {under}: تعذرت ({type(e).__name__}) — من Alpaca")
+            failed.add(under)
+    if failed:
+        s2, m2 = alpaca_menu(now, failed, spots)
+        spots = {**s2, **spots}
+        menu += m2
+    return spots, menu
+
+
+def spx_spot():
+    """سعر SPX: Tastytrade، وإلا SPY × آخر نسبة حقيقية محفوظة (H-FEEDBACKUP). None إن تعذر الاثنان."""
+    import live_quotes as lq
+    x = lq.spot("SPX")[0]
+    if x:
+        return x
+    r, y = last_ratio(), lq.spot("SPY")[0]
+    return round(y * r, 2) if r and y else None
+
+
+def _alp_row(sym, snap, meta=None):
+    """لقطة Alpaca → صف بشكل صفوف Tastytrade (الرمز بصيغة Tastytrade المبطّنة). None بلا عرض وطلب."""
+    import live_quotes as lq
+    q, g = snap.get("latestQuote") or {}, snap.get("greeks") or {}
+    bid, ask = float(q.get("bp") or 0), float(q.get("ap") or 0)
+    if bid <= 0 or ask <= 0:
+        return None
+    s = lq._tasty_occ(sym) or sym
+    row = {"symbol": s, "bid": round(bid, 4), "ask": round(ask, 4), "delta": round(float(g.get("delta") or 0), 4),
+           "iv": round(float(snap.get("impliedVolatility") or 0), 4), "volume": float((snap.get("dailyBar") or {}).get("v") or 0),
+           "oi": 0.0, "src": "alpaca"}
+    if meta and s in meta:
+        m = meta[s]
+        row.update(side=m[0], strike=m[1], expiry=m[2], under=m[3] if len(m) > 3 else "SPY")
+    else:
+        und, side, strike, exp = parse_occ(s)
+        row.update(side=side, strike=strike, expiry=exp, under="SPX" if und.startswith("SPX") else und)
+    return row
+
+
+def alpaca_quotes(syms, meta=None):
+    """H-FEEDBACKUP: أسعار عقود (رموز Tastytrade) من Alpaca feed=indicative. لا يرفع استثناء."""
+    import live_quotes as lq
+    back = {s.replace(" ", ""): s for s in syms}
+    out = []
+    try:
+        keys = list(back)
+        for i in range(0, len(keys), 100):
+            q = urllib.parse.urlencode({"symbols": ",".join(keys[i:i + 100]), "feed": lq.FEED})
+            for k, snap in (lq._get(f"{lq.DATA}/v1beta1/options/snapshots?{q}").get("snapshots") or {}).items():
+                r = _alp_row(k, snap, meta)
+                if r:
+                    out.append(r)
+    except Exception as e:  # noqa: BLE001
+        print(f"أسعار Alpaca: تعذرت ({type(e).__name__})")
+    return out
+
+
+def alpaca_menu(now, need=None, spots=None):
+    """H-FEEDBACKUP (28/12/2026): بديل tasty_menu من Alpaca حين يتعطل Tastytrade (23/12 توقف A وB يوماً كاملاً).
+    نفس الشكل: أقرب انتهاءين ضمن ±BAND. SPX بلا Tastytrade = SPY × النسبة المحفوظة (أثناء الجلسة فقط).
+    العقود المفتوحة (oi) غير متاحة من Alpaca فتُترك 0. لا يرفع استثناء."""
+    import live_quotes as lq
+    spots, menu = dict(spots or {}), []
+    for under, _chain, root in UNDERS:
+        if need is not None and under not in need:
+            continue
+        try:
+            S, est = spots.get(under), False
+            if not S and under == "SPX":
+                S = lq.spot("SPX")[0]
+                if not S and now.time() >= OPEN_T:
+                    S, est = spx_spot(), True
+            elif not S:
+                S = lq.spot(under)[0]
+            if not S:
+                continue
+            snaps, tok = {}, None
+            for _ in range(10):
+                q = {"feed": lq.FEED, "limit": 1000, "expiration_date_gte": now.date().isoformat(),
+                     "expiration_date_lte": (now.date() + timedelta(days=7)).isoformat(),
+                     "strike_price_gte": f"{S * (1 - BAND):.0f}", "strike_price_lte": f"{S * (1 + BAND):.0f}"}
+                if tok:
+                    q["page_token"] = tok
+                d = lq._get(f"{lq.DATA}/v1beta1/options/snapshots/{root}?{urllib.parse.urlencode(q)}")
+                snaps.update(d.get("snapshots") or {})
+                tok = d.get("next_page_token")
+                if not tok:
+                    break
+            rows = [r for r in (_alp_row(k, v) for k, v in snaps.items() if k.startswith(root) and k[len(root)].isdigit()) if r]
+            exps = sorted({r["expiry"] for r in rows})[:2]
+            rows = [dict(r, under=under) for r in rows if r["expiry"] in exps and abs(r["strike"] / S - 1) <= BAND]
+            spots[under] = S
+            if est:
+                spots["_est"] = True
+            menu += rows
+            print(f"قائمة {under} من Alpaca: {len(rows)} عقداً")
+        except Exception as e:  # noqa: BLE001
+            print(f"قائمة {under} (Alpaca): تعذرت ({type(e).__name__})")
     return spots, menu
 
 
 def quotes(syms, meta=None):
     import live_quotes as lq
-    tok = lq._tasty_token()
     out = []
+    try:
+        _tasty_quotes(lq, syms, meta, out)
+    except Exception as e:  # noqa: BLE001  H-FEEDBACKUP: الناقص من Alpaca
+        print(f"أسعار Tastytrade: تعذرت ({type(e).__name__}) — Alpaca للباقي")
+    got = {r["symbol"] for r in out}
+    rest = [x for x in syms if x not in got]
+    if rest and os.getenv("ALPACA_KEY"):
+        out += alpaca_quotes(rest, meta)
+    return out
+
+
+def _tasty_quotes(lq, syms, meta, out):
+    tok = lq._tasty_token()
     for i in range(0, len(syms), 50):
         q = urllib.parse.urlencode([("equity-option", s) for s in syms[i:i + 50]])
         for it in (lq._tasty_req(f"/market-data/by-type?{q}", token=tok).get("data") or {}).get("items") or []:
@@ -1380,7 +1504,6 @@ def quotes(syms, meta=None):
             if meta and s in meta:
                 row.update(side=meta[s][0], strike=meta[s][1], expiry=meta[s][2], under=meta[s][3] if len(meta[s]) > 3 else "SPY")
             out.append(row)
-    return out
 
 
 def gather(now, max_ask=None):
@@ -1452,6 +1575,9 @@ def gather(now, max_ask=None):
         pass
     S, menu = tasty_menu(now)
     S = fix_spot(S, now)
+    if any(m.get("src") == "alpaca" for m in menu):
+        parts.append("## تنبيه المصدر: Tastytrade متعطل، فالعقود من Alpaca (احتياطي). عمود oi = 0 لأنه غير متاح، وسعر SPX "
+                     "قد يكون تقديرياً من SPY")
     menu = [m for m in menu if float(m.get("ask") or 0) > 0 and (max_ask is None or float(m["ask"]) <= max_ask)]
     parts.append(f"## الأسعار الآن: {spot_text(S)} (عقد SPX ≈ 10 أضعاف SPY)\n"
                  "## قائمة العقود (symbol, under, side, strike, expiry, bid, ask, delta, iv, volume, oi)\n"
@@ -2816,7 +2942,7 @@ def b_eyes_run(now, no_send, no_ai):
             marks = {q["symbol"]: q for q in quotes([p["symbol"] for p in st["positions"]])}
             try:                                                  # الخروج الآلي بمستويات SPX
                 import live_quotes as lq
-                spx_ = lq.spot("SPX")[0]
+                spx_ = spx_spot()
                 ex = b3_exits(st, marks, spx_, b2_bars(now, {"SPX": spx_})[0], now) if b3 else spx_exits(st, marks, spx_, now)
                 if b3:
                     ex += stop_exits(st, marks, spx_, now)          # H-AUTOTRIG
@@ -2846,7 +2972,7 @@ def b_eyes_run(now, no_send, no_ai):
     if trg and (trg.get("symbol") or "").strip() and not is_b2(now.date().isoformat()):   # H-AUTOTRIG: شرط B يُفحص كل دقيقة
         try:
             import live_quotes as lq
-            spx_ = lq.spot("SPX")[0]
+            spx_ = spx_spot()
             bars_, _ = b2_bars(now, {"SPX": spx_})
             stt, at_ = trigger_check(trg, bars_, spx_, 1.0, now)
             if stt in ("void", "stale"):

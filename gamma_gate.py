@@ -28,7 +28,8 @@ def block_reason(side, gex, flip_d):
 
 def _log(path):
     try:
-        m = os.path.getmtime(path)
+        st = os.stat(path)
+        m = (st.st_mtime_ns, st.st_size)          # الوقت والحجم: كتابتان في اللحظة نفسها لا تُخلطان
     except OSError:
         return None
     if _cache.get(path, (None,))[0] != m:

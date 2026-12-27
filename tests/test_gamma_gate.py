@@ -10,7 +10,7 @@ HEAD = "date,time,spot,call_wall,put_wall,net_gex_m,flip\n"
 
 
 def log(tmp_path, rows):
-    p = tmp_path / "flow.csv"
+    p = tmp_path / f"flow{len(list(tmp_path.iterdir()))}.csv"     # ملف جديد لكل حالة: لا يخلطه الكاش
     p.write_text(HEAD + "".join(rows), encoding="utf-8")
     return str(p)
 
