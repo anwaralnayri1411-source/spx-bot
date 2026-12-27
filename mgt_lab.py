@@ -16,6 +16,7 @@ from datetime import date, datetime, timedelta
 
 import pandas as pd
 
+import gamma_gate as gg
 import market_calendar as mc
 import mgt_shadow as ms
 import smc
@@ -310,7 +311,7 @@ def left_text(v, day):
 # ====================== استراتيجية «استمرار الترند بعد التصحيح» (H-TRENDPB) ======================
 # نسخ ثابتة لا تدخل التطور: كل نسخة تضيف شيئاً واحداً على سابقتها (التسجيل في CLAUDE.md 13/11/2026).
 V9 = {"score": 4, "adx": 15, "price": 5.0, "stop": 0.6, "exit": "tp100", "ladder": 10, "cap": 12, "sess": "rth", "trig": "any"}
-STRAT = [("s0", 0), ("s1", 1), ("s2", 2), ("s3", 3), ("s0b", 0), ("s0f", 0), ("s0v", 0), ("s0q", 0), ("s0j", 0), ("s0x", 0), ("s0h", 0), ("s0d", 0), ("s0r", 0), ("s0k", 0), ("s0p", 0), ("s0w", 0), ("s0i", 0), ("s0e", 0), ("s0o", 0), ("s0L", 0), ("s0G", 0)]   # المستوى: 1 خروج الهيكل، 2 فلتر اليوم، 3 دخول الهيكل
+STRAT = [("s0", 0), ("s1", 1), ("s2", 2), ("s3", 3), ("s0b", 0), ("s0f", 0), ("s0v", 0), ("s0q", 0), ("s0j", 0), ("s0x", 0), ("s0h", 0), ("s0d", 0), ("s0r", 0), ("s0k", 0), ("s0p", 0), ("s0w", 0), ("s0i", 0), ("s0e", 0), ("s0o", 0), ("s0L", 0), ("s0G", 0), ("s0N", 0)]   # المستوى: 1 خروج الهيكل، 2 فلتر اليوم، 3 دخول الهيكل
 STRAT_NAMES = {"s0": "v9 مجمّدة", "s1": "+ خروج يتبع الهيكل", "s2": "+ فلتر نوع اليوم", "s3": "+ دخول الهيكل (MSS ثم FVG)",
                "s0b": "v7g7 مجمّدة (سلّم 5ن×6)", "s0f": "v9 + الانقلاب (إغلاق ثم عكس)",
                "s0v": "v9 + VWAP مُصلَح + الارتداد السريع", "s0q": "v9 على فريمي الدقيقة و5د",
@@ -321,7 +322,8 @@ STRAT_NAMES = {"s0": "v9 مجمّدة", "s1": "+ خروج يتبع الهيكل"
                "s0i": "عكس v9 في أيام الضيق",
                "s0e": "v9 + رفع الوقف إلى الدخول عند +30%",
                "s0o": "v9 القديمة: وقف ثابت −60% (مرجع V9.1)",
-               "s0L": "V9.1 تتوقف بعد أول خسارة في اليوم", "s0G": "V9.2 تخرج عند رفض مستوى خريطة الجاما"}
+               "s0L": "V9.1 تتوقف بعد أول خسارة في اليوم", "s0G": "V9.2 تخرج عند رفض مستوى خريطة الجاما",
+               "s0N": "V9.2 بلا بوابة الجاما (مرجع V9.4)"}
 STRAT_PARAMS = {"s0b": {"ladder": 5, "cap": 6},                    # s0b (24/11/2026): v7g7 بالقيد الشرعي، CLAUDE.md
                 "s0f": {"flip": True},                             # s0f (25/11/2026): H-FLIP، CLAUDE.md
                 "s0v": {"vwap": True, "fastrev": True},            # s0v (30/11/2026): H-FASTREV، CLAUDE.md
@@ -338,8 +340,10 @@ STRAT_PARAMS = {"s0b": {"ladder": 5, "cap": 6},                    # s0b (24/11/
                 "s0e": {"copy": True, "be": 0.3},                  # s0e (10/12/2026): H-V9BE، CLAUDE.md
                 "s0o": {"copy": True, "trail": None},              # s0o (15/12/2026): V9 قبل V9.1 مرجعاً، CLAUDE.md
                 "s0L": {"copy": True, "sit": True, "trail": "A"},
-                "s0G": {"copy": True, "trail": "A", "levels": "gamma"}}  # s0G (15/12/2026): H-V93 حياً، CLAUDE.md  # s0L (15/12/2026): H-V9SIT، CLAUDE.md
+                "s0G": {"copy": True, "trail": "A", "levels": "gamma"},
+                "s0N": {"trail": "A", "side_cap": 3, "sit": True}}   # s0N (27/12/2026): V9.2 مستقلة بلا بوابة الجاما، مرجع V9.4 (H-GGATE)  # s0G (15/12/2026): H-V93 حياً، CLAUDE.md  # s0L (15/12/2026): H-V9SIT، CLAUDE.md
 V92 = {"side_cap": 3, "sit": True}   # V9.2 (15/12/2026، قرار المستخدم «طبّق V9.2 الآن»): 3 صفقات لكل جهة يومياً، ولا دخول بعد أول خسارة
+V94 = {"ggate": True}   # V9.4 (27/12/2026، قرار المستخدم «ابدأ»): بوابة الجاما H-GGATE على s0 (والمرآتان تتبعان دخوله). اسم V9.3 محجوز لظل s0G
 V91_TRAIL = "A"      # V9.1 (15/12/2026، قرار المستخدم): الوقف المتحرك بدرجات على s0 ومرآتيها
 RETIRED = {"s0c"}   # H-CHOP أُلغي قبل أن يتداول (1/12/2026)
 S_FIRST, S_LAST, S_FORCE = ms.dtime(10, 0), ms.dtime(14, 30), ms.dtime(15, 45)
@@ -361,6 +365,8 @@ def ensure_strat(st, day):
             v["params"]["trail"], v["params"]["v91_from"] = V91_TRAIL, day
         if v["vid"] == "s0" and "params" in v and "side_cap" not in v["params"]:
             v["params"].update(V92, v92_from=day)
+        if v["vid"] == "s0" and "params" in v and "ggate" not in v["params"]:
+            v["params"].update(V94, v94_from=day)
     st.pop("chop_hist", None)
 
 
@@ -517,10 +523,26 @@ def smc_setup(ctx, side, total, adx_v, p):
     return {"key": f"{ctx['m5'].index[ev['i']].isoformat()}|{f['i']}", "kind": ev["kind"], "ce": round(f["ce"], 2)}
 
 
+FLOW_LOG = os.path.join(os.path.dirname(os.path.abspath(__file__)), "spx_flow_log.csv")
+_gate_seen = set()
+
+
+def gate_block(side, now, path=None):
+    """H-GGATE (V9.4): سبب منع الدخول من قراءة الجاما الحالية أو None؛ يطبع السبب مرة لكل (دقيقة، جهة)."""
+    why = gg.blocked_now(side, now, path or FLOW_LOG)
+    k = (now.strftime("%Y-%m-%d %H:%M"), side)
+    if why and k not in _gate_seen:
+        _gate_seen.add(k)
+        print("بوابة الجاما تمنع", side, why)
+    return why
+
+
 def strat_wants(v, ctx, now, side, total, adx_v, S, tdate, new_bar):
     """هل تدخل النسخة الثابتة الآن في هذه الجهة؟ يرجع (نعم/لا، الزناد، الإعداد)."""
     p, lvl = v["params"], v["level"]
     if any(e["side"] != side for e in v["open"]):                  # اتجاه واحد (الشرط الشرعي)
+        return False, None, None
+    if p.get("ggate") and gate_block(side, now):                  # V9.4: بوابة الجاما
         return False, None, None
     if lvl >= 2 and not day_ok(ctx, now):
         return False, None, None
@@ -600,7 +622,7 @@ def fast_agree(det, side):
     return det.get("M1") == d and det.get("M5") == d
 
 
-NOCHASE_VIDS, NOCHASE_PTS, NOCHASE_MIN = {"s0", "s0p"}, 25.0, 20   # H-NOCHASE9 (2/12/2026، قرار المستخدم): على V9 الحية
+NOCHASE_VIDS, NOCHASE_PTS, NOCHASE_MIN = {"s0", "s0p", "s0N"}, 25.0, 20   # H-NOCHASE9 (2/12/2026، قرار المستخدم): على V9 الحية
 
 
 def chase_block(v, m1, now, side):
@@ -785,7 +807,7 @@ def bias_block(v, now, side, tdate, bias=None):
     return (bear - bull >= p["daybias"]) if side == "CALL" else (bull - bear >= p["daybias"])
 
 
-REGIME_SKIP = {"s0", "s0r", "s0k", "s0p", "s0w", "s0i", "s0e"}   # H-REGIME (4/12/2026): v9 الحية مرجع؛ s0r/s0k بمنطق الصندوق (H-RANGEBOX)
+REGIME_SKIP = {"s0", "s0N", "s0r", "s0k", "s0p", "s0w", "s0i", "s0e"}   # H-REGIME (4/12/2026): v9 الحية مرجع؛ s0r/s0k بمنطق الصندوق (H-RANGEBOX)
 BOX_MAX_W, BOX_MIN_W, BOX_MIN_N, BOX_TOUCH, BOX_LOOK, BOX_DAY_CAP = 40.0, 20.0, 8, 4.0, 6, 4
 
 
