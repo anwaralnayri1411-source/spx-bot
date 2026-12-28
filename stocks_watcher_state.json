@@ -1920,11 +1920,6 @@
    "chart of the day intel s chart tells us something different than earnings"
   ],
   "CVX:CALL": [
-   "crude prices jump more than 3 on renewed supply concerns",
-   "white house touts gas prices soaring past trump s 2 gallon promise",
-   "northeast ohio gas prices drop ohio among cheapest states in nation",
-   "oil prices surge after irgc says three tankers hit mines in hormuz",
-   "iran threatens oil pipelines and export terminals across the gulf",
    "retail sales and job openings push 10 year yield above 5",
    "surging diesel prices squeeze u s oilfield margins",
    "boe s bailey sees lower peak for inflation if energy prices stay where they are",
@@ -2319,7 +2314,12 @@
    "nasdaq sent lower by cuba strike chip bill",
    "aaa northern west virginia gas prices drop 9 cents national average 50 cents higher than last year",
    "oil prices slide as us operations shake markets",
-   "patagonia wants a share of argentina s 51 billion lng boom"
+   "patagonia wants a share of argentina s 51 billion lng boom",
+   "average gas prices continued to fall across mid hudson valley",
+   "nat gas prices plunge on above normal us winter temperatures",
+   "crude oil prices decline on us iran peace hopes and dollar strength",
+   "crude falls as stronger dollar limits gains",
+   "west of suez wti prices fall despite trump strikes on cuba"
   ],
   "TSLA:CALL": [
    "tesla stock consolidates after potential tesla spacex merger exploration increases uncertainty",
@@ -2403,12 +2403,6 @@
    "tesla turned 1 000 into 30 078 in a decade without ever paying a cash dividend"
   ],
   "XOM:CALL": [
-   "oil giants post record profits as trump brags we re making a freaking fortune and americans suffer at pump",
-   "oklahoma oil prices top 100 as iran war fills state treasury",
-   "vista oil q3 2026 slides production surges 33 eps misses target",
-   "gas prices fall in idaho",
-   "the ccs project that passed every test except the investment test",
-   "gas prices for 10 29 26 national average down to 4 22 per gallon",
    "exxon mobil xom and chevron set to report strong q3 earnings a",
    "kotak forecasts fy27 oil prices at 100 per barrel amid west asia crisis",
    "arkansas gas average falls 8 cents to 3 80 a gallon aaa says",
@@ -2802,7 +2796,13 @@
    "nasdaq sent lower by cuba strike chip bill",
    "aaa northern west virginia gas prices drop 9 cents national average 50 cents higher than last year",
    "oil prices slide as us operations shake markets",
-   "patagonia wants a share of argentina s 51 billion lng boom"
+   "patagonia wants a share of argentina s 51 billion lng boom",
+   "exxonmobil holdings corporation rises amid global energy market interest",
+   "average gas prices continued to fall across mid hudson valley",
+   "nat gas prices plunge on above normal us winter temperatures",
+   "crude oil prices decline on us iran peace hopes and dollar strength",
+   "crude falls as stronger dollar limits gains",
+   "west of suez wti prices fall despite trump strikes on cuba"
   ],
   "JPM:PUT": [
    "bank of america may need a new ceo",
@@ -7278,7 +7278,9 @@
    "michael saylor s strategy skipped bitcoin buying last week to repurchase 243 million of preferred stock today it s slidi",
    "bitcoin nupl edges above zero as extreme fear persists after drop to 47 676",
    "bitstamp s institutional clients made up 55 of robinhood crypto volume finance magnates calculates",
-   "gold heads for worst year since 2013 as bitcoin faces second annual loss"
+   "gold heads for worst year since 2013 as bitcoin faces second annual loss",
+   "gemini ai predicts solana s price for the first half of 2027",
+   "how losses on less than half of bitcoin can erase gains across the rest"
   ]
  },
  "fired": {
@@ -7331,7 +7333,9 @@
    "news:wti oil retreats below 80 as global surplus fears overshadow geopolitical tensions",
    "news:trump strikes cuba oil prices fall for now",
    "news:cuba strike chip bill send nasdaq lower",
-   "news:oil prices slide as us operations shake markets"
+   "news:oil prices slide as us operations shake markets",
+   "news:crude oil prices decline on us iran peace hopes and dollar strength",
+   "news:crude falls as stronger dollar limits gains"
   ],
   "XOM:CALL:2027-01-15:162.5": [
    "news:oil turns lower after us strike on cuba brent wti fall more than 1 a barrel",
@@ -7342,7 +7346,10 @@
    "news:wti oil retreats below 80 as global surplus fears overshadow geopolitical tensions",
    "news:trump strikes cuba oil prices fall for now",
    "news:cuba strike chip bill send nasdaq lower",
-   "news:oil prices slide as us operations shake markets"
+   "news:oil prices slide as us operations shake markets",
+   "news:crude oil prices decline on us iran peace hopes and dollar strength",
+   "news:crude falls as stronger dollar limits gains",
+   "news:west of suez wti prices fall despite trump strikes on cuba"
   ],
   "CVX:CALL:2027-01-15:217.5": [],
   "UBER:PUT:2027-01-15:60": [
@@ -7351,10 +7358,6 @@
  },
  "stock_level": {},
  "seen_macro": [
-  "3 stocks in focus that declared dividend raises amid market volatility",
-  "wall street wobbles in mixed trading a day after the dow lost all of its gain for 2026",
-  "fed rate hikes may not quickly bring down inflation and could damage the economy instead",
-  "us pce nowcast broad inflation pressures strengthen case for january rate hike",
   "the federal reserve plans to hike interest rates again what does that mean for the crypto market in 2027",
   "adobe upgraded salesforce downgraded wall street s top analyst calls",
   "2027 healthcare outlook 3 medical stocks wall street really likes",
@@ -7950,7 +7953,11 @@
   "how the u s china trade truce grew out of tariff escalation",
   "nasdaq sent lower by cuba strike chip bill",
   "michael saylor s strategy skipped bitcoin buying last week to repurchase 243 million of preferred stock today it s slidi",
-  "trump calls fed most dangerous enemy of the us"
+  "trump calls fed most dangerous enemy of the us",
+  "federal reserve more dangerous than china or russia says trump",
+  "firm dollar and fed rate hike bets pressure gold",
+  "wall street dips as china chip curbs cuba attack dampen risk appetite",
+  "fed rate hike trump impeachment amazon layoffs openai ipo what claude opus 5 6 predicted for 2027"
  ],
  "sharp": {
   "HOOD:CALL:2027-01-08:75": 74.22
