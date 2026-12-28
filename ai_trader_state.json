@@ -1093,10 +1093,10 @@
    "pnl": -540.0
   }
  ],
- "decisions": 1400,
+ "decisions": 1401,
  "report_day": "2026-12-24",
  "day": "2026-12-28",
- "decisions_today": 68,
+ "decisions_today": 69,
  "aown_since": "2026-12-04T11:41-05:00",
  "own_limits": {
   "rules": [
@@ -3734,11 +3734,11 @@
  "a_dir": {
   "day": "2026-12-28",
   "last": "CALL",
-  "n": 2,
+  "n": 3,
   "side": "CALL",
   "since": "15:21",
   "spx": 7420.01,
-  "t": "2026-12-28T15:21:04-05:00"
+  "t": "2026-12-28T15:26:04-05:00"
  },
  "auto_bought": [
   "2026-12-22|PUT|7300.0",
