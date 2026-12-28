@@ -1920,14 +1920,6 @@
    "chart of the day intel s chart tells us something different than earnings"
   ],
   "CVX:CALL": [
-   "bitcoin stalls near 61k as israel iran strike report lifts oil",
-   "fill ups jet fuel and heating oil 90 000 across these 3 oil majors pays more than 2 500 a year",
-   "california sues berkshire over alleged gas manipulation scheme",
-   "bitcoin stalls at 61 4k as iran strike fears push oil to 2 week high",
-   "iraq asks oil majors for more despite opec fight",
-   "la orange county gas prices still dropping",
-   "gas prices are tumbling in ny and could fall even more",
-   "can ai help 4 oil giants protect profits as crude swings",
    "crude prices jump more than 3 on renewed supply concerns",
    "white house touts gas prices soaring past trump s 2 gallon promise",
    "northeast ohio gas prices drop ohio among cheapest states in nation",
@@ -2319,7 +2311,15 @@
    "u s bombing of cuba and further middle east hostilities fail to ignite oil prices",
    "brazilian real weakness weighs on arabica coffee prices",
    "stanislaus county gas prices hold steady heading into the new year",
-   "u s goods trade deficit hits record as gulf coast crude exports slump"
+   "u s goods trade deficit hits record as gulf coast crude exports slump",
+   "india adds record renewable energy capacity in 2026",
+   "where investors are turning in 2027 as easy ai profits dry up",
+   "crude oil prices pull back sharply after overnight surge",
+   "drivers in provo and across utah are seeing gas prices increase as national prices decline",
+   "nasdaq sent lower by cuba strike chip bill",
+   "aaa northern west virginia gas prices drop 9 cents national average 50 cents higher than last year",
+   "oil prices slide as us operations shake markets",
+   "patagonia wants a share of argentina s 51 billion lng boom"
   ],
   "TSLA:CALL": [
    "tesla stock consolidates after potential tesla spacex merger exploration increases uncertainty",
@@ -2403,14 +2403,6 @@
    "tesla turned 1 000 into 30 078 in a decade without ever paying a cash dividend"
   ],
   "XOM:CALL": [
-   "uk budget signals wave of new north sea oil and gas drilling",
-   "fossilflation war on iran oil shock shows why we need to replace fossil fuels with renewables",
-   "oil prices fall as diplomacy hopes outweigh escalation fears in middle east war",
-   "vaca muerta oil ypf s multibillion dollar rigi push",
-   "oil prices rise on fears of middle east conflict escalation",
-   "sinopec third quarter profit jumps 64 as oil prices climb",
-   "oil retreats as iran diplomacy eases fears of further supply disruptions",
-   "state dept to shift millions in contraception funding to cover energy costs",
    "oil giants post record profits as trump brags we re making a freaking fortune and americans suffer at pump",
    "oklahoma oil prices top 100 as iran war fills state treasury",
    "vista oil q3 2026 slides production surges 33 eps misses target",
@@ -2802,7 +2794,15 @@
    "u s bombing of cuba and further middle east hostilities fail to ignite oil prices",
    "brazilian real weakness weighs on arabica coffee prices",
    "stanislaus county gas prices hold steady heading into the new year",
-   "u s goods trade deficit hits record as gulf coast crude exports slump"
+   "u s goods trade deficit hits record as gulf coast crude exports slump",
+   "india adds record renewable energy capacity in 2026",
+   "where investors are turning in 2027 as easy ai profits dry up",
+   "crude oil prices pull back sharply after overnight surge",
+   "drivers in provo and across utah are seeing gas prices increase as national prices decline",
+   "nasdaq sent lower by cuba strike chip bill",
+   "aaa northern west virginia gas prices drop 9 cents national average 50 cents higher than last year",
+   "oil prices slide as us operations shake markets",
+   "patagonia wants a share of argentina s 51 billion lng boom"
   ],
   "JPM:PUT": [
    "bank of america may need a new ceo",
@@ -6340,7 +6340,9 @@
    "broadcom marvell or google michael burry picks a winner on nvidia s fall",
    "alphabet inc class c",
    "amazon stock dips what s going on",
-   "anthropic jumps 48 in a month buy sell or hold the stock"
+   "anthropic jumps 48 in a month buy sell or hold the stock",
+   "alphabet stock has plenty of wall street support but there s a catch",
+   "somebody just bought a ton of googl call options an unusual 2 year bet"
   ],
   "PFE:PUT": [
    "medicus pharma unveils capital strategy centered on novel cancer pipeline",
@@ -7271,7 +7273,12 @@
    "gold faces worst year since 2013 bitcoin braces for back to back annual losses",
    "bitcoin price on 28 dec at 2 25 pm et prediction odds bitcoin",
    "bitcoin price today at 2 35 pm et prediction odds bitcoin",
-   "bitcoin price on 28 dec at 2 30 pm et prediction odds bitcoin"
+   "bitcoin price on 28 dec at 2 30 pm et prediction odds bitcoin",
+   "bitcoin btc",
+   "michael saylor s strategy skipped bitcoin buying last week to repurchase 243 million of preferred stock today it s slidi",
+   "bitcoin nupl edges above zero as extreme fear persists after drop to 47 676",
+   "bitstamp s institutional clients made up 55 of robinhood crypto volume finance magnates calculates",
+   "gold heads for worst year since 2013 as bitcoin faces second annual loss"
   ]
  },
  "fired": {
@@ -7323,7 +7330,8 @@
    "up0.25",
    "news:wti oil retreats below 80 as global surplus fears overshadow geopolitical tensions",
    "news:trump strikes cuba oil prices fall for now",
-   "news:cuba strike chip bill send nasdaq lower"
+   "news:cuba strike chip bill send nasdaq lower",
+   "news:oil prices slide as us operations shake markets"
   ],
   "XOM:CALL:2027-01-15:162.5": [
    "news:oil turns lower after us strike on cuba brent wti fall more than 1 a barrel",
@@ -7333,22 +7341,16 @@
    "news:crude oil prices dip on us iran peace hopes",
    "news:wti oil retreats below 80 as global surplus fears overshadow geopolitical tensions",
    "news:trump strikes cuba oil prices fall for now",
-   "news:cuba strike chip bill send nasdaq lower"
-  ],
-  "MA:CALL:2027-01-08:705": [
-   "down-0.15",
-   "down-0.3"
+   "news:cuba strike chip bill send nasdaq lower",
+   "news:oil prices slide as us operations shake markets"
   ],
   "CVX:CALL:2027-01-15:217.5": [],
-  "UBER:PUT:2027-01-15:60": []
+  "UBER:PUT:2027-01-15:60": [
+   "down-0.15"
+  ]
  },
  "stock_level": {},
  "seen_macro": [
-  "us fed raises interest rates what it means for gold prices and global markets",
-  "wall street s december nightmare what investors should do next",
-  "is blockchain forcing wall street into 24 7 markets",
-  "stock market today crude draw 2 6b silver deal",
-  "gold steadies as traders weigh lower oil and sticky us inflation",
   "3 stocks in focus that declared dividend raises amid market volatility",
   "wall street wobbles in mixed trading a day after the dow lost all of its gain for 2026",
   "fed rate hikes may not quickly bring down inflation and could damage the economy instead",
@@ -7943,7 +7945,12 @@
   "gold faces worst year since 2013 bitcoin braces for back to back annual losses",
   "us china agree to extend tariff truce to july 2027",
   "shoe firms get china tariff reprieve following truce extension",
-  "gold prices on track for worst year in over a decade here s where they could go in 2027"
+  "gold prices on track for worst year in over a decade here s where they could go in 2027",
+  "trump says he will sign chip export controls bill ending veto uncertainty",
+  "how the u s china trade truce grew out of tariff escalation",
+  "nasdaq sent lower by cuba strike chip bill",
+  "michael saylor s strategy skipped bitcoin buying last week to repurchase 243 million of preferred stock today it s slidi",
+  "trump calls fed most dangerous enemy of the us"
  ],
  "sharp": {
   "HOOD:CALL:2027-01-08:75": 74.22
