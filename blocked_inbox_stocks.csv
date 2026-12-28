@@ -4201,3 +4201,6 @@ id,time,project,tag,sym,root,side,strike,exp,entry,spot,edge,strength
 20261224T1227|stocks|same_contract_open|NFLX|CALL|66|2027-01-08,2026-12-24T12:27-05:00,stocks,same_contract_open,NFLX,NFLX,CALL,66.0,2027-01-08,1.32,65.61,5.0,7.8
 20261224T1227|stocks|same_contract_open|SOFI|CALL|12.5|2027-01-08,2026-12-24T12:27-05:00,stocks,same_contract_open,SOFI,SOFI,CALL,12.5,2027-01-08,1.01,13.36,4.5,7.5
 20261224T1227|stocks|open_same_dir|PLTR|CALL|215|2027-01-08,2026-12-24T12:27-05:00,stocks,open_same_dir,PLTR,PLTR,CALL,215.0,2027-01-08,3.45,207.94,5.0,7.0
+20261228T1012|stocks|chase_em|UBER|PUT|60|2027-01-15,2026-12-28T10:12-05:00,stocks,chase_em,UBER,UBER,PUT,60.0,2027-01-15,1.5,60.59,3.5,6.9
+20261228T1012|stocks|open_same_dir|DIS|CALL|135|2027-01-15,2026-12-28T10:12-05:00,stocks,open_same_dir,DIS,DIS,CALL,135.0,2027-01-15,2.95,135.07,5.5,8.0
+20261228T1012|stocks|open_same_dir|CVX|CALL|217.5|2027-01-15,2026-12-28T10:12-05:00,stocks,open_same_dir,CVX,CVX,CALL,217.5,2027-01-15,2.2,211.48,3.5,6.2
