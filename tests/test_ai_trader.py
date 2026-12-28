@@ -157,6 +157,7 @@ def test_memory_cap_keeps_rules():
 
 
 def test_learner_runs_beside_a_with_shared_inputs(tmp_path, monkeypatch):
+    monkeypatch.setattr(at, "B_PAUSE_TO", "")            # منطق B نفسه (بعد انتهاء H-BPAUSE)
     for k, f in (("STATE", "ai_trader_state.json"), ("LOG", "ai_trader_log.csv"), ("JOURNAL", "ai_trader_journal.md"),
                  ("USAGE", "ai_trader_usage.csv"), ("MEMORY", "ai_trader_b_memory.json")):
         monkeypatch.setattr(at, k, str(tmp_path / f))

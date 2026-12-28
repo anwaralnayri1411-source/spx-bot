@@ -69,6 +69,7 @@ def test_autobuy_needs_direction():
 
 
 def _cycle(monkeypatch, tmp_path, d, st, now=NOW):
+    monkeypatch.setattr(at, "B_PAUSE_TO", "")            # منطق B نفسه (بعد انتهاء H-BPAUSE)
     for k, n in (("STATE", "ai_trader_b_state.json"), ("LOG", "l.csv"), ("JOURNAL", "j.md"), ("USAGE", "u.csv"), ("MEMORY", "m.json")):
         monkeypatch.setattr(at, k, str(tmp_path / n))
     json.dump(st, open(at.STATE, "w", encoding="utf-8"), ensure_ascii=False)

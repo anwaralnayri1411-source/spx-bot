@@ -39,6 +39,7 @@ DAILY_USD = 1.0
 # H-BTOOLS (7/12/2026، قرار المستخدم: سقف 3$ يومياً): B وكيل بأدوات بنموذج أقوى، وعقوده بسعر طلب ≤ 5$
 B_MODEL = os.getenv("AI_TRADER_B_MODEL", "claude-sonnet-5-5")
 B_DAILY_USD, B_RESERVE = 3.0, 0.15        # الاحتياط لمراجعة نهاية الجلسة
+B_PAUSE_TO = "2027-01-08"   # H-BPAUSE 28/12/2026 بقرار المستخدم: B موقوف حتى مراجعة 8/1 (48 صفقة، 31% فوز، −2,359$، 33.6$ API)
 B_EVERY_MIN, B_MAX_ASK, B_TOOL_TURNS = 10, 5.0, 8          # H-BSELF: 8 جولات؛ B_EVERY_MIN لم يعد يُستعمل لـB
 STEP_MAX, STEP_PTS = 3, 5                                   # H-STEP 22/12/2026 بطلب المستخدم: عقد أبعد حتى 3 سترايكات إن غلا المكتوب
 A_AUTO_MAX_ASK = 5.0                                         # H-ACAP 22/12/2026 بطلب المستخدم: عقد A الآلي ≤ 500$
@@ -2587,6 +2588,9 @@ def run_book(now, force, no_send, no_ai, cache, learner=False):
     quiet = no_send or learner
     if st.get("day") != day:
         st.update(day=day, decisions_today=0)
+    if learner and day <= B_PAUSE_TO and not st["positions"]:           # H-BPAUSE: لا Claude ولا صفقات لـB؛ مركز مفتوح يُدار أولاً
+        print(f"B موقوف حتى مراجعة {B_PAUSE_TO} (H-BPAUSE).")
+        return
     marks = {q["symbol"]: q for q in quotes([p["symbol"] for p in st["positions"]])} if st["positions"] else {}
     exits = auto_exits(st, marks, now) if now.time() >= OPEN_T else []     # لا أسعار عقود قبل الافتتاح
     for rec in exits:
