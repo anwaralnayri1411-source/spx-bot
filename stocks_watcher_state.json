@@ -321,7 +321,8 @@
    "how spacex s runaway satellite lead is putting amazon nasdaq amzn under the spotlight before the open",
    "2 magnificent seven stocks to buy hand over fist in 2027",
    "amazon s nuclear bet what it means for uranium stocks",
-   "amazon stock dips what s going on"
+   "amazon stock dips what s going on",
+   "amazon fixes ai healthcare assistant after researchers discover potential privacy risks"
   ],
   "WMT:CALL": [
    "walmart slashes membership fees with this new bundle",
@@ -476,8 +477,6 @@
    "walmart makes surprising stock buyback move"
   ],
   "UBER:PUT": [
-   "tt blk trgp googl amat aapl anet txg adi jpm dash uri asml cost v lly gd uber dell dxcm panw meta nvda ceg snow pwr incy",
-   "rbc keeps buy rating for uber technologies stock with usd 105 target",
    "did uber technologies fall catch you out what investors missed",
    "is uber stock worth betting on now riding on its expansion drive",
    "elon musk tesla will end up with a majority of all passenger miles on earth",
@@ -875,7 +874,9 @@
    "uber stock is languishing this year will it rebound or crash further in 2027",
    "uber stock is down 42 from its record is it time to buy the dip",
    "key insights on nyse listed industrials company uber technologies inc",
-   "dick s sporting goods vs uber technologies which stock is a better buy for 2027"
+   "dick s sporting goods vs uber technologies which stock is a better buy for 2027",
+   "top industrial stocks to add to your watchlist december 28th",
+   "rivian stock slides what s going on"
   ],
   "DIS:CALL": [
    "skydance rises 5 as steep post merger slide pauses disney gains 2 netflix slips",
@@ -1915,12 +1916,10 @@
    "major news stock screener news",
    "intel shares edge lower amid policy changes regarding ai chip exports",
    "cathie wood s flagship ark fund boosted its taiwan semiconductor stake 29 in two weeks the stock is up 15 this year",
-   "amd ceo lisa su sold 16 million of stock earlier this month shares are still up 120 this year despite a 7 weekly slide"
+   "amd ceo lisa su sold 16 million of stock earlier this month shares are still up 120 this year despite a 7 weekly slide",
+   "chart of the day intel s chart tells us something different than earnings"
   ],
   "CVX:CALL": [
-   "holiday gas price relief is here but beware spectacular spike in 2027",
-   "europe wins the race for u s spot lng as china steps back",
-   "implications of iea hormuz scenarios energy supply scarcity for prices",
    "oil markets shrug off renewed military escalation in the strait of hormuz",
    "chevron starts drilling in namibia as offshore activity surges",
    "crude oil prices surge on concerns over global supply disruptions",
@@ -2317,7 +2316,10 @@
    "u s gas prices stabilize near 3 27 a gallon as diesel drops sharply",
    "trump s lng play to pull iraq out of iran s orbit",
    "home heating oil prices continue decline in ny the latest",
-   "idaho gas prices in a slight lull according to aaa idaho report"
+   "idaho gas prices in a slight lull according to aaa idaho report",
+   "cuba strike chip bill send nasdaq lower",
+   "maine heating oil prices continue to fall below 5 per gallon",
+   "boise gas prices average 3 07 per gallon"
   ],
   "TSLA:CALL": [
    "tesla stock consolidates after potential tesla spacex merger exploration increases uncertainty",
@@ -2401,10 +2403,6 @@
    "tesla turned 1 000 into 30 078 in a decade without ever paying a cash dividend"
   ],
   "XOM:CALL": [
-   "canada commodities oil prices fall on hopes of renewed peace talks between the us and iran",
-   "crude oil prices fall on vance outreach to iran",
-   "saudi oil exports near wartime highs despite ongoing attacks ship trackers say cl1 com commodity",
-   "risk of more mideast war boosts oil threatens your wallet",
    "u s economy accelerated this summer despite high gas prices",
    "shell profits double to 10 8bn as iran war pushes up margin on oil",
    "wall street falls back and oil prices retreat",
@@ -2800,7 +2798,11 @@
    "u s gas prices stabilize near 3 27 a gallon as diesel drops sharply",
    "trump s lng play to pull iraq out of iran s orbit",
    "home heating oil prices continue decline in ny the latest",
-   "idaho gas prices in a slight lull according to aaa idaho report"
+   "idaho gas prices in a slight lull according to aaa idaho report",
+   "gas prices up 21 5 cents per gallon in columbus since last week",
+   "cuba strike chip bill send nasdaq lower",
+   "maine heating oil prices continue to fall below 5 per gallon",
+   "boise gas prices average 3 07 per gallon"
   ],
   "JPM:PUT": [
    "bank of america may need a new ceo",
@@ -7249,7 +7251,13 @@
    "new york fed signals additional interest rate hikes as 2 inflation target shifts to 2029 reshaping stocks equities and b",
    "bitcoin price on 28 dec at 12 50 pm et prediction odds bitcoin",
    "adam back urges strategy to buy 3 billion in btc over stock buybacks",
-   "trump drops bombs on cuba bitcoin drops below 48 000"
+   "trump drops bombs on cuba bitcoin drops below 48 000",
+   "strategy halts bitcoin purchases as 243 million strc buyback targets 29 7 million in annual dividend savings",
+   "robinhood targets 1 08 trillion dollars in customer assets by 2030",
+   "us dollar forecast can dxy s 8 rally push bitcoin below 40 000",
+   "bitcoin s mining difficulty has fallen 14 6 in 2026 could the unusual mining slowdown affect btc s next recovery",
+   "northwise project sees robinhood assets reaching 1 08 trillion",
+   "northwise projects robinhood customer assets will reach 1 08 trillion"
   ]
  },
  "fired": {
@@ -7278,7 +7286,8 @@
    "news:bitcoin tanks to 48k as mt gox moves btc again and us cuba tensions escalate",
    "news:mt gox moves 1 66b in bitcoin another whale rotates big into eth",
    "news:new york fed signals additional interest rate hikes as 2 inflation target shifts to 2029 reshaping stocks equities and b",
-   "news:trump drops bombs on cuba bitcoin drops below 48 000"
+   "news:trump drops bombs on cuba bitcoin drops below 48 000",
+   "news:robinhood targets 1 08 trillion dollars in customer assets by 2030"
   ],
   "GOOGL:CALL:2027-01-08:300": [
    "down-0.15",
@@ -7301,9 +7310,9 @@
    "news:will gas prices rise after us strikes cuba what to know",
    "up0.25",
    "news:wti oil retreats below 80 as global surplus fears overshadow geopolitical tensions",
-   "news:trump strikes cuba oil prices fall for now"
+   "news:trump strikes cuba oil prices fall for now",
+   "news:cuba strike chip bill send nasdaq lower"
   ],
-  "T:CALL:2027-01-15:24": [],
   "XOM:CALL:2027-01-15:162.5": [
    "news:oil turns lower after us strike on cuba brent wti fall more than 1 a barrel",
    "news:oil prices fall as investors assess prospects for us iran negotiations",
@@ -7311,7 +7320,8 @@
    "news:dow slips 190 points oil prices raise slightly as us strikes cuba",
    "news:crude oil prices dip on us iran peace hopes",
    "news:wti oil retreats below 80 as global surplus fears overshadow geopolitical tensions",
-   "news:trump strikes cuba oil prices fall for now"
+   "news:trump strikes cuba oil prices fall for now",
+   "news:cuba strike chip bill send nasdaq lower"
   ],
   "MA:CALL:2027-01-08:705": [
    "down-0.15",
@@ -7319,20 +7329,17 @@
   ],
   "CVX:CALL:2027-01-15:217.5": [],
   "INTC:PUT:2027-01-15:56": [
-   "news:intel shares edge lower amid policy changes regarding ai chip exports"
+   "news:intel shares edge lower amid policy changes regarding ai chip exports",
+   "stock1",
+   "down-0.15",
+   "sharp@2026-12-28T13:37-05:00"
   ],
   "UBER:PUT:2027-01-15:60": []
  },
- "stock_level": {},
+ "stock_level": {
+  "INTC:PUT:2027-01-15:56": 1
+ },
  "seen_macro": [
-  "apple savings interest rate increases to 3 75 apy",
-  "wall street whizzes avon hs dominates stock market challenge",
-  "nvidia leads wall street higher even as most of the us stock market falls",
-  "wall street repeats the feat with another year of megamergers",
-  "why are gold prices falling market experts explain the key reasons behind the decline",
-  "exporting egyptian expertise how petroleum services companies are winning regional markets",
-  "oil gas journal 2027 forecast and review webinar",
-  "indonesia raises rate signals more hikes to boost rupiah",
   "stock market today dow jones s p 500 nasdaq 100 trade mixed as trump backs jensen huang amid china chi",
   "us cpi and ppi what the latest inflation data means for markets in 2027",
   "how us federal reserve interest rate decisions affect gold prices in tamil nadu",
@@ -7924,9 +7931,18 @@
   "new york fed signals additional interest rate hikes as 2 inflation target shifts to 2029 reshaping stocks equities and b",
   "alphabet stock has plenty of wall street support but there s a catch",
   "trump calls fed most dangerous enemy of the u s",
-  "trump announces the elimination of iran s leadership and speaks of a third tier"
+  "trump announces the elimination of iran s leadership and speaks of a third tier",
+  "trump says fed a bigger enemy to us than china russia",
+  "president donald trump just labeled the federal reserve as the country s most dangerous enemy but fed chair kevin warsh ",
+  "why the federal reserve cannot tame us inflation talkmarkets",
+  "us dollar forecast can dxy s 8 rally push bitcoin below 40 000",
+  "cuba strike chip bill send nasdaq lower",
+  "us canada auto tariffs could double to 50 on new year s day as north american supply chain counts down",
+  "wall street sees 2027 stock gains but warns of ai rate risks",
+  "trump calls federal reserve most dangerous enemy over rate hikes"
  ],
  "sharp": {
-  "HOOD:CALL:2027-01-08:75": 74.22
+  "HOOD:CALL:2027-01-08:75": 74.22,
+  "INTC:PUT:2027-01-15:56": 57.395
  }
 }
