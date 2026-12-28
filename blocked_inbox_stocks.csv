@@ -4204,3 +4204,4 @@ id,time,project,tag,sym,root,side,strike,exp,entry,spot,edge,strength
 20261228T1012|stocks|chase_em|UBER|PUT|60|2027-01-15,2026-12-28T10:12-05:00,stocks,chase_em,UBER,UBER,PUT,60.0,2027-01-15,1.5,60.59,3.5,6.9
 20261228T1012|stocks|open_same_dir|DIS|CALL|135|2027-01-15,2026-12-28T10:12-05:00,stocks,open_same_dir,DIS,DIS,CALL,135.0,2027-01-15,2.95,135.07,5.5,8.0
 20261228T1012|stocks|open_same_dir|CVX|CALL|217.5|2027-01-15,2026-12-28T10:12-05:00,stocks,open_same_dir,CVX,CVX,CALL,217.5,2027-01-15,2.2,211.48,3.5,6.2
+20261228T1027|stocks|open_same_dir|DIS|CALL|135|2027-01-15,2026-12-28T10:27-05:00,stocks,open_same_dir,DIS,DIS,CALL,135.0,2027-01-15,2.89,135.1,5.5,8.0
