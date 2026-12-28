@@ -320,7 +320,8 @@
    "ranking the best magnificent seven stocks for 2027",
    "how spacex s runaway satellite lead is putting amazon nasdaq amzn under the spotlight before the open",
    "2 magnificent seven stocks to buy hand over fist in 2027",
-   "amazon s nuclear bet what it means for uranium stocks"
+   "amazon s nuclear bet what it means for uranium stocks",
+   "amazon stock dips what s going on"
   ],
   "WMT:CALL": [
    "walmart slashes membership fees with this new bundle",
@@ -1911,18 +1912,12 @@
    "wall street drops on china bill jitters cuba strikes chipmakers fall",
    "levi korsinsky reminds shareholders of a lead plaintiff",
    "intel investors have until jan 12 2027 to se",
-   "major news stock screener news"
+   "major news stock screener news",
+   "intel shares edge lower amid policy changes regarding ai chip exports",
+   "cathie wood s flagship ark fund boosted its taiwan semiconductor stake 29 in two weeks the stock is up 15 this year",
+   "amd ceo lisa su sold 16 million of stock earlier this month shares are still up 120 this year despite a 7 weekly slide"
   ],
   "CVX:CALL": [
-   "north american refiners benefit from strong margins as distillate markets remain tight",
-   "us pain at the pump worsens after more us iran fighting lifts oil prices",
-   "chips now matter more than oil",
-   "gas prices are tumbling in va and could fall even more",
-   "sensex falls 538 points as rising oil prices weigh on indian markets",
-   "florida gas prices continue steep fall since october as some counties near 3 a gallon",
-   "dollar climbs after data as oil prices jump",
-   "oil prices jump over 4 after renewed attacks in strait of hormuz",
-   "oil markets have become dangerously comfortable with tanker attacks",
    "holiday gas price relief is here but beware spectacular spike in 2027",
    "europe wins the race for u s spot lng as china steps back",
    "implications of iea hormuz scenarios energy supply scarcity for prices",
@@ -2313,7 +2308,16 @@
    "chevron climbs modestly as energy portfolios draw attention",
    "grid constraints threaten uk truck and bus electrification goals",
    "why conocophillips low debt matters in a volatile energy market",
-   "russia s oil and gas revenues expected to reach six year low despite rising crude prices"
+   "russia s oil and gas revenues expected to reach six year low despite rising crude prices",
+   "oil prices edge lower shaking off us strike on cuba",
+   "will the cuba strike raise gas prices from 3 32 a gallon",
+   "us gas prices plummeted over the holidays here are the states where they fell the most",
+   "wyoming s average gas prices up by 8 4 cents per gallon in past week",
+   "energy briefs oil largely unaffected by u s strike on cuba",
+   "u s gas prices stabilize near 3 27 a gallon as diesel drops sharply",
+   "trump s lng play to pull iraq out of iran s orbit",
+   "home heating oil prices continue decline in ny the latest",
+   "idaho gas prices in a slight lull according to aaa idaho report"
   ],
   "TSLA:CALL": [
    "tesla stock consolidates after potential tesla spacex merger exploration increases uncertainty",
@@ -2397,15 +2401,6 @@
    "tesla turned 1 000 into 30 078 in a decade without ever paying a cash dividend"
   ],
   "XOM:CALL": [
-   "the oil market in 2027 an update",
-   "after his iran war triggered an oil crisis trump blames soaring energy prices on climate regulations",
-   "oil exports in the middle east are soaring but prices are still well above 100 here s why",
-   "sinopec s q3 profit jumps 57 yoy on higher oil prices refining margins",
-   "investors are piling into dangote but is the price right",
-   "exxon mobil and chevron head into q3 earnings boosted by crude rally iran conflict xom nyse",
-   "key inflation gauge heats up thanks to high gas prices day after fed hits pause on rate hikes",
-   "oil s up rolls royce shares are down but do fuel prices matter more than flying hours",
-   "how high are gas prices where you live",
    "canada commodities oil prices fall on hopes of renewed peace talks between the us and iran",
    "crude oil prices fall on vance outreach to iran",
    "saudi oil exports near wartime highs despite ongoing attacks ship trackers say cl1 com commodity",
@@ -2796,7 +2791,16 @@
    "diesel prices drop below 5 for first time since july expert predicts more relief in 2027",
    "trump strikes cuba oil prices fall for now",
    "grid constraints threaten uk truck and bus electrification goals",
-   "russia s oil and gas revenues expected to reach six year low despite rising crude prices"
+   "russia s oil and gas revenues expected to reach six year low despite rising crude prices",
+   "oil prices edge lower shaking off us strike on cuba",
+   "will the cuba strike raise gas prices from 3 32 a gallon",
+   "us gas prices plummeted over the holidays here are the states where they fell the most",
+   "wyoming s average gas prices up by 8 4 cents per gallon in past week",
+   "energy briefs oil largely unaffected by u s strike on cuba",
+   "u s gas prices stabilize near 3 27 a gallon as diesel drops sharply",
+   "trump s lng play to pull iraq out of iran s orbit",
+   "home heating oil prices continue decline in ny the latest",
+   "idaho gas prices in a slight lull according to aaa idaho report"
   ],
   "JPM:PUT": [
    "bank of america may need a new ceo",
@@ -6330,7 +6334,10 @@
    "will dividends and buybacks keep microsoft stock appealing amid capex",
    "alphabet slips over 1 on wall street amid subdued trading",
    "alphabet share price up 1 2 but 27 below its may peak",
-   "what s going on with alphabet stock monday"
+   "what s going on with alphabet stock monday",
+   "broadcom marvell or google michael burry picks a winner on nvidia s fall",
+   "alphabet inc class c",
+   "amazon stock dips what s going on"
   ],
   "PFE:PUT": [
    "medicus pharma unveils capital strategy centered on novel cancer pipeline",
@@ -7238,7 +7245,11 @@
    "bitcoin price on 28 dec at 11 15 am et prediction odds bitcoin",
    "btc price on dec 28 2026 at 12pm est",
    "why is bitcoin price down today after weekend rally",
-   "mt gox moves 1 66b in bitcoin another whale rotates big into eth"
+   "mt gox moves 1 66b in bitcoin another whale rotates big into eth",
+   "new york fed signals additional interest rate hikes as 2 inflation target shifts to 2029 reshaping stocks equities and b",
+   "bitcoin price on 28 dec at 12 50 pm et prediction odds bitcoin",
+   "adam back urges strategy to buy 3 billion in btc over stock buybacks",
+   "trump drops bombs on cuba bitcoin drops below 48 000"
   ]
  },
  "fired": {
@@ -7265,7 +7276,9 @@
    "news:the price of bitcoin fell below 50 000 following u s strikes on cuba",
    "news:mt gox just moved over 1 5 billion in bitcoin what s next for btc",
    "news:bitcoin tanks to 48k as mt gox moves btc again and us cuba tensions escalate",
-   "news:mt gox moves 1 66b in bitcoin another whale rotates big into eth"
+   "news:mt gox moves 1 66b in bitcoin another whale rotates big into eth",
+   "news:new york fed signals additional interest rate hikes as 2 inflation target shifts to 2029 reshaping stocks equities and b",
+   "news:trump drops bombs on cuba bitcoin drops below 48 000"
   ],
   "GOOGL:CALL:2027-01-08:300": [
    "down-0.15",
@@ -7305,18 +7318,13 @@
    "down-0.3"
   ],
   "CVX:CALL:2027-01-15:217.5": [],
-  "INTC:PUT:2027-01-15:56": [],
+  "INTC:PUT:2027-01-15:56": [
+   "news:intel shares edge lower amid policy changes regarding ai chip exports"
+  ],
   "UBER:PUT:2027-01-15:60": []
  },
  "stock_level": {},
  "seen_macro": [
-  "gold dips to two week low as dollar yields rise fed hike concerns loom",
-  "nvidia leads wall street higher even though most of the us stock market is falling",
-  "hormuz crisis reshapes global oil and gas investment",
-  "us business activity slows sharply as factory output contracts survey shows",
-  "gold price today drops check what to expect ahead of christmas new year holiday",
-  "fed rate cuts in 2027 may be extremely under priced",
-  "fed rate hike bets rise as bitcoin falls below 44k",
   "apple savings interest rate increases to 3 75 apy",
   "wall street whizzes avon hs dominates stock market challenge",
   "nvidia leads wall street higher even as most of the us stock market falls",
@@ -7909,7 +7917,14 @@
   "deere stock is up 38 in 2026 trump just said china s record farm order is off",
   "choppy before cracking a cautious case for a rough 2027",
   "wall street expects about 479 600 tesla deliveries here s what it would take for a record year",
-  "rupee eases to 93 10 as dollar strength and thin trading weigh"
+  "rupee eases to 93 10 as dollar strength and thin trading weigh",
+  "tech slips on cuba strike china chip curbs stock market today tesla nasdaq tsla",
+  "tech slips on cuba strike china chip curbs natural gas sinks 15 stock market today",
+  "us strikes on cuba put india on oil price watch amid inflation concerns",
+  "new york fed signals additional interest rate hikes as 2 inflation target shifts to 2029 reshaping stocks equities and b",
+  "alphabet stock has plenty of wall street support but there s a catch",
+  "trump calls fed most dangerous enemy of the u s",
+  "trump announces the elimination of iran s leadership and speaks of a third tier"
  ],
  "sharp": {
   "HOOD:CALL:2027-01-08:75": 74.22
