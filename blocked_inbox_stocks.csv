@@ -4207,3 +4207,5 @@ id,time,project,tag,sym,root,side,strike,exp,entry,spot,edge,strength
 20261228T1027|stocks|open_same_dir|DIS|CALL|135|2027-01-15,2026-12-28T10:27-05:00,stocks,open_same_dir,DIS,DIS,CALL,135.0,2027-01-15,2.89,135.1,5.5,8.0
 20261228T1042|stocks|chase_em|UBER|PUT|60|2027-01-15,2026-12-28T10:42-05:00,stocks,chase_em,UBER,UBER,PUT,60.0,2027-01-15,1.39,60.7,3.5,6.9
 20261228T1042|stocks|open_same_dir|DIS|CALL|135|2027-01-15,2026-12-28T10:42-05:00,stocks,open_same_dir,DIS,DIS,CALL,135.0,2027-01-15,2.94,135.16,4.0,7.2
+20261228T1057|stocks|chase_em|UBER|PUT|60|2027-01-15,2026-12-28T10:57-05:00,stocks,chase_em,UBER,UBER,PUT,60.0,2027-01-15,1.36,60.66,3.5,6.9
+20261228T1057|stocks|open_same_dir|DIS|CALL|135|2027-01-15,2026-12-28T10:57-05:00,stocks,open_same_dir,DIS,DIS,CALL,135.0,2027-01-15,2.88,135.21,4.0,7.2
