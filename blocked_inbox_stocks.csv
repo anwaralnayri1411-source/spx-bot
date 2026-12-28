@@ -4230,3 +4230,7 @@ id,time,project,tag,sym,root,side,strike,exp,entry,spot,edge,strength
 20261228T1227|stocks|same_contract_open|T|CALL|24|2027-01-15,2026-12-28T12:27-05:00,stocks,same_contract_open,T,T,CALL,24.0,2027-01-15,0.92,24.66,5.0,7.8
 20261228T1227|stocks|open_same_dir|DIS|CALL|138|2027-01-15,2026-12-28T12:27-05:00,stocks,open_same_dir,DIS,DIS,CALL,138.0,2027-01-15,1.58,135.48,3.5,6.4
 20261228T1227|stocks|same_contract_open|CVX|CALL|217.5|2027-01-15,2026-12-28T12:27-05:00,stocks,same_contract_open,CVX,CVX,CALL,217.5,2027-01-15,2.43,212.16,3.5,6.2
+20261228T1242|stocks|chase_em|UBER|PUT|60|2027-01-15,2026-12-28T12:42-05:00,stocks,chase_em,UBER,UBER,PUT,60.0,2027-01-15,1.31,60.7,3.5,6.9
+20261228T1242|stocks|chase_em|CVX|CALL|217.5|2027-01-15,2026-12-28T12:42-05:00,stocks,chase_em,CVX,CVX,CALL,217.5,2027-01-15,2.46,212.32,3.5,6.2
+20261228T1242|stocks|same_contract_open|T|CALL|24|2027-01-15,2026-12-28T12:42-05:00,stocks,same_contract_open,T,T,CALL,24.0,2027-01-15,0.94,24.63,5.0,7.8
+20261228T1242|stocks|same_contract_open|XOM|CALL|162.5|2027-01-15,2026-12-28T12:42-05:00,stocks,same_contract_open,XOM,XOM,CALL,162.5,2027-01-15,3.0,161.02,3.5,6.9
