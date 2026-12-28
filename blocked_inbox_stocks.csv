@@ -4250,3 +4250,5 @@ id,time,project,tag,sym,root,side,strike,exp,entry,spot,edge,strength
 20261228T1357|stocks|same_contract_open|XOM|CALL|162.5|2027-01-15,2026-12-28T13:57-05:00,stocks,same_contract_open,XOM,XOM,CALL,162.5,2027-01-15,3.15,161.07,4.5,7.2
 20261228T1412|stocks|chase_em|CVX|CALL|217.5|2027-01-15,2026-12-28T14:12-05:00,stocks,chase_em,CVX,CVX,CALL,217.5,2027-01-15,2.5,212.59,3.5,6.9
 20261228T1412|stocks|same_contract_open|XOM|CALL|162.5|2027-01-15,2026-12-28T14:12-05:00,stocks,same_contract_open,XOM,XOM,CALL,162.5,2027-01-15,3.1,161.12,4.5,7.5
+20261228T1427|stocks|chase_em|CVX|CALL|217.5|2027-01-15,2026-12-28T14:27-05:00,stocks,chase_em,CVX,CVX,CALL,217.5,2027-01-15,2.54,212.69,3.5,6.9
+20261228T1427|stocks|same_contract_open|XOM|CALL|162.5|2027-01-15,2026-12-28T14:27-05:00,stocks,same_contract_open,XOM,XOM,CALL,162.5,2027-01-15,3.0,161.14,3.5,6.9
