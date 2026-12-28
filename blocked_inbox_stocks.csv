@@ -4211,3 +4211,7 @@ id,time,project,tag,sym,root,side,strike,exp,entry,spot,edge,strength
 20261228T1057|stocks|open_same_dir|DIS|CALL|135|2027-01-15,2026-12-28T10:57-05:00,stocks,open_same_dir,DIS,DIS,CALL,135.0,2027-01-15,2.88,135.21,4.0,7.2
 20261228T1112|stocks|chase_em|UBER|PUT|60|2027-01-15,2026-12-28T11:12-05:00,stocks,chase_em,UBER,UBER,PUT,60.0,2027-01-15,1.5,60.56,3.5,6.4
 20261228T1112|stocks|open_same_dir|DIS|CALL|135|2027-01-15,2026-12-28T11:12-05:00,stocks,open_same_dir,DIS,DIS,CALL,135.0,2027-01-15,2.94,135.21,3.5,6.9
+20261228T1127|stocks|chase_em|UBER|PUT|60|2027-01-15,2026-12-28T11:27-05:00,stocks,chase_em,UBER,UBER,PUT,60.0,2027-01-15,1.41,60.58,3.5,6.9
+20261228T1127|stocks|open_same_dir|DIS|CALL|135|2027-01-15,2026-12-28T11:27-05:00,stocks,open_same_dir,DIS,DIS,CALL,135.0,2027-01-15,2.88,135.18,3.5,6.9
+20261228T1127|stocks|same_contract_open|XOM|CALL|162.5|2027-01-15,2026-12-28T11:27-05:00,stocks,same_contract_open,XOM,XOM,CALL,162.5,2027-01-15,3.2,161.16,3.5,6.7
+20261228T1127|stocks|same_contract_open|CVX|CALL|217.5|2027-01-15,2026-12-28T11:27-05:00,stocks,same_contract_open,CVX,CVX,CALL,217.5,2027-01-15,2.31,211.88,3.5,6.2
