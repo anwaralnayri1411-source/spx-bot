@@ -1920,11 +1920,6 @@
    "chart of the day intel s chart tells us something different than earnings"
   ],
   "CVX:CALL": [
-   "oil markets shrug off renewed military escalation in the strait of hormuz",
-   "chevron starts drilling in namibia as offshore activity surges",
-   "crude oil prices surge on concerns over global supply disruptions",
-   "rosneft profits surge 71 on higher oil prices",
-   "why is the oil price rising today",
    "oil prices jump nearly 5 as hormuz tanker incidents fuel supply fears",
    "bitcoin stalls near 61k as israel iran strike report lifts oil",
    "fill ups jet fuel and heating oil 90 000 across these 3 oil majors pays more than 2 500 a year",
@@ -2319,7 +2314,12 @@
    "idaho gas prices in a slight lull according to aaa idaho report",
    "cuba strike chip bill send nasdaq lower",
    "maine heating oil prices continue to fall below 5 per gallon",
-   "boise gas prices average 3 07 per gallon"
+   "boise gas prices average 3 07 per gallon",
+   "campbell county gas prices drop 2 cents as national average slightly declines",
+   "aaa lewiston gas prices sit below 3 as idaho average holds steady",
+   "u s bombing of cuba and further middle east hostilities fail to ignite oil prices",
+   "brazilian real weakness weighs on arabica coffee prices",
+   "stanislaus county gas prices hold steady heading into the new year"
   ],
   "TSLA:CALL": [
    "tesla stock consolidates after potential tesla spacex merger exploration increases uncertainty",
@@ -2403,11 +2403,6 @@
    "tesla turned 1 000 into 30 078 in a decade without ever paying a cash dividend"
   ],
   "XOM:CALL": [
-   "u s economy accelerated this summer despite high gas prices",
-   "shell profits double to 10 8bn as iran war pushes up margin on oil",
-   "wall street falls back and oil prices retreat",
-   "heating oil falls to 3 week low",
-   "earnings call transcript vista oil gas tops revenue in q3 2026 shares slip",
    "europe set to release 42 million barrels of oil for short term relief",
    "uk budget signals wave of new north sea oil and gas drilling",
    "fossilflation war on iran oil shock shows why we need to replace fossil fuels with renewables",
@@ -2802,7 +2797,12 @@
    "gas prices up 21 5 cents per gallon in columbus since last week",
    "cuba strike chip bill send nasdaq lower",
    "maine heating oil prices continue to fall below 5 per gallon",
-   "boise gas prices average 3 07 per gallon"
+   "boise gas prices average 3 07 per gallon",
+   "campbell county gas prices drop 2 cents as national average slightly declines",
+   "aaa lewiston gas prices sit below 3 as idaho average holds steady",
+   "u s bombing of cuba and further middle east hostilities fail to ignite oil prices",
+   "brazilian real weakness weighs on arabica coffee prices",
+   "stanislaus county gas prices hold steady heading into the new year"
   ],
   "JPM:PUT": [
    "bank of america may need a new ceo",
@@ -6339,7 +6339,8 @@
    "what s going on with alphabet stock monday",
    "broadcom marvell or google michael burry picks a winner on nvidia s fall",
    "alphabet inc class c",
-   "amazon stock dips what s going on"
+   "amazon stock dips what s going on",
+   "anthropic jumps 48 in a month buy sell or hold the stock"
   ],
   "PFE:PUT": [
    "medicus pharma unveils capital strategy centered on novel cancer pipeline",
@@ -7257,7 +7258,13 @@
    "us dollar forecast can dxy s 8 rally push bitcoin below 40 000",
    "bitcoin s mining difficulty has fallen 14 6 in 2026 could the unusual mining slowdown affect btc s next recovery",
    "northwise project sees robinhood assets reaching 1 08 trillion",
-   "northwise projects robinhood customer assets will reach 1 08 trillion"
+   "northwise projects robinhood customer assets will reach 1 08 trillion",
+   "btc price analysis these are the levels to watch if the sell off deepens",
+   "bitcoin price on 28 dec at 1 50 pm et prediction odds bitcoin",
+   "bitcoin price on 28 dec at 1 45 pm et prediction odds bitcoin",
+   "bitcoin nupl edges above 0 amid extreme fear is a 60k breakout possible next month",
+   "btc price range on dec 28 2026 at 3pm est crypto prediction market",
+   "bitcoin mining difficulty ends the year lower for the first time as miners struggle to cover power costs"
   ]
  },
  "fired": {
@@ -7293,9 +7300,6 @@
    "down-0.15",
    "down-0.3"
   ],
-  "AMZN:CALL:2027-01-08:280@2026-12-24": [
-   "down-0.15"
-  ],
   "CVX:CALL:2027-01-08:215": [
    "down-0.15",
    "news:us futures slip following strikes on cuba as investors move assets to safe havens",
@@ -7328,20 +7332,10 @@
    "down-0.3"
   ],
   "CVX:CALL:2027-01-15:217.5": [],
-  "INTC:PUT:2027-01-15:56": [
-   "news:intel shares edge lower amid policy changes regarding ai chip exports",
-   "stock1",
-   "down-0.15",
-   "sharp@2026-12-28T13:37-05:00"
-  ],
   "UBER:PUT:2027-01-15:60": []
  },
- "stock_level": {
-  "INTC:PUT:2027-01-15:56": 1
- },
+ "stock_level": {},
  "seen_macro": [
-  "stock market today dow jones s p 500 nasdaq 100 trade mixed as trump backs jensen huang amid china chi",
-  "us cpi and ppi what the latest inflation data means for markets in 2027",
   "how us federal reserve interest rate decisions affect gold prices in tamil nadu",
   "us stock market today nasdaq jumps nearly 1 as nvidia rebounds but dow can t shake off losses",
   "newcleo plc stock price jumps today even after nuclear energy startup market value plunges over 75 per cen",
@@ -7939,10 +7933,11 @@
   "cuba strike chip bill send nasdaq lower",
   "us canada auto tariffs could double to 50 on new year s day as north american supply chain counts down",
   "wall street sees 2027 stock gains but warns of ai rate risks",
-  "trump calls federal reserve most dangerous enemy over rate hikes"
+  "trump calls federal reserve most dangerous enemy over rate hikes",
+  "inflation drops to 13 92 lowest in 6 years",
+  "trump calls federal reserve most dangerous enemy of united states"
  ],
  "sharp": {
-  "HOOD:CALL:2027-01-08:75": 74.22,
-  "INTC:PUT:2027-01-15:56": 57.395
+  "HOOD:CALL:2027-01-08:75": 74.22
  }
 }
