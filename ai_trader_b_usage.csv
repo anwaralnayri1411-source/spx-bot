@@ -1132,3 +1132,6 @@ time,kind,model,input,output,usd,status
 2026-12-28T14:41:03-05:00,agent0,claude-sonnet-5-5,28797,295,0.07494,tool_use
 2026-12-28T14:41:03-05:00,agent1,claude-sonnet-5-5,29502,1072,0.0179,tool_use
 2026-12-28T15:01:04-05:00,agent0,claude-sonnet-5-5,28942,974,0.08209,tool_use
+2026-12-28T16:01:04-05:00,review,claude-sonnet-5-5,13819,191,0.02955,end_turn
+2026-12-28T16:01:04-05:00,agent0,claude-sonnet-5-5,16003,390,0.04391,tool_use
+2026-12-28T16:01:04-05:00,agent_final,claude-sonnet-5-5,10948,1415,0.03605,end_turn
