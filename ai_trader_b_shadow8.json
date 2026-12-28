@@ -1,6 +1,22 @@
 {
  "cash": 845.0,
- "positions": [],
+ "positions": [
+  {
+   "symbol": "SPXW  261228C07415000",
+   "under": "SPX",
+   "side": "CALL",
+   "strike": 7415.0,
+   "expiry": "2026-12-28",
+   "entry": 4.4,
+   "time": "2026-12-28T13:36-05:00",
+   "id": "1228-1336-SPX-CALL-7415",
+   "qty": 1,
+   "stop": 0.0,
+   "target": 0.0,
+   "spx_target": 7435.0,
+   "spx0": 7414.34
+  }
+ ],
  "closed": [
   {
    "symbol": "SPXW  261221C07365000",
@@ -43,7 +59,8 @@
  ],
  "seen": [
   "1221-1035-SPX-CALL-7365",
-  "1222-1005-SPX-PUT-7255"
+  "1222-1005-SPX-PUT-7255",
+  "1228-1336-SPX-CALL-7415"
  ],
  "lost": []
 }
