@@ -1920,12 +1920,6 @@
    "chart of the day intel s chart tells us something different than earnings"
   ],
   "CVX:CALL": [
-   "oil continues to rise amid attacks on vessels in the strait of hormuz",
-   "oil prices set to fall in 2027 as supply surplus widens ing",
-   "indian rupee tumbles due to rising oil prices rallying us dollar",
-   "us oil prices rise above 87 50 as trump ends iran deal pursuit",
-   "crude oil prices today brent nears 96 as hormuz tensions trigger fresh rally can oil cross 100",
-   "current price of oil as of december 2 2026",
    "oil prices extend rally as strait of hormuz shipping attacks push wti above 87 and brent above 96",
    "goldman sachs research warns of deglobalization trap oil and copper price gains now drive only half the investment respo",
    "iran is beating the u s blockade with trucks lpg and ship swaps",
@@ -2319,7 +2313,13 @@
    "oil prices rise as hormuz attacks raise supply risks",
    "current price of oil as of december 29 2026",
    "energy aspects warns of crude oil volatility in 2027",
-   "5 energy stocks that stood out with share buybacks in 2026"
+   "5 energy stocks that stood out with share buybacks in 2026",
+   "uae sees hydrocarbon gdp rise 19 on higher oil output next year",
+   "florida gas prices dip heading into new year s",
+   "oil prices remain high will exxonmobil s upstream business gain",
+   "oil prices hold steady despite tanker attacks",
+   "chevron owners are watching the wrong price",
+   "oil prices stable tuesday morning despite attacks on oil tankers in the middle east"
   ],
   "TSLA:CALL": [
    "tesla stock consolidates after potential tesla spacex merger exploration increases uncertainty",
@@ -2403,12 +2403,6 @@
    "tesla turned 1 000 into 30 078 in a decade without ever paying a cash dividend"
   ],
   "XOM:CALL": [
-   "chevron exceeds forecasts on oil prices swollen fuel making returns",
-   "netherlands manufacturing output prices up 8 3 in september 2026 news and statistics",
-   "strong earnings mask growing struggle with inflation oil prices",
-   "american oil giants see profits soar as wars crimp energy supplies",
-   "exxonmobil beats third quarter profit estimates on refining boom",
-   "u s oil industry earned over 130 billion in profit during iran war",
    "exxonmobil announces third quarter 2026 results",
    "exxon q3 earnings snapshot",
    "bp net profit quadruples as mideast war lifts oil prices",
@@ -2802,7 +2796,13 @@
    "producing olive oil in ja n costs 4 64 per kilogram study finds",
    "energy aspects warns of crude oil volatility in 2027",
    "energy stocks gain ground as oil prices slip",
-   "sensex falls 337 points as rising crude oil prices rattle markets"
+   "sensex falls 337 points as rising crude oil prices rattle markets",
+   "uae sees hydrocarbon gdp rise 19 on higher oil output next year",
+   "florida gas prices dip heading into new year s",
+   "oil prices remain high will exxonmobil s upstream business gain",
+   "exxon mobil is up 30 this year and cnbc s jim lebenthal thinks the energy bull market is just beginning",
+   "oil prices hold steady despite tanker attacks",
+   "oil prices stable tuesday morning despite attacks on oil tankers in the middle east"
   ],
   "JPM:PUT": [
    "bank of america may need a new ceo",
@@ -6353,7 +6353,17 @@
    "alphabet reports cyber intrusion affecting gemini ai model code by investing com",
    "rep lucy mcbath adds to alphabet position again buying up to 50 000",
    "google says cyber attacker breached gemini cloud testing environment",
-   "ionq inc stock ionq opened up by 13 09 on dec 29 facts behind the movement"
+   "ionq inc stock ionq opened up by 13 09 on dec 29 facts behind the movement",
+   "spcx googl amzn meta intc why retail traders couldn t take their eyes off these stocks last week",
+   "the zacks analyst blog highlights anthropic meta platforms alphabet and microsoft",
+   "google discloses cyberattack targeting gemini model testing environment by investing com",
+   "googl google says hackers copied gemini ai model code",
+   "msft vs googl which stock could make you more money in 2027",
+   "google discloses cyberattack targeting gemini model testing environment",
+   "alphabet goog reports hacker attack on gemini test environment visno invest",
+   "what s going on with anthropic stock tuesday",
+   "alphabet googl discloses cyber intrusion into gemini cloud",
+   "will alphabet stock break 290 12 resistance amid ongoing consolidation"
   ],
   "PFE:PUT": [
    "medicus pharma unveils capital strategy centered on novel cancer pipeline",
@@ -7352,7 +7362,13 @@
    "bitcoin price today at 9 55 am et prediction odds bitcoin",
    "bitcoin price on 29 dec at 8 50 am et prediction odds bitcoin",
    "bitcoin price today at 10 00 am et prediction odds bitcoin",
-   "bitcoin price on 29 dec at 9 50 am et prediction odds bitcoin"
+   "bitcoin price on 29 dec at 9 50 am et prediction odds bitcoin",
+   "bitcoin chart reminiscent of past lows what do 4 critical indicators tell us now",
+   "bitcoin price today at 10 10 am et prediction odds bitcoin",
+   "bitcoin price on 29 dec at 9 30 am et prediction odds bitcoin",
+   "weibo corp shs cl a weibf stock price and data",
+   "bitcoin price on 29 dec at 10 15 am et prediction odds bitcoin",
+   "robinhood markets stock highlights crypto expansion in 2026"
   ]
  },
  "fired": {
@@ -7387,38 +7403,21 @@
    "news:bitcoin price tests 50k but hyperliquid whales keep betting against btc",
    "news:bitcoin price update btc struggles to reclaim 50k after us strikes on cuba",
    "news:449 4 million inflows into bitcoin etfs in three trading days ethereum changes direction",
-   "sharp@2026-12-29T09:48-05:00"
+   "sharp@2026-12-29T09:48-05:00",
+   "stock1",
+   "driver"
   ],
   "GOOGL:CALL:2027-01-08:300": [
    "down-0.15",
    "down-0.3",
    "news:google says attacker stole code of two gemini ai models in testing environment breach",
    "news:alphabet reports cyber intrusion affecting gemini ai model code by investing com",
-   "news:google says cyber attacker breached gemini cloud testing environment"
-  ],
-  "CVX:CALL:2027-01-08:215": [
-   "down-0.15",
-   "news:us futures slip following strikes on cuba as investors move assets to safe havens",
-   "news:brent falls to 90 67 as us iran talks loom",
-   "news:oil rises after u s strike on cuba",
-   "news:oil turns lower after us strike on cuba brent wti fall more than 1 a barrel",
-   "news:oil prices fall as investors assess prospects for us iran negotiations",
-   "news:crude oil gold prices fall in early us trade amid geopolitical tensions following us strike on cuba",
-   "news:us stocks fall following u s strikes on cuba pullback in big tech stocks",
-   "news:dow slips 190 points oil prices raise slightly as us strikes cuba",
-   "news:crude oil prices dip on us iran peace hopes",
-   "news:will gas prices rise after us strikes cuba what to know",
-   "up0.25",
-   "news:wti oil retreats below 80 as global surplus fears overshadow geopolitical tensions",
-   "news:trump strikes cuba oil prices fall for now",
-   "news:cuba strike chip bill send nasdaq lower",
-   "news:oil prices slide as us operations shake markets",
-   "news:crude oil prices decline on us iran peace hopes and dollar strength",
-   "news:crude falls as stronger dollar limits gains",
-   "news:oil prices rebound as strait of hormuz tanker attacks renew global supply concerns",
-   "news:oil prices steady though hormuz tanker attacks revive some supply concerns",
-   "news:oil prices rise following hormuz shipping attacks",
-   "news:oil prices rise as hormuz attacks raise supply risks"
+   "news:google says cyber attacker breached gemini cloud testing environment",
+   "news:google discloses cyberattack targeting gemini model testing environment by investing com",
+   "news:googl google says hackers copied gemini ai model code",
+   "news:google discloses cyberattack targeting gemini model testing environment",
+   "news:alphabet goog reports hacker attack on gemini test environment visno invest",
+   "news:alphabet googl discloses cyber intrusion into gemini cloud"
   ],
   "XOM:CALL:2027-01-15:162.5": [
    "news:oil turns lower after us strike on cuba brent wti fall more than 1 a barrel",
@@ -7449,20 +7448,18 @@
   ],
   "UBER:PUT:2027-01-15:60": [
    "down-0.15"
-  ]
+  ],
+  "T:CALL:2027-01-15:23": [],
+  "DIS:CALL:2027-01-15:137": [
+   "down-0.15"
+  ],
+  "CVX:CALL:2027-01-15:220": [],
+  "AVGO:CALL:2027-01-08:425": []
  },
- "stock_level": {},
+ "stock_level": {
+  "HOOD:CALL:2027-01-08:75": 1
+ },
  "seen_macro": [
-  "thousands of us firms are still waiting for trump tariff refunds",
-  "bank of england holds interest rates at 4 against expectations",
-  "china hails us ties after g20 talks despite tensions",
-  "accenture earnings revenue bookings top wall street targets",
-  "2027 market outlook nobody is coming to save wall street sp500",
-  "china says it and the us will work to extend their trade truce",
-  "metals failure to ignite",
-  "us treasury yields rise as 10 year rate nears 4 95 amid oil price gains and inflation concerns hindustan times",
-  "us stock market prediction pre christmas santa claus rally are waiting for wall street investors detail",
-  "fed s hammack says a few more rate hikes needed in 2027",
   "china confirms talks to extend us tariff truce beyond january",
   "ecb readies hike after pound downed by boe rate hold",
   "us stock market today s p 500 futures climb on tech strength and data watch",
@@ -8052,7 +8049,17 @@
   "ashwini vaishnaw s rare rajya sabha outburst after aap s sanjay singh corners centre on rail safety",
   "s p 500 today what investors need to know before the stock market opens",
   "gunfire stone pelting at border mea hits out at bangladesh over hasina row",
-  "us stock market today nvidia bounces after selloff but dow s p 500 barely move at open"
+  "us stock market today nvidia bounces after selloff but dow s p 500 barely move at open",
+  "crude oil prices to decline 20 30 from current levels to 63 72 over next 2 3 quarters report",
+  "us dollar forecast fed set to deliver a dovish rate hike",
+  "gold struggles near 3 600 amid hawkish fed outlook",
+  "opinion gold could bottom well before the fed stops raising rates if it hasn t already",
+  "federal reserve 2027 outlook sticky inflation keeps us interest rates in focus",
+  "dollar edges lower ahead of fed meeting minutes",
+  "us treasury yields head for first year end above 5 since 2001",
+  "u s 10 year yield could log its first year end above 5 since 2001",
+  "gold gains 0 5 as geopolitical tensions offset us rate concerns",
+  "ringgit resilient amid external shocks"
  ],
  "sharp": {
   "HOOD:CALL:2027-01-08:75": 73.49
