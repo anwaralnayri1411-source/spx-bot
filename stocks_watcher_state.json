@@ -477,8 +477,6 @@
    "walmart makes surprising stock buyback move"
   ],
   "UBER:PUT": [
-   "inflamed oil prices send pre markets lower",
-   "uber to use chatgpt work for more than 30k employees openai private",
    "uber technologies stock bernstein keeps buy rating for uber technologies stock at usd 95 00",
    "us stocks starting with u complete list",
    "uber uber rolls out chatgpt work to 30 000 employees amid stoc",
@@ -876,7 +874,9 @@
    "uber co founder travis kalanick takes aim at anthropic warns ai safety rules could create ai overlord class",
    "a 2 billion fund bought these 3 stocks last quarter",
    "meta uber how platform giants turn users into profits",
-   "a billionaire is selling uber citigroup alibaba and meta stocks time to buy"
+   "a billionaire is selling uber citigroup alibaba and meta stocks time to buy",
+   "the ceo of uber gave one life changing tip to the head of godaddy but is it actually good advice",
+   "uber technologies stock kingdom holding sells part of stake"
   ],
   "DIS:CALL": [
    "skydance rises 5 as steep post merger slide pauses disney gains 2 netflix slips",
@@ -1920,10 +1920,6 @@
    "chart of the day intel s chart tells us something different than earnings"
   ],
   "CVX:CALL": [
-   "oil prices extend rally as strait of hormuz shipping attacks push wti above 87 and brent above 96",
-   "goldman sachs research warns of deglobalization trap oil and copper price gains now drive only half the investment respo",
-   "iran is beating the u s blockade with trucks lpg and ship swaps",
-   "canadian dollar picks up from lows fuelled by higher oil prices",
    "tariffs oil and interest rates changes to cool inflation",
    "california says a berkshire hathaway company rigged gas prices in 2023 now it s suin",
    "gas prices fall below 3 50 a gallon for first time in nearly 9 months",
@@ -2319,7 +2315,11 @@
    "oil prices remain high will exxonmobil s upstream business gain",
    "oil prices hold steady despite tanker attacks",
    "chevron owners are watching the wrong price",
-   "oil prices stable tuesday morning despite attacks on oil tankers in the middle east"
+   "oil prices stable tuesday morning despite attacks on oil tankers in the middle east",
+   "uae s economy to surge 9 4 in 2027 as oil output jumps",
+   "drivers see relief at the pump as gas prices fall 48 cents",
+   "worcester average gas price drops 5 cents in a week to 3 36",
+   "chevron stock rises as buyer support offsets overbought signals"
   ],
   "TSLA:CALL": [
    "tesla stock consolidates after potential tesla spacex merger exploration increases uncertainty",
@@ -2403,9 +2403,6 @@
    "tesla turned 1 000 into 30 078 in a decade without ever paying a cash dividend"
   ],
   "XOM:CALL": [
-   "exxonmobil announces third quarter 2026 results",
-   "exxon q3 earnings snapshot",
-   "bp net profit quadruples as mideast war lifts oil prices",
    "middle east conflict oil prices spike again as more vessels set ablaze in the persian gulf",
    "chevron s earnings will show how it s spending its windfall",
    "exxonmobil posts strong q3 earnings and shareholder returns",
@@ -2802,7 +2799,10 @@
    "oil prices remain high will exxonmobil s upstream business gain",
    "exxon mobil is up 30 this year and cnbc s jim lebenthal thinks the energy bull market is just beginning",
    "oil prices hold steady despite tanker attacks",
-   "oil prices stable tuesday morning despite attacks on oil tankers in the middle east"
+   "oil prices stable tuesday morning despite attacks on oil tankers in the middle east",
+   "uae s economy to surge 9 4 in 2027 as oil output jumps",
+   "drivers see relief at the pump as gas prices fall 48 cents",
+   "worcester average gas price drops 5 cents in a week to 3 36"
   ],
   "JPM:PUT": [
    "bank of america may need a new ceo",
@@ -6363,7 +6363,8 @@
    "alphabet goog reports hacker attack on gemini test environment visno invest",
    "what s going on with anthropic stock tuesday",
    "alphabet googl discloses cyber intrusion into gemini cloud",
-   "will alphabet stock break 290 12 resistance amid ongoing consolidation"
+   "will alphabet stock break 290 12 resistance amid ongoing consolidation",
+   "alphabet stock price prediction what could googl be worth by 2030"
   ],
   "PFE:PUT": [
    "medicus pharma unveils capital strategy centered on novel cancer pipeline",
@@ -6470,7 +6471,8 @@
    "broadcom stock the spacex rumor is out the ai story is not",
    "lenders press openai harder broadcom is the real loser as it reportedly backstops the chip financing",
    "tsmc vs broadcom stock setup analysis heading into 2027",
-   "broadcom stock analysis trades at 383 61 down 4 05"
+   "broadcom stock analysis trades at 383 61 down 4 05",
+   "broadcom s 2028 earnings power is still being underestimated nasdaq avgo"
   ],
   "MSFT:PUT": [
    "why is microsoft stock sliding today",
@@ -6926,7 +6928,8 @@
    "musk says the rest of telecom will lag spacex s growth even ericsson s ceo seems to agree",
    "ast spacemobile slides 5 despite an fcc plan that could open up to 482 mhz more spectrum for satellite to phone service",
    "5 telecom stocks to connect your portfolio into 2027",
-   "her father gave her 6 626 of at t stock between 1955 and 1962 she reinvested the dividends and kept every spinoff by 199"
+   "her father gave her 6 626 of at t stock between 1955 and 1962 she reinvested the dividends and kept every spinoff by 199",
+   "ast spacemobile stock rebounds after multi day decline"
   ],
   "BA:CALL": [
    "boeing stock price today ba rises to 172 76",
@@ -7368,7 +7371,14 @@
    "bitcoin price on 29 dec at 9 30 am et prediction odds bitcoin",
    "weibo corp shs cl a weibf stock price and data",
    "bitcoin price on 29 dec at 10 15 am et prediction odds bitcoin",
-   "robinhood markets stock highlights crypto expansion in 2026"
+   "robinhood markets stock highlights crypto expansion in 2026",
+   "is buying the bitcoin dip a myth vaneck ran the numbers on five crashes",
+   "why bitcoin missed the ai rally in 2026 but kept the pain",
+   "btc news kazakhstan starts adding locally mined bitcoin to state crypto reserve",
+   "peter schiff sees a disaster brewing at microstrategy after latest bitcoin move",
+   "kazakhstan s crypto reserve gets bitcoin the power bill comes first",
+   "when could bitcoin realistically trade above 70 000 again",
+   "robinhood fell 33 5 in 2026 as customers poured in 82 4 billion sell or load up"
   ]
  },
  "fired": {
@@ -7407,18 +7417,6 @@
    "stock1",
    "driver"
   ],
-  "GOOGL:CALL:2027-01-08:300": [
-   "down-0.15",
-   "down-0.3",
-   "news:google says attacker stole code of two gemini ai models in testing environment breach",
-   "news:alphabet reports cyber intrusion affecting gemini ai model code by investing com",
-   "news:google says cyber attacker breached gemini cloud testing environment",
-   "news:google discloses cyberattack targeting gemini model testing environment by investing com",
-   "news:googl google says hackers copied gemini ai model code",
-   "news:google discloses cyberattack targeting gemini model testing environment",
-   "news:alphabet goog reports hacker attack on gemini test environment visno invest",
-   "news:alphabet googl discloses cyber intrusion into gemini cloud"
-  ],
   "XOM:CALL:2027-01-15:162.5": [
    "news:oil turns lower after us strike on cuba brent wti fall more than 1 a barrel",
    "news:oil prices fall as investors assess prospects for us iran negotiations",
@@ -7453,23 +7451,17 @@
   "DIS:CALL:2027-01-15:137": [
    "down-0.15"
   ],
-  "CVX:CALL:2027-01-15:220": [],
-  "AVGO:CALL:2027-01-08:425": []
+  "CVX:CALL:2027-01-15:220": [
+   "down-0.15"
+  ],
+  "AVGO:CALL:2027-01-08:425": [
+   "down-0.15"
+  ]
  },
  "stock_level": {
   "HOOD:CALL:2027-01-08:75": 1
  },
  "seen_macro": [
-  "china confirms talks to extend us tariff truce beyond january",
-  "ecb readies hike after pound downed by boe rate hold",
-  "us stock market today s p 500 futures climb on tech strength and data watch",
-  "talking points for turbulent times jobs growth inflation and market volatility",
-  "no return to pre trump tariffs biden era official says trump s trade policy could outlast his presidency",
-  "why bessent warned the fed against over tightening and what it means for china",
-  "why commodity prices are on a long term upward trend",
-  "the u s china trade truce is only a temporary peace",
-  "fed s austan goolsbee warns demand driven inflation could force more aggressive rate hikes",
-  "wall st set to rise at open as chip rally rolls on lutnick nvidia testimony awaited",
   "fed s hammack a few more rate hikes needed",
   "major banks raise 2026 brent crude forecast to 90 40 wsj survey",
   "share market today nifty 50 bank nifty dec 17 2026",
@@ -8059,7 +8051,17 @@
   "us treasury yields head for first year end above 5 since 2001",
   "u s 10 year yield could log its first year end above 5 since 2001",
   "gold gains 0 5 as geopolitical tensions offset us rate concerns",
-  "ringgit resilient amid external shocks"
+  "ringgit resilient amid external shocks",
+  "global oil crisis where does azerbaijan s line of defense run",
+  "gold rebounds 0 7 to 3 618 ahead of federal reserve minutes",
+  "wall street opens mostly lower as declines in travel and tech stocks weigh on market",
+  "dollar pauses after rally as investors take cuba strike in stride",
+  "gold falls below 3600 dollars as treasury yields rise",
+  "wall street inches lower in holiday shortened week sp500",
+  "is nvidia the biggest bargain in the stock market right now",
+  "gold price steady as traders eye fed minutes firm dollar yields cap gains",
+  "the best and worst investments of 2026",
+  "x factor for 2026 plus what to look for in 2027 dr don stammer ashley owen"
  ],
  "sharp": {
   "HOOD:CALL:2027-01-08:75": 73.49
