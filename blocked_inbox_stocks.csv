@@ -4302,3 +4302,7 @@ id,time,project,tag,sym,root,side,strike,exp,entry,spot,edge,strength
 20261229T1512|stocks|market_against|T|CALL|23|2027-01-15,2026-12-29T15:12-05:00,stocks,market_against,T,T,CALL,23.0,2027-01-15,1.58,24.43,4.5,7.5
 20261229T1512|stocks|chase_em|UBER|PUT|58|2027-01-15,2026-12-29T15:12-05:00,stocks,chase_em,UBER,UBER,PUT,58.0,2027-01-15,1.19,59.09,4.5,7.0
 20261229T1512|stocks|market_against|CVX|CALL|220|2027-01-15,2026-12-29T15:12-05:00,stocks,market_against,CVX,CVX,CALL,220.0,2027-01-15,2.57,215.11,4.5,7.2
+20261229T1527|stocks|market_against|DIS|CALL|138|2027-01-15,2026-12-29T15:27-05:00,stocks,market_against,DIS,DIS,CALL,138.0,2027-01-15,1.6,135.56,5.0,7.0
+20261229T1527|stocks|market_against|T|CALL|23|2027-01-15,2026-12-29T15:27-05:00,stocks,market_against,T,T,CALL,23.0,2027-01-15,1.56,24.41,4.5,7.5
+20261229T1527|stocks|chase_em|UBER|PUT|58|2027-01-15,2026-12-29T15:27-05:00,stocks,chase_em,UBER,UBER,PUT,58.0,2027-01-15,1.13,59.11,4.5,7.0
+20261229T1527|stocks|market_against|CVX|CALL|217.5|2027-01-15,2026-12-29T15:27-05:00,stocks,market_against,CVX,CVX,CALL,217.5,2027-01-15,3.45,215.05,4.5,7.5
