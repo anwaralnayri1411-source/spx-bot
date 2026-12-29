@@ -477,7 +477,6 @@
    "walmart makes surprising stock buyback move"
   ],
   "UBER:PUT": [
-   "analysts are bullish on top communication services stocks meta platforms meta at t t",
    "doordash stock goldman sachs adjusts target to usd 280 for doordash stock",
    "uber technologies stock november 4 results carry usd 0 94 estimate for uber technologies stock",
    "uber technologies inc ut81 f stock price news quote and history",
@@ -876,7 +875,8 @@
    "most active s p 500 stocks fall on december 29 nvidia leads volume",
    "saudi prince alwaleed sells 2 billion in global stocks",
    "prince alwaleed s firm sold 2 billion in stocks including meta and citi should you follow",
-   "saudi prince alwaleed s kingdom holding offloads 2 billion in global stocks trims meta and uber"
+   "saudi prince alwaleed s kingdom holding offloads 2 billion in global stocks trims meta and uber",
+   "prince alwaleed sells 2 billion in stocks for new investments"
   ],
   "DIS:CALL": [
    "skydance rises 5 as steep post merger slide pauses disney gains 2 netflix slips",
@@ -1918,14 +1918,11 @@
    "cathie wood s flagship ark fund boosted its taiwan semiconductor stake 29 in two weeks the stock is up 15 this year",
    "amd ceo lisa su sold 16 million of stock earlier this month shares are still up 120 this year despite a 7 weekly slide",
    "chart of the day intel s chart tells us something different than earnings",
-   "intel intc shares slip as options traders turn bearish"
+   "intel intc shares slip as options traders turn bearish",
+   "dear intel stock fans mark your calendars for january 1",
+   "intel stock nasdaq intc slips amid ssd writing reports with optional programs"
   ],
   "CVX:CALL": [
-   "who pays for the middle east s energy insecurity",
-   "oil growing supply surplus points to lower prices in 2027 ing",
-   "oil extends rally as attacks on gulf shipping mount",
-   "oil prices climb despite crude inventory build",
-   "beloved pa gas station chain among those sued over ai price fixing",
    "gas beef coffee prices most likely to fall next",
    "major gas station chains fixed fuel prices with ai lawsuit claims",
    "palm oil prices rise over 3 amid stronger crude oil prices and a weaker ringgit",
@@ -2320,7 +2317,12 @@
    "how long could cuba hold out against a us invasion",
    "what comes next for cuba after the u s strikes on havana",
    "tsx today suncor stock inches closer to 100 even as oil prices slide below us 80",
-   "fresh hormuz tanker attacks fail to lift oil prices"
+   "fresh hormuz tanker attacks fail to lift oil prices",
+   "area gas prices edge lower heading into the new year",
+   "could u s strikes on cuba impact gas prices what drivers need to know",
+   "us sanctions failed to stop singapore businessman from aiding iran s oil trade wsj",
+   "some russian crude sells below 50 a barrel while brent trades near 90",
+   "renewables are cutting power prices but europe still has a gas problem"
   ],
   "TSLA:CALL": [
    "tesla stock consolidates after potential tesla spacex merger exploration increases uncertainty",
@@ -2919,18 +2921,6 @@
    "j p morgan asset management launches jpmorgan u s analyst etf juse on nasdaq"
   ],
   "COIN:PUT": [
-   "xrp etf inflows defy crypto s quantum scare",
-   "bitcoin slips to 19th largest asset with a 1 002 trillion market cap",
-   "as bitcoin price falls investors can get a tax break but there are key things to know",
-   "bitcoin falls under 49 000 for the first time since february 2024 as liquidations top 1 billion",
-   "strategy coinbase raised to neutral from sell at monness crespi hardt mstr nasdaq",
-   "monness upgrades strategy stock to neutral after bitcoin driven decline",
-   "microstrategy extends losses to nearly 10 as bitcoin paper losses near 20 8 billion",
-   "already halved why is bitcoin down again today is this the worst of it",
-   "december 4 2026 btc price at 1 pm cst on dec 4 2026 crypto prediction market",
-   "bitcoin price drops below 50 000 amid market sell off",
-   "can crypto withstand higher interest rates what another fed rate hike could mean for bitcoin ethereum and xrp",
-   "coinbase sank 10 as encryption fears hit bitcoin jefferies sees 55 upside from here",
    "bitcoin faces a race against time to prepare for quantum threat",
    "standard chartered halves bitcoin price targets as btc crashes below 49k",
    "standard chartered slashes bitcoin forecast to 60 000 on quantum fears",
@@ -3318,7 +3308,19 @@
    "saylor s strategy spent 10 times more buying back preferred stock than buying bitcoin",
    "hype price on dec 29 2026 at 2pm est crypto prediction market",
    "bitcoin price prediction rally hits exhaustion phase as btc rejects move above 50k",
-   "u s judge blocks cftc approval of stock perpetuals suspending contracts at coinbase kalshi"
+   "u s judge blocks cftc approval of stock perpetuals suspending contracts at coinbase kalshi",
+   "court halts single stock perp trading on kalshi coinbase",
+   "bitcoin price today at 2 50 pm et prediction odds bitcoin",
+   "bitcoin price on 29 dec at 2 45 pm et prediction odds bitcoin",
+   "gemini ai predicts stellar s price for the next six months",
+   "bitcoin price today at 3 00 pm et prediction odds bitcoin",
+   "judge blocks coinbase and kalshi stock perps what happens to open trades",
+   "crypto liquidations hit 258 million as longs overtake shorts within two hours",
+   "bitcoin supply aged six to 12 months fell by nearly 585 000 btc in 30 days",
+   "gas still drives european power prices despite cheaper renewables analysis finds",
+   "bitcoin price today at 3 05 pm et prediction odds bitcoin",
+   "judge blocks cftc approval of single stock perpetuals on kalshi coinbase",
+   "glassnode says bitcoin is rebounding faster than in past selloffs but may retest low within three months"
   ],
   "HOOD:PUT": [
    "bitcoin falls below 47 000 as traders price in more fed rate hikes",
@@ -6487,7 +6489,9 @@
    "openai reportedly missed its q4 targets which of the top 3 ai infrastructure stocks coreweave nasdaq crwv oracle nyse or",
    "broadcom stock at 399 23 below 400 80 daily pivot",
    "wall street 2027 stock picks msft target implies 40 upside",
-   "broadcom avgo what is behind the fresh attention"
+   "broadcom avgo what is behind the fresh attention",
+   "if openai missed its q4 targets as reported which of these top 3 ai infrastructure stocks has the most at stake coreweav",
+   "the 5 best semiconductor etfs for 2027"
   ],
   "MSFT:PUT": [
    "why is microsoft stock sliding today",
@@ -7403,16 +7407,6 @@
   ]
  },
  "fired": {
-  "CVX:CALL:2027-01-15:217.5": [
-   "news:oil prices steady though hormuz tanker attacks revive supply concerns",
-   "up0.25",
-   "news:hormuz tensions keep brent above 90 into year end",
-   "news:dollar strength and robust middle east crude supplies weigh on oil prices",
-   "news:russian oil prices fall below 50 per barrel for first time in six months media",
-   "news:german shares edge higher as gulf tensions lift oil prices",
-   "news:russian urals crude is selling at its steepest discount since 2022 more than 40 a barrel below benchmark oil prices",
-   "news:oil prices decline despite renewed attacks on tankers in the middle east"
-  ],
   "UBER:PUT:2027-01-15:60": [
    "down-0.15",
    "up0.25",
@@ -7426,26 +7420,17 @@
    "stock1",
    "news:broadcom stock scored an upgrade from erste group as ai sales explode"
   ],
-  "COIN:PUT:2027-01-08:90": [
-   "news:coinbase 87 56m christmas theft followed 19 months of tests across rival platforms",
-   "news:btig issues a cautious note on coinbase stock",
-   "news:btig lowered its price target for coinbase shares by nearly a third following the crypto exchange s hack",
-   "news:court temporarily blocks single stock perp trading on coinbase kalshi report",
-   "news:judge blocks u s approval of single stock bets on kalshi coinbase and bitnomial",
-   "news:federal judge blocks cftc approval of single stock perpetuals from kalshi bitnomial and coinbase",
-   "news:btig cuts coinbase coin stock price target for 2027 by nearly 30",
-   "news:u s judge blocks cftc approval of stock perpetuals suspending contracts at coinbase kalshi"
+  "COIN:PUT:2027-01-15:90": [
+   "sharp@2026-12-29T14:59-05:00",
+   "stock1"
   ],
-  "CVX:CALL:2027-01-15:220@2026-12-29": [],
-  "COIN:PUT:2027-01-15:90": [],
   "INTC:PUT:2027-01-15:57": []
  },
  "stock_level": {
-  "AVGO:CALL:2027-01-08:425": 1
+  "AVGO:CALL:2027-01-08:425": 1,
+  "COIN:PUT:2027-01-15:90": 1
  },
  "seen_macro": [
-  "president trump s 4 march tariffs against canada mexico and china",
-  "micron downgraded dollar general upgraded wall street s top analyst calls",
   "fed loosened tremendously the same week it raised rates and inflation is baked in the cake steve hanke",
   "beijing says it s working on extending trade truce with the us abc news",
   "fitch sees 55 brent in 2027 if regional conflict ends quickly",
@@ -8043,7 +8028,11 @@
   "the chinese car ban",
   "key questions facing the federal reserve in 2027 from inflation to interest rates",
   "fed minutes will offer clues on possible january rate hike",
-  "us stocks slide as ai regulation fears google gemini code breach and fed rate hike bets weigh on tech"
+  "us stocks slide as ai regulation fears google gemini code breach and fed rate hike bets weigh on tech",
+  "dallas fed survey shows rising loan repayment problems at us regional banks",
+  "stock market today dow edges up 34 points as s p 500 and nasdaq slip tech stays under pressure"
  ],
- "sharp": {}
+ "sharp": {
+  "COIN:PUT:2027-01-15:90": 95.855
+ }
 }
