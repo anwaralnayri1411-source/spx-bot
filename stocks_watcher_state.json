@@ -1920,7 +1920,8 @@
    "chart of the day intel s chart tells us something different than earnings",
    "intel intc shares slip as options traders turn bearish",
    "dear intel stock fans mark your calendars for january 1",
-   "intel stock nasdaq intc slips amid ssd writing reports with optional programs"
+   "intel stock nasdaq intc slips amid ssd writing reports with optional programs",
+   "intel nasdaq intc feels the squeeze as export rules cap its ai chip sales"
   ],
   "CVX:CALL": [
    "gas beef coffee prices most likely to fall next",
@@ -2921,12 +2922,6 @@
    "j p morgan asset management launches jpmorgan u s analyst etf juse on nasdaq"
   ],
   "COIN:PUT": [
-   "bitcoin faces a race against time to prepare for quantum threat",
-   "standard chartered halves bitcoin price targets as btc crashes below 49k",
-   "standard chartered slashes bitcoin forecast to 60 000 on quantum fears",
-   "bitcoin sank toward 50 000 gold jumped 352 is 5 000 next for gold",
-   "bitcoin falls under 50 000 on mounting encryption security concerns",
-   "morgan stanley sends sharp warning on circle coinbase",
    "crypto fear and greed index sinks to a record low of 4",
    "btc price prediction standard chartered cuts 2030 target",
    "strategy drops out of the top 300 us companies as market cap slides to 27 5 billion",
@@ -3320,7 +3315,13 @@
    "gas still drives european power prices despite cheaper renewables analysis finds",
    "bitcoin price today at 3 05 pm et prediction odds bitcoin",
    "judge blocks cftc approval of single stock perpetuals on kalshi coinbase",
-   "glassnode says bitcoin is rebounding faster than in past selloffs but may retest low within three months"
+   "glassnode says bitcoin is rebounding faster than in past selloffs but may retest low within three months",
+   "us judge blocks kalshi coinbase stock perpetuals",
+   "cftc overstepped in approving stock perps judge rules halting kalshi and coinbase bets",
+   "when will bitcoin price hit 100 000 again",
+   "the world s biggest bitcoin etf has given up all its gains is it time to buy or is the quantum risk too great",
+   "us judge halts cftc approval of stock perps on kalshi coinbase",
+   "bitcoin price on 29 dec at 10 45 am et prediction odds bitcoin"
   ],
   "HOOD:PUT": [
    "bitcoin falls below 47 000 as traders price in more fed rate hikes",
@@ -7422,7 +7423,10 @@
   ],
   "COIN:PUT:2027-01-15:90": [
    "sharp@2026-12-29T14:59-05:00",
-   "stock1"
+   "stock1",
+   "news:us judge blocks kalshi coinbase stock perpetuals",
+   "news:cftc overstepped in approving stock perps judge rules halting kalshi and coinbase bets",
+   "news:us judge halts cftc approval of stock perps on kalshi coinbase"
   ],
   "INTC:PUT:2027-01-15:57": []
  },
@@ -7431,7 +7435,6 @@
   "COIN:PUT:2027-01-15:90": 1
  },
  "seen_macro": [
-  "fed loosened tremendously the same week it raised rates and inflation is baked in the cake steve hanke",
   "beijing says it s working on extending trade truce with the us abc news",
   "fitch sees 55 brent in 2027 if regional conflict ends quickly",
   "fed issues dark message on rising us interest rates it s just beginning don t leave cash in the wrong place in 2027",
@@ -8030,7 +8033,8 @@
   "fed minutes will offer clues on possible january rate hike",
   "us stocks slide as ai regulation fears google gemini code breach and fed rate hike bets weigh on tech",
   "dallas fed survey shows rising loan repayment problems at us regional banks",
-  "stock market today dow edges up 34 points as s p 500 and nasdaq slip tech stays under pressure"
+  "stock market today dow edges up 34 points as s p 500 and nasdaq slip tech stays under pressure",
+  "soybeans climb after china scoops up cargoes to near us pledge"
  ],
  "sharp": {
   "COIN:PUT:2027-01-15:90": 95.855
