@@ -1920,9 +1920,6 @@
    "chart of the day intel s chart tells us something different than earnings"
   ],
   "CVX:CALL": [
-   "diesel prices extend november decline as strait of hormuz tensions resurface",
-   "higher oil prices lift canadian dollar from lows",
-   "oil price forecast can brent reach 100 as strait of hormuz tensions escalate",
    "oil prices extend gains on shipping attacks in strait of hormuz",
    "crude oil price forecast rising inventories threaten the recovery",
    "europe depletes gas reserves at decade high rate raising price shock risks",
@@ -2319,7 +2316,10 @@
    "what s ahead for the energy market in 2027",
    "german shares edge higher as gulf tensions lift oil prices",
    "oil market hesitates as cushing crude inventories rebound",
-   "commentary which key trends will define energy markets in 2027"
+   "commentary which key trends will define energy markets in 2027",
+   "us airstrike on cuba could affect stocks oil prices and retirement accounts what experts say",
+   "egypt s january crude oil imports jump 48 amid rising costs",
+   "brent near 90 russian oil below 50 as discounts hit records"
   ],
   "TSLA:CALL": [
    "tesla stock consolidates after potential tesla spacex merger exploration increases uncertainty",
@@ -2403,9 +2403,6 @@
    "tesla turned 1 000 into 30 078 in a decade without ever paying a cash dividend"
   ],
   "XOM:CALL": [
-   "exxonmobil xom advances production amid rising energy demand i",
-   "exxonmobil xom raises quarterly dividend 3 9 amid strong earnings beat",
-   "exxon rises after posting q3 earnings topper on record refining haul xom nyse",
    "as war driven fuel prices drive up cost of travel will it matter during the holidays",
    "indian rupee bounces back strongly despite rallying oil prices",
    "indian oil s q2 profit nearly triples on lpg compensation",
@@ -2802,7 +2799,10 @@
    "what s ahead for the energy market in 2027",
    "german shares edge higher as gulf tensions lift oil prices",
    "oil market hesitates as cushing crude inventories rebound",
-   "commentary which key trends will define energy markets in 2027"
+   "commentary which key trends will define energy markets in 2027",
+   "us airstrike on cuba could affect stocks oil prices and retirement accounts what experts say",
+   "egypt s january crude oil imports jump 48 amid rising costs",
+   "brent near 90 russian oil below 50 as discounts hit records"
   ],
   "JPM:PUT": [
    "bank of america may need a new ceo",
@@ -2918,10 +2918,6 @@
    "j p morgan asset management launches jpmorgan u s analyst etf juse on nasdaq"
   ],
   "COIN:PUT": [
-   "strategy and other crypto stocks slide as bitcoin nears 50k",
-   "standard chartered halves long term bitcoin forecasts",
-   "mark cuban turns bearish on bitcoin but holds millions just in case",
-   "coinbase global upgraded by monness crespi hardt",
    "standard chartered halves long term bitcoin forecasts btc usd cryptocurrency",
    "bitcoin price tests 50k as analysts say markets are misreading quantum threats",
    "standard chartered halves bitcoin targets through 2030 on ai quantum fears",
@@ -3317,7 +3313,11 @@
    "bitcoin tops one million daily transactions for the first time",
    "bitcoin price today at 12 10 pm et prediction odds bitcoin",
    "bitcoin price forecast btc usd 48 311 55 000 upside target on 449m etf inflow streak and 5 1 yield",
-   "analyst sees bitcoin hitting 80k in 2027 but there s a catch"
+   "analyst sees bitcoin hitting 80k in 2027 but there s a catch",
+   "bitcoin faces growing exposure to ai stock volatility and global liquidity risks in 2027 moon pursuit capital",
+   "coinbase 87 56m christmas theft followed 19 months of tests across rival platforms",
+   "could institutional investors own enough xrp to change how its price behaves",
+   "bitcoin price on 29 dec at 12 30 pm et prediction odds bitcoin"
   ],
   "HOOD:PUT": [
    "bitcoin falls below 47 000 as traders price in more fed rate hikes",
@@ -7417,7 +7417,8 @@
    "news:hormuz tensions keep brent above 90 into year end",
    "news:dollar strength and robust middle east crude supplies weigh on oil prices",
    "news:russian oil prices fall below 50 per barrel for first time in six months media",
-   "news:german shares edge higher as gulf tensions lift oil prices"
+   "news:german shares edge higher as gulf tensions lift oil prices",
+   "news:brent near 90 russian oil below 50 as discounts hit records"
   ],
   "CVX:CALL:2027-01-15:217.5": [
    "news:oil prices steady though hormuz tanker attacks revive supply concerns",
@@ -7439,15 +7440,14 @@
    "down-0.3",
    "stock1"
   ],
-  "COIN:PUT:2027-01-08:90": []
+  "COIN:PUT:2027-01-08:90": [
+   "news:coinbase 87 56m christmas theft followed 19 months of tests across rival platforms"
+  ]
  },
  "stock_level": {
   "AVGO:CALL:2027-01-08:425": 1
  },
  "seen_macro": [
-  "bank of england holds rate at 4 despite hike expectations",
-  "cantor says don t sleep on nvidia but this firm sees nvda stock at just 100",
-  "lula brings brazil mexico and canada together amid trump tariffs",
   "stock market highlights sensex ends flat nifty at 25 660 trent itc gain infosys wipro drag",
   "in more than 60 categories under cpi retail inflation is higher in rural areas report",
   "ecb raises interest rates for third time in 2026 amid iran war energy inflation",
@@ -8044,7 +8044,10 @@
   "rand faces fresh pressure as dollar hits 21 month high and gold slides",
   "canadian dollar slips amid falling oil prices and fed boc policy divergence",
   "trump rejects ai chip bill and questions taiwan status",
-  "wall st slips as ai jitters rising yields curb risk appetite"
+  "wall st slips as ai jitters rising yields curb risk appetite",
+  "1 unstoppable ai stock that could soar by 59 in 2027 according to wall street",
+  "s p 500 closed for christmas at 7 430 93 after 1 8 weekly gain what to expect on monday when wall street reopens",
+  "gold slides to one month low as hawkish fed outlook weighs"
  ],
  "sharp": {}
 }
