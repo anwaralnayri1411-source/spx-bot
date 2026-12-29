@@ -477,12 +477,6 @@
    "walmart makes surprising stock buyback move"
   ],
   "UBER:PUT": [
-   "best large cap dip buys at t leads on earnings beat and rising estimates",
-   "costco turned 1 000 into 8 018 in ten years while the s p 500 delivered 3 564",
-   "uber rolls chatgpt work to all 30 000 employees the unpriced labor benchmark",
-   "kohl s adds a new way to shop just in time for the holidays",
-   "uber technologies inc estimates nyse uber",
-   "uber s september 2026 layoffs affected around 3 300 employees globally including an estimated 200 250 in india laid off ",
    "analysts are bullish on top communication services stocks meta platforms meta at t t",
    "doordash stock goldman sachs adjusts target to usd 280 for doordash stock",
    "uber technologies stock november 4 results carry usd 0 94 estimate for uber technologies stock",
@@ -876,7 +870,13 @@
    "uber technologies slips modestly in subdued trading session",
    "industrial stocks to keep an eye on december 29th",
    "why is uber stock sliding today by investing com",
-   "why is uber stock sliding today"
+   "why is uber stock sliding today",
+   "uber shares fall as kingdom holding discloses partial stake sale",
+   "uber shares drop as saudi investor sells stake amid 2 07b divestiture",
+   "most active s p 500 stocks fall on december 29 nvidia leads volume",
+   "saudi prince alwaleed sells 2 billion in global stocks",
+   "prince alwaleed s firm sold 2 billion in stocks including meta and citi should you follow",
+   "saudi prince alwaleed s kingdom holding offloads 2 billion in global stocks trims meta and uber"
   ],
   "DIS:CALL": [
    "skydance rises 5 as steep post merger slide pauses disney gains 2 netflix slips",
@@ -1917,10 +1917,10 @@
    "intel shares edge lower amid policy changes regarding ai chip exports",
    "cathie wood s flagship ark fund boosted its taiwan semiconductor stake 29 in two weeks the stock is up 15 this year",
    "amd ceo lisa su sold 16 million of stock earlier this month shares are still up 120 this year despite a 7 weekly slide",
-   "chart of the day intel s chart tells us something different than earnings"
+   "chart of the day intel s chart tells us something different than earnings",
+   "intel intc shares slip as options traders turn bearish"
   ],
   "CVX:CALL": [
-   "oil prices rise as hormuz attacks outweigh supply glut fears",
    "who pays for the middle east s energy insecurity",
    "oil growing supply surplus points to lower prices in 2027 ing",
    "oil extends rally as attacks on gulf shipping mount",
@@ -2319,7 +2319,8 @@
    "oil dips on iran war fatigue but alarm sounds on potential new cuba u s waterway choke point",
    "how long could cuba hold out against a us invasion",
    "what comes next for cuba after the u s strikes on havana",
-   "tsx today suncor stock inches closer to 100 even as oil prices slide below us 80"
+   "tsx today suncor stock inches closer to 100 even as oil prices slide below us 80",
+   "fresh hormuz tanker attacks fail to lift oil prices"
   ],
   "TSLA:CALL": [
    "tesla stock consolidates after potential tesla spacex merger exploration increases uncertainty",
@@ -2918,13 +2919,6 @@
    "j p morgan asset management launches jpmorgan u s analyst etf juse on nasdaq"
   ],
   "COIN:PUT": [
-   "bitcoin defends 50k as stocks ignore us jobs miss over nvidia woes",
-   "bitcoin crashes below 50k as crypto fear hits record low what s next",
-   "mstr coin stocks get upgrades on potential bitcoin bottom but monness crespi says macro cycle likely subsumes any recove",
-   "bitcoin crashes below 50k mstr coin stocks get upgrades as monness crespi calling potential bottom on btc",
-   "how much financial cushion does strategy have after bitcoin s crash below 52 000",
-   "bitcoin down to 51 000 is not entirely rational finance exec says",
-   "191 672 traders liquidated for 991m as bitcoin drops below 50k",
    "xrp etf inflows defy crypto s quantum scare",
    "bitcoin slips to 19th largest asset with a 1 002 trillion market cap",
    "as bitcoin price falls investors can get a tax break but there are key things to know",
@@ -3317,7 +3311,14 @@
    "bitcoin price on 29 dec at 1 45 pm et prediction odds bitcoin",
    "bitcoin price today at 1 50 pm et prediction odds bitcoin",
    "court temporarily blocks single stock perp trading on coinbase kalshi report",
-   "bitcoin rebounds swiftly to 40 8k lows on high monthly volume but remain cautious"
+   "bitcoin rebounds swiftly to 40 8k lows on high monthly volume but remain cautious",
+   "judge blocks u s approval of single stock bets on kalshi coinbase and bitnomial",
+   "federal judge blocks cftc approval of single stock perpetuals from kalshi bitnomial and coinbase",
+   "btig cuts coinbase coin stock price target for 2027 by nearly 30",
+   "saylor s strategy spent 10 times more buying back preferred stock than buying bitcoin",
+   "hype price on dec 29 2026 at 2pm est crypto prediction market",
+   "bitcoin price prediction rally hits exhaustion phase as btc rejects move above 50k",
+   "u s judge blocks cftc approval of stock perpetuals suspending contracts at coinbase kalshi"
   ],
   "HOOD:PUT": [
    "bitcoin falls below 47 000 as traders price in more fed rate hikes",
@@ -6483,7 +6484,10 @@
    "could broadcom nasdaq avgo benefit if openai starts selling jalapeno chips to other companies",
    "is there a new payday for broadcom nasdaq avgo in openai s plan to market jalapeno chips",
    "broadcom stock avgo 39 of orders a share up from 7",
-   "openai reportedly missed its q4 targets which of the top 3 ai infrastructure stocks coreweave nasdaq crwv oracle nyse or"
+   "openai reportedly missed its q4 targets which of the top 3 ai infrastructure stocks coreweave nasdaq crwv oracle nyse or",
+   "broadcom stock at 399 23 below 400 80 daily pivot",
+   "wall street 2027 stock picks msft target implies 40 upside",
+   "broadcom avgo what is behind the fresh attention"
   ],
   "MSFT:PUT": [
    "why is microsoft stock sliding today",
@@ -7411,7 +7415,10 @@
   ],
   "UBER:PUT:2027-01-15:60": [
    "down-0.15",
-   "up0.25"
+   "up0.25",
+   "news:uber shares fall as kingdom holding discloses partial stake sale",
+   "news:uber shares drop as saudi investor sells stake amid 2 07b divestiture",
+   "news:saudi prince alwaleed s kingdom holding offloads 2 billion in global stocks trims meta and uber"
   ],
   "AVGO:CALL:2027-01-08:425": [
    "down-0.15",
@@ -7423,19 +7430,20 @@
    "news:coinbase 87 56m christmas theft followed 19 months of tests across rival platforms",
    "news:btig issues a cautious note on coinbase stock",
    "news:btig lowered its price target for coinbase shares by nearly a third following the crypto exchange s hack",
-   "news:court temporarily blocks single stock perp trading on coinbase kalshi report"
+   "news:court temporarily blocks single stock perp trading on coinbase kalshi report",
+   "news:judge blocks u s approval of single stock bets on kalshi coinbase and bitnomial",
+   "news:federal judge blocks cftc approval of single stock perpetuals from kalshi bitnomial and coinbase",
+   "news:btig cuts coinbase coin stock price target for 2027 by nearly 30",
+   "news:u s judge blocks cftc approval of stock perpetuals suspending contracts at coinbase kalshi"
   ],
   "CVX:CALL:2027-01-15:220@2026-12-29": [],
-  "COIN:PUT:2027-01-15:90": []
+  "COIN:PUT:2027-01-15:90": [],
+  "INTC:PUT:2027-01-15:57": []
  },
  "stock_level": {
   "AVGO:CALL:2027-01-08:425": 1
  },
  "seen_macro": [
-  "nvidia stock could be worth this much if it hits wall street s 725 billion revenue forecast",
-  "stock market today dow jones s p 500 nasdaq 100 futures rise as trump expands white house ai accord",
-  "beijing says it s working on extending trade truce with the us",
-  "oil prices surge 3 as iran escalates attacks on middle east tankers",
   "president trump s 4 march tariffs against canada mexico and china",
   "micron downgraded dollar general upgraded wall street s top analyst calls",
   "fed loosened tremendously the same week it raised rates and inflation is baked in the cake steve hanke",
@@ -8031,7 +8039,11 @@
   "the ibex 35 holds onto 19 500 points despite international uncertainty and oil pressure",
   "imports from china fall across key sectors",
   "wall street losing ground as declines in big tech and travel stocks weigh on market",
-  "mortgage rates forecast for 2027 experts predict whether interest rates will drop"
+  "mortgage rates forecast for 2027 experts predict whether interest rates will drop",
+  "the chinese car ban",
+  "key questions facing the federal reserve in 2027 from inflation to interest rates",
+  "fed minutes will offer clues on possible january rate hike",
+  "us stocks slide as ai regulation fears google gemini code breach and fed rate hike bets weigh on tech"
  ],
  "sharp": {}
 }
