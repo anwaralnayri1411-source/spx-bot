@@ -1920,8 +1920,6 @@
    "chart of the day intel s chart tells us something different than earnings"
   ],
   "CVX:CALL": [
-   "mines hit more tankers in hormuz pushing oil prices higher",
-   "construction materials prices stay flat in october",
    "diesel prices extend november decline as strait of hormuz tensions resurface",
    "higher oil prices lift canadian dollar from lows",
    "oil price forecast can brent reach 100 as strait of hormuz tensions escalate",
@@ -2319,7 +2317,9 @@
    "diesel prices fall for 9th straight week to close 2026 at 4 71 despite strait of hormuz tanker strikes",
    "riverside county gas prices trending up",
    "what s ahead for the energy market in 2027",
-   "german shares edge higher as gulf tensions lift oil prices"
+   "german shares edge higher as gulf tensions lift oil prices",
+   "oil market hesitates as cushing crude inventories rebound",
+   "commentary which key trends will define energy markets in 2027"
   ],
   "TSLA:CALL": [
    "tesla stock consolidates after potential tesla spacex merger exploration increases uncertainty",
@@ -2403,8 +2403,6 @@
    "tesla turned 1 000 into 30 078 in a decade without ever paying a cash dividend"
   ],
   "XOM:CALL": [
-   "oil markets caught between iran war risks and emergency spr releases",
-   "exxonmobil xom q3 earnings beat boosts shares amid dividend su",
    "exxonmobil xom advances production amid rising energy demand i",
    "exxonmobil xom raises quarterly dividend 3 9 amid strong earnings beat",
    "exxon rises after posting q3 earnings topper on record refining haul xom nyse",
@@ -2802,7 +2800,9 @@
    "diesel prices fall for 9th straight week to close 2026 at 4 71 despite strait of hormuz tanker strikes",
    "riverside county gas prices trending up",
    "what s ahead for the energy market in 2027",
-   "german shares edge higher as gulf tensions lift oil prices"
+   "german shares edge higher as gulf tensions lift oil prices",
+   "oil market hesitates as cushing crude inventories rebound",
+   "commentary which key trends will define energy markets in 2027"
   ],
   "JPM:PUT": [
    "bank of america may need a new ceo",
@@ -2918,12 +2918,6 @@
    "j p morgan asset management launches jpmorgan u s analyst etf juse on nasdaq"
   ],
   "COIN:PUT": [
-   "fed s potential dovish pivot could boost bitcoin prices amid ai china concerns",
-   "blackrock fidelity lead 716m bitcoin etf exit in worst day since may",
-   "bitcoin btc price today quotes news",
-   "bitcoin is testing 50 000 will it rebound or crash out",
-   "robinhood markets shares close lower amid bitcoin price volatility jkn",
-   "charlie munger called bitcoin rat poison and warned of idiot booms after a 59 bitcoin crash and up to 96 altcoin losses ",
    "strategy and other crypto stocks slide as bitcoin nears 50k",
    "standard chartered halves long term bitcoin forecasts",
    "mark cuban turns bearish on bitcoin but holds millions just in case",
@@ -3317,7 +3311,13 @@
    "bitcoin price today at 12 00 pm et prediction odds bitcoin",
    "bitcoin price on 29 dec at 11 45 am et prediction odds bitcoin",
    "bitcoin price on 29 dec at 11 50 am et prediction odds bitcoin",
-   "bitcoin price today at 11 55 am et prediction odds bitcoin"
+   "bitcoin price today at 11 55 am et prediction odds bitcoin",
+   "bitcoin is below its realized price is the bottom in",
+   "1 hour bitcoin price predictions odds",
+   "bitcoin tops one million daily transactions for the first time",
+   "bitcoin price today at 12 10 pm et prediction odds bitcoin",
+   "bitcoin price forecast btc usd 48 311 55 000 upside target on 449m etf inflow streak and 5 1 yield",
+   "analyst sees bitcoin hitting 80k in 2027 but there s a catch"
   ],
   "HOOD:PUT": [
    "bitcoin falls below 47 000 as traders price in more fed rate hikes",
@@ -6473,7 +6473,10 @@
    "tsmc vs broadcom stock setup analysis heading into 2027",
    "broadcom stock analysis trades at 383 61 down 4 05",
    "broadcom s 2028 earnings power is still being underestimated nasdaq avgo",
-   "form 4 broadcom inc for 29 december by investing com"
+   "form 4 broadcom inc for 29 december by investing com",
+   "everyone has a tax loss says jim cramer of nvidia the stock has tumbled 24 this year here s what it means for a 65 year ",
+   "broadcom ceo hock tan sold 17 million of stock last week the shares have surged 29 in a month should investors worry",
+   "wall street s biggest stock bets for 2027 amazon alphabet microsoft meta and broadcom"
   ],
   "MSFT:PUT": [
    "why is microsoft stock sliding today",
@@ -7432,17 +7435,16 @@
    "down-0.15"
   ],
   "AVGO:CALL:2027-01-08:425": [
-   "down-0.15"
+   "down-0.15",
+   "down-0.3",
+   "stock1"
   ],
   "COIN:PUT:2027-01-08:90": []
  },
- "stock_level": {},
+ "stock_level": {
+  "AVGO:CALL:2027-01-08:425": 1
+ },
  "seen_macro": [
-  "middle east conflict to push global coal demand to record high this year iea",
-  "gold gains as dollar weakens fed rate concerns linger",
-  "fed s hammack fed to raise rates a few more times in 2027",
-  "thursday s biggest dividend stock calls from wall street microsoft wells fargo devon energy and more",
-  "why us stocks are rising nasdaq s p 500 surge 1 at open as chip stocks extend rally",
   "bank of england holds rate at 4 despite hike expectations",
   "cantor says don t sleep on nvidia but this firm sees nvda stock at just 100",
   "lula brings brazil mexico and canada together amid trump tariffs",
@@ -8037,7 +8039,12 @@
   "burden walker to moderate trade enforcement panel at fdli s 2026 enforcement litigation and compliance conference",
   "usitc keeps ad cvd orders on turkish welded line pipe",
   "democrats are taking control of congress what that means for the economy and your wallet",
-  "here s how much 1 000 invested in visa 15 years ago would be worth today"
+  "here s how much 1 000 invested in visa 15 years ago would be worth today",
+  "major tax and tariff changes coming january 1",
+  "rand faces fresh pressure as dollar hits 21 month high and gold slides",
+  "canadian dollar slips amid falling oil prices and fed boc policy divergence",
+  "trump rejects ai chip bill and questions taiwan status",
+  "wall st slips as ai jitters rising yields curb risk appetite"
  ],
  "sharp": {}
 }
