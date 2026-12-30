@@ -481,8 +481,6 @@
    "walmart makes surprising stock buyback move"
   ],
   "UBER:PUT": [
-   "ipo flops 10 hyped stock debuts and what came next",
-   "rbc keeps usd 105 00 target for uber technologies stock",
    "instacart stock draws btig analysis on potential doordash uber deal by investing com",
    "doordash eyes instacart deal with amazon in crosshairs",
    "cart stock draws wall street s attention after report of potential sale discussions a look at some key analyst takes",
@@ -880,7 +878,9 @@
    "uber stock trades at 58 77 below three daily emas",
    "rigetti computing stock at 10 7 up 1 33 intraday",
    "uber shares trade at 58 77 as hourly rsi stands at 26 43",
-   "uber lyft suffer worst years since 2022 as rideshare tides turn"
+   "uber lyft suffer worst years since 2022 as rideshare tides turn",
+   "uber stock is near a 52 week low is it time to buy",
+   "amd stock forecast for 2026 2027 2028 2030 and beyond"
   ],
   "DIS:CALL": [
    "skydance rises 5 as steep post merger slide pauses disney gains 2 netflix slips",
@@ -1553,7 +1553,8 @@
    "michael burry dumped his nvidia calls in under a week and is shorting palantir again",
    "here s the one thing stopping me from investing in palantir for 2027",
    "palantir is playing a bigger game as wall street watches closely",
-   "pltr stock ends 47 cents short of a 500 billion valuation before a 2 8 premarket drop"
+   "pltr stock ends 47 cents short of a 500 billion valuation before a 2 8 premarket drop",
+   "palantir technologies stock hits new record high on wednesday"
   ],
   "GOOGL:PUT": [
    "wall street continues to systematically undervalue alphabet so i continue to buy",
@@ -1945,7 +1946,9 @@
    "intc intel may acquire chip startup rosaiclabs",
    "intel is trapped at 57 with china orders piling up why 2027 breaks the lock",
    "intel intc discussed cpu startup stake report stock 58",
-   "quick spark intel stock heads for worst quarter since 1974"
+   "quick spark intel stock heads for worst quarter since 1974",
+   "top 5 chip and memory shares seeing heavy traffic why the buzz in intel nasdaq intc sandisk nasdaq sndk nvidia nasdaq nv",
+   "top 5 busiest semiconductor and memory plays from nvidia nasdaq nvda and micron nasdaq mu to intel nasdaq intc sandisk n"
   ],
   "CVX:CALL": [
    "gas beef coffee prices most likely to fall next",
@@ -2946,7 +2949,6 @@
    "j p morgan asset management launches jpmorgan u s analyst etf juse on nasdaq"
   ],
   "COIN:PUT": [
-   "current price of bitcoin for dec 7 2026",
    "as bitcoin prices steady could ai threaten the crypto asset s cryptography",
    "december 7 2026 btc price at 10 am cst on dec 7 2026 crypto prediction market",
    "bitcoin well provides cyber incident update and announces reduction of bitcoin backed loans",
@@ -3345,7 +3347,8 @@
    "coinbase global nasdaq coin stock keeps outperform rating at william blair",
    "bitcoin price on 30 dec at 11 20 am et prediction odds bitcoin",
    "bitcoin price today at 11 25 am et prediction odds bitcoin",
-   "xrp price eyes 2027 rally as open interest hits two year low"
+   "xrp price eyes 2027 rally as open interest hits two year low",
+   "bitcoin could reclaim 50 000 if spot buying strengthens glassnode says"
   ],
   "HOOD:PUT": [
    "bitcoin falls below 47 000 as traders price in more fed rate hikes",
@@ -4699,7 +4702,8 @@
    "toyota motor corp stock tm moved up by 4 11 on dec 21 key drivers unveiled",
    "ford motor company shares rise amid shifting automotive trade dynamics",
    "detroit s big three just hit an unfortunate milestone",
-   "ford yields over 6 but retirees can earn more than 4 without taking stock market risk"
+   "ford yields over 6 but retirees can earn more than 4 without taking stock market risk",
+   "ford s hybrid sales sputtered but its strategy is far from running out of gas"
   ],
   "XOM:PUT": [
    "natural gas wti oil brent oil forecasts oil rebounds as iran intensifies attacks in hormuz",
@@ -7119,7 +7123,18 @@
    "snap to pay up to 500 million and revamp snapchat for teens in social media settlement",
    "3 us social media stocks facing new youth safety rules",
    "snap stock and other social media shares facing a new legal reality",
-   "snap stock gains after 350m teen safety settlement which it says won t impact 2026 guidance"
+   "snap stock gains after 350m teen safety settlement which it says won t impact 2026 guidance",
+   "snap agrees to pay up to 500 million in settlement with state ags over child social media use",
+   "fervo energy is down 62 from its may high what will it take to get back to 42",
+   "how different are the stories at snap nyse snap grab nasdaq grab tripadvisor nasdaq trip and groupon nasdaq grpn",
+   "snap to pay up to 500 million in us teen safety harm settlement",
+   "snap to add teen safeguards under settlement with u s states snap",
+   "rocket lab is down 65 from its may high what will it take to get back to 150",
+   "what is lifting snap nyse snap moderna nasdaq mrna and hyperliquid strategies nasdaq purr outside security software",
+   "alphabet is down 11 in 2026 while apple is up 26 which is the better buy",
+   "what is driving snap nyse snap grab nasdaq grab tripadvisor nasdaq trip and groupon nasdaq grpn apart",
+   "strategy is down 21 in a month what will it take to get mstr stock back to 80",
+   "oklo is down 74 in 2026 while ge vernova is up 19 which is the better buy"
   ],
   "MA:CALL": [
    "what mastercard doubters got wrong",
@@ -7491,7 +7506,9 @@
   "UBER:PUT:2027-01-15:57.5": [],
   "F:CALL:2027-01-15:11": [],
   "AMZN:CALL:2027-01-15:282.5@2026-12-30": [],
-  "F:CALL:2027-01-15:11.85@2026-12-30": [],
+  "F:CALL:2027-01-15:11.85@2026-12-30": [
+   "down-0.15"
+  ],
   "SNAP:CALL:2027-01-15:5": [
    "down-0.15",
    "news:snap agrees to pay up to 500 million and introduce snapchat time limits for teens",
@@ -7499,28 +7516,21 @@
    "news:snap stock rises on teen safety settlement worth up to 500 million",
    "news:snap to pay up to 500 million and revamp snapchat for teens in social media settlement",
    "news:snap stock gains after 350m teen safety settlement which it says won t impact 2026 guidance",
-   "sharp@2026-12-30T11:33-05:00"
+   "sharp@2026-12-30T11:33-05:00",
+   "news:snap agrees to pay up to 500 million in settlement with state ags over child social media use",
+   "news:snap to pay up to 500 million in us teen safety harm settlement"
   ],
   "UBER:PUT:2027-01-15:58": [],
   "GOOGL:PUT:2027-01-08:277.5": [],
-  "PLTR:CALL:2027-01-08:220@2026-12-30": []
+  "PLTR:CALL:2027-01-08:220@2026-12-30": [
+   "down-0.15"
+  ]
  },
  "stock_level": {
   "COIN:PUT:2027-01-15:90": 3,
   "INTC:PUT:2027-01-15:57": 1
  },
  "seen_macro": [
-  "stocks surge nasdaq leaps more than 4 as tech powers rally",
-  "nasdaq 100 futures crash 145 points 5 things to know before wall street opens",
-  "the bank of spain keeps gdp at 2 6 for 2026 and 2 2 for 2027 and improves its inflation forecast",
-  "rand paul sees a 2028 opportunity in the trump administration s unpopular war and costly trade policies",
-  "minimum wage increase marks 10 years of economic progress for mainers",
-  "kevin warsh has a chance to make the fed follow the law",
-  "trump called his handpicked federal reserve chairman a good man last week now he s disappointed after kevin warsh joined",
-  "bitcoin likely to remain subdued next year after a painful 2026",
-  "gold falls toward 3650 as dollar stays near highs",
-  "gold rebounds on december 17 as dollar weakens",
-  "india says canada has pledged to invest us 250 billion over next 15 years",
   "move over barbenheimer here comes dunesday",
   "nifty tops 25 700 but markets end week in red",
   "canadian stock market today tsx futures tick higher on us tech rally and data test",
@@ -8109,7 +8119,18 @@
   "comparebroker io publishes new analysis on why a fed rate cut can leave gold investors disappointed",
   "wall street slips as fed minutes loom amid market pressure",
   "us debt reaches 40 9 trillion as interest costs hit record",
-  "company specific catalysts drive chevron corp cvx outperformance"
+  "company specific catalysts drive chevron corp cvx outperformance",
+  "wall street s year end momentum loss cyber risks afoot meta s ai chief in hot water",
+  "intercontinental exchange plans to offer futures on jobs inflation data ice",
+  "u s chip ban china says taiwan s support threatens chip industry",
+  "paul krugman says markets see trump as an impotent clown over his federal reserve attacks",
+  "psei falls 5 4 in 2026",
+  "trump s canada tariff deadline nears as automakers await decision",
+  "asx futures slip wall street weakens into year end",
+  "how far is the fed willing to go to smother inflation meeting minutes may offer more clues about the december vote and t",
+  "stock market today dow slips 87 points s p 500 is flat and nasdaq edges up ahead of fed minutes",
+  "bitcoin pushes past 49 000 as investors await fed minutes on rate path",
+  "kazakhstan s main stock index rises 13 ytd"
  ],
  "sharp": {
   "COIN:PUT:2027-01-15:90": 95.855,
