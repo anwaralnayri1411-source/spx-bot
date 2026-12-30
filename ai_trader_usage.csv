@@ -1520,3 +1520,4 @@ time,kind,model,input,output,usd,status
 2026-12-30T10:51:03-05:00,decide,claude-haiku-5-5,38454,2517,0.0051,end_turn
 2026-12-30T10:56:03-05:00,decide,claude-haiku-5-5,38078,3474,0.00554,end_turn
 2026-12-30T11:01:03-05:00,decide,claude-haiku-5-5,38261,3392,0.00552,end_turn
+2026-12-30T11:06:03-05:00,decide,claude-haiku-5-5,38467,2781,0.00524,end_turn
