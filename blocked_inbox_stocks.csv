@@ -4324,3 +4324,5 @@ id,time,project,tag,sym,root,side,strike,exp,entry,spot,edge,strength
 20261230T1112|stocks|chase_em|PLTR|CALL|225|2027-01-15,2026-12-30T11:12-05:00,stocks,chase_em,PLTR,PLTR,CALL,225.0,2027-01-15,3.5,213.41,7.0,8.4
 20261230T1112|stocks|btc_against|HOOD|PUT|70|2027-01-15,2026-12-30T11:12-05:00,stocks,btc_against,HOOD,HOOD,PUT,70.0,2027-01-15,3.25,70.64,6.5,8.6
 20261230T1112|stocks|btc_against|COIN|PUT|90|2027-01-15,2026-12-30T11:12-05:00,stocks,btc_against,COIN,COIN,PUT,90.0,2027-01-15,3.4,94.83,5.5,7.3
+20261230T1127|stocks|btc_against|HOOD|PUT|70|2027-01-15,2026-12-30T11:27-05:00,stocks,btc_against,HOOD,HOOD,PUT,70.0,2027-01-15,3.25,70.75,6.5,8.6
+20261230T1127|stocks|btc_against|COIN|PUT|91|2027-01-08,2026-12-30T11:27-05:00,stocks,btc_against,COIN,COIN,PUT,91.0,2027-01-08,2.48,94.84,5.5,7.5
