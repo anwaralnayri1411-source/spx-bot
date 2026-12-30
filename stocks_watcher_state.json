@@ -7497,7 +7497,8 @@
    "news:bitcoin nears 49 000 ether approaches 1 600 analysts flag volatility amid etf outflows",
    "news:bitcoin price prediction btc tests strong resistance ahead of fed minutes as rebound stalls near 49 000",
    "news:bitcoin price tests 49k as markets brace for fed minutes",
-   "news:coinbase global nasdaq coin stock keeps outperform rating at william blair"
+   "news:coinbase global nasdaq coin stock keeps outperform rating at william blair",
+   "up0.25"
   ],
   "INTC:PUT:2027-01-15:57": [
    "stock1",
@@ -7520,7 +7521,9 @@
    "news:snap to pay up to 500 million in us teen safety harm settlement"
   ],
   "UBER:PUT:2027-01-15:58": [],
-  "V:CALL:2027-01-15:455": []
+  "V:CALL:2027-01-15:455": [
+   "down-0.15"
+  ]
  },
  "stock_level": {
   "COIN:PUT:2027-01-15:90": 3,
