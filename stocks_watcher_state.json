@@ -2949,13 +2949,6 @@
    "j p morgan asset management launches jpmorgan u s analyst etf juse on nasdaq"
   ],
   "COIN:PUT": [
-   "as bitcoin prices steady could ai threaten the crypto asset s cryptography",
-   "december 7 2026 btc price at 10 am cst on dec 7 2026 crypto prediction market",
-   "bitcoin well provides cyber incident update and announces reduction of bitcoin backed loans",
-   "bitcoin slips below 47 000 as quantum computing risk lingers",
-   "bitcoin crash below 41 000 what triggered record capitulation and where analysts see the bottom",
-   "strategy sells 320m of common stock buys 293m of preferred and buys 24m of bitcoin mstr nasdaq",
-   "why is coinbase stock rallying today by investing com",
    "empery digital empd sells its last bitcoin to fund ai data center ending 17 month treasury run",
    "bitcoin price prediction options traders eye 38k downside",
    "sec proposes rules for broker dealers to hold crypto assets",
@@ -3348,7 +3341,14 @@
    "bitcoin price on 30 dec at 11 20 am et prediction odds bitcoin",
    "bitcoin price today at 11 25 am et prediction odds bitcoin",
    "xrp price eyes 2027 rally as open interest hits two year low",
-   "bitcoin could reclaim 50 000 if spot buying strengthens glassnode says"
+   "bitcoin could reclaim 50 000 if spot buying strengthens glassnode says",
+   "which major bitcoin price predictions for 2026 came closest to reality",
+   "bitcoin s 55 day capitulation shows first cracks as short term holder stress eases",
+   "bitcoin btc btc usd live price news chart price history",
+   "bitcoin boom or bust",
+   "bitcoin price on 30 dec at 12 05 pm et prediction odds bitcoin",
+   "btc price range on dec 30 2026 at 1pm est crypto prediction market",
+   "bitcoin price on 30 dec at 12 00 pm et prediction odds bitcoin"
   ],
   "HOOD:PUT": [
    "bitcoin falls below 47 000 as traders price in more fed rate hikes",
@@ -7134,7 +7134,8 @@
    "alphabet is down 11 in 2026 while apple is up 26 which is the better buy",
    "what is driving snap nyse snap grab nasdaq grab tripadvisor nasdaq trip and groupon nasdaq grpn apart",
    "strategy is down 21 in a month what will it take to get mstr stock back to 80",
-   "oklo is down 74 in 2026 while ge vernova is up 19 which is the better buy"
+   "oklo is down 74 in 2026 while ge vernova is up 19 which is the better buy",
+   "snap to pay 350m to settle teen safety claims"
   ],
   "MA:CALL": [
    "what mastercard doubters got wrong",
@@ -7505,7 +7506,9 @@
   ],
   "UBER:PUT:2027-01-15:57.5": [],
   "F:CALL:2027-01-15:11": [],
-  "AMZN:CALL:2027-01-15:282.5@2026-12-30": [],
+  "AMZN:CALL:2027-01-15:282.5@2026-12-30": [
+   "down-0.15"
+  ],
   "F:CALL:2027-01-15:11.85@2026-12-30": [
    "down-0.15"
   ],
@@ -7521,7 +7524,6 @@
    "news:snap to pay up to 500 million in us teen safety harm settlement"
   ],
   "UBER:PUT:2027-01-15:58": [],
-  "GOOGL:PUT:2027-01-08:277.5": [],
   "PLTR:CALL:2027-01-08:220@2026-12-30": [
    "down-0.15"
   ]
@@ -7531,10 +7533,6 @@
   "INTC:PUT:2027-01-15:57": 1
  },
  "seen_macro": [
-  "move over barbenheimer here comes dunesday",
-  "nifty tops 25 700 but markets end week in red",
-  "canadian stock market today tsx futures tick higher on us tech rally and data test",
-  "wall street s value trade faces shakeup in best year since 2000",
   "bank of spain cuts 2027 inflation forecast to 3 2 but cpi will stay above 3",
   "fed s williams says rates likely have to move higher",
   "david tepper s biggest holding was micron as of september today it s sliding 7 despite a record quarter and a 36 billion",
@@ -8130,7 +8128,11 @@
   "how far is the fed willing to go to smother inflation meeting minutes may offer more clues about the december vote and t",
   "stock market today dow slips 87 points s p 500 is flat and nasdaq edges up ahead of fed minutes",
   "bitcoin pushes past 49 000 as investors await fed minutes on rate path",
-  "kazakhstan s main stock index rises 13 ytd"
+  "kazakhstan s main stock index rises 13 ytd",
+  "dollar holds near 22 month high as yen faces intervention risk",
+  "india ends 2026 on a high as global trade navigates fresh challenges",
+  "can the s p 500 rally without a rate cut in 2027 the case for and against",
+  "stocks wobble as investors eye us rates"
  ],
  "sharp": {
   "COIN:PUT:2027-01-15:90": 95.855,
