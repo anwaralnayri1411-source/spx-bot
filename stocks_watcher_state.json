@@ -324,7 +324,9 @@
    "amazon stock dips what s going on",
    "amazon fixes ai healthcare assistant after researchers discover potential privacy risks",
    "can aws growth keep driving amazon stock as ai demand climbs",
-   "oracle is getting squeezed by rising borrowing costs says big short investor steve eisman the stock is down 40 this year"
+   "oracle is getting squeezed by rising borrowing costs says big short investor steve eisman the stock is down 40 this year",
+   "ase technology vs amazon which ai infrastructure stock has the edge",
+   "apple and amazon went from worst to first in the magnificent seven"
   ],
   "WMT:CALL": [
    "walmart slashes membership fees with this new bundle",
@@ -479,7 +481,6 @@
    "walmart makes surprising stock buyback move"
   ],
   "UBER:PUT": [
-   "court keeps uber kenya in lawsuit over 37 riders account suspensions",
    "ipo flops 10 hyped stock debuts and what came next",
    "rbc keeps usd 105 00 target for uber technologies stock",
    "instacart stock draws btig analysis on potential doordash uber deal by investing com",
@@ -878,7 +879,8 @@
    "will gross bookings continue to be upbeat at uber in 2027",
    "uber stock trades at 58 77 below three daily emas",
    "rigetti computing stock at 10 7 up 1 33 intraday",
-   "uber shares trade at 58 77 as hourly rsi stands at 26 43"
+   "uber shares trade at 58 77 as hourly rsi stands at 26 43",
+   "uber lyft suffer worst years since 2022 as rideshare tides turn"
   ],
   "DIS:CALL": [
    "skydance rises 5 as steep post merger slide pauses disney gains 2 netflix slips",
@@ -1016,7 +1018,8 @@
    "disney is daniel sparks s top entertainment sto",
    "how marvel merchandise growth at disney dis has changed its investment story",
    "netflix fell 27 9 in 2026 its reported 4 billion world cup bet has to pay off",
-   "jefferies financial group inc jef stock price news quote and history"
+   "jefferies financial group inc jef stock price news quote and history",
+   "can disney s strong cash flow fuel its next phase of expansion"
   ],
   "NFLX:PUT": [
    "djt stock plummets to new lows trump appeal fades as 2026 midterms draw closer",
@@ -1941,7 +1944,8 @@
    "amd has ripped 121 in a year is it too late to buy",
    "intc intel may acquire chip startup rosaiclabs",
    "intel is trapped at 57 with china orders piling up why 2027 breaks the lock",
-   "intel intc discussed cpu startup stake report stock 58"
+   "intel intc discussed cpu startup stake report stock 58",
+   "quick spark intel stock heads for worst quarter since 1974"
   ],
   "CVX:CALL": [
    "gas beef coffee prices most likely to fall next",
@@ -2942,16 +2946,6 @@
    "j p morgan asset management launches jpmorgan u s analyst etf juse on nasdaq"
   ],
   "COIN:PUT": [
-   "i still do not believe bitcoin is worth anywhere near 40 000 or even 1 000 says michael burry strategy lost 55 in a mont",
-   "smarter web sells 805 bitcoin at 44 400 to clear coinbase loan",
-   "bitcoin price btc usd price chart",
-   "bnb price bnb usd price chart",
-   "litecoin price ltc usd price chart",
-   "bitcoin rebounds 19 from its weekend low then slips back below 48 000",
-   "strategy buys the dip adds 500 bitcoin btc worth 23 million",
-   "bitcoin hits 41 985 as ai fears drive a 22 drop",
-   "strategy buys 24m in bitcoin says the fear is louder than the threat",
-   "dormant bitcoin wallets awaken amid quantum computing threat concerns",
    "current price of bitcoin for dec 7 2026",
    "as bitcoin prices steady could ai threaten the crypto asset s cryptography",
    "december 7 2026 btc price at 10 am cst on dec 7 2026 crypto prediction market",
@@ -3341,7 +3335,17 @@
    "bitcoin price prediction btc tests strong resistance ahead of fed minutes as rebound stalls near 49 000",
    "bitcoin price prediction 2027 wall street analysts reveal their latest price targets",
    "bitcoin price today at 10 55 am et prediction odds bitcoin",
-   "nicholas crypto income etf blox etf price and holdings"
+   "nicholas crypto income etf blox etf price and holdings",
+   "bitcoin recovery hinges on ai and quantum security says james lavish",
+   "btc price range on dec 30 2026 at 12pm est prediction market",
+   "bitcoin price tests 49k as markets brace for fed minutes",
+   "bitcoin price on 30 dec at 11 00 am et prediction odds bitcoin",
+   "cardano price eyes 0 28 as bulls defend key retest zone",
+   "bitcoin s 30 minute rally beat every two hour net move after fed minutes this year",
+   "coinbase global nasdaq coin stock keeps outperform rating at william blair",
+   "bitcoin price on 30 dec at 11 20 am et prediction odds bitcoin",
+   "bitcoin price today at 11 25 am et prediction odds bitcoin",
+   "xrp price eyes 2027 rally as open interest hits two year low"
   ],
   "HOOD:PUT": [
    "bitcoin falls below 47 000 as traders price in more fed rate hikes",
@@ -7107,7 +7111,15 @@
    "nasdaq 100 index ndx stock price today quotes news",
    "hims hers near a 2 year low can new treatments revive the stock",
    "snap agrees to pay up to 500 million and introduce snapchat time limits for teens",
-   "snap agrees to pay up to 500 million in teen safety settlement"
+   "snap agrees to pay up to 500 million in teen safety settlement",
+   "snap stock rises on teen safety settlement worth up to 500 million",
+   "snap snap what is drawing fresh attention now",
+   "cybersecurity stocks climb again after the google ai code theft",
+   "snap is the biggest asymmetric upside in media and tech per scott galloway spinning off its hardware is the catalyst",
+   "snap to pay up to 500 million and revamp snapchat for teens in social media settlement",
+   "3 us social media stocks facing new youth safety rules",
+   "snap stock and other social media shares facing a new legal reality",
+   "snap stock gains after 350m teen safety settlement which it says won t impact 2026 guidance"
   ],
   "MA:CALL": [
    "what mastercard doubters got wrong",
@@ -7447,13 +7459,6 @@
   ]
  },
  "fired": {
-  "UBER:PUT:2027-01-15:60": [
-   "down-0.15",
-   "up0.25",
-   "news:uber shares fall as kingdom holding discloses partial stake sale",
-   "news:uber shares drop as saudi investor sells stake amid 2 07b divestiture",
-   "news:saudi prince alwaleed s kingdom holding offloads 2 billion in global stocks trims meta and uber"
-  ],
   "COIN:PUT:2027-01-15:90": [
    "sharp@2026-12-29T14:59-05:00",
    "stock1",
@@ -7474,7 +7479,9 @@
    "news:keybanc flags court ruling as negative for coinbase stock neutral for robinhood",
    "news:mt gox just moved 1 66 billion in bitcoin could 34 358 btc put pressure on the price of your crypto hol",
    "news:bitcoin nears 49 000 ether approaches 1 600 analysts flag volatility amid etf outflows",
-   "news:bitcoin price prediction btc tests strong resistance ahead of fed minutes as rebound stalls near 49 000"
+   "news:bitcoin price prediction btc tests strong resistance ahead of fed minutes as rebound stalls near 49 000",
+   "news:bitcoin price tests 49k as markets brace for fed minutes",
+   "news:coinbase global nasdaq coin stock keeps outperform rating at william blair"
   ],
   "INTC:PUT:2027-01-15:57": [
    "stock1",
@@ -7483,31 +7490,26 @@
   ],
   "UBER:PUT:2027-01-15:57.5": [],
   "F:CALL:2027-01-15:11": [],
-  "DIS:CALL:2027-01-15:138": [],
   "AMZN:CALL:2027-01-15:282.5@2026-12-30": [],
   "F:CALL:2027-01-15:11.85@2026-12-30": [],
   "SNAP:CALL:2027-01-15:5": [
    "down-0.15",
    "news:snap agrees to pay up to 500 million and introduce snapchat time limits for teens",
-   "news:snap agrees to pay up to 500 million in teen safety settlement"
-  ]
+   "news:snap agrees to pay up to 500 million in teen safety settlement",
+   "news:snap stock rises on teen safety settlement worth up to 500 million",
+   "news:snap to pay up to 500 million and revamp snapchat for teens in social media settlement",
+   "news:snap stock gains after 350m teen safety settlement which it says won t impact 2026 guidance",
+   "sharp@2026-12-30T11:33-05:00"
+  ],
+  "UBER:PUT:2027-01-15:58": [],
+  "GOOGL:PUT:2027-01-08:277.5": [],
+  "PLTR:CALL:2027-01-08:220@2026-12-30": []
  },
  "stock_level": {
   "COIN:PUT:2027-01-15:90": 3,
   "INTC:PUT:2027-01-15:57": 1
  },
  "seen_macro": [
-  "china confirms it s working with the u s to extend fragile trade truce ahead of jan 10 deadline",
-  "devon energy stock truist keeps buy rating cuts target to usd 60",
-  "indian rupee falls 8 paise to 92 35 against us dollar amid currency market volatility",
-  "micron dips on guidance what wall street s saying mu",
-  "global lng prices fall oil market also forecast to see sharp decline",
-  "today s final trading hour could be the wildest of the quarter why retail investors should be careful wit",
-  "oil set for weekly gain of around 5 as mideast supply risks mount",
-  "fed rate hike leaves inflation and interest rate questions unresolved",
-  "us china trade truce ends 10 jan 2027 extension or not",
-  "kevin o leary says bitcoin could easily fall to 25 000 today michael saylor s strategy is down 4 as citi slashes its tar",
-  "crude oil gets a double boost as growth concerns ease and geopolitical tensions flare up",
   "stocks surge nasdaq leaps more than 4 as tech powers rally",
   "nasdaq 100 futures crash 145 points 5 things to know before wall street opens",
   "the bank of spain keeps gdp at 2 6 for 2026 and 2 2 for 2027 and improves its inflation forecast",
@@ -8096,10 +8098,22 @@
   "the best wsb surveys of the year",
   "indonesia seeks to protect 5 million jobs under revised us tariff deal",
   "global markets fed rate hikes likely in 2027",
-  "nyse composite today broad market index slips to 23 697 as rising yields and cuba strikes worry wall street"
+  "nyse composite today broad market index slips to 23 697 as rising yields and cuba strikes worry wall street",
+  "opinion in cuba the us is blowing up what s left of its own global order",
+  "usa rare earth is down 7 today giving back part of a 21 weekly surge what will it take to get usar stock back to 10",
+  "gold price nears one month low as dollar firms ahead of fed minutes",
+  "us stock market today s p 500 futures edge up as traders parse fed minutes",
+  "byd asks for u s invitation as bill to block its factories awaits trump",
+  "trump s tariffs have been abject failure in achieving any goals experts",
+  "gold nears one month low as dollar firms ahead of fed minutes",
+  "comparebroker io publishes new analysis on why a fed rate cut can leave gold investors disappointed",
+  "wall street slips as fed minutes loom amid market pressure",
+  "us debt reaches 40 9 trillion as interest costs hit record",
+  "company specific catalysts drive chevron corp cvx outperformance"
  ],
  "sharp": {
   "COIN:PUT:2027-01-15:90": 95.855,
-  "INTC:PUT:2027-01-15:57": 58.04
+  "INTC:PUT:2027-01-15:57": 58.04,
+  "SNAP:CALL:2027-01-15:5": 5.72
  }
 }
