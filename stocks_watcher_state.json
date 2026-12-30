@@ -322,7 +322,9 @@
    "2 magnificent seven stocks to buy hand over fist in 2027",
    "amazon s nuclear bet what it means for uranium stocks",
    "amazon stock dips what s going on",
-   "amazon fixes ai healthcare assistant after researchers discover potential privacy risks"
+   "amazon fixes ai healthcare assistant after researchers discover potential privacy risks",
+   "can aws growth keep driving amazon stock as ai demand climbs",
+   "oracle is getting squeezed by rising borrowing costs says big short investor steve eisman the stock is down 40 this year"
   ],
   "WMT:CALL": [
    "walmart slashes membership fees with this new bundle",
@@ -1934,7 +1936,12 @@
    "intel ceo hints at acquisition of startup chip firm the information reports",
    "intel intc eyes startup acquisition to close tech gap",
    "intel intc talks to invest in rosaiclabs cpu startup",
-   "intel has discussed investing in cpu startup rosaiclabs report"
+   "intel has discussed investing in cpu startup rosaiclabs report",
+   "intc deadline alert faruqi faruqi llp reminds intel nasdaq intc investors of securities class action lawsuit deadline on",
+   "amd has ripped 121 in a year is it too late to buy",
+   "intc intel may acquire chip startup rosaiclabs",
+   "intel is trapped at 57 with china orders piling up why 2027 breaks the lock",
+   "intel intc discussed cpu startup stake report stock 58"
   ],
   "CVX:CALL": [
    "gas beef coffee prices most likely to fall next",
@@ -2935,12 +2942,6 @@
    "j p morgan asset management launches jpmorgan u s analyst etf juse on nasdaq"
   ],
   "COIN:PUT": [
-   "bitcoin price analysis btc eyes 50k as recovery gains momentum",
-   "bitcoin crash deutsche bank says watch these 3 things before the sell off ends",
-   "bitfufu lifts bitcoin holdings 23 9 to 1 801 btc in november",
-   "strategy buys bitcoin as unrealized losses hit 24 billion",
-   "strategy buys 500 bitcoin at its lowest purchase price since february 2024",
-   "why are btc eth and xrp price up today",
    "i still do not believe bitcoin is worth anywhere near 40 000 or even 1 000 says michael burry strategy lost 55 in a mont",
    "smarter web sells 805 bitcoin at 44 400 to clear coinbase loan",
    "bitcoin price btc usd price chart",
@@ -3334,7 +3335,13 @@
    "mt gox just moved 1 66 billion in bitcoin could 34 358 btc put pressure on the price of your crypto hol",
    "bitcoin price prediction 2027 expert forecasts major catalysts and key levels to watch",
    "bitcoin price on 30 dec at 4 45 am et prediction odds bitcoin",
-   "bitcoin price on 29 dec at 6 10 pm et prediction odds bitcoin"
+   "bitcoin price on 29 dec at 6 10 pm et prediction odds bitcoin",
+   "bitcoin nears 49 000 ether approaches 1 600 analysts flag volatility amid etf outflows",
+   "bitcoin 101 everything you need to know about the future of money",
+   "bitcoin price prediction btc tests strong resistance ahead of fed minutes as rebound stalls near 49 000",
+   "bitcoin price prediction 2027 wall street analysts reveal their latest price targets",
+   "bitcoin price today at 10 55 am et prediction odds bitcoin",
+   "nicholas crypto income etf blox etf price and holdings"
   ],
   "HOOD:PUT": [
    "bitcoin falls below 47 000 as traders price in more fed rate hikes",
@@ -4686,7 +4693,9 @@
    "ford f recalls over 704 000 vehicles over carbon monoxide leak risk",
    "this hellcat powered ford f 100 makes more power than a raptor r",
    "toyota motor corp stock tm moved up by 4 11 on dec 21 key drivers unveiled",
-   "ford motor company shares rise amid shifting automotive trade dynamics"
+   "ford motor company shares rise amid shifting automotive trade dynamics",
+   "detroit s big three just hit an unfortunate milestone",
+   "ford yields over 6 but retirees can earn more than 4 without taking stock market risk"
   ],
   "XOM:PUT": [
    "natural gas wti oil brent oil forecasts oil rebounds as iran intensifies attacks in hormuz",
@@ -6519,7 +6528,8 @@
    "broadcom stock gets erste buy upgrade on 186b in contracts",
    "are computer and technology stocks lagging broadcom avgo this year",
    "avgo holds 365 51 support eyes 422 67 resistance",
-   "institutions expect nvidia stock to double by 2027 broadcom is top complementary investment choice"
+   "institutions expect nvidia stock to double by 2027 broadcom is top complementary investment choice",
+   "snowflake s product revenues accelerate can it outpace avgo orcl"
   ],
   "MSFT:PUT": [
    "why is microsoft stock sliding today",
@@ -7095,7 +7105,9 @@
    "senate nearing passage of 5 year farm bill to bolster food and agriculture support",
    "reddit trades at a premium valuation buy sell or hold the stock",
    "nasdaq 100 index ndx stock price today quotes news",
-   "hims hers near a 2 year low can new treatments revive the stock"
+   "hims hers near a 2 year low can new treatments revive the stock",
+   "snap agrees to pay up to 500 million and introduce snapchat time limits for teens",
+   "snap agrees to pay up to 500 million in teen safety settlement"
   ],
   "MA:CALL": [
    "what mastercard doubters got wrong",
@@ -7442,15 +7454,6 @@
    "news:uber shares drop as saudi investor sells stake amid 2 07b divestiture",
    "news:saudi prince alwaleed s kingdom holding offloads 2 billion in global stocks trims meta and uber"
   ],
-  "AVGO:CALL:2027-01-08:425": [
-   "down-0.15",
-   "down-0.3",
-   "stock1",
-   "news:broadcom stock scored an upgrade from erste group as ai sales explode",
-   "news:broadcom not nvidia is financing oracle s 15 7 billion ai chip deal report",
-   "news:broadcom stock takes center stage in 15 7 billion oracle chip deal",
-   "news:broadcom stock gets erste buy upgrade on 186b in contracts"
-  ],
   "COIN:PUT:2027-01-15:90": [
    "sharp@2026-12-29T14:59-05:00",
    "stock1",
@@ -7469,7 +7472,9 @@
    "news:judge freezes cftc approvals for coinbase kalshi perps",
    "news:coinbase kraken single stock perpetual futures temporarily blocked",
    "news:keybanc flags court ruling as negative for coinbase stock neutral for robinhood",
-   "news:mt gox just moved 1 66 billion in bitcoin could 34 358 btc put pressure on the price of your crypto hol"
+   "news:mt gox just moved 1 66 billion in bitcoin could 34 358 btc put pressure on the price of your crypto hol",
+   "news:bitcoin nears 49 000 ether approaches 1 600 analysts flag volatility amid etf outflows",
+   "news:bitcoin price prediction btc tests strong resistance ahead of fed minutes as rebound stalls near 49 000"
   ],
   "INTC:PUT:2027-01-15:57": [
    "stock1",
@@ -7479,23 +7484,19 @@
   "UBER:PUT:2027-01-15:57.5": [],
   "F:CALL:2027-01-15:11": [],
   "DIS:CALL:2027-01-15:138": [],
-  "AMZN:CALL:2027-01-15:282.5@2026-12-30": []
+  "AMZN:CALL:2027-01-15:282.5@2026-12-30": [],
+  "F:CALL:2027-01-15:11.85@2026-12-30": [],
+  "SNAP:CALL:2027-01-15:5": [
+   "down-0.15",
+   "news:snap agrees to pay up to 500 million and introduce snapchat time limits for teens",
+   "news:snap agrees to pay up to 500 million in teen safety settlement"
+  ]
  },
  "stock_level": {
-  "AVGO:CALL:2027-01-08:425": 1,
   "COIN:PUT:2027-01-15:90": 3,
   "INTC:PUT:2027-01-15:57": 1
  },
  "seen_macro": [
-  "trump renews pressure on the federal reserve lowering interest rates is key to paying down u s debt",
-  "stocks rise after ai rally fires up wall street",
-  "bank of japan rate hike japanese yen outlook for 2027",
-  "global benchmarks mostly rise after an ai stock rally sent wall street higher",
-  "proposed ban on chinese cars makes u s auto market envy of the world",
-  "carnival ccl stock what wall street expects from earnings today",
-  "wall street s tech rally hits a triple drag as micron leads chip rout what nasdaq futures are flashing",
-  "three deals in one week can india s new trade architecture survive the age of donald trump xi jinping",
-  "oil prices surge above 80 as iran strikes eight tankers",
   "china confirms it s working with the u s to extend fragile trade truce ahead of jan 10 deadline",
   "devon energy stock truist keeps buy rating cuts target to usd 60",
   "indian rupee falls 8 paise to 92 35 against us dollar amid currency market volatility",
@@ -8086,7 +8087,16 @@
   "wall street muted as investors await fed minutes sp500",
   "fed to publish details of its latest meeting as markets look for signals on the future of interest rates",
   "intercontinental exchange plans futures on u s jobs and inflation data to rival kalshi",
-  "fomc minutes set to reinforce hawkish fed expectations"
+  "fomc minutes set to reinforce hawkish fed expectations",
+  "stocks rise in thin trading ahead of fed minutes",
+  "gold silver crude oil slide on mcx copper lead zinc gain",
+  "stocks edge higher as investors eye us rates",
+  "fed minutes preview u s stock futures rise yen jumps to 162 s p 500 sees death cross",
+  "china set to meet u s soybean pledge",
+  "the best wsb surveys of the year",
+  "indonesia seeks to protect 5 million jobs under revised us tariff deal",
+  "global markets fed rate hikes likely in 2027",
+  "nyse composite today broad market index slips to 23 697 as rising yields and cuba strikes worry wall street"
  ],
  "sharp": {
   "COIN:PUT:2027-01-15:90": 95.855,
