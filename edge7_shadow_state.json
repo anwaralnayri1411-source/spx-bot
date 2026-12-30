@@ -1,7 +1,68 @@
 {
- "open": [],
+ "open": [
+  {
+   "entry_time": "2026-12-30T14:05-05:00",
+   "side": "PUT",
+   "role": "bot",
+   "contract": "SPXW261231P07320000",
+   "strike": 7320,
+   "exp": "2026-12-31",
+   "edge": 11.05,
+   "bot_sent": 0,
+   "reasons": "ملاحقة: السعر قطع 348% من النطاق المتوقع لليوم (±2",
+   "spot": 7318.53,
+   "entry": 25.5,
+   "entry_src": "alpaca",
+   "val30": ""
+  },
+  {
+   "entry_time": "2026-12-30T14:05-05:00",
+   "side": "CALL",
+   "role": "opp",
+   "contract": "SPXW261231C07320000",
+   "strike": 7320,
+   "exp": "2026-12-31",
+   "edge": 11.05,
+   "bot_sent": 0,
+   "reasons": "ملاحقة: السعر قطع 348% من النطاق المتوقع لليوم (±2",
+   "spot": 7318.53,
+   "entry": 28.3,
+   "entry_src": "alpaca",
+   "val30": ""
+  },
+  {
+   "entry_time": "2026-12-30T14:05-05:00",
+   "side": "PUT",
+   "role": "spy_bot",
+   "contract": "SPY261231P00729000",
+   "strike": 729,
+   "exp": "2026-12-31",
+   "edge": 11.05,
+   "bot_sent": 0,
+   "reasons": "ملاحقة: السعر قطع 348% من النطاق المتوقع لليوم (±2",
+   "spot": 728.72,
+   "entry": 2.67,
+   "entry_src": "alpaca",
+   "val30": ""
+  },
+  {
+   "entry_time": "2026-12-30T14:05-05:00",
+   "side": "CALL",
+   "role": "spy_opp",
+   "contract": "SPY261231C00729000",
+   "strike": 729,
+   "exp": "2026-12-31",
+   "edge": 11.05,
+   "bot_sent": 0,
+   "reasons": "ملاحقة: السعر قطع 348% من النطاق المتوقع لليوم (±2",
+   "spot": 728.72,
+   "entry": 2.75,
+   "entry_src": "alpaca",
+   "val30": ""
+  }
+ ],
  "last": {
   "CALL": "2026-12-24T12:05-05:00",
-  "PUT": "2026-12-30T12:35-05:00"
+  "PUT": "2026-12-30T14:05-05:00"
  }
 }
