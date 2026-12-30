@@ -7505,10 +7505,6 @@
    "sharp@2026-12-30T09:48-05:00"
   ],
   "UBER:PUT:2027-01-15:57.5": [],
-  "AMZN:CALL:2027-01-15:282.5@2026-12-30": [
-   "down-0.15",
-   "stock1"
-  ],
   "F:CALL:2027-01-15:11.85@2026-12-30": [
    "down-0.15"
   ],
@@ -7528,8 +7524,7 @@
  },
  "stock_level": {
   "COIN:PUT:2027-01-15:90": 3,
-  "INTC:PUT:2027-01-15:57": 1,
-  "AMZN:CALL:2027-01-15:282.5@2026-12-30": 1
+  "INTC:PUT:2027-01-15:57": 1
  },
  "seen_macro": [
   "bank of spain cuts 2027 inflation forecast to 3 2 but cpi will stay above 3",
