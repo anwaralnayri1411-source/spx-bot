@@ -7510,7 +7510,9 @@
   "WMT:PUT:2027-01-08:122": [
    "down-0.15"
   ],
-  "MSTR:CALL:2027-01-15:67": []
+  "MSTR:CALL:2027-01-15:67": [
+   "sharp@2026-12-31T15:52-05:00"
+  ]
  },
  "stock_level": {
   "INTC:PUT:2027-01-15:57": 1,
@@ -8121,6 +8123,7 @@
   "stocks wobble as investors eye us rates"
  ],
  "sharp": {
-  "INTC:PUT:2027-01-15:57": 58.04
+  "INTC:PUT:2027-01-15:57": 58.04,
+  "MSTR:CALL:2027-01-15:67": 63.595
  }
 }
