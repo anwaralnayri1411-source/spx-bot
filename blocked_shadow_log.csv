@@ -599,3 +599,4 @@ id,project,tag,sym,side,strike,exp,entry_time,entry,edge,strength,out,out_time,o
 20261230T1550|spx|late_entry|SPX|PUT|7330|2026-12-30,spx,late_entry,SPX,PUT,7330.0,2026-12-30,2026-12-30T15:50-05:00,2.27,5.4,8.1,final,2026-12-30T15:52-05:00,-0.41,0.0,1
 20261229T1412|stocks|market_against|DIS|CALL|138|2027-01-15,stocks,market_against,DIS,CALL,138.0,2027-01-15,2026-12-29T14:12-05:00,1.41,3.5,6.2,stop,2026-12-31T09:32-05:00,-0.525,0.121,93
 20261230T1042|stocks|same_contract_open|AMZN|CALL|282.5|2027-01-15,stocks,same_contract_open,AMZN,CALL,282.5,2027-01-15,2026-12-30T10:42-05:00,3.25,4.5,6.5,stop,2026-12-31T09:37-05:00,-0.443,0.0,60
+20261224T1112|stocks|same_contract_open|T|CALL|23.5|2027-01-08,stocks,same_contract_open,T,CALL,23.5,2027-01-08,2026-12-24T11:12-05:00,1.11,8.0,9.4,stop,2026-12-31T09:47-05:00,-0.441,0.144,240
