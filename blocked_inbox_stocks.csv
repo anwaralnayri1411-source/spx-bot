@@ -4441,3 +4441,8 @@ id,time,project,tag,sym,root,side,strike,exp,entry,spot,edge,strength
 20261231T1312|stocks|market_against|MSTR|CALL|67|2027-01-15,2026-12-31T13:12-05:00,stocks,market_against,MSTR,MSTR,CALL,67.0,2027-01-15,3.25,63.47,5.5,8.0
 20261231T1312|stocks|same_contract_open|INTC|PUT|55|2027-01-15,2026-12-31T13:12-05:00,stocks,same_contract_open,INTC,INTC,PUT,55.0,2027-01-15,2.97,55.09,5.5,8.0
 20261231T1312|stocks|same_contract_open|NVDA|PUT|128|2027-01-15,2026-12-31T13:12-05:00,stocks,same_contract_open,NVDA,NVDA,PUT,128.0,2027-01-15,3.3,134.28,4.0,6.2
+20261231T1327|stocks|btc_against|SOFI|PUT|13.5|2027-01-15,2026-12-31T13:27-05:00,stocks,btc_against,SOFI,SOFI,PUT,13.5,2027-01-15,1.17,12.46,4.0,7.0
+20261231T1327|stocks|btc_against|HOOD|PUT|66|2027-01-08,2026-12-31T13:27-05:00,stocks,btc_against,HOOD,HOOD,PUT,66.0,2027-01-08,1.08,69.34,5.5,7.8
+20261231T1327|stocks|chase_em|BA|PUT|155|2027-01-15,2026-12-31T13:27-05:00,stocks,chase_em,BA,BA,PUT,155.0,2027-01-15,2.94,157.93,5.5,7.5
+20261231T1327|stocks|market_against|MSTR|CALL|67|2027-01-15,2026-12-31T13:27-05:00,stocks,market_against,MSTR,MSTR,CALL,67.0,2027-01-15,3.35,63.57,5.5,8.0
+20261231T1327|stocks|same_contract_open|INTC|PUT|55|2027-01-15,2026-12-31T13:27-05:00,stocks,same_contract_open,INTC,INTC,PUT,55.0,2027-01-15,2.93,55.19,5.0,7.8
