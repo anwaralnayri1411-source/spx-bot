@@ -13,7 +13,7 @@
    "spot": 7242.47,
    "entry": 31.4,
    "entry_src": "alpaca",
-   "val30": ""
+   "val30": 31.95
   },
   {
    "entry_time": "2026-12-31T13:35-05:00",
@@ -28,7 +28,7 @@
    "spot": 7242.47,
    "entry": 35.95,
    "entry_src": "alpaca",
-   "val30": ""
+   "val30": 34.15
   },
   {
    "entry_time": "2026-12-31T13:35-05:00",
@@ -43,7 +43,7 @@
    "spot": 721.25,
    "entry": 3.3,
    "entry_src": "alpaca",
-   "val30": ""
+   "val30": 3.1
   },
   {
    "entry_time": "2026-12-31T13:35-05:00",
@@ -58,7 +58,7 @@
    "spot": 721.25,
    "entry": 3.75,
    "entry_src": "alpaca",
-   "val30": ""
+   "val30": 3.35
   }
  ],
  "last": {
