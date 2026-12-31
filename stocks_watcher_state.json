@@ -7498,17 +7498,20 @@
   ],
   "DIS:CALL:2027-01-15:135": [
    "down-0.15",
-   "down-0.3"
+   "down-0.3",
+   "stock1"
   ],
   "CVX:CALL:2027-01-15:220@2026-12-31": [
    "down-0.15"
   ],
-  "INTC:PUT:2027-01-15:55": []
+  "INTC:PUT:2027-01-15:55": [],
+  "NVDA:PUT:2027-01-15:129": []
  },
  "stock_level": {
   "INTC:PUT:2027-01-15:57": 1,
   "F:CALL:2027-01-15:11.85@2026-12-30": 1,
-  "V:CALL:2027-01-15:455": 2
+  "V:CALL:2027-01-15:455": 2,
+  "DIS:CALL:2027-01-15:135": 1
  },
  "seen_macro": [
   "bank of spain cuts 2027 inflation forecast to 3 2 but cpi will stay above 3",
