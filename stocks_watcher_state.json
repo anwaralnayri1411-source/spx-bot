@@ -7475,31 +7475,6 @@
   ]
  },
  "fired": {
-  "COIN:PUT:2027-01-15:90": [
-   "sharp@2026-12-29T14:59-05:00",
-   "stock1",
-   "news:us judge blocks kalshi coinbase stock perpetuals",
-   "news:cftc overstepped in approving stock perps judge rules halting kalshi and coinbase bets",
-   "news:us judge halts cftc approval of stock perps on kalshi coinbase",
-   "stock3",
-   "down-0.15",
-   "down-0.3",
-   "driver",
-   "news:cftc to appeal court ruling blocking stock perpetuals on kalshi coinbase",
-   "news:court halts single stock perpetual futures trading on kalshi coinbase bitnomial",
-   "news:coinbase stock in focus after 87 5m exploit loss estimate",
-   "news:us judge freezes approvals for stock perps on coinbase and kalshi",
-   "news:bitcoin price holds near 48 600 and heads for worst year since 2022 as fed minutes loom",
-   "news:judge freezes cftc approvals for coinbase kalshi perps",
-   "news:coinbase kraken single stock perpetual futures temporarily blocked",
-   "news:keybanc flags court ruling as negative for coinbase stock neutral for robinhood",
-   "news:mt gox just moved 1 66 billion in bitcoin could 34 358 btc put pressure on the price of your crypto hol",
-   "news:bitcoin nears 49 000 ether approaches 1 600 analysts flag volatility amid etf outflows",
-   "news:bitcoin price prediction btc tests strong resistance ahead of fed minutes as rebound stalls near 49 000",
-   "news:bitcoin price tests 49k as markets brace for fed minutes",
-   "news:coinbase global nasdaq coin stock keeps outperform rating at william blair",
-   "up0.25"
-  ],
   "INTC:PUT:2027-01-15:57": [
    "stock1",
    "down-0.15",
@@ -7509,24 +7484,13 @@
   "F:CALL:2027-01-15:11.85@2026-12-30": [
    "down-0.15"
   ],
-  "SNAP:CALL:2027-01-15:5": [
-   "down-0.15",
-   "news:snap agrees to pay up to 500 million and introduce snapchat time limits for teens",
-   "news:snap agrees to pay up to 500 million in teen safety settlement",
-   "news:snap stock rises on teen safety settlement worth up to 500 million",
-   "news:snap to pay up to 500 million and revamp snapchat for teens in social media settlement",
-   "news:snap stock gains after 350m teen safety settlement which it says won t impact 2026 guidance",
-   "sharp@2026-12-30T11:33-05:00",
-   "news:snap agrees to pay up to 500 million in settlement with state ags over child social media use",
-   "news:snap to pay up to 500 million in us teen safety harm settlement"
-  ],
   "UBER:PUT:2027-01-15:58": [],
   "V:CALL:2027-01-15:455": [
-   "down-0.15"
+   "down-0.15",
+   "down-0.3"
   ]
  },
  "stock_level": {
-  "COIN:PUT:2027-01-15:90": 3,
   "INTC:PUT:2027-01-15:57": 1
  },
  "seen_macro": [
@@ -8132,8 +8096,6 @@
   "stocks wobble as investors eye us rates"
  ],
  "sharp": {
-  "COIN:PUT:2027-01-15:90": 95.855,
-  "INTC:PUT:2027-01-15:57": 58.04,
-  "SNAP:CALL:2027-01-15:5": 5.72
+  "INTC:PUT:2027-01-15:57": 58.04
  }
 }
