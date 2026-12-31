@@ -4417,3 +4417,8 @@ id,time,project,tag,sym,root,side,strike,exp,entry,spot,edge,strength
 20261231T1157|stocks|market_against|AMZN|CALL|272.5|2027-01-08,2026-12-31T11:57-05:00,stocks,market_against,AMZN,AMZN,CALL,272.5,2027-01-08,2.69,267.88,3.5,6.9
 20261231T1157|stocks|market_against|CVX|CALL|220|2027-01-15,2026-12-31T11:57-05:00,stocks,market_against,CVX,CVX,CALL,220.0,2027-01-15,2.33,214.17,5.5,7.3
 20261231T1157|stocks|same_contract_open|INTC|PUT|55|2027-01-15,2026-12-31T11:57-05:00,stocks,same_contract_open,INTC,INTC,PUT,55.0,2027-01-15,2.62,55.59,4.5,7.5
+20261231T1212|stocks|btc_against|SOFI|PUT|13.5|2027-01-15,2026-12-31T12:12-05:00,stocks,btc_against,SOFI,SOFI,PUT,13.5,2027-01-15,1.13,12.48,4.0,7.0
+20261231T1212|stocks|market_against|MSTR|CALL|68|2027-01-15,2026-12-31T12:12-05:00,stocks,market_against,MSTR,MSTR,CALL,68.0,2027-01-15,3.25,64.11,6.5,8.6
+20261231T1212|stocks|btc_against|HOOD|PUT|70|2027-01-15,2026-12-31T12:12-05:00,stocks,btc_against,HOOD,HOOD,PUT,70.0,2027-01-15,3.4,69.91,4.5,7.5
+20261231T1212|stocks|market_against|AMZN|CALL|272.5|2027-01-08,2026-12-31T12:12-05:00,stocks,market_against,AMZN,AMZN,CALL,272.5,2027-01-08,2.72,268.11,3.5,6.9
+20261231T1212|stocks|market_against|CVX|CALL|220|2027-01-15,2026-12-31T12:12-05:00,stocks,market_against,CVX,CVX,CALL,220.0,2027-01-15,2.21,214.23,5.5,7.3
