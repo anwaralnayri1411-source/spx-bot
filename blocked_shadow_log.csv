@@ -603,3 +603,4 @@ id,project,tag,sym,side,strike,exp,entry_time,entry,edge,strength,out,out_time,o
 20261228T1012|stocks|open_same_dir|DIS|CALL|135|2027-01-15,stocks,open_same_dir,DIS,CALL,135.0,2027-01-15,2026-12-28T10:12-05:00,2.95,5.5,8.0,stop,2026-12-31T10:17-05:00,-0.41,0.051,217
 20261230T1442|stocks|market_against|DIS|CALL|135|2027-01-15,stocks,market_against,DIS,CALL,135.0,2027-01-15,2026-12-30T14:42-05:00,2.51,4.5,7.5,stop,2026-12-31T10:37-05:00,-0.406,0.012,27
 20261231T1012|stocks|open_same_dir|V|CALL|450|2027-01-15,stocks,open_same_dir,V,CALL,450.0,2027-01-15,2026-12-31T10:12-05:00,3.5,4.5,6.2,stop,2026-12-31T11:12-05:00,-0.42,0.0,11
+20261231T0945|spx|v9_mode|SPY|PUT|724|2027-01-04,spx,v9_mode,SPY,PUT,724.0,2027-01-04,2026-12-31T09:45-05:00,3.1,6.0,9.0,tp,2026-12-31T11:27-05:00,0.5,0.5,19
