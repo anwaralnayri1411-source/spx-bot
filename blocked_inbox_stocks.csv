@@ -4446,3 +4446,7 @@ id,time,project,tag,sym,root,side,strike,exp,entry,spot,edge,strength
 20261231T1327|stocks|chase_em|BA|PUT|155|2027-01-15,2026-12-31T13:27-05:00,stocks,chase_em,BA,BA,PUT,155.0,2027-01-15,2.94,157.93,5.5,7.5
 20261231T1327|stocks|market_against|MSTR|CALL|67|2027-01-15,2026-12-31T13:27-05:00,stocks,market_against,MSTR,MSTR,CALL,67.0,2027-01-15,3.35,63.57,5.5,8.0
 20261231T1327|stocks|same_contract_open|INTC|PUT|55|2027-01-15,2026-12-31T13:27-05:00,stocks,same_contract_open,INTC,INTC,PUT,55.0,2027-01-15,2.93,55.19,5.0,7.8
+20261231T1342|stocks|btc_against|SOFI|PUT|13|2027-01-15,2026-12-31T13:42-05:00,stocks,btc_against,SOFI,SOFI,PUT,13.0,2027-01-15,0.84,12.48,4.0,7.2
+20261231T1342|stocks|market_against|MSTR|CALL|67|2027-01-15,2026-12-31T13:42-05:00,stocks,market_against,MSTR,MSTR,CALL,67.0,2027-01-15,3.5,63.62,6.5,8.6
+20261231T1342|stocks|btc_against|HOOD|PUT|68|2027-01-15,2026-12-31T13:42-05:00,stocks,btc_against,HOOD,HOOD,PUT,68.0,2027-01-15,2.79,69.38,4.5,7.5
+20261231T1342|stocks|market_against|CVX|CALL|220|2027-01-15,2026-12-31T13:42-05:00,stocks,market_against,CVX,CVX,CALL,220.0,2027-01-15,2.57,214.69,5.5,7.3
